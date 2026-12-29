@@ -727,3 +727,8 @@ Commands: `sylva verify --gates 1`, `sylva verify --quick`, `sylva verify <recip
 **Unreal, small leaves** (5.7.4): coverage from three sides, before → after. stone_pine 0.95 0.94 0.87 → 0.96 0.96 0.96; world_tree 0.88 0.88 0.73 → 0.99 0.99 1.01; weeping_willow 0.85 0.85 0.77 → 0.98 0.98 1.03.
 Tried and dropped: splitting twigs into parts of 128 leaves. The willow covered 1.00, but Nanite made a few leaves ten times too big: the number passed, the picture did not.
 **Unity:** the caster was moved against its normal by about a dot of the shadow map, which is more than a needle is thick. Now along the light: full saguaro 0.73 → 1.08 at worst, full spruce 0.70 → 1.27.
+
+**Wind in Unity, 28 December 2026** (1.1.0). A throwaway build of Sylva drew its reference views at 12 m/s, second 12.3, and `SYLVA_WIND=12,12.3 engines/unity/check.py` drew the same moment. Share of the
+outline's pixels that differ, full plant, worst of three views, LOD Bias 1: 0.000 to 0.001 for sword_fern, silver_birch, norway_spruce, english_oak, meadow_grass, coconut_palm and weeping_willow. LOD0 differs by
+0.004 to 0.073, about as much as at rest. The birch itself moves by 0.39 to 0.51 of its outline. The saguaro stands still. All eight pass the check in that wind.
+A scene of 65 plants, turned and scaled, 360 m from the origin: all lean the same way, shadows follow, 7 to 8 ms a frame with and without wind. With one full oak of 99 million triangles: 135 ms calm, 370 ms in wind.

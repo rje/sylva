@@ -2,6 +2,8 @@ Shader "Sylva/Impostor"
 {
     Properties
     {
+        [HideInInspector][NoScaleOffset] _SylvaRows("Limbs in the wind", 2D) = "black" {}
+        [HideInInspector] _Middle("Middle and height of the plant, 0 if it stands still", Vector) = (0, 0, 0, 0)
         [NoScaleOffset] _BaseMap("Colour and coverage", 2D) = "white" {}
         [NoScaleOffset] _NormalMap("Normal and depth", 2D) = "bump" {}
         [NoScaleOffset] _SurfaceMap("Occlusion, roughness, transmission", 2D) = "white" {}

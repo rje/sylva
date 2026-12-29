@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Version 1.0.1** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Version 1.1.0** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
 **[Project page and gallery of all plants](https://rje.github.io/sylva/)** · **[Downloads for Windows, Mac and Linux](https://github.com/rje/sylva/releases)**
 
@@ -35,7 +35,7 @@ To build it yourself: `cargo build --release`.
 | Blender 5.1.1 | All 60 main plants drawn and compared by eye with Sylva's pictures: practically the same. The far level of pampas grass shows a black disc. Detail levels of oak, spruce, fern and saguaro: 0.83 to 1.28 times the brightness, depending on the side |
 | Unreal 5.7.4 | All 60 main plants drawn and compared by eye with Sylva's pictures: they match. 19 of them, the ones most at risk first, were also measured with this version. With materials, Nanite, collision and a far stand-in. Your project needs Nanite Foliage and Virtual Shadow Maps switched on. Plants sway; conifers and a few trees with very many small leaves only up to about their own height away. No detail levels |
 | Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
-| Unity 6000.7.1 (URP) | 24 plants, with all their detail levels. Detail level 0 looks as in Sylva; the far ones keep shape and colour but are up to 1.5 times too bright in direct sun, and those of bamboo, birch and grass get thin. Plants stand still |
+| Unity 6000.7.1 (URP) | 24 plants, with all their detail levels. Detail level 0 looks as in Sylva; the far ones keep shape and colour but are up to 1.5 times too bright in direct sun, and those of bamboo, birch and grass get thin. Plants sway at every detail level, seven species compared with Sylva in motion |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | Clean copy | A fresh clone of 1.0.0 builds in 4 minutes; drawing, making a new species and exporting by the steps above work. The test suite passes in the working copy: 178 tests |
 | USD | `usdchecker` is run by hand, not for every version |

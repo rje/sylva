@@ -388,7 +388,7 @@ nothing has to be simulated. `static = true` above the first table of a recipe i
 | Engine | |
 |---|---|
 | Unreal | The importer builds the motion into the materials. `sylva_import.wind(speed=9)` sets it for the open level; a game sets speed (m/s), direction and clock in the parameter collection `MPC_Sylva_Wind`. A material of your own gets the same motion from the function `MF_Sylva_Wind` |
-| Unity | Plants stand still. The place for it is marked in the vertex shader |
+| Unity | Every plant sways at every detail level, with its shadow. Without setting anything there is a light wind along x. For your own, add a *Sylva Wind* component to an object: the wind blows along its blue arrow, at `speed` metres per second. Scripts may change both at any time |
 | Bevy | Plants stand still |
 | Blender and others | Plants stand still. Port the shader |
 

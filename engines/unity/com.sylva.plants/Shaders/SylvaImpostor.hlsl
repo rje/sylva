@@ -4,6 +4,7 @@
 #define SYLVA_IMPOSTOR_INCLUDED
 
 #include "SylvaLight.hlsl"
+#include "SylvaWind.hlsl"
 
 TEXTURE2D(_BaseMap);
 SAMPLER(sampler_BaseMap);
@@ -14,6 +15,7 @@ TEXTURE2D(_SunMap);
 CBUFFER_START(UnityPerMaterial)
 float4 _BaseMap_TexelSize;
 float4 _Through;
+float4 _Middle;
 float4 _Sphere;
 float4 _DepthRange;
 float _Grid;
@@ -166,6 +168,15 @@ float DepthShadow(float3 p, float3 n, float3 l, float level)
     return sum;
 }
 
+// Where the wind takes a point of the picture. What the pixel shader looks up stays where it is at rest.
+float3 Blown(float3 p)
+{
+    SylvaAir air;
+    if (SylvaAirAt(GetObjectToWorldMatrix(), GetWorldToObjectMatrix(), _Middle, air))
+        p = SylvaMoveFar(p + _Sphere.xyz, air) - _Sphere.xyz;
+    return p;
+}
+
 Varyings Vert(Attributes v)
 {
     Varyings o = (Varyings)0;
@@ -179,7 +190,7 @@ Varyings Vert(Attributes v)
     // Wide enough for the outline of the sphere, which perspective makes larger.
     float wide = _Sphere.w / sqrt(max(1.0 - _Sphere.w * _Sphere.w / (away * away), 0.3));
     o.plant = (r * v.corner.x + cross(f, r) * v.corner.y) * wide;
-    o.positionCS = TransformWorldToHClip(ToWorld(o.plant));
+    o.positionCS = TransformWorldToHClip(ToWorld(Blown(o.plant)));
     return o;
 }
 
@@ -267,7 +278,7 @@ ShadowVaryings VertShadow(Attributes v)
     float2 cell = round(GridOf(l));
     Frame o = FrameOf(cell);
     ShadowVaryings s;
-    s.positionCS = ApplyShadowClamping(TransformWorldToHClip(ToWorld((o.r * v.corner.x + o.u * v.corner.y) * _Sphere.w)));
+    s.positionCS = ApplyShadowClamping(TransformWorldToHClip(ToWorld(Blown((o.r * v.corner.x + o.u * v.corner.y) * _Sphere.w))));
     s.uv = TileUv(cell, v.corner * 0.5 + 0.5);
     return s;
 }

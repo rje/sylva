@@ -12,6 +12,9 @@ namespace Sylva
         const int PerCall = 511;
         static readonly int Sky = Shader.PropertyToID("_SylvaPartSky");
         static readonly int Tint = Shader.PropertyToID("_SylvaPartTint");
+        static readonly int Wind = Shader.PropertyToID("_SylvaPartWind");
+        static readonly int ToWorld = Shader.PropertyToID("_SylvaPlantToWorld");
+        static readonly int ToPlant = Shader.PropertyToID("_SylvaWorldToPlant");
 
         public SylvaParts source;
 
@@ -59,11 +62,14 @@ namespace Sylva
                     var places = new Matrix4x4[Mathf.Min(PerCall, part.places.Length - start)];
                     var sky = new Vector4[PerCall];
                     var tint = new Vector4[PerCall];
+                    var wind = new Vector4[PerCall];
                     for (var i = 0; i < places.Length; i++)
                     {
                         places[i] = placed * part.places[start + i];
                         if (part.tint.Length > 0)
                             tint[i] = part.tint[start + i];
+                        if (part.wind.Length > 0)
+                            wind[i] = part.wind[start + i];
                         if (part.sky.Length == 0)
                             continue;
                         var open = part.sky[start + i];
@@ -73,6 +79,9 @@ namespace Sylva
                     var properties = new MaterialPropertyBlock();
                     properties.SetVectorArray(Sky, sky);
                     properties.SetVectorArray(Tint, tint);
+                    properties.SetVectorArray(Wind, wind);
+                    properties.SetMatrix(ToWorld, placed);
+                    properties.SetMatrix(ToPlant, placed.inverse);
                     for (var s = 0; s < part.materials.Length; s++)
                     {
                         var look = new RenderParams(part.materials[s])

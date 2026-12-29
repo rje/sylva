@@ -27,7 +27,8 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **The wind check itself** compares stems that merely touch or cross, in `rosemary`, `rhododendron`, `grey_willow` and `banana_plant`, and reports tens of pixels there. What part of that is real is not known.
 - **Pampas grass in Blender:** the far level shows a black disc under the leaves (brightness 0.73).
 - **Unity** (28 December 2026, 24 species): LOD1 to LOD3, at the sizes where they take over, are up to 1.5 times too bright in direct sun (`saguaro_cactus` LOD2 1.49, `norway_spruce` LOD3 1.41). Cut-outs get thin: `giant_bamboo` covers 0.85 of the
-  plant at LOD0 and 0.60 at LOD2, `silver_birch` 0.73 at LOD1, `meadow_grass` 0.63 at LOD3. The full `norway_spruce` is 1.27 times too bright. Plants stand still.
+  plant at LOD0 and 0.60 at LOD2, `silver_birch` 0.73 at LOD1, `meadow_grass` 0.63 at LOD3. The full `norway_spruce` is 1.27 times too bright. Swaying plants write no motion vectors, so temporal
+  anti-aliasing may smear them. Wind on Vulkan, OpenGL ES and Direct3D compiles but has not been run.
 - **Unreal, wind:** plants with needles stand still beyond about their own height, because they are voxels there and Unreal 5.7 moves those only with bones. Without Nanite Foliage in the project they keep swaying but look thin. The same goes for the willow, olive and Japanese maple, which are leafy trees and would better sway.
 - **World tree in Unreal** brings 6792 collision capsules, one or more for each hanging root.
 - **Pale undersides from afar:** leaves have a sheet for each side, and engines cannot tell from far away which lies in front. Where the underside is much paler (`olive_tree`, `weeping_willow`) the crown looks a little paler than in Sylva.

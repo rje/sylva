@@ -17,6 +17,8 @@ namespace Sylva
         readonly JObject manifest;
         readonly SylvaParts store;
         readonly Dictionary<string, Material> materials = new();
+        /// <summary>The limbs that move in the wind, or null for a plant that stands still.</summary>
+        readonly Texture2D limbs;
         /// <summary>What a leaf passes, as a multiple of its colour. The impostor's block does not say it, so it is taken from the leaves.</summary>
         Vector4 through = new(0.8f, 1, 0.4f, 0);
 
@@ -44,6 +46,9 @@ namespace Sylva
             AssetDatabase.Refresh();
             store = ScriptableObject.CreateInstance<SylvaParts>();
             AssetDatabase.CreateAsset(store, $"{to}/{id}_meshes.asset");
+            limbs = Limbs(manifest["wind"]?["rows"] as JArray);
+            if (limbs != null)
+                AssetDatabase.AddObjectToAsset(limbs, store);
         }
 
         GameObject[] Run()
@@ -95,14 +100,14 @@ namespace Sylva
             foreach (var node in file.SceneNodes())
             {
                 var mesh = Keep(file.ReadMesh(node, out var used));
-                var places = file.Places(node, out var sky, out var tint);
+                var places = file.Places(node, out var sky, out var tint, out var wind);
                 if (places == null)
                     Child(root, mesh.name, mesh, Materials(file, used));
                 else
-                    parts.Add(new SylvaParts.Part { mesh = mesh, materials = Materials(file, used), places = places, sky = sky, tint = tint });
+                    parts.Add(new SylvaParts.Part { mesh = mesh, materials = Materials(file, used), places = places, sky = sky, tint = tint, wind = wind });
             }
             store.parts = parts.ToArray();
-            store.bounds = PlantBounds();
+            store.bounds = Room(PlantBounds());
             root.AddComponent<SylvaPlant>().source = store;
             Collision(file, root);
             return root;
@@ -115,8 +120,33 @@ namespace Sylva
             return bounds;
         }
 
+        /// <summary>Room to sway, or Unity would leave out a plant whose crown leans into the picture.</summary>
+        Bounds Room(Bounds bounds)
+        {
+            if (limbs != null)
+                bounds.Expand(0.3f * (float)manifest["height_m"]);
+            return bounds;
+        }
+
+        /// <summary>The table of limbs as a picture of 32-bit floats, 256 groups of four to a row.</summary>
+        static Texture2D Limbs(JArray rows)
+        {
+            if (rows == null || rows.Count == 0)
+                return null;
+            const int wide = 256;
+            var high = (rows.Count / 4 + wide - 1) / wide;
+            var numbers = new float[wide * high * 4];
+            for (var i = 0; i < rows.Count; i++)
+                numbers[i] = (float)rows[i];
+            var table = new Texture2D(wide, high, TextureFormat.RGBAFloat, false, true) { name = "Limbs", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            table.SetPixelData(numbers, 0);
+            table.Apply(false);
+            return table;
+        }
+
         Mesh Keep(Mesh mesh)
         {
+            mesh.bounds = Room(mesh.bounds);
             AssetDatabase.AddObjectToAsset(mesh, store);
             return mesh;
         }
@@ -219,13 +249,14 @@ namespace Sylva
         {
             var centre = SylvaGltf.Vector(impostor["center_m"]);
             var radius = (float)impostor["radius_m"];
-            var corners = new[] { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(1, 1), new Vector2(-1, 1) };
+            const int steps = 8; // From the foot to the top, for the bend of the trunk.
+            var corners = Enumerable.Range(0, 2 * (steps + 1)).Select(i => new Vector2(i % 2 * 2 - 1, i / 2 * 2f / steps - 1)).ToArray();
             return new Mesh
             {
                 name = "Impostor",
                 vertices = corners.Select(q => centre + (Vector3)q * radius).ToArray(),
                 uv = corners,
-                triangles = new[] { 0, 2, 1, 0, 3, 2 },
+                triangles = Enumerable.Range(0, steps).SelectMany(i => new[] { 0, 3, 1, 0, 2, 3 }.Select(k => 2 * i + k)).ToArray(),
                 bounds = new Bounds(centre, 2 * radius * Vector3.one),
             };
         }
@@ -244,6 +275,9 @@ namespace Sylva
             }
             material.shader = found;
             material.enableInstancing = true;
+            var middle = (SylvaGltf.Vector(manifest["bounds_min"]) + SylvaGltf.Vector(manifest["bounds_max"])) / 2;
+            material.SetTexture("_SylvaRows", limbs);
+            material.SetVector("_Middle", new Vector4(-middle.x, middle.y, middle.z, limbs != null ? (float)manifest["height_m"] : 0)); // In Sylva's axes.
             EditorUtility.SetDirty(material);
             return material;
         }

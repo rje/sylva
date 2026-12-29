@@ -3,6 +3,7 @@
 #define SYLVA_PLANT_INCLUDED
 
 #include "SylvaLight.hlsl"
+#include "SylvaWind.hlsl"
 
 TEXTURE2D(_BaseMap);
 SAMPLER(sampler_BaseMap);
@@ -11,18 +12,24 @@ TEXTURE2D(_SurfaceMap); // Occlusion, roughness, transmission.
 
 CBUFFER_START(UnityPerMaterial)
 float4 _Through;
+float4 _Middle;
 float _Cutoff;
 CBUFFER_END
 
 // Open sky around a placed part, set by SylvaPlant.cs: xyz more of it in that direction, w on average, less 1 so that
 // an object without it, which reads zeros, stands under an open sky. The part's own shade is less 1 for the same reason.
+// What carries the part in the wind: its limb plus 1, the place on the limb, the twig's share at its foot and what its far end adds.
 #if defined(UNITY_INSTANCING_ENABLED)
 UNITY_INSTANCING_BUFFER_START(SylvaPart)
     UNITY_DEFINE_INSTANCED_PROP(float4, _SylvaPartSky)
     UNITY_DEFINE_INSTANCED_PROP(float4, _SylvaPartTint)
+    UNITY_DEFINE_INSTANCED_PROP(float4, _SylvaPartWind)
 UNITY_INSTANCING_BUFFER_END(SylvaPart)
 #define SYLVA_PART_SKY UNITY_ACCESS_INSTANCED_PROP(SylvaPart, _SylvaPartSky)
 #define SYLVA_PART_TINT UNITY_ACCESS_INSTANCED_PROP(SylvaPart, _SylvaPartTint)
+#define SYLVA_PART_WIND UNITY_ACCESS_INSTANCED_PROP(SylvaPart, _SylvaPartWind)
+float4x4 _SylvaPlantToWorld; // Of the plant that the parts belong to.
+float4x4 _SylvaWorldToPlant;
 #else
 #define SYLVA_PART_SKY float4(0, 0, 0, 0)
 #define SYLVA_PART_TINT float4(0, 0, 0, 0)
@@ -36,6 +43,8 @@ struct Attributes
     float4 color : COLOR;
     float2 uv : TEXCOORD0;
     float2 sky : TEXCOORD1; // Share of the open sky that reaches the front and the back.
+    float2 carry : TEXCOORD2; // Limb / 65535, the place on it.
+    float2 fine : TEXCOORD3; // Share of the twig's turn; which way the leaf flutters and how far.
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -51,6 +60,46 @@ struct Varyings
     UNITY_VERTEX_OUTPUT_STEREO
 };
 
+// Moves a vertex, given in the world at rest, to where the wind takes it.
+void Blow(Attributes v, inout float3 pos, inout float3 normal, inout float3 tangent)
+{
+    float4x4 toWorld = GetObjectToWorldMatrix(), toPlant = GetWorldToObjectMatrix();
+    float4 part = 0.0;
+#if defined(UNITY_INSTANCING_ENABLED)
+    part = SYLVA_PART_WIND;
+    if (part.x > 0.0)
+    {
+        toWorld = _SylvaPlantToWorld;
+        toPlant = _SylvaWorldToPlant;
+    }
+#endif
+    SylvaAir air;
+    if (!SylvaAirAt(toWorld, toPlant, _Middle, air))
+        return;
+    uint bits = uint(round(v.fine.y * 65535.0)), row = uint(round(v.carry.x * 65535.0));
+    float g = v.carry.y, twig = v.fine.x, leaf = float(bits & 1023u) / 1023.0;
+    float3 across = SylvaAcross(bits >> 10u);
+    if (part.x > 0.0)
+    {
+        // A placed part: its vertices know their place on the part, the part knows its place on the plant.
+        row = uint(round(part.x)) - 1u;
+        g = min(part.y + g, 1.0);
+        twig = saturate(part.z + part.w * twig);
+        float4x4 m = mul(toPlant, GetObjectToWorldMatrix());
+        float3 wide = float3(length(m._m00_m10_m20), length(m._m01_m11_m21), length(m._m02_m12_m22));
+        leaf = min(leaf * max(wide.x, max(wide.y, wide.z)), 1.0);
+        across = normalize(SylvaMirror(mul((float3x3)m, SylvaMirror(across))));
+    }
+    SylvaPoint p;
+    p.pos = SylvaMirror(mul(toPlant, float4(pos, 1.0)).xyz);
+    p.normal = SylvaMirror(mul((float3x3)toPlant, normal));
+    p.tangent = SylvaMirror(mul((float3x3)toPlant, tangent));
+    p = SylvaMove(p, row, g, twig, leaf, across, bits >> 10u, air);
+    pos = mul(toWorld, float4(SylvaMirror(p.pos), 1.0)).xyz;
+    normal = SafeNormalize(mul((float3x3)toWorld, SylvaMirror(p.normal)));
+    tangent = SafeNormalize(mul((float3x3)toWorld, SylvaMirror(p.tangent)));
+}
+
 Varyings Vert(Attributes v)
 {
     Varyings o = (Varyings)0;
@@ -58,12 +107,11 @@ Varyings Vert(Attributes v)
     UNITY_TRANSFER_INSTANCE_ID(v, o);
     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
-    // WIND GOES HERE: move v.positionOS and turn v.normalOS and v.tangentOS, for every pass at once. See docs/plans/wind.md.
-
     o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
-    o.positionCS = TransformWorldToHClip(o.positionWS);
     o.normalWS = TransformObjectToWorldNormal(v.normalOS);
     o.tangentWS = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
+    Blow(v, o.positionWS, o.normalWS, o.tangentWS.xyz);
+    o.positionCS = TransformWorldToHClip(o.positionWS);
     o.uvAndSky = float4(v.uv, v.sky);
     o.color = v.color.rgb;
     return o;

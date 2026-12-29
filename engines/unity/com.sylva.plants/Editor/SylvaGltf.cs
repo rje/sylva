@@ -68,6 +68,13 @@ namespace Sylva
             public Vector4 tangent;
             public Rgba16 color;
             public Vector2 uv, sky;
+            public Rg16 carry, fine;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct Rg16
+        {
+            public ushort r, g;
         }
 
         static readonly VertexAttributeDescriptor[] Layout =
@@ -78,6 +85,8 @@ namespace Sylva
             new(VertexAttribute.Color, VertexAttributeFormat.UNorm16, 4),
             new(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2),
             new(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 2),
+            new(VertexAttribute.TexCoord2, VertexAttributeFormat.UNorm16, 2),
+            new(VertexAttribute.TexCoord3, VertexAttributeFormat.UNorm16, 2),
         };
 
         /// <summary>The mesh of a node, one submesh for each material.</summary>
@@ -97,6 +106,9 @@ namespace Sylva
                 var uvs = Read<Vector2>(at["TEXCOORD_0"]);
                 // Not measured means open. Unity would hand zeros to the shader, which means buried.
                 var sky = at["TEXCOORD_1"] is { } open ? Read<Vector2>(open) : null;
+                // What the wind does. A mesh without it hangs on the foot of the first limb, which never moves.
+                var carry = at["TEXCOORD_2"] is { } limb ? Read<Rg16>(limb) : null;
+                var fine = at["TEXCOORD_3"] is { } leaf ? Read<Rg16>(leaf) : null;
                 var triangles = Read<int>(primitive["indices"]);
                 for (var i = 0; i < triangles.Length; i += 3)
                 {
@@ -115,6 +127,8 @@ namespace Sylva
                         color = colors[i],
                         uv = new Vector2(uvs[i].x, 1 - uvs[i].y),
                         sky = sky != null ? sky[i] : Vector2.one,
+                        carry = carry != null ? carry[i] : default,
+                        fine = fine != null ? fine[i] : default,
                     });
                 }
             }
@@ -129,10 +143,10 @@ namespace Sylva
             return mesh;
         }
 
-        /// <summary>Where the copies of a node are, the open sky around each and its own shade of colour, as <see cref="SylvaParts"/> keeps it. Null without instancing.</summary>
-        public Matrix4x4[] Places(JToken node, out Vector4[] sky, out Vector4[] tint)
+        /// <summary>Where the copies of a node are, the open sky around each, its own shade of colour and what carries it in the wind, as <see cref="SylvaParts"/> keeps it. Null without instancing.</summary>
+        public Matrix4x4[] Places(JToken node, out Vector4[] sky, out Vector4[] tint, out Vector4[] wind)
         {
-            sky = tint = Array.Empty<Vector4>();
+            sky = tint = wind = Array.Empty<Vector4>();
             var at = node["extensions"]?["EXT_mesh_gpu_instancing"]?["attributes"];
             if (at == null)
                 return null;
@@ -143,6 +157,8 @@ namespace Sylva
                 sky = Read<Vector4>(open).Select(s => new Vector4(-s.x, s.y, s.z, s.w - 1)).ToArray();
             if (at["_TINT"] is { } shade)
                 tint = Read<Vector4>(shade).Select(s => new Vector4(s.x - 1, s.y - 1, s.z - 1, 0)).ToArray();
+            if (at["_WIND"] is { } held)
+                wind = Read<Vector4>(held).Select(h => new Vector4(h.x + 1, h.y, h.z, h.w)).ToArray();
             var places = new Matrix4x4[positions.Length];
             for (var i = 0; i < places.Length; i++)
             {

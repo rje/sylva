@@ -36,7 +36,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - Gate 15: leaves of oak and spruce shift by 1.5 and 1.1 pixels at a change of level (limit 1). Palms are worst among the others.
 - Gate 20 fails narrowly: 2, 1 and 2 of 18 pictures in the last three batches (27 December 2026), after a pass on the 26th.
 - Detail levels of oak, spruce, fern and saguaro have 0.83 to 1.28 times the right brightness in Blender, depending on the side.
-- In Bevy and Unity plants stand still. In Unity the full spruce and saguaro are too dark in sunlight. No engine has drawn the compressed textures. In Unreal the impostor stands still, and conifers sway only near by.
+- In Bevy plants stand still. In Unity the far detail levels are too bright in direct sun. No engine has drawn the compressed textures. In Unreal the impostor stands still, and conifers sway only near by.
 - Species without a scan look simpler from close by.
 - A new way of growing needs Rust; most forms can be described in a recipe.
 - `nanite_alpha_masked_triangles: 0` in the manifest is fixed text. It is true by construction, but nothing counts.

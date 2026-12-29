@@ -2,6 +2,8 @@ Shader "Sylva/Leaf"
 {
     Properties
     {
+        [HideInInspector][NoScaleOffset] _SylvaRows("Limbs in the wind", 2D) = "black" {}
+        [HideInInspector] _Middle("Middle and height of the plant, 0 if it stands still", Vector) = (0, 0, 0, 0)
         [NoScaleOffset] _BaseMap("Colour, opacity in alpha", 2D) = "white" {}
         [NoScaleOffset] _NormalMap("Normal, as plain numbers: not Unity's normal map type", 2D) = "bump" {}
         [NoScaleOffset] _SurfaceMap("Occlusion, roughness, transmission", 2D) = "white" {}

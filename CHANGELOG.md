@@ -4,6 +4,14 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.1.0 (28 December 2026)
+
+- **Unity: plants sway in the wind.** Trunk, limbs, twigs and leaves move by the same formula as in Sylva and Unreal, at every detail level, with their shadows. Willow and conifers sway at any distance.
+  Without setting anything there is a light wind; a *Sylva Wind* component sets speed and direction. Seven species were compared with Sylva in the same wind: the full plants match to 0.1% of their outline.
+  **Import your plants again**: those from an older version stand still.
+
+**Known to be wrong**: swaying plants write no motion vectors in Unity, so temporal anti-aliasing may smear them. Run on Metal only; the shaders also compile for Vulkan, OpenGL ES and Direct3D 11.
+
 ## 1.0.1 (28 December 2026)
 
 - **Unreal: full crowns for stone pine, world tree, weeping willow, olive and Japanese maple.** Nanite dropped up to a quarter of their leaves from afar. All conifers, trees over 100 m and trees with

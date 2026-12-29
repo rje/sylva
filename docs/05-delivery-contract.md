@@ -725,7 +725,7 @@ In Unreal and Unity the importers turn them into the plant's collision.
 
 ### Wind
 
-**Tested in Unreal 5.7.4 only.** Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
+**Tested in Unreal 5.7.4 and Unity 6000.7.1.** Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
 grows on, then the trunk. `crates/sylva-render/src/wind.wgsl` is the formula; `sylva-core/src/wind.rs` is the same in Rust.
 
 **The table** is `wind.rows` in the manifest, `extras.sylva.wind` of the glTF scene, and `sylva:wind:rows` on `/Assembly` and `/LODAssembly`. Groups of four numbers:
@@ -758,6 +758,9 @@ triangles with Preserve Area. From afar Nanite draws a small part with a single 
 which is too few for the hundreds of leaves or needles on some twigs. So conifers, plants over 100 m and plants whose twigs carry more than 400 loose pieces (weeping willow, olive, Japanese maple) get each part twice
 where the project has Nanite Foliage switched on, triangles near by and voxels beyond. Their motion fades out between 0.6 and 1 times the plant's height away from its middle, before any part changes. The impostor stands still there.
 
+**In Unity**, `SylvaWind.hlsl` in our package does it in every pass, shadows and impostor too; `SylvaWind.cs` sets speed, direction and clock. Gusts travel at 8 m/s whatever the speed is, so that a
+change of speed does not make them race through plants far from the world's origin. `LOD Bias` moves the sizes at which motion fades along with those at which levels change.
+
 `windWeight`, `windPhase`, `wind_sway_recommended` and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.
 
 ### Seasons
@@ -788,7 +791,7 @@ where the project has Nanite Foliage switched on, triangles near by and voxels b
 | Impostor of section 10 | Unreal 5.7.4: oak and spruce, looked at from far and near; it stands still. Elsewhere **not engine-tested** |
 | Stored light through `sylva:sky` and `_SKY` | **Not engine-tested** |
 | KTX2 | **Not engine-tested** |
-| Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway, the spruce only near by. Elsewhere **not engine-tested** |
+| Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway, the spruce only near by. Unity 6000.7.1: oak, spruce, birch, willow, coconut palm, sword fern and grass sway, their outline within 0.1% of Sylva's in the same wind; the saguaro stands still, as it should. Elsewhere **not engine-tested** |
 | Bones, seasons | **Not engine-tested** |
 | Light through petals | **Not engine-tested**. The Unreal importer reads `accent_through` and gives petals a material of their own (26 December 2026), written without Unreal at hand and never run there.|
 | `--target ue5.7`: assembly and skinning | **Not engine-tested** |

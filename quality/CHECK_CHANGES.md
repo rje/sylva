@@ -251,3 +251,4 @@ Limits unchanged in all three.
 - **Unity check judges detail level 0, not the full plant (28 December 2026).** The full plant is for close-ups; games in Unity use the detail levels, as the owner pointed out. New: LOD1 to LOD3 are drawn too, all far levels in as many pixels as they have
   where they take over; their numbers are printed, not judged, as Sylva has no picture of them. Limits unchanged. Before → after: saguaro fails (full plant 0.73 of the brightness) → passes; spruce and ivy fail → fail, though both match by eye.
 - **Unreal check project uses Virtual Shadow Maps (28 December 2026).** Without them nothing beyond 200 m had a shadow, so the world tree was judged in a light that no project with them has. No limit changed.
+- **Unity check in wind (28 December 2026).** It sets the wind to 0, as plants now sway by themselves, and LOD Bias to 1. `SYLVA_WIND="speed,second"` draws a windy moment, to compare with pictures of the same moment. Limits unchanged.

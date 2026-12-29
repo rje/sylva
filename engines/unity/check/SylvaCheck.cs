@@ -85,6 +85,14 @@ public static class SylvaCheck
         RenderSettings.ambientProbe = sky;
         RenderSettings.fog = false;
 
+        // Sylva's reference pictures show the plant at rest. $SYLVA_WIND, "speed,second", is for pictures that do not.
+        var blow = (Environment.GetEnvironmentVariable("SYLVA_WIND") ?? "0,0").Split(',').Select(n => float.Parse(n, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+        var wind = new GameObject("Wind").AddComponent<SylvaWind>();
+        wind.transform.rotation = Quaternion.LookRotation(Vector3.left); // Sylva's +x.
+        wind.speed = blow[0];
+        SylvaWind.Moment = blow[1];
+        QualitySettings.lodBias = 1; // As Sylva switches levels, and with them the motion of twigs and limbs.
+
         var size = (int)doc["size"];
         var target = Target(size * Over);
         var kinds = new List<string>();

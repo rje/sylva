@@ -19,6 +19,9 @@ namespace Sylva
 
             /// <summary>What the colour of each place is multiplied by, less 1. Empty in older files.</summary>
             public Vector4[] tint;
+
+            /// <summary>What carries each place in the wind: its limb plus 1, the place on the limb, the twig's share at its foot, and what its far end adds. Empty if the plant stands still.</summary>
+            public Vector4[] wind = Array.Empty<Vector4>();
         }
 
         public Part[] parts = Array.Empty<Part>();
