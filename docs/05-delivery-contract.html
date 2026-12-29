@@ -1964,7 +1964,7 @@ There is no KTX2 file for <code>bark_height</code>, <code>impostor_normal</code>
 whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant.
 In Unreal and Unity the importers turn them into the plant's collision.</p>
 <h3 id="wind">Wind</h3>
-<p><strong>Tested in Unreal 5.7.4 only.</strong> Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
+<p><strong>Tested in Unreal 5.7.4 and Unity 6000.7.1.</strong> Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
 grows on, then the trunk. <code>crates/sylva-render/src/wind.wgsl</code> is the formula; <code>sylva-core/src/wind.rs</code> is the same in Rust.</p>
 <p><strong>The table</strong> is <code>wind.rows</code> in the manifest, <code>extras.sylva.wind</code> of the glTF scene, and <code>sylva:wind:rows</code> on <code>/Assembly</code> and <code>/LODAssembly</code>. Groups of four numbers:</p>
 <div class="scroll"><table>
@@ -2022,6 +2022,8 @@ importer takes the numbers apart into three UV sets and switches that mixing off
 triangles with Preserve Area. From afar Nanite draws a small part with a single cluster of at most 128 triangles,
 which is too few for the hundreds of leaves or needles on some twigs. So conifers, plants over 100 m and plants whose twigs carry more than 400 loose pieces (weeping willow, olive, Japanese maple) get each part twice
 where the project has Nanite Foliage switched on, triangles near by and voxels beyond. Their motion fades out between 0.6 and 1 times the plant's height away from its middle, before any part changes. The impostor stands still there.</p>
+<p><strong>In Unity</strong>, <code>SylvaWind.hlsl</code> in our package does it in every pass, shadows and impostor too; <code>SylvaWind.cs</code> sets speed, direction and clock. Gusts travel at 8 m/s whatever the speed is, so that a
+change of speed does not make them race through plants far from the world's origin. <code>LOD Bias</code> moves the sizes at which motion fades along with those at which levels change.</p>
 <p><code>windWeight</code>, <code>windPhase</code>, <code>wind_sway_recommended</code> and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.</p>
 <h3 id="seasons">Seasons</h3>
 <p><strong>Not engine-tested.</strong></p>
@@ -2103,7 +2105,7 @@ where the project has Nanite Foliage switched on, triangles near by and voxels b
 </tr>
 <tr>
 <td>Collision, wind</td>
-<td>Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway, the spruce only near by. Elsewhere <strong>not engine-tested</strong></td>
+<td>Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway, the spruce only near by. Unity 6000.7.1: oak, spruce, birch, willow, coconut palm, sword fern and grass sway, their outline within 0.1% of Sylva's in the same wind; the saguaro stands still, as it should. Elsewhere <strong>not engine-tested</strong></td>
 </tr>
 <tr>
 <td>Bones, seasons</td>
@@ -2268,4 +2270,4 @@ where the project has Nanite Foliage switched on, triangles near by and voxels b
 </tr>
 </tbody>
 </table></div>
-<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 1.0.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 1.1.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
