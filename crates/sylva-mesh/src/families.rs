@@ -20,6 +20,7 @@ pub fn build_specialized(
     draft: bool,
 ) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     match (recipe.solver, recipe.variant.as_deref()) {
+        _ if recipe.nodes.is_some() => crate::nodes::build(recipe, seed, age, season, draft),
         _ if recipe.forb.is_some() => crate::forb::build(recipe, seed, age, season, draft),
         _ if recipe.assembly.is_some() => crate::assembly::build(recipe, seed, age, season, draft),
         _ if recipe.herb.is_some() => crate::herb::build(recipe, seed, age, season, draft),
@@ -195,7 +196,8 @@ pub fn build_specialized_asset(
     } else {
         256
     };
-    let textures = crate::textures::bake_textures(recipe, season, seed, tex_res);
+    let mut textures = crate::textures::bake_textures(recipe, season, seed, tex_res);
+    crate::nodes::textures(recipe, seed, season, tex_res, &mut textures, &mut skeleton_mesh);
     let tex_ms = t_tex.elapsed().as_secs_f32() * 1000.0;
 
     let proxy_mesh = crate::bark_mesh::build_proxy_mesh(&graph, recipe);

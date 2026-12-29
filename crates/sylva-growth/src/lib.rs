@@ -271,6 +271,7 @@ mod tests {
             vine: Default::default(),
             rosette: None,
             assembly: None,
+            nodes: None,
             forb: None,
             palm: None,
             conifer: None,

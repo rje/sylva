@@ -20,6 +20,7 @@ mod cane;
 mod tussock;
 mod rosette;
 mod palm;
+mod nodes;
 pub mod families;
 pub mod impostor;
 pub mod leaf_mesh;

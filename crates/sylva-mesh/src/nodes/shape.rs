@@ -1,0 +1,466 @@
+//! Lines, and surfaces made from them.
+
+use super::*;
+use crate::bark_mesh::compute_rmf_frames;
+use crate::parts::uncross;
+use rayon::prelude::*;
+use std::f32::consts::{FRAC_PI_2, TAU};
+use sylva_core::formula::{A, BAND, I, K, N, P, PANEL, Q, R, SIDE, T, U, V};
+
+/// How far along each point is.
+pub(super) fn run_of(at: &[Vec3]) -> Vec<f32> {
+    let mut out = vec![0.0];
+    for w in at.windows(2) {
+        out.push(out[out.len() - 1] + w[0].distance(w[1]));
+    }
+    out
+}
+
+/// The place `v` metres along, as a point's number and the share of the way to the next.
+fn find(run: &[f32], v: f32) -> (usize, f32) {
+    let i = run.partition_point(|r| *r < v).clamp(1, run.len() - 1) - 1;
+    (i, ((v - run[i]) / (run[i + 1] - run[i]).max(1e-9)).clamp(0.0, 1.0))
+}
+
+impl Line {
+    /// Place, direction, upper side and thickness at a share `t` of its length.
+    pub(super) fn at(&self, run: &[f32], t: f32) -> (Vec3, Vec3, Vec3, f32) {
+        let (i, f) = find(run, t * run[run.len() - 1]);
+        let way = (self.at[i + 1] - self.at[i]).normalize_or(Vec3::Y);
+        let up = self.up[i].lerp(self.up[i + 1], f);
+        (self.at[i].lerp(self.at[i + 1], f), way, (up - way * up.dot(way)).normalize_or(way.any_orthonormal_vector()), self.thick[i] + (self.thick[i + 1] - self.thick[i]) * f)
+    }
+}
+
+impl Skin {
+    /// Where the surface is at a share along and round of it, with its outward and its onward direction. On the faces as drawn.
+    pub(super) fn find(&self, t: f32, a: f32, side: f32) -> Option<(Vec3, Vec3, Vec3, Place)> {
+        for g in &self.grid {
+            let rows = g.rows.windows(2).filter(|w| w[0].0 == side && w[1].0 == side);
+            let near = |w: &&[(f32, f32, u32)]| if (w[0].1.min(w[1].1)..=w[0].1.max(w[1].1)).contains(&t) { 0.0 } else { (w[0].1 - t).abs().min((w[1].1 - t).abs()) };
+            let Some(w) = rows.min_by(|a, b| near(a).total_cmp(&near(b))) else { continue };
+            let f = ((t - w[0].1) / if w[1].1 == w[0].1 { 1.0 } else { w[1].1 - w[0].1 }).clamp(0.0, 1.0);
+            let s = a.rem_euclid(1.0) * (g.across * g.panels) as f32;
+            let (k, q) = ((s as usize).min(g.across * g.panels - 1), s.fract());
+            let col = (k / g.across * (g.across + 1) + k % g.across) as u32;
+            let ids = [w[0].2 + col, w[0].2 + col + 1, w[1].2 + col, w[1].2 + col + 1].map(|i| i as usize);
+            let mix = |v: [Vec3; 4]| v[0].lerp(v[1], q).lerp(v[2].lerp(v[3], q), f);
+            let p = ids.map(|i| self.m.positions[i]);
+            let on = (p[2].lerp(p[3], q) - p[0].lerp(p[1], q)) * if w[1].1 < w[0].1 { -1.0 } else { 1.0 };
+            let mut place = self.place[ids[if f > 0.5 { 2 } else { 0 } + usize::from(q > 0.5)]];
+            (place.of[T], place.of[A]) = (t, a);
+            place.of[V] = t * place.chart[1];
+            return Some((mix(p), mix(ids.map(|i| self.m.normals[i])).normalize_or(Vec3::Y), on.normalize_or(Vec3::Y), place));
+        }
+        None
+    }
+}
+
+pub(super) fn line(b: &Block) -> Res<Thing> {
+    let steps = (b.number("steps", 16.0)? as usize).clamp(1, 4000);
+    let thick = b.formula("thick", 0.0)?;
+    let count = if b.has("count") { b.number("count", 1.0)?.round().max(0.0) as usize } else { 1 };
+    let mut lines = Vec::new();
+    let on = b.has("on").then(|| b.thing("on")).transpose()?;
+    let (along, round, side) = (b.formula("along", 0.0)?, b.formula("round", 0.0)?, b.formula("side", 0.0)?);
+    let (rise, veer, length, start, shift) = (b.formula("rise", 0.0)?, b.formula("veer", 0.0)?, b.formula("length", 1.0)?, b.formula("start", 0.0)?, b.formula("shift", 0.0)?);
+    let through = match b.inputs.get("through") {
+        Some(NodeInput::List(l)) => l.iter().enumerate().map(|(k, n)| Ok(b.bind(&format!("through.{k}"), n)?.at(&Place::default()))).collect::<Res<Vec<_>>>()?,
+        _ => vec![],
+    };
+    for i in 0..count {
+        let place = Place { element: i as u64, ..Default::default() }.with(I, i as f32).with(N, count as f32);
+        let t = |k: usize| place.with(T, k as f32 / steps as f32);
+        let mut l = Line { place, ..Default::default() };
+        if let Some(on) = &on {
+            let skin = on.meshed();
+            for k in 0..=steps {
+                let p = t(k);
+                if let Some((at, out, _, _)) = skin.find(along.num(&p), round.num(&p), side.num(&p)) {
+                    l.at.push(at);
+                    l.up.push(out);
+                }
+            }
+        } else if through.len() > 1 {
+            l.at = through.clone();
+            l.up = vec![Vec3::Y; through.len()];
+        } else {
+            let (mut p, long) = (start.at(&place), length.num(&place));
+            for k in 0..=steps {
+                l.at.push(p + if b.has("shift") { shift.at(&t(k)) } else { Vec3::ZERO });
+                let half = place.with(T, (k as f32 + 0.5) / steps as f32);
+                let (r, v) = (rise.num(&half).to_radians(), veer.num(&half).to_radians());
+                let way = Vec3::new(r.cos() * v.sin(), r.sin(), r.cos() * v.cos());
+                // The upper side of a line that has turned over looks down.
+                l.up.push(Vec3::new(-r.sin() * v.sin(), r.cos(), -r.sin() * v.cos()));
+                p += way * (long / steps as f32);
+            }
+        }
+        if l.at.len() < 2 {
+            continue;
+        }
+        if b.has("wide") {
+            let widest = l.at.iter().map(|p| p.z).fold(1e-9, f32::max);
+            let k = b.number("wide", 1.0)? / widest;
+            l.at.iter_mut().for_each(|p| *p *= k);
+        }
+        if b.has("low") {
+            let low = b.formula("low", 0.0)?;
+            let n = l.at.len() - 1;
+            l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&place.with(T, k as f32 / n as f32))));
+        }
+        let n = l.at.len() - 1;
+        if b.has("twist") {
+            let twist = b.formula("twist", 0.0)?;
+            for k in 0..=n {
+                let way = (l.at[(k + 1).min(n)] - l.at[k.saturating_sub(1)]).normalize_or(Vec3::Y);
+                l.up[k] = Quat::from_axis_angle(way, twist.num(&place.with(T, k as f32 / n as f32)).to_radians()) * l.up[k];
+            }
+        }
+        l.thick = (0..=n).map(|k| thick.num(&place.with(T, k as f32 / n as f32))).collect();
+        lines.push(l);
+    }
+    Ok(Thing { lines, ..Default::default() })
+}
+
+/// One row of a swept surface before it is carried round.
+struct Row {
+    at: Vec3,
+    frame: [Vec3; 2],
+    /// For a profile: distance from the axis, in place of the radius.
+    out: Option<f32>,
+    /// What a dome leaves of the radius.
+    share: f32,
+    v: f32,
+    t: f32,
+    band: (f32, f32),
+    side: f32,
+}
+
+pub(super) fn sweep(b: &Block) -> Res<Thing> {
+    let turned = b.has("profile");
+    let source = b.thing(if turned { "profile" } else { "line" })?;
+    if source.lines.is_empty() {
+        return Ok(Thing::default());
+    }
+    let radius = b.formula("radius", if turned { 1.0 } else { 0.01 })?;
+    let angle = b.formula("angle", 0.0)?;
+    let given = b.has("radius");
+    let panels = b.item("panels", 0, 1.0)?.num(&Place::default()).round().max(1.0) as usize;
+    let long = b.item("panels", 1, 0.0)?.num(&Place::default());
+    let sides = b.number("sides", 12.0)?.max(3.0);
+    let sides = if b.scope.world.draft { (sides * 0.45).max(3.0) } else { sides };
+    let across = ((sides / panels as f32).round() as usize).max(if panels > 1 { 2 } else { 3 });
+    let around = across * panels;
+    let mut skin = Skin::default();
+    for (which, l) in source.lines.iter().enumerate() {
+        let run = run_of(&l.at);
+        let total = run[run.len() - 1].max(1e-6);
+        let rows = if turned { profile(b, l, &run)? } else { along(b, l, &run, long)? };
+        if rows.len() < 2 {
+            continue;
+        }
+        // Round the widest row, for metres round it.
+        let place = |row: &Row, s: usize| {
+            let a = s as f32 / around as f32;
+            let mut p = l.place.with(T, row.t).with(A, a).with(V, row.v).with(BAND, row.band.0).with(P, row.band.1).with(SIDE, row.side).with(PANEL, (s / across) as f32).with(K, (s / across) as f32).with(Q, (s % across) as f32 / across as f32);
+            p.element = l.place.element.wrapping_mul(0x1_0001) ^ (s % around) as u64 ^ ((row.v * 1e5) as u64) << 12;
+            p
+        };
+        let size = |row: &Row, s: usize| {
+            let p = place(row, s).at(row.at);
+            (match row.out {
+                Some(z) => z * radius.num(&p),
+                None if given => radius.num(&p),
+                None => l.at(&run, row.t).3,
+            }) * row.share
+        };
+        let mut loops: Vec<Vec3> = rows
+            .par_iter()
+            .flat_map_iter(|row| {
+                (0..around).map(|s| {
+                    let a = if b.has("angle") { angle.num(&place(row, s)) } else { s as f32 / around as f32 } * TAU;
+                    row.at + (row.frame[0] * a.cos() + row.frame[1] * a.sin()) * size(row, s)
+                }).collect::<Vec<_>>()
+            })
+            .collect();
+        if !turned {
+            uncross(&mut loops, &rows.iter().map(|r| r.at).collect::<Vec<_>>());
+        }
+        let girth = rows.iter().enumerate().map(|(i, r)| (0..around).map(|s| loops[i * around + s].distance(r.at)).sum::<f32>() / around as f32).fold(0.0, f32::max) * TAU;
+        let (first, weld) = (skin.m.positions.len(), (which * (rows.len() * around + 2)) as u32);
+        let mut grid = Grid { rows: vec![], across, panels };
+        // Bands meet in two rows at one place, and a row without a radius is a single one.
+        let mut ring = 0;
+        let twin = |i: usize| i > 0 && !turned && rows[i].v == rows[i - 1].v;
+        for (i, row) in rows.iter().enumerate() {
+            ring = if twin(i) { ring } else { i };
+            grid.rows.push((row.side, row.t, skin.m.positions.len() as u32));
+            for panel in 0..panels {
+                for s in 0..=across {
+                    let k = panel * across + s;
+                    let mut p = place(row, k.min(around - 1)).with(PANEL, panel as f32).with(K, panel as f32).with(Q, s as f32 / across as f32).with(A, k as f32 / around as f32);
+                    p.of[U] = p.of[A] * girth;
+                    p.of[R] = loops[i * around + k % around].distance(row.at);
+                    p.chart = [girth, total];
+                    let id = weld + (ring * around + if p.of[R] < 1e-7 { 0 } else { k % around }) as u32;
+                    skin.corner(loops[i * around + k % around], Vec2::new(p.of[A], row.v / girth.max(1e-6)), 0, p, id);
+                }
+            }
+        }
+        // Faces between rows, then the two ends.
+        let wide = panels * (across + 1);
+        let mut faces: Vec<[u32; 3]> = Vec::with_capacity(rows.len() * around * 2);
+        for i in 0..rows.len() - 1 {
+            if twin(i + 1) {
+                continue;
+            }
+            for k in 0..around {
+                let c = (first + i * wide + k / across * (across + 1) + k % across) as u32;
+                let d = c + wide as u32;
+                faces.extend([[c, c + 1, d + 1], [c, d + 1, d]]);
+            }
+        }
+        if b.number("open", 0.0)? <= 0.0 {
+            for (row, up) in [(0, false), (rows.len() - 1, true)] {
+                let (r, base) = (&rows[row], first + row * wide);
+                let place = skin.place[base + across / 2];
+                let uv = skin.m.uvs[base + across / 2];
+                let tip = skin.corner(r.at, uv, 0, place, weld + (rows.len() * around) as u32 + u32::from(up));
+                for k in 0..around {
+                    let c = (base + k / across * (across + 1) + k % across) as u32;
+                    faces.push(if up { [c, c + 1, tip] } else { [c + 1, c, tip] });
+                }
+            }
+        }
+        let at = |i: u32| skin.m.positions[i as usize] - rows[0].at;
+        let volume: f32 = faces.iter().map(|t| at(t[0]).dot(at(t[1]).cross(at(t[2])))).sum();
+        for t in faces {
+            skin.face(if volume < 0.0 { [t[0], t[2], t[1]] } else { t });
+        }
+        skin.grid.push(grid);
+    }
+    skin.smooth();
+    let l = &source.lines[0];
+    let sways = (!turned).then(|| Stem { line: l.at.clone(), radius: l.thick.iter().map(|r| r.max(1e-4)).collect(), ..Default::default() });
+    Ok(Thing { skin, lines: source.lines.clone(), sways, ..Default::default() })
+}
+
+/// Rows of a cross-section carried along a line, where the bands of its chart begin and end among them.
+fn along(b: &Block, l: &Line, run: &[f32], long: f32) -> Res<Vec<Row>> {
+    let total = run[run.len() - 1];
+    let dome = b.number("dome", 0.0)?.min(total * 0.9);
+    let body = total - dome;
+    let slow = if b.scope.world.draft { 2.5 } else { 1.0 };
+    let mut vs: Vec<(f32, f32, f32, f32)> = Vec::new();
+    if b.has("step") || long > 0.0 {
+        let step = b.number("step", long.max(0.01) * 0.25)?.max(1e-5) * slow;
+        let bands = if long > 0.0 { (body / long).ceil().max(1.0) as usize } else { 1 };
+        for k in 0..bands {
+            let (from, to) = if long > 0.0 { (k as f32 * long, ((k + 1) as f32 * long).min(body)) } else { (0.0, body) };
+            let n = ((to - from) / step).ceil().max(1.0) as usize;
+            for i in 0..=n {
+                let v = from + (to - from) * i as f32 / n as f32;
+                vs.push((v, 1.0, k as f32, if long > 0.0 { (v - from) / long } else { v / body }));
+            }
+        }
+        vs.dedup_by(|a, b| a.2 == b.2 && a.0 == b.0);
+    } else if b.has("rings") {
+        let n = (b.number("rings", 8.0)? / slow).max(2.0) as usize;
+        let pace = b.has("pace").then(|| b.formula("pace", 0.0)).transpose()?;
+        vs.extend((0..n).map(|i| {
+            let t = i as f32 / (n - 1) as f32;
+            let t = pace.as_ref().map_or(t, |f| f.num(&l.place.with(T, t)).clamp(0.0, 1.0));
+            (body * t, 1.0, 0.0, t)
+        }));
+    } else {
+        vs.extend(run.iter().filter(|v| **v <= body).map(|v| (*v, 1.0, 0.0, v / total)));
+    }
+    if dome > 0.0 {
+        let (_, _, band, p) = vs[vs.len() - 1];
+        for k in 1..=10 {
+            let a = k as f32 / 10.0 * FRAC_PI_2 * 0.96;
+            let up = dome * a.sin();
+            vs.push((body + up, a.cos(), band, p + if long > 0.0 { up / long } else { 0.0 }));
+        }
+    }
+    let at: Vec<Vec3> = vs.iter().map(|v| l.at(run, v.0 / total).0).collect();
+    // Two rows at one place would leave the frame between them without a direction.
+    let mut own: Vec<Vec3> = at.clone();
+    own.dedup();
+    let frames = compute_rmf_frames(&own, Vec3::Z);
+    let mut k = 0;
+    Ok(vs
+        .iter()
+        .zip(&at)
+        .map(|(v, at)| {
+            if own[k] != *at {
+                k += 1;
+            }
+            Row { at: *at, frame: [frames[k].1, frames[k].2], out: None, share: v.1, v: v.0, t: v.0 / total, band: (v.2, v.3), side: 0.0 }
+        })
+        .collect())
+}
+
+/// Rows of an outline carried round the upright axis: `z` is its distance from it. With `thick`, back again on the inside.
+fn profile(b: &Block, l: &Line, run: &[f32]) -> Res<Vec<Row>> {
+    let (total, thick) = (run[run.len() - 1], b.formula("thick", 0.0)?);
+    let n = l.at.len();
+    let row = |p: Vec3, v: f32, side: f32| Row { at: Vec3::Y * p.y, frame: [Vec3::Z, Vec3::X], out: Some(p.z.max(0.0)), share: 1.0, v, t: v / total, band: (0.0, v / total), side };
+    let mut rows: Vec<Row> = (0..n).map(|i| row(l.at[i], run[i], 0.0)).collect();
+    if b.has("thick") {
+        let way = |i: usize| (l.at[(i + 1).min(n - 1)] - l.at[i.saturating_sub(1)]).with_x(0.0).normalize_or(Vec3::Z);
+        // Inward is to the right of the way out.
+        let inner = |i: usize| Vec3::new(0.0, -way(i).z, way(i).y);
+        let deep = |i: usize| thick.num(&l.place.with(T, run[i] / total).with(R, l.at[i].z));
+        let (end, d, t) = (l.at[n - 1], way(n - 1), deep(n - 1));
+        rows.push(row(end + d * (t * 0.24) + inner(n - 1) * (t * 0.38), total, 0.0));
+        rows.push(row(end + d * (t * 0.05) + inner(n - 1) * (t * 0.85), total, 1.0));
+        rows.extend((0..n).rev().map(|i| row(l.at[i] + inner(i) * deep(i), run[i], 1.0)).filter(|r| r.out > Some(0.0)));
+    }
+    Ok(rows)
+}
+
+pub(super) fn sheet(b: &Block) -> Res<Thing> {
+    let source = b.thing("line")?;
+    let (left, right, fold, ear, back) = (b.formula("left", 0.0)?, b.formula("right", 0.0)?, b.formula("fold", 0.0)?, b.formula("ear", 0.0)?, b.number("back", 0.0)?);
+    let across = b.has("across").then(|| b.formula("across", 0.0)).transpose()?;
+    let scan = b.word("scan").map(|s| crate::surfaces::strips(s).ok_or(format!("no scan is called `{s}`"))).transpose()?;
+    let one = !b.has("left");
+    // The picture's near side, with its ear, is on the right unless mirrored.
+    let mirror = b.number("mirror", 0.0)? > 0.0;
+    let mut skin = Skin::default();
+    for (which, l) in source.lines.iter().enumerate() {
+        let run = run_of(&l.at);
+        let total = run[run.len() - 1].max(1e-9);
+        let n = l.at.len();
+        let seed = splitmix64(b.seed ^ which as u64);
+        for under in 0..if back > 0.0 && !b.scope.world.draft { 2 } else { 1 } {
+            let strip = scan.map(|s| {
+                let of: Vec<_> = s.iter().filter(|s| s.under == (under == 1)).collect();
+                of[(seed >> 8) as usize % of.len()]
+            });
+            let first = skin.m.positions.len() as u32;
+            let weld = skin.weld.last().map_or(0, |w| w + 1);
+            let places: Vec<Place> = (0..n).map(|i| l.place.with(T, run[i] / total).with(V, run[i]).with(SIDE, under as f32)).collect();
+            let widest = places.iter().map(|p| left.num(p).max(right.num(p))).fold(1e-9, f32::max);
+            for i in 0..n {
+                let t = run[i] / total;
+                let (_, way, up, _) = l.at(&run, t);
+                let at = l.at[i];
+                let mut p = places[i];
+                p.element = splitmix64(l.place.element ^ (i as u64) << 20);
+                let (mut lo, mut hi, mut uv, mut bow) = (left.num(&p).max(0.0), right.num(&p).max(0.0), [Vec2::new(0.0, t), Vec2::new(0.5, t), Vec2::new(1.0, t)], 0.0);
+                if let Some(s) = strip {
+                    let ([near, far], out) = s.half(t);
+                    (lo, hi) = (lo * far, hi * near + ear.num(&p) * out);
+                    // A narrower leaf shows only the middle of the picture, or that would be drawn out.
+                    let share = (widest / total / s.slim()).min(1.0);
+                    let c = s.at(t);
+                    bow = c.bow * total * 0.6;
+                    uv = [1, 0, -1].map(|k| c.uv(0).lerp(c.uv(k), share));
+                    if mirror {
+                        (lo, hi, bow) = (hi, lo, -bow);
+                        uv.swap(0, 2);
+                    }
+                }
+                let side = across.as_ref().map_or(up.cross(way), |a| a.at(&p)).normalize_or(Vec3::X);
+                let face = if under == 1 { -up } else { up };
+                let at = at + side * bow - up * (back * under as f32);
+                let corners: &[(usize, f32)] = if one { &[(1, 0.0), (2, hi)] } else { &[(0, -lo), (1, 0.0), (2, hi)] };
+                for &(k, x) in corners {
+                    let q = p.with(U, x).with(Q, k as f32 * 0.5);
+                    skin.corner(at + side * x + up * (x.abs() * fold.num(&q)), uv[k], 1, Place { chart: [widest, total], ..q }, weld + (i * 3 + k) as u32);
+                }
+                let c = corners.len() as u32;
+                if i > 0 {
+                    let (a, d) = (first + (i as u32 - 1) * c, first + i as u32 * c);
+                    for k in 0..c - 1 {
+                        for t in [[a + k, a + k + 1, d + k + 1], [a + k, d + k + 1, d + k]] {
+                            let [x, y, z] = t.map(|i| skin.m.positions[i as usize]);
+                            let flip = across.is_none() && (y - x).cross(z - x).dot(face) < 0.0;
+                            skin.face(if flip { [t[0], t[2], t[1]] } else { t });
+                        }
+                    }
+                }
+            }
+        }
+    }
+    skin.smooth();
+    Ok(Thing { skin, lines: source.lines.clone(), ..Default::default() })
+}
+
+pub(super) fn push(b: &Block) -> Res<Thing> {
+    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    if out.skin.m.positions.is_empty() {
+        out.skin = out.meshed().into_owned();
+        out.solid = None;
+    }
+    let (by, lift, along) = (b.formula("by", 0.0)?, b.formula("lift", 0.0)?, b.has("along").then(|| b.formula("along", 0.0)).transpose()?);
+    let s = &mut out.skin;
+    let moved: Vec<Vec3> = (0..s.place.len())
+        .into_par_iter()
+        .map(|i| {
+            let p = &s.place[i];
+            s.m.positions[i] + along.as_ref().map_or(s.m.normals[i], |a| a.at(p)) * by.num(p) + Vec3::Y * lift.num(p)
+        })
+        .collect();
+    s.m.positions = moved;
+    s.smooth();
+    Ok(out)
+}
+
+pub(super) fn paint(b: &Block) -> Res<Thing> {
+    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    if out.skin.m.positions.is_empty() {
+        out.skin = out.meshed().into_owned();
+        out.solid = None;
+    }
+    let mat = match b.word("to") {
+        Some("wood") => Some(0),
+        Some("leaf") => Some(1),
+        Some("flesh") => Some(2),
+        Some(other) => return Err(format!("to: `{other}` is not wood, leaf or flesh")),
+        None => None,
+    };
+    let base = Vec3::from_array(b.scope.world.recipe.bark.base_color);
+    let painted = b.has("picture") || b.has("tile");
+    let (colour, uv) = (b.formula("colour", 0.5)?, [b.item("uv", 0, 0.0)?, b.item("uv", 1, 0.0)?]);
+    let tile = b.number("tile", 0.0)?;
+    let s = &mut out.skin;
+    if b.has("colour") {
+        // A picture of its own holds the colour already.
+        s.m.colors = if painted { vec![base; s.place.len()] } else { s.place.par_iter().map(|p| colour.at(p).max(Vec3::ZERO)).collect() };
+    }
+    if b.has("uv") {
+        s.m.uvs = s.place.par_iter().map(|p| Vec2::new(uv[0].num(p), uv[1].num(p))).collect();
+    } else if tile > 0.0 {
+        boxed(s, tile);
+    }
+    if let Some(mat) = mat {
+        s.m.mat_ids.fill(mat);
+    }
+    Ok(out)
+}
+
+/// A repeating picture seen from the side that each face looks to. Corners between two sides are doubled.
+fn boxed(s: &mut Skin, tile: f32) {
+    let mut out = Skin::default();
+    let mut new: HashMap<(u32, u8), u32> = HashMap::new();
+    for t in s.m.indices.as_chunks::<3>().0 {
+        let way = t.iter().map(|&i| s.m.normals[i as usize]).sum::<Vec3>();
+        let k = way.abs().max_position() as u8;
+        let ids = t.map(|i| {
+            *new.entry((i, k)).or_insert_with(|| {
+                let (i, p) = (i as usize, s.m.positions[i as usize]);
+                let uv = match k { 0 => Vec2::new(p.z, p.y), 1 => Vec2::new(p.x, p.z), _ => Vec2::new(p.x, p.y) } / tile;
+                let id = out.corner(p, uv, s.m.mat_ids[i], s.place[i], s.weld[i]);
+                out.m.colors[id as usize] = s.m.colors[i];
+                id
+            })
+        });
+        out.m.indices.extend(ids);
+    }
+    out.smooth();
+    *s = out;
+}

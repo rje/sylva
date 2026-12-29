@@ -1,0 +1,374 @@
+# Sylva Species Recipe — Saguaro Cactus (Carnegiea gigantea) (succulent family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "saguaro_nodes"
+display_name = "Saguaro Cactus (Carnegiea gigantea)"
+family = "succulent"              # botanical family taxonomy id
+solver = "succulent"              # procedural morphological solver
+               # solver species sub-variant
+default_seed = 8099               # deterministic default RNG seed
+accent_color = [0.76, 0.72, 0.58] # blossom/fruit/cap accent linear RGB [0..1]
+
+[growth]
+height = 6.8                      # target height (m)
+crown_radius = 1.8                # target horizontal crown/footprint radius (m)
+crown_base = 0.35                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.25               # base trunk/stem radius (m)
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.0                        # how far the plant swings (m)
+rate = 0.0                        # swings per second
+gust = 0.0                        # strength of gusts [0..1]
+
+[bark]
+scan = "saguaro_skin"
+style = "succulent_skin"              # procedural bark micro-texture style
+base_color = [0.140, 0.185, 0.080]   # lower albedo linear RGB [0..1]
+crevice_color = [0.175, 0.138, 0.098] # fissure/crevice linear RGB [0..1]
+upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]
+roughness = 0.68                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.06                # individual leaf/blade length (m)
+leaf_width = 0.02                 # individual leaf/blade width (m)
+twig_length = 0.4                 # prototype twig length (m)
+summer_color = [0.14, 0.28, 0.09] # summer albedo linear RGB [0..1]
+spring_color = [0.16, 0.32, 0.10] # spring flush linear RGB [0..1]
+autumn_color = [0.14, 0.28, 0.09] # autumn albedo linear RGB [0..1]
+sss_color = [0.28, 0.46, 0.14]    # backlit translucency linear RGB [0..1]
+roughness = 0.52                  # PBR roughness [0.2..1.0]
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
+[individuals]
+height = [5.2, 10.6]
+trunk_radius = [0.2, 0.37]
+rib_count = [15, 27]
+spine_length = [0.0305, 0.045]
+spines_per_areole = [17, 28.4]
+arm_count = [1, 5]
+arm_start_height = [2.2, 2.6]
+height_at_first_arms = [2.9, 4.8]
+
+# ---------------------------------------------------------------------------------------------------------------------------
+[nodes]
+tall = "height * (0.08 + 0.92 * age)"
+wide = "trunk_radius * (0.35 + 0.65 * age)"
+cork_top = "min(1.4, tall * draw(0.10, 0.20))"
+# How thick the trunk is at a height: narrow at the ground, widest a third of the way up, a little waisted between years.
+trunk = "wide * (0.74 + 0.26 * smooth(y / tall / 0.34) - 0.16 * smooth((y / tall - 0.45) / 0.55) + 0.10 * exp(-max(y, 0) / 0.07)) * (1 + 0.018 * sin(y * 5.1) + 0.012 * sin(y * 11.7))"
+arms = "(tall > height_at_first_arms) * (1 + round((round(arm_count) - 1) * min(1, (tall - height_at_first_arms) / 2.4)))"
+first = "draw(0, 360)"
+
+[nodes.foot]
+op = "points"
+
+[nodes.stem]
+op = "copy"
+what = "@limb"
+at = "@foot"
+fuse = true
+with = { ribs = "round(rib_count * (0.7 + 0.3 * age))", straight = 0, bend = 0.001, upright = "tall", thick = 0, neck = 0, begin = 0 }
+
+[nodes.forks]
+op = "points"
+count = "arms"
+at = { y = "min(arm_start_height, tall * 0.75) + rand(-0.12, 0.12) * (1 + i / 2)" }
+
+[nodes.arms_]
+op = "copy"
+what = "@limb"
+at = "@forks"
+turn = "first + (i + rand(-0.22, 0.22)) * 360 / n"
+fuse = true
+with = { ribs = "floor(rand(12, 17.9))", thick = "trunk * rand(0.66, 0.84)", straight = "trunk * 0.38 + 0.08", bend = "trunk * rand(1.0, 1.7)", upright = "max(trunk, (tall - y) * rand(0.35, 0.95) * mix(1, 0.25, i > 2 and rand(0, 1) < 0.4))", neck = "trunk * 0.38 + 0.10", begin = "trunk * 0.62" }
+
+[nodes.out]
+op = "join"
+of = ["@stem", "@arms_"]
+
+# One pleated stem: the trunk, or an arm that leaves level and turns up.
+[nodes.limb]
+arc = "bend * 1.5708"
+long = "straight + arc + upright"
+# The first two of every three ribs are one lower down, and part at a height of their own.
+pair = "mix(k - 3 * floor(k / 3), 2, k > ribs - 1.5 and k - 3 * floor(k / 3) < 0.5)"
+split = "long * (0.06 + 0.36 * hash(floor(k / 3)))"
+apart = "max(pair > 1.5, smooth((v - split) / 0.22))"
+broad = "0.56 + 0.44 * max(pair > 1.5, smooth((v - split + 0.35) / 1.1))"
+hand = "(pair < 0.5) - (pair > 0.5 and pair < 1.5)"
+peak = "0.5 + 0.36 * hand * (1 - apart)"
+off = "abs(2 * q - 1)"
+sharp = "1 - min(1, sqrt(off ^ 2 + 0.012)) ^ 1.25"
+shared = "(hand > 0 and q > 0.5) or (hand < 0 and q < 0.5)"
+crest = "mix(sharp, max(sharp, (1 - apart) * (0.9 + 0.1 * (1 - (1 - off) ^ 2))), shared)"
+flat = "mix(0.8 + 0.2 * smooth(v / 0.02), smooth((v - neck * 0.65) / max(0.001, neck * 0.6)), neck > 0)"
+deep = "0.23 * flat * (0.45 + 0.55 * smooth((long - v) / 0.25))"
+girth = "mix(trunk, thick * (0.5 + 0.5 * smooth((v - straight * 0.8) / max(0.001, thick * 1.25))) * (1 + 0.022 * sin(v * 6)) * (1 - 0.1 * smooth((v - long * 0.6) / (long * 0.4))), thick > 0)"
+bumpy = "1 + 0.012 * sin(v * 9 + 6.28 * hash(k)) * sin(3.1416 * q)"
+# How much cork there is at a height: 2, 1 or none. It reaches higher on one side than on the other.
+cork_here = "cork_top * (1 + 0.3 * wave(k / ribs) + 0.35 * hash(k))"
+cork0 = "(thick < 0.001) * ((band * 0.5 < cork_here) + (band * 0.5 < cork_here * 0.45))"
+cork1 = "(thick < 0.001) * ((band * 0.5 + 0.5 < cork_here) + (band * 0.5 + 0.5 < cork_here * 0.45))"
+strip = "cork0 + max(cork0 - 1, cork1)"
+part = "0.5 + 0.5 * apart"
+across = "mix(q * part, 1 - (1 - q) * part, hand < 0)"
+patch = "0.5 + 0.28 * sin(y * 6.3 + 12 * hash(k)) + 0.22 * sin(y * 17 + 31 * hash(k))"
+green = "base * (0.62 + 0.46 * (1 - off) ^ 0.7) * (0.92 + 0.16 * patch)"
+fresh = "mix(green, base * rgb(0.92, 1.12, 0.80), 0.7 * smooth(1 - (long - v) / 0.5))"
+# Cushions of the scan: 18 in half a metre.
+gap = "0.5 / 18"
+blooms = "spring * (age > 0.5) * (long - v > 0.05) * (long - v < 0.42) * (rand(0, 1) < 0.09)"
+rows_ = "floor((long - 0.02) / gap)"
+
+[nodes.limb.axis]
+op = "line"
+length = "long"
+steps = "max(20, long / 0.03)"
+start = [0, "-0.12 * (thick < 0.001)", "begin"]
+rise = "90 * clamp((t * long - straight) / arc) - 6 * (thick > 0) * smooth((t * long - straight - arc) / 0.1) * draw(-0.3, 1)"
+veer = "(thick > 0) * draw(-6, 6) * t"
+
+[nodes.limb.skin]
+op = "sweep"
+line = "@axis"
+sides = "ribs * 8"
+panels = ["ribs", 0.5]
+step = 0.0834
+dome = "mix(wide * 0.9, thick * 0.9, thick > 0)"
+angle = "rows(panel + mix(2 * q * peak, peak + (1 - peak) * (2 * q - 1), q > 0.5), ribs, broad)"
+radius = "girth * (1 - deep * (1 - crest)) * bumpy"
+
+[nodes.limb.painted]
+op = "paint"
+what = "@skin"
+colour = "mix(fresh, base * 0.52 + crevice * 0.1, (neck > 0) * (1 - smooth((v - neck * 0.8) / max(0.001, neck * 0.45))))"
+uv = ["(strip + 0.012 + 0.976 * across) / 5", "p + floor(18 * hash(k)) / 18 * (cork0 < 0.5)"]
+
+[nodes.limb.crests]
+op = "points"
+on = "@skin"
+count = "ribs * rows_"
+at = { k = "i - ribs * floor(i / ribs)", t = "(floor(i / ribs) + 0.5) * gap / long", a = "(k + 0.5 + 0.499 * (hand > 0) * (1 - apart)) / ribs" }
+where = "(v > neck + 0.03) * (y > 0.03) * (rand(0, 1) > 0.6 * clamp(1 - y / cork_top) * (thick < 0.001)) * (hand > -0.5 or v > split + 0.05)"
+
+[nodes.limb.spined]
+op = "copy"
+what = "@cluster"
+at = "@crests"
+sink = 0.0036
+turn = "rand(-17, 17)"
+size = "rand(0.82, 1.12)"
+tint = "rand(-0.7, 0.7)"
+variants = 3
+with = { kind = "mix(1 + (thick < 0.001 and y < cork_top * 0.79), 0, long - v < 0.3)" }
+where = "1 - blooms"
+
+[nodes.limb.bloom]
+op = "copy"
+what = "@flower"
+at = "@crests"
+sink = 0.004
+lean = -20
+size = "rand(0.8, 1.1)"
+where = "blooms"
+
+[nodes.limb.out]
+op = "join"
+of = ["@painted", "@spined", "@bloom"]
+
+# Spines on a cushion of felt. Kind 0 is young and soft, 1 full armour, 2 worn stubs.
+[nodes.cluster]
+young = "kind < 0.5"
+old = "kind > 1.5"
+wool = "mix(mix(rgb(0.052, 0.043, 0.035), rgb(0.24, 0.185, 0.115), young), rgb(0.048, 0.043, 0.038), old) * draw(0.9, 1.1)"
+round_ = "0.0060 + 0.0014 * young - 0.0004 * old"
+tall_ = "0.0036 + 0.0016 * young - 0.0004 * old"
+flat = "round((19 - young - 9 * old) * spines_per_areole / 25)"
+middle = "round((6 + 4 * young - 3 * old) * spines_per_areole / 25)"
+long_ = "spine_length / 0.03"
+turned = "draw(0, 360)"
+
+[nodes.cluster.outline]
+op = "line"
+through = [[0, "tall_", 0], [0, "tall_ * 0.96", "round_ * 0.48"], [0, "tall_ * 0.62", "round_ * 0.86"], [0, "tall_ * 0.16", "round_"], [0, "tall_ * -0.3", "round_ * 0.9"]]
+
+[nodes.cluster.cushion]
+op = "sweep"
+profile = "@outline"
+sides = 10
+radius = "0.85 + 0.3 * ring(a, 0, 4) + rand(-0.08, 0.08)"
+
+[nodes.cluster.felt]
+op = "paint"
+what = "@cushion"
+to = "flesh"
+colour = "wool * mix(0.7, 1.05, ny)"
+
+[nodes.cluster.hairs_at]
+op = "points"
+on = "@cushion"
+count = 46
+at = { t = "0.04 + 0.62 * sqrt((i + 0.5) / n)", a = "i * 0.381966" }
+
+[nodes.cluster.hair_line]
+op = "line"
+length = 0.0030
+steps = 1
+rise = 90
+
+[nodes.cluster.hair]
+op = "sheet"
+line = "@hair_line"
+left = "0.00045 * (1 - t)"
+right = "0.00045 * (1 - t)"
+
+[nodes.cluster.hair_]
+op = "paint"
+what = "@hair"
+to = "flesh"
+colour = "wool * (0.8 + 0.7 * t)"
+
+[nodes.cluster.hairs]
+op = "copy"
+what = "@hair_"
+at = "@hairs_at"
+fuse = true
+turn = "rand(0, 360)"
+lean = "rand(0, 35)"
+size = "rand(0.6, 1.33)"
+sink = 0.0002
+
+# The outer ones lie almost flat, the inner stand up; the first two of those are the longest and hang.
+[nodes.cluster.star]
+op = "points"
+count = "flat + middle"
+at = { y = "tall_ * 0.69" }
+
+[nodes.cluster.spines_]
+op = "copy"
+what = "@spine"
+at = "@star"
+fuse = true
+with = { inner = "i > flat - 0.5", stout = "i > flat - 0.5 and i < flat + 1.5" }
+turn = "mix(turned + mix(i * 360 / flat, i * 137.5, i > flat - 0.5), 180 + 52 * (i - flat - 0.5), i > flat - 0.5 and i < flat + 1.5) + rand(-9, 9)"
+lean = "90 - 57.3 * (mix(0.22 + 0.53 * young, 0.95 - 0.25 * (i < flat + 1.5), i > flat - 0.5) + rand(-0.2, 0.2))"
+
+[nodes.cluster.spine]
+size_ = "long_ * draw(0.75, 1.2) * mix(0.0255 + 0.0025 * young - 0.0065 * old, (0.040 - 0.010 * old) * (1 + 0.2 * stout), inner)"
+foot = "mix(mix(rgb(0.075, 0.045, 0.032), rgb(0.40, 0.27, 0.13), young), rgb(0.06, 0.05, 0.045), old)"
+taper = [[0, 1], [0.5, 0.72], [1, 0.06]]
+waist = "mix(mix(rgb(0.50, 0.345, 0.205), rgb(0.55, 0.42, 0.22), young), rgb(0.21, 0.19, 0.165), old)"
+tip = "mix(mix(rgb(0.20, 0.105, 0.060), rgb(0.62, 0.48, 0.27), young), rgb(0.10, 0.085, 0.075), old)"
+
+[nodes.cluster.spine.axis]
+op = "line"
+length = "size_"
+steps = 2
+rise = 90
+
+[nodes.cluster.spine.needle]
+op = "sweep"
+line = "@axis"
+sides = 3
+open = true
+radius = "(0.00055 + 0.0003 * inner * (1 + 0.45 * stout)) * taper"
+
+[nodes.cluster.spine.out]
+op = "paint"
+what = "@needle"
+to = "flesh"
+colour = "mix(foot, mix(waist, tip, clamp(2 * t - 1)), clamp(2 * t)) * draw(0.75, 1.2)"
+
+[nodes.cluster.out]
+op = "join"
+of = ["@felt", "@hairs", "@spines_"]
+
+# A white waxy flower: a green tube, three rings of petals, and a brush of yellow threads.
+[nodes.flower.tube_line]
+op = "line"
+length = 0.075
+steps = 6
+rise = 90
+
+[nodes.flower.tube]
+op = "sweep"
+line = "@tube_line"
+sides = 12
+radius = "0.011 + 0.012 * t * t"
+
+[nodes.flower.green_tube]
+op = "paint"
+what = "@tube"
+to = "leaf"
+colour = "rgb(0.13, 0.21, 0.07) * (0.8 + 0.36 * t)"
+
+[nodes.flower.petals_at]
+op = "points"
+count = 39
+at = { y = 0.070 }
+
+[nodes.flower.petals]
+op = "copy"
+what = "@petal"
+at = "@petals_at"
+fuse = true
+turn = "(i + 0.33 * floor(i / 13)) * 360 / 13"
+with = { ring_ = "floor(i / 13)" }
+
+[nodes.flower.petal]
+broad = [[0, 0.45], [0.5, 1], [0.8, 0.7], [1, 0.25]]
+
+[nodes.flower.petal.line]
+op = "line"
+start = [0, 0, 0.018]
+length = "draw(0.024, 0.030)"
+steps = 4
+rise = "90 - 57.3 * (0.45 + 0.42 * ring_ + draw(-0.1, 0.1)) * (0.4 + 0.8 * t)"
+
+[nodes.flower.petal.blade]
+op = "sheet"
+line = "@line"
+left = "0.0075 * broad"
+right = "0.0075 * broad"
+fold = 0.18
+
+[nodes.flower.petal.out]
+op = "paint"
+what = "@blade"
+to = "flesh"
+colour = "mix(rgb(0.82, 0.82, 0.72), rgb(0.50, 0.58, 0.36), ring_ > 1.5) * (0.8 + 0.2 * t)"
+
+[nodes.flower.threads_at]
+op = "points"
+count = 70
+at = { x = "0.016 * sqrt(i / n) * cos(i * 2.4)", y = 0.060, z = "0.016 * sqrt(i / n) * sin(i * 2.4)" }
+
+[nodes.flower.thread_line]
+op = "line"
+length = 0.016
+steps = 5
+rise = 90
+
+[nodes.flower.thread]
+op = "sweep"
+line = "@thread_line"
+sides = 4
+radius = "0.0003 + 0.0010 * smooth(0.8, 0.95, t)"
+
+[nodes.flower.yellow]
+op = "paint"
+what = "@thread"
+to = "flesh"
+colour = "mix(rgb(0.7, 0.68, 0.45), rgb(0.78, 0.60, 0.16), t > 0.7)"
+
+[nodes.flower.threads]
+op = "copy"
+what = "@yellow"
+at = "@threads_at"
+fuse = true
+
+[nodes.flower.out]
+op = "join"
+of = ["@green_tube", "@petals", "@threads"]

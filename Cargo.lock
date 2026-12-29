@@ -2497,6 +2497,7 @@ dependencies = [
  "rayon",
  "sylva-core",
  "sylva-growth",
+ "toml",
 ]
 
 [[package]]

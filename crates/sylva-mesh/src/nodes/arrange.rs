@@ -1,0 +1,318 @@
+//! Places, and copies at them.
+
+use super::shape::run_of;
+use super::*;
+use glam::Mat3;
+use rayon::prelude::*;
+use sylva_core::formula::{A, I, K, N, SIDE, T, V};
+
+pub(super) fn points(b: &Block) -> Res<Thing> {
+    let on = b.has("on").then(|| b.thing("on")).transpose()?;
+    let keep = b.formula("where", 1.0)?;
+    let mut out: Vec<Point> = Vec::new();
+    let count = b.number("count", 1.0)?.round().max(0.0) as usize;
+    let place = |i: usize, n: usize| Place { element: splitmix64(i as u64 + 1), ..Default::default() }.with(I, i as f32).with(N, n as f32);
+    match &on {
+        Some(on) if !on.lines.is_empty() && !(on.skin.grid.len() == 1 && b.part("at", "a", -1.0)?.num(&Place::default()) != -1.0) => {
+            let (t, a, from) = (b.part("at", "t", 1.0)?, b.part("at", "a", 0.0)?, b.formula("from", 0.0)?);
+            let spacing = b.has("spacing").then(|| b.formula("spacing", 0.1)).transpose()?;
+            for (w, l) in on.lines.iter().enumerate() {
+                let run = run_of(&l.at);
+                let total = run[run.len() - 1];
+                let mut ts = Vec::new();
+                if let Some(s) = &spacing {
+                    let mut v = from.num(&l.place) * total;
+                    while v < total && ts.len() < 100_000 {
+                        ts.push(v / total);
+                        v += s.num(&l.place.with(T, v / total).with(V, v)).max(total * 1e-4);
+                    }
+                }
+                let n = if spacing.is_some() { ts.len() } else { count };
+                for i in 0..n {
+                    let mut p = place(i, n);
+                    p.element = splitmix64(p.element ^ (w as u64) << 32);
+                    // What the line knows and the point does not have a word for itself stays.
+                    let own = p.of;
+                    p.of = l.place.of;
+                    (p.of[I], p.of[N], p.chart) = (own[I], own[N], [0.0, total]);
+                    let t = if spacing.is_some() { ts[i] } else { t.num(&p) }.clamp(0.0, 1.0);
+                    let p = p.with(T, t).with(V, t * total);
+                    let (at, way, up, thick) = l.at(&run, t);
+                    if b.inputs.get("at").is_some_and(|n| matches!(n, NodeInput::Table(t) if t.contains_key("a"))) {
+                        // Round the line, on its skin.
+                        let round = a.num(&p);
+                        let out_ = Quat::from_axis_angle(way, round * std::f32::consts::TAU) * up;
+                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at), outline: None });
+                    } else {
+                        out.push(Point { at, out: up, up: way, place: p.at(at), outline: None });
+                    }
+                }
+            }
+        }
+        Some(on) => {
+            let skin = on.meshed();
+            if skin.m.positions.is_empty() {
+                return Ok(Thing::default());
+            }
+            if b.has("at") {
+                let (k, t, a, side) = (b.part("at", "k", 0.0)?, b.part("at", "t", 0.5)?, b.part("at", "a", 0.0)?, b.part("at", "side", 0.0)?);
+                let long = skin.place[0].chart[1];
+                for i in 0..count {
+                    // Each may use the one before: the panel, how far along, and where round.
+                    let p = place(i, count);
+                    let p = p.with(K, k.num(&p));
+                    let t = t.num(&p);
+                    let p = p.with(T, t).with(V, t * long);
+                    let a = a.num(&p);
+                    if let Some((at, way, up, q)) = skin.find(t, a, side.num(&p)) {
+                        let p = Place { element: p.element, ..q }.with(I, i as f32).with(N, count as f32).with(T, t).with(A, a.rem_euclid(1.0)).with(SIDE, q.of[SIDE]);
+                        out.push(Point { at, out: way, up, place: p.at(at).facing(way), outline: None });
+                    }
+                }
+            } else {
+                spread(b, &skin, &mut out)?;
+            }
+        }
+        None => {
+            let at = [b.part("at", "x", 0.0)?, b.part("at", "y", 0.0)?, b.part("at", "z", 0.0)?];
+            let (k, apart) = (b.part("at", "k", 0.0)?, b.formula("apart", 0.0)?);
+            let mut room: Vec<f32> = Vec::new();
+            for i in 0..count {
+                let p = place(i, count);
+                let p = p.with(K, k.num(&p));
+                let r = apart.num(&p);
+                // Another draw as long as it stands in another's room.
+                for again in 0..60u64 {
+                    let q = Place { element: splitmix64(p.element ^ again << 40), ..p }.with(V, again as f32);
+                    let at = Vec3::from_array(std::array::from_fn(|k| at[k].num(&q)));
+                    if again == 59 || out.iter().zip(&room).all(|(o, other)| o.at.distance(at) >= r + other) {
+                        out.push(Point { at, out: Vec3::Y, up: Vec3::Z, place: p.at(at).facing(Vec3::Y), outline: None });
+                        room.push(r);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if b.has("face") {
+        let face = b.formula("face", 0.0)?;
+        out.iter_mut().for_each(|p| p.out = face.at(&p.place).normalize_or(Vec3::Y));
+    }
+    out.retain(|p| keep.num(&p.place) > 0.0);
+    Ok(Thing { points: out, ..Default::default() })
+}
+
+/// Evenly over a surface, no two closer than the spacing.
+fn spread(b: &Block, skin: &Skin, out: &mut Vec<Point>) -> Res<()> {
+    let spacing = b.formula("spacing", 0.1)?;
+    let tris = skin.m.indices.as_chunks::<3>().0;
+    let mut sum = 0.0;
+    let areas: Vec<f32> = tris.iter().map(|t| {
+        let [a, b, c] = t.map(|i| skin.m.positions[i as usize]);
+        sum += (b - a).cross(c - a).length() * 0.5;
+        sum
+    }).collect();
+    let least = skin.place.iter().map(|p| spacing.num(p)).fold(f32::INFINITY, f32::min).max(1e-5);
+    let tries = ((sum / (least * least)) * 8.0).min(400_000.0) as usize;
+    let mut rng = sylva_core::LineageRng::new(b.seed);
+    let mut cells: HashMap<glam::IVec3, Vec<usize>> = HashMap::new();
+    for _ in 0..tries {
+        let (area, x, y, own) = (rng.next_f32() * sum, rng.next_f32().sqrt(), rng.next_f32(), rng.next_u64());
+        let t = tris[areas.partition_point(|a| *a < area).min(tris.len() - 1)].map(|i| i as usize);
+        let w = [1.0 - x, x * (1.0 - y), x * y];
+        let mix = |f: &dyn Fn(usize) -> Vec3| (0..3).map(|k| f(t[k]) * w[k]).sum::<Vec3>();
+        let (at, way) = (mix(&|i| skin.m.positions[i]), mix(&|i| skin.m.normals[i]).normalize_or(Vec3::Y));
+        let mut p = skin.place[t[0]];
+        for k in [T, A, V, 2] {
+            p.of[k] = (0..3).map(|j| skin.place[t[j]].of[k] * w[j]).sum();
+        }
+        let p = Place { element: own, ..p }.at(at).facing(way).with(I, out.len() as f32);
+        let gap = spacing.num(&p).max(least);
+        let c = (at / least).floor().as_ivec3();
+        let far = (gap / least).ceil().min(6.0) as i32;
+        let free = (-far..=far).all(|x| (-far..=far).all(|y| (-far..=far).all(|z| cells.get(&(c + glam::IVec3::new(x, y, z))).is_none_or(|l| l.iter().all(|&k| out[k].at.distance(at) >= gap)))));
+        if free {
+            cells.entry(c).or_default().push(out.len());
+            let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
+            out.push(Point { at, out: way, up, place: p, outline: None });
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn copy(b: &Block) -> Res<Thing> {
+    let at = b.thing("at")?;
+    let what = b.names("what")?;
+    let keep = b.formula("where", 1.0)?;
+    let (size, turn, lean, roll, sink, pick, tint) = (b.formula("size", 1.0)?, b.formula("turn", 0.0)?, b.formula("lean", 0.0)?, b.formula("roll", 0.0)?, b.formula("sink", 0.0)?, b.formula("pick", 0.0)?, b.formula("tint", 0.0)?);
+    let with: Vec<(&String, Formula)> = match b.inputs.get("with") {
+        Some(NodeInput::Table(t)) => t.iter().map(|(k, n)| Ok((k, b.bind(&format!("with.{k}"), n)?))).collect::<Res<_>>()?,
+        _ => vec![],
+    };
+    let points: Vec<&Point> = at.points.iter().filter(|p| keep.num(&p.place) > 0.0).collect();
+    let picked = |p: &Place| (pick.num(p).max(0.0) as usize).min(what.len() - 1);
+    let make = |name: &str, seed: u64, place: &Place, outline: Option<Arc<Vec<Vec2>>>| -> Res<Arc<Thing>> {
+        let given = with.iter().map(|(k, f)| ((*k).clone(), f.at(place))).collect();
+        b.scope.holder(name)?.run_from(b.scope, name, seed, given, outline).map(Arc::new)
+    };
+    // Places that are handed the same values share `variants` pieces; without that word, each has its own if anything could differ.
+    let own = !b.has("variants") && (b.has("with") || points.iter().any(|p| p.outline.is_some()));
+    let few = if b.scope.world.draft { 2 } else { 64 }.min(b.number("variants", 1.0)?.max(1.0) as usize);
+    let mut kinds: HashMap<(usize, Vec<u32>, usize), usize> = HashMap::new();
+    let mut jobs: Vec<&Point> = Vec::new();
+    let which: Vec<usize> = points
+        .iter()
+        .enumerate()
+        .map(|(i, p)| {
+            let values = if own { vec![i as u32] } else { with.iter().flat_map(|(_, f)| f.at(&p.place).to_array().map(f32::to_bits)).collect() };
+            let one = (splitmix64(p.place.element ^ 0xF3) >> 9) as usize % few;
+            *kinds.entry((picked(&p.place), values, one)).or_insert_with(|| { jobs.push(p); jobs.len() - 1 })
+        })
+        .collect();
+    let pieces: Vec<Arc<Thing>> = jobs.par_iter().map(|p| make(what[picked(&p.place)], splitmix64(b.seed ^ p.place.element), &p.place, p.outline.clone())).collect::<Res<_>>()?;
+    let copies: Vec<Copied> = points
+        .iter()
+        .zip(which)
+        .map(|(p, k)| {
+            let up = (p.up - p.out * p.up.dot(p.out)).try_normalize().unwrap_or_else(|| p.out.any_orthonormal_vector());
+            let frame = Quat::from_mat3(&Mat3::from_cols(p.out.cross(up), p.out, up));
+            let a = |f: &Formula| f.num(&p.place).to_radians();
+            Copied {
+                name: title(what[picked(&p.place)]),
+                piece: pieces[k].clone(),
+                at: p.at - p.out * sink.num(&p.place),
+                turn: (frame * Quat::from_rotation_y(a(&turn)) * Quat::from_rotation_x(a(&lean)) * Quat::from_rotation_z(a(&roll))).normalize(),
+                size: size.at(&p.place),
+                tint: tint.num(&p.place),
+            }
+        })
+        .collect();
+    let mut out = Thing { points: at.points.clone(), ..Default::default() };
+    if b.number("fuse", 0.0)? > 0.0 {
+        // The surfaces become one, and what they carry themselves stays shared.
+        for c in &copies {
+            out.skin.join(&c.moved());
+            out.copies.extend(c.piece.copies.iter().map(|d| c.carry(d)));
+        }
+    } else {
+        out.copies = copies;
+    }
+    Ok(out)
+}
+
+fn title(name: &str) -> String {
+    name.split('_').map(|w| w.chars().next().map_or(String::new(), |c| c.to_uppercase().collect::<String>() + &w[c.len_utf8()..])).collect()
+}
+
+impl Scope<'_> {
+    /// As `run`, with what the caller was given handed on.
+    fn run_from(&self, caller: &Scope, name: &str, seed: u64, mut given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>) -> Res<Thing> {
+        if !std::ptr::eq(self, std::ptr::from_ref(caller).cast()) {
+            for (k, v) in &caller.given {
+                given.entry(k.clone()).or_insert(*v);
+            }
+        }
+        self.run(name, seed, given, outline)
+    }
+}
+
+pub(super) fn join(b: &Block) -> Res<Thing> {
+    let mut out = Thing::default();
+    for name in b.names("of")? {
+        let t = b.scope.thing(name)?;
+        out.skin.join(&t.meshed());
+        out.copies.extend(t.copies.iter().cloned());
+        out.points.extend(t.points.iter().cloned());
+        out.lines.extend(t.lines.iter().cloned());
+        if out.sways.is_none() {
+            out.sways = t.sways.clone();
+        }
+    }
+    Ok(out)
+}
+
+/// Pieces that fill a face without overlapping. They start in rough rows, and shift until each sits in the middle of its room.
+pub(super) fn pack(b: &Block) -> Res<Thing> {
+    let nowhere = Place::default();
+    let (w, h) = (b.item("size", 0, 1.0)?.num(&nowhere), b.item("size", 1, 1.0)?.num(&nowhere));
+    let (pw, ph) = (b.item("piece", 0, 0.3)?, b.item("piece", 1, 0.2)?);
+    let (gap, depth) = (b.number("gap", 0.01)?, b.formula("depth", 0.0)?);
+    let mut rng = sylva_core::LineageRng::new(b.seed);
+    // Middle and shape (how much wider than high) of each.
+    let mut mid: Vec<(Vec2, f32)> = Vec::new();
+    let mut y = 0.0;
+    while y < h {
+        let p = |x: f32, r: &mut sylva_core::LineageRng| Place { element: r.next_u64(), ..Default::default() }.at(Vec3::new(x, y, 0.0));
+        let row = ph.num(&p(0.0, &mut rng)).max(0.01).min(h - y).max(0.01);
+        let mut x = -rng.next_f32() * 0.5 * pw.num(&p(0.0, &mut rng));
+        while x < w {
+            let wide = pw.num(&p(x, &mut rng)).max(0.01);
+            let m = Vec2::new((x + wide * 0.5).clamp(0.0, w), (y + row * (0.5 + 0.22 * rng.signed())).clamp(0.0, h));
+            mid.push((m, (wide / row).max(0.3)));
+            x += wide;
+        }
+        y += row;
+    }
+    let room = |mid: &[(Vec2, f32)], i: usize| {
+        let (c, shape) = mid[i];
+        let mut poly = vec![Vec2::ZERO, Vec2::new(w, 0.0), Vec2::new(w, h), Vec2::new(0.0, h)];
+        for (k, &(o, s)) in mid.iter().enumerate() {
+            let d = o - c;
+            if k == i || d.length_squared() > (w * w).min(4.0) || d == Vec2::ZERO {
+                continue;
+            }
+            // Halfway, as measured by wide stones: neighbours beside push less than those above.
+            let shape = 0.5 * (shape + s);
+            let n = Vec2::new(d.x, d.y * shape * shape);
+            let at = c + d * 0.5;
+            let mut cut = Vec::with_capacity(poly.len() + 1);
+            for j in 0..poly.len() {
+                let (p, q) = (poly[j], poly[(j + 1) % poly.len()]);
+                let (dp, dq) = ((p - at).dot(n), (q - at).dot(n));
+                if dp <= 0.0 {
+                    cut.push(p);
+                }
+                if (dp < 0.0) != (dq < 0.0) && dp != dq {
+                    cut.push(p + (q - p) * (dp / (dp - dq)));
+                }
+            }
+            poly = cut;
+            if poly.len() < 3 {
+                break;
+            }
+        }
+        poly
+    };
+    let middle = |poly: &[Vec2]| {
+        let (mut sum, mut area) = (Vec2::ZERO, 0.0);
+        for k in 1..poly.len().max(2) - 1 {
+            let a = (poly[k] - poly[0]).perp_dot(poly[k + 1] - poly[0]);
+            sum += (poly[0] + poly[k] + poly[k + 1]) / 3.0 * a;
+            area += a;
+        }
+        (area > 1e-8).then(|| (sum / area, area * 0.5))
+    };
+    // Few rounds: many would make a honeycomb.
+    for _ in 0..3 {
+        let next: Vec<_> = (0..mid.len()).into_par_iter().filter_map(|i| Some((middle(&room(&mid, i))?.0, mid[i].1))).collect();
+        mid = next;
+    }
+    let n = mid.len();
+    let points = (0..n)
+        .into_par_iter()
+        .filter_map(|i| {
+            let poly = room(&mid, i);
+            let (c, area) = middle(&poly)?;
+            let mut line: Vec<Vec2> = poly.iter().map(|p| Vec2::new(c.x - p.x, p.y - c.y)).collect();
+            // Seen from the front the piece's own first axis runs to the left, so this turned the outline round.
+            line.reverse();
+            let shrink = gap * 0.5;
+            let line: Vec<Vec2> = line.iter().map(|p| *p * (1.0 - shrink / p.length().max(shrink * 2.0))).collect();
+            let place = Place { element: splitmix64(b.seed ^ i as u64), ..Default::default() }.with(I, i as f32).with(N, n as f32);
+            let at = Vec3::new(c.x - w * 0.5, c.y, 0.0);
+            let at = at + Vec3::Z * depth.num(&place.at(at));
+            Some(Point { at, out: Vec3::Z, up: Vec3::Y, place: place.at(at).with(sylva_core::formula::R, area.sqrt()), outline: Some(Arc::new(line)) })
+        })
+        .collect();
+    Ok(Thing { points, ..Default::default() })
+}

@@ -276,6 +276,9 @@ pub struct SpeciesRecipe {
     /// A plant put together from described parts.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub assembly: Option<crate::AssemblyForm>,
+    /// A plant or thing built by a graph of general operations.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub nodes: Option<crate::NodeGraph>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub palm: Option<crate::PalmForm>,
     #[serde(default)]
@@ -397,7 +400,7 @@ impl SpeciesRecipe {
             }
         }
         let named = |names: &[&str]| self.variant.as_deref().is_some_and(|v| names.contains(&v));
-        if self.forb.is_some() || self.assembly.is_some() || self.herb.is_some() {
+        if self.nodes.is_some() || self.forb.is_some() || self.assembly.is_some() || self.herb.is_some() {
             return None;
         }
         let (solver, ways, ok) = match self.solver {
@@ -422,6 +425,7 @@ impl SpeciesRecipe {
             Decurrent => &["broadleaf", "crown", "collar"],
             ConiferWhorled => &["conifer", "collar"],
             PalubickiSelfOrg => &["collar"],
+            _ if self.nodes.is_some() => &["nodes"],
             _ if self.forb.is_some() => &["forb"],
             _ if self.assembly.is_some() => &["assembly"],
             _ if self.herb.is_some() => &["herb"],

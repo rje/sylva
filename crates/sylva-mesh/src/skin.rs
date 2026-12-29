@@ -144,6 +144,31 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
     Some(out)
 }
 
+/// A triangle's corners, and which way the texture's own two axes run across it.
+pub(crate) type Laid = ([u32; 3], Vec3, Vec3);
+
+/// Cuts a surface into patches and lays them out in one square picture, all at one scale.
+pub(crate) fn lay_out(m: &MeshData, size: usize) -> Option<(MeshData, Vec<Laid>)> {
+    let mut charts = cut(m, 0, 1.0);
+    if !pack_best(&mut charts, size) {
+        return None;
+    }
+    let mut out = unwrap(m, charts.iter(), size, Vec3::ONE);
+    let (mut k, mut laid) = (0, Vec::with_capacity(m.indices.len() / 3));
+    for c in &charts {
+        // `unwrap` goes through the same patches in the same order.
+        for &t in &c.tris {
+            for i in corners(m, t) {
+                let j = out.indices[k] as usize;
+                (out.colors[j], out.mat_ids[j]) = (m.colors[i], m.mat_ids[i]);
+                k += 1;
+            }
+            laid.push(([k - 3, k - 2, k - 1].map(|k| out.indices[k]), c.view.right, c.view.up));
+        }
+    }
+    Some((out, laid))
+}
+
 /// Put `right` beside `left`, both square: UVs of the first go to the left half, of the second to the right.
 pub(crate) fn beside(left: &ImageBuf, right: &ImageBuf) -> ImageBuf {
     assert_eq!((left.width, left.height), (right.width, right.height));
