@@ -56,7 +56,29 @@ A formula is evaluated wherever the operation needs the number: for every corner
 - **Patterns:** `noise ridged cells cracks bands ribs` and so on. They take coordinates, so what they are stretched along is up to the formula.
 - **Plain maths:** `+ - * / ^ min max clamp mix smooth step abs sin cos floor fract`.
 
-So Pattern, Measure, Mix and Vary are not four pieces of code but one: a named formula. Studio still draws them as blocks.
+### Values are blocks too
+
+Changed on 29 December. Patterns, masks and random values decide how a thing looks, and while they were only formulas no graph showed them: the boulder was three blocks and 17 formulas. They are blocks now, and any formula can use one by its name:
+
+```toml
+cracks = { op = "pattern", kind = "cells", frequency = 0.9, give = "border" }
+hollow = { op = "measure", what = "hollow", to = "@stone", within = 0.09 }
+damp   = { op = "ramp", by = "height_", keys = [[0, 0.55], [0.35, 1]] }
+long   = { op = "random", low = 1.7, high = 2.1, per = "group" }
+speck  = { op = "mix", a = "base", b = "rgb(0.03, 0.03, 0.03)", by = "crystal > 0.86" }
+```
+
+| Block | Inputs |
+|---|---|
+| **pattern** | `kind` (noise, ridged, ring, cells, hull, hash), `at` (the place, if not told otherwise), `frequency`, `offset`, `faces`, `give` (middle, border, number, all), `fit` |
+| **measure** | `what` (height, up, along, length, round, radius, number; with a thing in `to` also distance and hollow), `within`, `fit` |
+| **ramp** | `by` (the share along, if not told otherwise), `keys` |
+| **random** | `low`, `high`, `per` (copy or group) |
+| **mix** | `a`, `b`, `by` |
+
+`fit = [from, to]` turns what lies between the two into 0 to 1. A value block is exactly the formula it stands for, so moving one out of a formula of its own changes nothing. Plain arithmetic stays a formula.
+
+A value may not be called what already means something in a formula (`p`, `t`, `age`): it would silently never be read.
 
 ### One field, several readers
 
@@ -79,6 +101,8 @@ A formula knows what it reads. That decides where it is stored:
 A picture of its own costs one texel per spot of surface: at 4096 by 4096 about 1 mm for a 2 m boulder and 6 mm for a cliff of 20 by 15 m. Large things therefore take a tile for what is fine and corners for what is slow.
 
 ## 4. The operations
+
+Names follow Houdini where the meaning is the same: curve, project, points, sweep, revolve, copy, merge, ramp. The text below is from before the trials; what exists, with its inputs, is the table `OPS` in `crates/sylva-core/src/form_nodes.rs`. Renamed since: Fill is **solid**, Push **displace**, Pack **voronoi**, Path **curve**, Trace **project**, Join **merge**. Sweep's `profile` is an operation of its own, **revolve**. Names for the export and `still` moved from Copy to **part**. Split will be called **fracture**, because Houdini's Split is something else.
 
 *From* is the code that moves in. Inputs marked * must be given.
 
@@ -190,7 +214,7 @@ A recipe with `[nodes]` is built by the graph; all others as today. A species mo
 | Cliff | Fill with layers, scale, tile and corners together | code for cliffs |
 | Drystone wall | Pack, many variants | code for walls |
 
-All six are built, with thirteen operations: Line, Path, Trace, Sweep, Sheet, Push, Paint, Fill, Wear, Points, Pack, Copy, Join. None knows what it is making. The graphs are in `recipes/` (plants) and `docs/plans/nodes/`; the operations are in `crates/sylva-mesh/src/nodes/`.
+All six are built, with thirteen operations: Line, Path, Trace, Sweep, Sheet, Push, Paint, Fill, Wear, Points, Pack, Copy, Join (names as they were then). None knows what it is making. The graphs are in `recipes/` (plants) and `docs/plans/nodes/`; the operations are in `crates/sylva-mesh/src/nodes/`.
 
 ### The three plants beside their old builders
 
@@ -225,7 +249,7 @@ Fill, Wear and Pack were the only operations they added. The boulder and the wal
 - **Copies handed equal values share one piece.** `variants` counts per distinct set of values.
 - **`k`** says which strip, line or cell an element belongs to; **`face`** on Points says which way they look.
 - **`tint` on Paint** puts what changes slowly on the corners. A tile then holds only what is fine.
-- **`called` on Copy** names the parts in an export, and **`still`** keeps them from bending in the wind.
+- **Part** names a thing in an export, and can keep it from bending in the wind.
 - **Named values are worked out once per place**, and how fast a value changes is carried along with it. Colour, roughness and relief are then worked out together and slopes come from the texels beside. That last step alone brought one view of the boulder from 16 s to 3 s.
 
 - **Line became three:** Line walks, Path goes through given places, Trace draws on a surface. One operation with 16 inputs did all of it before.
@@ -233,9 +257,13 @@ Fill, Wear and Pack were the only operations they added. The boulder and the wal
 
 The other builders were not touched: a sample of 16 other species, and the three graphs after the split of Line come out the same, by `sylva freeze`.
 
+### Studio
+
+The Graph tab shows the recipe's graph and changes it: wires are drawn from a dot to an input, a chosen block's inputs are typed on the left, groups open with a double click. A change that cannot be built is refused with the reason, and the plant stays as it was. The file stays the graph; Studio works out where the cards stand each time. Species with builders of their own still show their steps there.
+
 ### Still open
 
-- Copy has 15 inputs and Sweep 12.
+- Copy has 13 inputs.
 - One picture per graph.
 - Not built: Blend, Bend, Split, Coat, Branch, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

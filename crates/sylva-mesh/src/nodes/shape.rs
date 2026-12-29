@@ -115,14 +115,14 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
 }
 
 /// A line through given places.
-pub(super) fn path(b: &Block) -> Res<Thing> {
+pub(super) fn curve(b: &Block) -> Res<Thing> {
     let Some(NodeInput::List(l)) = b.inputs.get("through") else { return Err("`through` must be a list of places".into()) };
     let at = l.iter().enumerate().map(|(k, n)| Ok(b.bind(&format!("through.{k}"), n)?.at(&Place::default()))).collect::<Res<Vec<_>>>()?;
     lines(b, vec![Line { place: place_of(0, 1), up: vec![Vec3::Y; at.len()], at, ..Default::default() }])
 }
 
 /// Lines drawn on a surface.
-pub(super) fn trace(b: &Block) -> Res<Thing> {
+pub(super) fn project(b: &Block) -> Res<Thing> {
     let (steps, count) = counts(b)?;
     let on = b.thing("on")?;
     let (along, round, side) = (b.formula("along", 0.0)?, b.formula("round", 0.0)?, b.formula("side", 0.0)?);
@@ -156,9 +156,18 @@ struct Row {
     side: f32,
 }
 
+/// Carries a cross-section along a line.
 pub(super) fn sweep(b: &Block) -> Res<Thing> {
-    let turned = b.has("profile");
-    let source = b.thing(if turned { "profile" } else { "line" })?;
+    skin_of(b, false)
+}
+
+/// Turns an outline round the upright axis.
+pub(super) fn revolve(b: &Block) -> Res<Thing> {
+    skin_of(b, true)
+}
+
+fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
+    let source = b.thing("line")?;
     if source.lines.is_empty() {
         return Ok(Thing::default());
     }
@@ -409,7 +418,7 @@ pub(super) fn sheet(b: &Block) -> Res<Thing> {
     Ok(Thing { skin, lines: source.lines.clone(), ..Default::default() })
 }
 
-pub(super) fn push(b: &Block) -> Res<Thing> {
+pub(super) fn displace(b: &Block) -> Res<Thing> {
     let mut out = Arc::unwrap_or_clone(b.thing("what")?);
     if out.skin.m.positions.is_empty() {
         out.skin = out.meshed().into_owned();

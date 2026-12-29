@@ -144,16 +144,9 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
     let at = b.thing("at")?;
     let what = b.names("what")?;
     let keep = b.formula("where", 1.0)?;
-    let still = b.number("still", 0.0)? > 0.0;
     let (size, turn, lean, roll, sink, pick, tint) = (b.formula("size", 1.0)?, b.formula("turn", 0.0)?, b.formula("lean", 0.0)?, b.formula("roll", 0.0)?, b.formula("sink", 0.0)?, b.formula("pick", 0.0)?, b.formula("tint", 0.0)?);
     let with: Vec<(&String, Field)> = match b.inputs.get("with") {
         Some(NodeInput::Table(t)) => t.iter().map(|(k, n)| Ok((k, b.bind(&format!("with.{k}"), n)?))).collect::<Res<_>>()?,
-        _ => vec![],
-    };
-    // What the parts are called in an export, by `pick`.
-    let called: Vec<&str> = match b.inputs.get("called") {
-        Some(NodeInput::Text(t)) => vec![t],
-        Some(NodeInput::List(l)) => l.iter().filter_map(|n| if let NodeInput::Text(t) = n { Some(t.as_str()) } else { None }).collect(),
         _ => vec![],
     };
     let points: Vec<&Point> = at.points.iter().filter(|p| keep.num(&p.place) > 0.0).collect();
@@ -185,13 +178,13 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             let frame = Quat::from_mat3(&Mat3::from_cols(p.out.cross(up), p.out, up));
             let a = |f: &Field| f.num(&p.place).to_radians();
             Copied {
-                name: called.get((pick.num(&p.place).max(0.0) as usize).min(called.len().max(1) - 1)).map_or_else(|| title(what[picked(&p.place)]), |n| n.to_string()),
+                name: pieces[k].called.clone().unwrap_or_else(|| title(what[picked(&p.place)])),
                 piece: pieces[k].clone(),
                 at: p.at - p.out * sink.num(&p.place),
                 turn: (frame * Quat::from_rotation_y(a(&turn)) * Quat::from_rotation_x(a(&lean)) * Quat::from_rotation_z(a(&roll))).normalize(),
                 size: size.at(&p.place),
                 tint: tint.num(&p.place),
-                still,
+                still: false,
             }
         })
         .collect();
@@ -224,7 +217,22 @@ impl Scope<'_> {
     }
 }
 
-pub(super) fn join(b: &Block) -> Res<Thing> {
+/// Says what a thing is in an export, and whether its copies keep still in the wind.
+pub(super) fn part(b: &Block) -> Res<Thing> {
+    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let called: Vec<&str> = match b.inputs.get("called") {
+        Some(NodeInput::Text(t)) => vec![t],
+        Some(NodeInput::List(l)) => l.iter().filter_map(|n| if let NodeInput::Text(t) = n { Some(t.as_str()) } else { None }).collect(),
+        _ => vec![],
+    };
+    if let Some(last) = called.len().checked_sub(1) {
+        out.called = Some(called[(b.number("pick", 0.0)?.max(0.0) as usize).min(last)].into());
+    }
+    out.still |= b.number("still", 0.0)? > 0.0;
+    Ok(out)
+}
+
+pub(super) fn merge(b: &Block) -> Res<Thing> {
     let mut out = Thing::default();
     for name in b.names("of")? {
         let t = b.scope.thing(name)?;
@@ -240,7 +248,7 @@ pub(super) fn join(b: &Block) -> Res<Thing> {
 }
 
 /// Pieces that fill a face without overlapping. They start in rough rows, and shift until each sits in the middle of its room.
-pub(super) fn pack(b: &Block) -> Res<Thing> {
+pub(super) fn voronoi(b: &Block) -> Res<Thing> {
     let nowhere = Place::default();
     let (w, h) = (b.item("size", 0, 1.0)?.num(&nowhere), b.item("size", 1, 1.0)?.num(&nowhere));
     let (pw, ph) = (b.item("piece", 0, 0.3)?, b.item("piece", 1, 0.2)?);

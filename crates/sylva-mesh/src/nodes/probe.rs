@@ -1,0 +1,105 @@
+//! What a value can ask a thing: how far away it is, and how hollow it is here.
+
+use super::solid::Solid;
+use super::*;
+use glam::IVec3;
+use sylva_core::formula::{NX, Probe, X};
+
+/// `distance` in metres to the thing `to`, below 0 inside a solid. `hollow`: from 0 on open ground to 1 in a crack narrower than `within`.
+pub(super) fn ask(b: &Block, what: &str) -> Res<Formula> {
+    let to = b.thing("to")?;
+    let probe: Arc<dyn Probe> = match (what, &to.solid) {
+        ("hollow", Some(s)) => Arc::new(Hollow(s.clone(), b.number("within", 0.1)?.max(1e-4))),
+        ("hollow", None) => return Err("to: only a solid knows its hollows".into()),
+        (_, Some(s)) => Arc::new(Depth(s.clone())),
+        _ => Arc::new(Near::new(&to).ok_or("to: there is nothing to be near to")?),
+    };
+    Ok(Formula::Ask(probe))
+}
+
+fn place(p: &Place) -> Vec3 {
+    Vec3::from_slice(&p.of[X..X + 3])
+}
+
+struct Depth(Arc<Solid>);
+struct Hollow(Arc<Solid>, f32);
+
+impl std::fmt::Debug for Depth {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Depth")
+    }
+}
+
+impl std::fmt::Debug for Hollow {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Hollow")
+    }
+}
+
+impl Probe for Depth {
+    fn at(&self, p: &Place) -> f32 {
+        -self.0.deep_at(place(p))
+    }
+}
+
+impl Probe for Hollow {
+    fn at(&self, p: &Place) -> f32 {
+        // Over open ground the air is as deep as one goes out; in a hollow the other side comes near.
+        let out = Vec3::from_slice(&p.of[NX..NX + 3]).normalize_or(Vec3::Y);
+        let air = -self.0.deep_at(place(p) + out * self.1);
+        (1.0 - air / self.1).clamp(0.0, 1.0)
+    }
+}
+
+/// The points, lines and corners of a thing, sorted into cubes.
+#[derive(Debug)]
+struct Near {
+    cubes: HashMap<IVec3, Vec<Vec3>>,
+    wide: f32,
+    low: IVec3,
+    high: IVec3,
+}
+
+impl Near {
+    fn new(t: &Thing) -> Option<Self> {
+        let mut all: Vec<Vec3> = t.points.iter().map(|p| p.at).chain(t.lines.iter().flat_map(|l| l.at.iter().copied())).chain(t.skin.m.positions.iter().copied()).collect();
+        if all.is_empty() {
+            all = t.copies.iter().map(|c| c.at).collect();
+        }
+        let (lo, hi) = all.iter().fold((*all.first()?, *all.first()?), |(a, b), p| (a.min(*p), b.max(*p)));
+        let wide = ((hi - lo).max_element() / (all.len() as f32).cbrt()).max(1e-4);
+        let cube = |p: Vec3| (p / wide).floor().as_ivec3();
+        let mut cubes: HashMap<IVec3, Vec<Vec3>> = HashMap::new();
+        all.iter().for_each(|p| cubes.entry(cube(*p)).or_default().push(*p));
+        Some(Self { cubes, wide, low: cube(lo), high: cube(hi) })
+    }
+}
+
+impl Probe for Near {
+    fn at(&self, p: &Place) -> f32 {
+        let p = place(p);
+        let c = (p / self.wide).floor().as_ivec3();
+        let mut best = f32::INFINITY;
+        // Shells of cubes from the nearest that can hold anything, until no farther one can hold a nearer point.
+        let first = (self.low - c).max(c - self.high).max_element().max(0);
+        for r in first.. {
+            if (r - 1) as f32 * self.wide > best || r > (c - self.low).abs().max((c - self.high).abs()).max_element() {
+                break;
+            }
+            let (from, to) = ((c - r).max(self.low), (c + r).min(self.high));
+            for x in from.x..=to.x {
+                for y in from.y..=to.y {
+                    let step = if (x - c.x).abs() == r || (y - c.y).abs() == r { 1 } else { (2 * r).max(1) };
+                    let mut z = c.z - r;
+                    while z <= c.z + r {
+                        if let Some(l) = self.cubes.get(&IVec3::new(x, y, z)) {
+                            best = l.iter().map(|q| q.distance(p)).fold(best, f32::min);
+                        }
+                        z += step;
+                    }
+                }
+            }
+        }
+        best
+    }
+}

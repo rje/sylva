@@ -21,41 +21,71 @@ roughness = 0.86
 
 [nodes]
 
-# Beds of rock, each with its own hardness, cut by upright joints. The soft beds draw back, the hard ones overhang.
-tilt = "y + 0.10 * x + 0.5 * (noise(x * 0.12, y * 0.12, z * 0.12) - 0.5)"
-bed_at = "tilt / 1.5 + 1.1 * noise(tilt * 0.45)"
+# --- Beds of rock, each with its own hardness, cut by upright joints ---------------------------------------------------------
+sway = { op = "pattern", frequency = 0.12 }
+tilt = "y + 0.10 * x + 0.5 * (sway - 0.5)"
+uneven = { op = "pattern", at = ["tilt * 0.45", 0, 0] }
+bed_at = "tilt / 1.5 + 1.1 * uneven"
 bed = "floor(bed_at)"
-hard = "hash(bed)"
+hard = { op = "pattern", kind = "hash", at = ["bed", 0, 0] }
 seam = "min(fract(bed_at), 1 - fract(bed_at))"
 # Joints: every bed breaks into blocks of its own.
-block = "cells(x * mix(0.45, 0.9, hash(bed, 3)) + bed * 7.3, bed * 3 + 0.5, z * 0.5)"
-face_ = "3.2 * noise(x * 0.13, y * 0.05) + 0.9 * hard + 1.3 * block.z + 0.8 * noise(x * 0.35, y * 0.35, 4) - 0.14 * y - 0.4"
-gully = "2.2 * smooth((0.42 - noise(x * 0.16 + 3, y * 0.03)) / 0.12)"
-fine_ = "noise(x * 3, y * 3, z * 3)"
-split = "ridged(x * 1.1, y * 2.6, z * 1.1)"
-strata = "noise(x * 0.5, tilt * 14, z * 0.5)"
-grain = "noise(x * 40, y * 40, z * 40)"
-stain = "smooth((noise(x * 1.3, y * 0.10, z * 1.3) - 0.55) / 0.12) * (1 - smooth((ny - 0.2) / 0.3))"
-ledge = "smooth((ny - 0.62) / 0.2) * smooth((noise(x * 0.8, y * 0.8, z * 0.8) - 0.36) / 0.12)"
-rock = "mix(rgb(0.185, 0.150, 0.112), rgb(0.120, 0.112, 0.102), hash(bed, 5)) * (0.72 + 0.28 * strata + 0.35 * fine_) * (0.8 + 0.4 * noise(x * 11, y * 11, z * 11))"
+narrow = { op = "pattern", kind = "hash", at = ["bed", 3, 0] }
+block = { op = "pattern", kind = "cells", at = ["x * mix(0.45, 0.9, narrow) + bed * 7.3", "bed * 3 + 0.5", "z * 0.5"] }
+
+# --- The face: how far out the rock comes at a place. Soft beds draw back, hard ones overhang ----------------------------------
+broad = { op = "pattern", at = ["x * 0.13", "y * 0.05", 0] }
+bumps = { op = "pattern", at = ["x * 0.35", "y * 0.35", 4] }
+face = "3.2 * broad + 0.9 * hard + 1.3 * block.z + 0.8 * bumps - 0.14 * y - 0.4"
+gully = { op = "pattern", at = ["x * 0.16 + 3", "y * 0.03", 0], fit = [0.42, 0.30] }
+fine = { op = "pattern", frequency = 3 }
+brow = { op = "pattern", at = ["x * 0.3", "z * 0.3", 0] }
+from_face = "face - 2.2 * gully - z - 1.4"
+under_top = "0.9 * (13.2 + 1.2 * brow - y)"
+gaps = "min(block.y * 1.3 - 0.07, seam * 1.5 - 0.06) + 0.35 * max(0, from_face)"
 
 [nodes.mass]
-op = "fill"
+op = "solid"
 low = [-9, -0.6, -5]
 high = [9, 14, 3.4]
 cell = 0.085
-inside = "min(min(face_ - gully - z - 1.4, 0.9 * (13.2 + 1.2 * noise(x * 0.3, z * 0.3) - y)) + 0.35 * (fine_ - 0.5), mix(9, min(block.y * 1.3 - 0.07, seam * 1.5 - 0.06) + 0.35 * max(0, face_ - gully - z - 1.4), 1))"
+inside = "min(min(from_face, under_top) + 0.35 * (fine - 0.5), gaps)"
 
-[nodes.worn]
+[nodes.rock]
 op = "wear"
 what = "@mass"
 steps = 4
 soft = "1 - 0.7 * hard"
 
-[nodes.out]
+# --- Surface -----------------------------------------------------------------------------------------------------------------
+[nodes.skin]
+split = { op = "pattern", kind = "ridged", frequency = [1.1, 2.6, 1.1] }
+strata = { op = "pattern", at = ["x * 0.5", "tilt * 14", "z * 0.5"] }
+grain = { op = "pattern", frequency = 40 }
+chips = { op = "pattern", frequency = 11 }
+knobs = { op = "pattern", frequency = 9 }
+cushion = { op = "pattern", frequency = 25 }
+sort = { op = "pattern", kind = "hash", at = ["bed", 5, 0] }
+kind = { op = "mix", a = "rgb(0.185, 0.150, 0.112)", b = "rgb(0.120, 0.112, 0.102)", by = "sort" }
+stone = "kind * (0.72 + 0.28 * strata + 0.35 * fine) * (0.8 + 0.4 * chips)"
+facing = { op = "measure", what = "up" }
+hollow = { op = "measure", what = "hollow", to = "@rock", within = 0.5 }
+# Water runs down steep faces, plants hold on ledges and in cracks.
+streaks = { op = "pattern", frequency = [1.3, 0.10, 1.3], fit = [0.55, 0.67] }
+stain = "streaks * (1 - smooth(0.2, 0.5, facing))"
+patches = { op = "pattern", frequency = 0.8, fit = [0.36, 0.48] }
+ledge = "smooth(0.62, 0.82, facing + 0.25 * hollow) * patches"
+stained = { op = "mix", a = "stone", b = "rgb(0.030, 0.029, 0.028)", by = "0.55 * stain" }
+green = { op = "mix", a = "stained", b = "rgb(0.032, 0.048, 0.013) * (0.4 + 1.2 * grain) * (0.6 + 0.8 * fine)", by = "ledge" }
+
+[nodes.skin.out]
 op = "paint"
-what = "@worn"
+what = "@rock"
 picture = true
-relief = "0.10 * (split - 0.5) + 0.012 * strata + 0.045 * (noise(x * 9, y * 9, z * 9) - 0.5) + 0.008 * grain + 0.05 * ledge * noise(x * 25, y * 25, z * 25)"
+relief = "0.10 * (split - 0.5) + 0.012 * strata + 0.045 * (knobs - 0.5) + 0.008 * grain + 0.05 * ledge * cushion"
 rough = 0.9
-colour = "mix(mix(rock, rgb(0.030, 0.029, 0.028), 0.55 * stain), rgb(0.032, 0.048, 0.013) * (0.4 + 1.2 * grain) * (0.6 + 0.8 * noise(x * 3, y * 3, z * 3)), ledge) * (0.55 + 0.45 * smooth((split - 0.12) / 0.3))"
+colour = "green * (0.55 + 0.45 * smooth(0.12, 0.42, split)) * (1 - 0.5 * hollow)"
+
+[nodes.out]
+op = "merge"
+of = "@skin"

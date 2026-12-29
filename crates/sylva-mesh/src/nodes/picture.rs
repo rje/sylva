@@ -93,7 +93,8 @@ pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season:
             })
             .collect()
     } else {
-        let Some((mesh, tris)) = crate::skin::lay_out(m, n) else { return Err("this surface is in too many pieces for a picture of its own".into()) };
+        // In a small picture the gaps between patches may not fit; closer ones are better than none.
+        let Some((mesh, tris)) = (0..4).find_map(|k| crate::skin::lay_out(m, n << k)) else { return Err("this surface is in too many pieces for a picture of its own".into()) };
         // The mesh has the coarse part of the relief already: what its corners would show of it.
         let (coarse, relief) = (mean_edge(&mesh), b.formula("relief", 0.0)?);
         let there: Vec<f32> = (0..mesh.positions.len()).into_par_iter().map(|i| relief.num(&Place { cell: coarse, ..Default::default() }.at(mesh.positions[i]).facing(mesh.normals[i]))).collect();

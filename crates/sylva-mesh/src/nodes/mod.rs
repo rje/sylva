@@ -4,6 +4,7 @@
 
 mod arrange;
 mod picture;
+mod probe;
 mod shape;
 mod solid;
 
@@ -11,7 +12,7 @@ use crate::parts::Plant;
 use glam::{Quat, Vec2, Vec3};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
-use sylva_core::form_nodes::{like, op_of, read};
+use sylva_core::form_nodes::{is_value, like, op_of, read};
 use sylva_core::formula::{Field, Formula, Names, Place, num};
 use sylva_core::wind::Stem;
 use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Season, SpeciesRecipe, TextureSet, hash_str, splitmix64};
@@ -26,6 +27,9 @@ pub(crate) struct Thing {
     copies: Vec<Copied>,
     /// The line along which it sways when it is copied.
     sways: Option<Stem>,
+    /// What its copies are called in an export, if not after its block, and whether they keep still in the wind.
+    called: Option<String>,
+    still: bool,
 }
 
 #[derive(Clone)]
@@ -128,6 +132,11 @@ impl Names for Seeds<'_> {
     }
 }
 
+/// Worked out once for each place, however many formulas use it.
+fn shared(f: Formula) -> Formula {
+    if matches!(f, Formula::Is(_) | Formula::Var(_)) { f } else { Formula::Shared(Arc::new(f)) }
+}
+
 fn plain(v: f32) -> Field {
     Field::new(&num(v))
 }
@@ -138,15 +147,23 @@ impl<'a> Scope<'a> {
             return Ok(Formula::Is(*v));
         }
         match self.group.get(name) {
-            Some(node @ (NodeInput::Number(_) | NodeInput::Text(_) | NodeInput::List(_) | NodeInput::Flag(_))) => {
+            Some(node) if is_value(node) => {
                 if let Some(hit) = self.known.lock().unwrap().get(name) {
                     return Ok(hit.clone());
                 }
-                let f = read(node).and_then(|f| f.bind(&Seeds(self, splitmix64(self.seed ^ hash_str(name))))).map_err(|e| format!("{name}: {e}"))?;
-                let f = if matches!(f, Formula::Is(_) | Formula::Var(_)) { f } else { Formula::Shared(Arc::new(f)) };
+                let seed = splitmix64(self.seed ^ hash_str(name));
+                let f = match op_of(node) {
+                    Some((op, inputs)) => {
+                        // Each input draws from a seed of its own, and is not bound a second time with the block.
+                        let of = |input: &str, n: &NodeInput| read(n).and_then(|f| f.bind(&Seeds(self, splitmix64(seed ^ hash_str(input))))).map_err(|e| format!("{input}: {e}")).map(shared);
+                        sylva_core::form_nodes::value(op, inputs, &of, &|what| probe::ask(&Block { scope: self, inputs, seed }, what))
+                    }
+                    None => read(node),
+                };
+                let f = f.and_then(|f| f.bind(&Seeds(self, seed))).map(shared).map_err(|e| format!("{name}: {e}"))?;
                 Ok(self.known.lock().unwrap().entry(name.into()).or_insert(f).clone())
             }
-            Some(NodeInput::Table(_)) => Err(format!("`{name}` makes a thing, not a number")),
+            Some(_) => Err(format!("`{name}` makes a thing, not a value")),
             None => match self.above {
                 Some(s) => s.value(name),
                 None => Err(format!("nothing is called `{name}`{}", like(name, self.group.keys().chain(self.given.keys()).map(String::as_str)))),
@@ -194,18 +211,20 @@ impl Block<'_> {
     fn run(&self, op: &str) -> Res<Thing> {
         let run = match op {
             "line" => shape::line,
-            "path" => shape::path,
-            "trace" => shape::trace,
+            "curve" => shape::curve,
+            "project" => shape::project,
             "sweep" => shape::sweep,
+            "revolve" => shape::revolve,
             "sheet" => shape::sheet,
-            "push" => shape::push,
+            "displace" => shape::displace,
             "paint" => shape::paint,
-            "fill" => solid::fill,
+            "solid" => solid::solid,
             "wear" => solid::wear,
             "points" => arrange::points,
-            "pack" => arrange::pack,
+            "voronoi" => arrange::voronoi,
             "copy" => arrange::copy,
-            "join" => arrange::join,
+            "merge" => arrange::merge,
+            "part" => arrange::part,
             _ => return Err(format!("no operation is called `{op}`")),
         };
         if self.number("when", 1.0)? <= 0.0 {
@@ -291,6 +310,12 @@ pub(crate) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season,
     make(recipe, seed, age, season, draft).unwrap_or_else(|e| panic!("{}: {e}", recipe.id))
 }
 
+/// What is wrong with a graph, if it cannot be built. Quick: it is built coarsely.
+pub fn graph_problem(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -> Option<String> {
+    recipe.nodes.as_ref()?;
+    make(recipe, seed, age, season, true).err()
+}
+
 /// Pictures that the graph painted itself, in place of the recipe's bark.
 pub(crate) fn textures(recipe: &SpeciesRecipe, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData) {
     if let Some(group) = &recipe.nodes
@@ -330,7 +355,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
             let whole = c.piece.meshed();
             let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&whole.m, k));
             match &c.piece.sways {
-                Some(s) if !c.still => plant.stem(&c.name, s.clone(), wood, leaf, flesh),
+                Some(s) if !c.still && !c.piece.still => plant.stem(&c.name, s.clone(), wood, leaf, flesh),
                 _ => plant.part(&c.name, wood, leaf, flesh),
             }
         });
@@ -342,7 +367,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
 impl Copied {
     /// A copy that is carried by this one, seen from outside.
     fn carry(&self, inner: &Copied) -> Copied {
-        Copied { at: self.at + self.turn * (inner.at * self.size), turn: self.turn * inner.turn, size: inner.size * self.size.x, still: self.still || inner.still, ..inner.clone() }
+        Copied { at: self.at + self.turn * (inner.at * self.size), turn: self.turn * inner.turn, size: inner.size * self.size.x, still: self.still || self.piece.still || inner.still, ..inner.clone() }
     }
 
     /// Itself and all that it carries, each a copy of its own.

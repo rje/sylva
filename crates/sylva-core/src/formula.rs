@@ -111,6 +111,12 @@ pub enum Formula {
     Shared(Arc<Formula>),
     /// How deep inside the handed outline a point lies.
     Edge(Box<[Formula; 2]>, Arc<Vec<glam::Vec2>>),
+    /// What only a thing can answer: how far it is, or how hollow it is here.
+    Ask(Arc<dyn Probe>),
+}
+
+pub trait Probe: std::fmt::Debug + Send + Sync {
+    fn at(&self, p: &Place) -> f32;
 }
 
 use Formula::*;
@@ -145,7 +151,7 @@ impl Formula {
         let mix = |site: u32| names.seed() ^ u64::from(site).wrapping_mul(0x9E37_79B9_7F4A_7C15);
         let two = |a: &[Formula; 2]| Ok::<_, String>(Box::new([a[0].bind(names)?, a[1].bind(names)?]));
         let out = match self {
-            Is(_) | Var(_) | Shared(_) => return Ok(self.clone()),
+            Is(_) | Var(_) | Shared(_) | Ask(_) => return Ok(self.clone()),
             Name(n) => return names.named(n),
             Op(o, a) => Op(*o, all(a)?),
             Pattern(p, site, a) => Pattern(*p, (splitmix64(mix(*site)) >> 32) as u32, all(a)?),
@@ -166,7 +172,7 @@ impl Formula {
     /// The names it uses, which binding looks up.
     pub fn names<'a>(&'a self, out: &mut Vec<&'a str>) {
         match self {
-            Is(_) | Var(_) => {}
+            Is(_) | Var(_) | Ask(_) => {}
             Name(n) => out.push(n),
             Shared(f) => f.names(out),
             Op(_, a) | Pattern(_, _, a) => a.iter().for_each(|f| f.names(out)),
@@ -183,7 +189,7 @@ impl Formula {
         match self {
             Is(_) => true,
             Shared(f) => f.fixed(),
-            Var(_) | Name(_) | Rand(..) | Edge(..) => false,
+            Var(_) | Name(_) | Rand(..) | Edge(..) | Ask(_) => false,
             Draw(_, a) => a.iter().all(Self::fixed),
             Op(_, a) | Pattern(_, _, a) => a.iter().all(Self::fixed),
             Keys(a, k) => a.fixed() && k.iter().all(|k| k.1.fixed()),
@@ -222,6 +228,7 @@ enum Step {
     Keys(u32, Vec<(f32, u32)>),
     Rows(u32, u32, Box<Field>),
     Edge([u32; 2], Arc<Vec<glam::Vec2>>),
+    Ask(Arc<dyn Probe>),
 }
 
 /// A value and how much it changes from one sample to the next, at most.
@@ -269,6 +276,7 @@ impl Field {
             Keys(at, keys) => Step::Keys(self.lay(at, shared, same), keys.iter().map(|k| (k.0, self.lay(&k.1, shared, same))).collect()),
             Rows(a) => Step::Rows(self.lay(&a[0], shared, same), self.lay(&a[1], shared, same), Box::new(Field::new(&a[2]))),
             Edge(a, l) => Step::Edge([self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)], l.clone()),
+            Ask(p) => Step::Ask(p.clone()),
         };
         // The same variable or number again needs no second step.
         let key = match &step {
@@ -350,6 +358,7 @@ impl Step {
                 (Vec3::splat(before / all.max(1e-9)), 0.0)
             }
             Step::Edge(a, line) => (Vec3::splat(inside(line, glam::Vec2::new(v(a[0]).0.x, v(a[1]).0.x))), v(a[0]).1.max(v(a[1]).1)),
+            Step::Ask(q) => (Vec3::splat(q.at(p)), p.cell),
         }
     }
 }

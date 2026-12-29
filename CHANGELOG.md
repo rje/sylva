@@ -8,6 +8,8 @@ The same version, recipe and seed give the same files (since 0.9.2 detail levels
 
 - **Recipes can be graphs.** A `[nodes]` table builds a plant from general operations (line, sweep, sheet, points, copy, paint and others) and formulas. This is a trial: names and inputs will still change.
   Design and results: [docs/plans/nodes.md](docs/plans/nodes.md).
+  Noise, masks, curves and random values are blocks of the graph as well, and a block can measure another: how far it is, or how hollow.
+- **Studio shows and edits graphs.** The Graph tab draws the blocks and wires of a recipe that has one; wires are drawn by hand, inputs typed, groups opened. What cannot be built is refused with the reason.
 - **Saguaro, fly agaric and sword fern are graphs now.** They look the same in kind, but every seed gives another plant than before. The variants `saguaro`, `amanita` and `rosette` (fern) are gone;
   a recipe of your own that uses one needs the `[nodes]` part of the matching recipe.
 

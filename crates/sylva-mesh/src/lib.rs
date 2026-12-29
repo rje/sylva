@@ -18,6 +18,7 @@ mod tussock;
 mod rosette;
 mod palm;
 mod nodes;
+pub use nodes::graph_problem;
 pub mod families;
 pub mod impostor;
 pub mod leaf_mesh;

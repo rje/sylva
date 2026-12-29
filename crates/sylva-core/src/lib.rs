@@ -3,6 +3,7 @@ pub mod cost;
 pub mod delivery;
 pub mod form_assembly;
 pub mod form_nodes;
+pub mod form_view;
 pub mod form_palm;
 pub mod form_rosette;
 pub mod form_leaf;

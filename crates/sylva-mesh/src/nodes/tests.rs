@@ -40,13 +40,13 @@ fn a_sweep_is_closed_and_has_its_volume() {
 
 #[test]
 fn a_turned_outline_with_thickness_is_closed() {
-    let t = thing("cap = { op = \"line\", length = 1, rise = \"-90 * t\", wide = 0.5 }\nout = { op = \"sweep\", profile = \"@cap\", thick = \"0.02 + 0.05 * (1 - t)\", sides = 24 }").unwrap();
+    let t = thing("cap = { op = \"line\", length = 1, rise = \"-90 * t\", wide = 0.5 }\nout = { op = \"revolve\", line = \"@cap\", thick = \"0.02 + 0.05 * (1 - t)\", sides = 24 }").unwrap();
     assert!(closed(&t.skin) && volume(&t.skin) > 0.0);
 }
 
 #[test]
 fn places_lie_on_the_surface_as_drawn() {
-    let t = thing("cap = { op = \"line\", length = 1, rise = \"-90 * t\" }\nball = { op = \"sweep\", profile = \"@cap\", thick = 0.05, sides = 24 }\nat = { op = \"points\", on = \"@ball\", count = 50, at = { t = \"rand(0.05, 0.95)\", a = \"rand(0, 1)\" } }\nout = { op = \"join\", of = [\"@at\", \"@ball\"] }").unwrap();
+    let t = thing("cap = { op = \"line\", length = 1, rise = \"-90 * t\" }\nball = { op = \"revolve\", line = \"@cap\", thick = 0.05, sides = 24 }\nat = { op = \"points\", on = \"@ball\", count = 50, at = { t = \"rand(0.05, 0.95)\", a = \"rand(0, 1)\" } }\nout = { op = \"merge\", of = [\"@at\", \"@ball\"] }").unwrap();
     assert_eq!(t.points.len(), 50);
     for p in &t.points {
         let near = t.skin.m.indices.as_chunks::<3>().0.iter().map(|k| {
@@ -61,7 +61,7 @@ fn places_lie_on_the_surface_as_drawn() {
 
 #[test]
 fn a_solid_is_closed_and_wears_at_its_edges() {
-    let of = |steps: u32| thing(&format!("a = {{ op = \"fill\", inside = \"0.4 - max(abs(x), abs(y), abs(z))\", low = [-0.6, -0.6, -0.6], high = [0.6, 0.6, 0.6], cell = 0.04 }}\nout = {{ op = \"wear\", what = \"@a\", steps = {steps} }}")).unwrap().meshed().into_owned();
+    let of = |steps: u32| thing(&format!("a = {{ op = \"solid\", inside = \"0.4 - max(abs(x), abs(y), abs(z))\", low = [-0.6, -0.6, -0.6], high = [0.6, 0.6, 0.6], cell = 0.04 }}\nout = {{ op = \"wear\", what = \"@a\", steps = {steps} }}")).unwrap().meshed().into_owned();
     let (new, old) = (of(0), of(20));
     assert!(closed(&new) && closed(&old));
     let far = |s: &Skin| s.m.positions.iter().map(|p| p.length()).fold(0.0, f32::max);
@@ -72,7 +72,7 @@ fn a_solid_is_closed_and_wears_at_its_edges() {
 
 #[test]
 fn packed_pieces_fill_the_face_and_do_not_overlap() {
-    let t = thing("out = { op = \"pack\", size = [3, 1.2], piece = [0.3, 0.15], gap = 0 }").unwrap();
+    let t = thing("out = { op = \"voronoi\", size = [3, 1.2], piece = [0.3, 0.15], gap = 0 }").unwrap();
     let sum: f32 = t.points.iter().map(|p| {
         let l = p.outline.as_ref().unwrap();
         (0..l.len()).map(|k| l[k].perp_dot(l[(k + 1) % l.len()])).sum::<f32>() * 0.5
@@ -85,9 +85,49 @@ fn mistakes_are_named() {
     let wrong = |t: &str| thing(t).err().unwrap();
     assert!(wrong("out = { op = \"line\", lenght = 2 }").contains("lenght"));
     assert!(wrong("bow = { op = \"line\" }\nout = { op = \"sweep\", line = \"@bwo\" }").contains("did you mean `bow`"));
-    assert!(wrong("a = { op = \"join\", of = \"@out\" }\nout = { op = \"join\", of = \"@a\" }").contains("circle"));
+    assert!(wrong("a = { op = \"merge\", of = \"@out\" }\nout = { op = \"merge\", of = \"@a\" }").contains("circle"));
     assert!(wrong("out = { op = \"lnie\" }").contains("did you mean `line`"));
     assert!(wrong("wide = 2\nout = { op = \"line\", length = \"wdie * 3\" }").contains("out.length: nothing is called `wdie`; did you mean `wide`"));
     assert!(wrong("group = { a = 1 }\nout = { op = \"line\" }").contains("nodes.group"));
     assert!(wrong("out = { op = \"line\", length = \"2 *\" }").contains("out.length"));
+    assert!(wrong("val = { op = \"pattern\", kind = \"nosie\" }\nout = { op = \"line\", length = \"val\" }").contains("`nosie` is not one of noise"));
+    assert!(wrong("val = { op = \"pattern\" }\nout = { op = \"sweep\", line = \"@val\" }").contains("`val` is a value, not a thing"));
+    assert!(wrong("val = { op = \"line\" }\nout = { op = \"line\", length = \"2 * val\" }").contains("`val` makes a thing, not a value"));
+    assert!(wrong("p = 2\nout = { op = \"line\", length = \"p\" }").contains("`p` already has a meaning"));
+}
+
+/// The value `val` of a graph, at places along `x`.
+fn values(text: &str) -> Vec<f32> {
+    let group: NodeGraph = toml::from_str(&format!("{text}\nout = {{ op = \"line\" }}")).unwrap();
+    let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
+    sylva_core::form_nodes::check(&group, std::iter::empty()).unwrap();
+    let world = World { recipe: &recipe, draft: false };
+    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, above: None, made: Mutex::default(), known: Mutex::default() };
+    let f = Field::new(&scope.value("val").unwrap());
+    (0..40).map(|k| f.num(&Place { element: k, ..Default::default() }.at(Vec3::X * k as f32 * 0.1).facing(Vec3::Y).with(0, k as f32 / 40.0))).collect()
+}
+
+#[test]
+fn a_value_block_is_the_formula_it_stands_for() {
+    for (block, formula) in [
+        ("{ op = \"pattern\", frequency = 1.7 }", "noise(x * 1.7, y * 1.7, z * 1.7)"),
+        ("{ op = \"pattern\", kind = \"cells\", at = [\"x\", 2, 0], give = \"border\" }", "cells(x, 2, 0).y"),
+        ("{ op = \"random\", low = 2, high = 5 }", "rand(2, 5)"),
+        ("{ op = \"random\", low = 2, high = 5, per = \"group\" }", "draw(2, 5)"),
+        ("{ op = \"mix\", a = 1, b = \"x\", by = \"t\" }", "mix(1, x, t)"),
+        ("{ op = \"measure\", what = \"up\", fit = [0.5, 2] }", "smooth(0.5, 2, ny)"),
+    ] {
+        assert_eq!(values(&format!("val = {block}")), values(&format!("val = \"{formula}\"")), "{block}");
+    }
+    assert_eq!(values("val = { op = \"ramp\", keys = [[0, 1], [1, 3]] }"), values("val = [[0, 1], [1, 3]]"));
+}
+
+#[test]
+fn a_thing_can_be_measured() {
+    let wall = "wall = { op = \"solid\", inside = \"max(1 - x, x - 3)\", low = [-1, -1, -1], high = [5, 1, 1], cell = 0.05 }";
+    // Inside to x = 1, then a gap of two metres.
+    let d = values(&format!("{wall}\nval = {{ op = \"measure\", what = \"distance\", to = \"@wall\" }}"));
+    assert!((d[5] + 0.5).abs() < 0.03 && (d[15] - 0.5).abs() < 0.03 && (d[25] - 0.5).abs() < 0.03, "{d:?}");
+    let at = values("dots = { op = \"points\", count = 40, at = { x = \"i * 0.31\", y = \"rand(0, 1)\", z = 2 } }\nval = { op = \"measure\", what = \"distance\", to = \"@dots\" }");
+    assert!(at.iter().all(|d| (2.0..2.7).contains(d)), "{at:?}");
 }

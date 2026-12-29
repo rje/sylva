@@ -58,7 +58,7 @@ cork_top = "min(1.4, tall * draw(0.10, 0.20))"
 # How thick the trunk is at a height: narrow at the ground, widest a third of the way up, a little waisted between years.
 trunk = "wide * (0.74 + 0.26 * smooth(y / tall / 0.34) - 0.16 * smooth((y / tall - 0.45) / 0.55) + 0.10 * exp(-max(y, 0) / 0.07)) * (1 + 0.018 * sin(y * 5.1) + 0.012 * sin(y * 11.7))"
 arms = "(tall > height_at_first_arms) * (1 + round((round(arm_count) - 1) * min(1, (tall - height_at_first_arms) / 2.4)))"
-first = "draw(0, 360)"
+first = { op = "random", low = 0, high = 360, per = "group" }
 
 [nodes.foot]
 op = "points"
@@ -84,7 +84,7 @@ fuse = true
 with = { ribs = "floor(rand(12, 17.9))", thick = "trunk * rand(0.66, 0.84)", straight = "trunk * 0.38 + 0.08", bend = "trunk * rand(1.0, 1.7)", upright = "max(trunk, (tall - y) * rand(0.35, 0.95) * mix(1, 0.25, i > 2 and rand(0, 1) < 0.4))", neck = "trunk * 0.38 + 0.10", begin = "trunk * 0.62" }
 
 [nodes.out]
-op = "join"
+op = "merge"
 of = ["@stem", "@arms_"]
 
 # One pleated stem: the trunk, or an arm that leaves level and turns up.
@@ -92,7 +92,7 @@ of = ["@stem", "@arms_"]
 arc = "bend * 1.5708"
 long = "straight + arc + upright"
 # The first two of every three ribs are one lower down, and part at a height of their own.
-pair = "mix(k - 3 * floor(k / 3), 2, k > ribs - 1.5 and k - 3 * floor(k / 3) < 0.5)"
+pair = { op = "mix", a = "k - 3 * floor(k / 3)", b = 2, by = "k > ribs - 1.5 and k - 3 * floor(k / 3) < 0.5" }
 split = "long * (0.06 + 0.36 * hash(floor(k / 3)))"
 apart = "max(pair > 1.5, smooth((v - split) / 0.22))"
 broad = "0.56 + 0.44 * max(pair > 1.5, smooth((v - split + 0.35) / 1.1))"
@@ -101,10 +101,10 @@ peak = "0.5 + 0.36 * hand * (1 - apart)"
 off = "abs(2 * q - 1)"
 sharp = "1 - min(1, sqrt(off ^ 2 + 0.012)) ^ 1.25"
 shared = "(hand > 0 and q > 0.5) or (hand < 0 and q < 0.5)"
-crest = "mix(sharp, max(sharp, (1 - apart) * (0.9 + 0.1 * (1 - (1 - off) ^ 2))), shared)"
-flat = "mix(0.8 + 0.2 * smooth(v / 0.02), smooth((v - neck * 0.65) / max(0.001, neck * 0.6)), neck > 0)"
+crest = { op = "mix", a = "sharp", b = "max(sharp, (1 - apart) * (0.9 + 0.1 * (1 - (1 - off) ^ 2)))", by = "shared" }
+flat = { op = "mix", a = "0.8 + 0.2 * smooth(v / 0.02)", b = "smooth((v - neck * 0.65) / max(0.001, neck * 0.6))", by = "neck > 0" }
 deep = "0.23 * flat * (0.45 + 0.55 * smooth((long - v) / 0.25))"
-girth = "mix(trunk, thick * (0.5 + 0.5 * smooth((v - straight * 0.8) / max(0.001, thick * 1.25))) * (1 + 0.022 * sin(v * 6)) * (1 - 0.1 * smooth((v - long * 0.6) / (long * 0.4))), thick > 0)"
+girth = { op = "mix", a = "trunk", b = "thick * (0.5 + 0.5 * smooth((v - straight * 0.8) / max(0.001, thick * 1.25))) * (1 + 0.022 * sin(v * 6)) * (1 - 0.1 * smooth((v - long * 0.6) / (long * 0.4)))", by = "thick > 0" }
 bumpy = "1 + 0.012 * sin(v * 9 + 6.28 * hash(k)) * sin(3.1416 * q)"
 # How much cork there is at a height: 2, 1 or none. It reaches higher on one side than on the other.
 cork_here = "cork_top * (1 + 0.3 * wave(k / ribs) + 0.35 * hash(k))"
@@ -112,14 +112,14 @@ cork0 = "(thick < 0.001) * ((band * 0.5 < cork_here) + (band * 0.5 < cork_here *
 cork1 = "(thick < 0.001) * ((band * 0.5 + 0.5 < cork_here) + (band * 0.5 + 0.5 < cork_here * 0.45))"
 strip = "cork0 + max(cork0 - 1, cork1)"
 part = "0.5 + 0.5 * apart"
-across = "mix(q * part, 1 - (1 - q) * part, hand < 0)"
+across = { op = "mix", a = "q * part", b = "1 - (1 - q) * part", by = "hand < 0" }
 patch = "0.5 + 0.28 * sin(y * 6.3 + 12 * hash(k)) + 0.22 * sin(y * 17 + 31 * hash(k))"
 green = "base * (0.62 + 0.46 * (1 - off) ^ 0.7) * (0.92 + 0.16 * patch)"
-fresh = "mix(green, base * rgb(0.92, 1.12, 0.80), 0.7 * smooth(1 - (long - v) / 0.5))"
+fresh = { op = "mix", a = "green", b = "base * rgb(0.92, 1.12, 0.80)", by = "0.7 * smooth(1 - (long - v) / 0.5)" }
 # Cushions of the scan: 18 in half a metre.
 gap = "0.5 / 18"
 # Young near the tip, worn where there is cork.
-spine_kind = "mix(1 + (thick < 0.001 and y < cork_top * 0.79), 0, long - v < 0.3)"
+spine_kind = { op = "mix", a = "1 + (thick < 0.001 and y < cork_top * 0.79)", b = 0, by = "long - v < 0.3" }
 blooms = "spring * (age > 0.5) * (long - v > 0.05) * (long - v < 0.42) * (rand(0, 1) < 0.09)"
 rows_ = "floor((long - 0.02) / gap)"
 
@@ -163,8 +163,6 @@ turn = "rand(-17, 17)"
 size = "rand(0.82, 1.12)"
 tint = "rand(-0.7, 0.7)"
 variants = 3
-called = ["SpinesYoung", "SpinesPrime", "SpinesOld"]
-pick = "spine_kind"
 with = { kind = "spine_kind" }
 where = "1 - blooms"
 
@@ -178,7 +176,7 @@ size = "rand(0.8, 1.1)"
 where = "blooms"
 
 [nodes.limb.out]
-op = "join"
+op = "merge"
 of = ["@painted", "@spined", "@bloom"]
 
 # Spines on a cushion of felt. Kind 0 is young and soft, 1 full armour, 2 worn stubs.
@@ -191,15 +189,15 @@ tall_ = "0.0036 + 0.0016 * young - 0.0004 * old"
 flat = "round((19 - young - 9 * old) * spines_per_areole / 25)"
 middle = "round((6 + 4 * young - 3 * old) * spines_per_areole / 25)"
 long_ = "spine_length / 0.03"
-turned = "draw(0, 360)"
+turned = { op = "random", low = 0, high = 360, per = "group" }
 
 [nodes.cluster.outline]
-op = "path"
+op = "curve"
 through = [[0, "tall_", 0], [0, "tall_ * 0.96", "round_ * 0.48"], [0, "tall_ * 0.62", "round_ * 0.86"], [0, "tall_ * 0.16", "round_"], [0, "tall_ * -0.3", "round_ * 0.9"]]
 
 [nodes.cluster.cushion]
-op = "sweep"
-profile = "@outline"
+op = "revolve"
+line = "@outline"
 sides = 10
 radius = "0.85 + 0.3 * ring(a, 0, 4) + rand(-0.08, 0.08)"
 
@@ -260,10 +258,10 @@ lean = "90 - 57.3 * (mix(0.22 + 0.53 * young, 0.95 - 0.25 * (i < flat + 1.5), i 
 
 [nodes.cluster.spine]
 size_ = "long_ * draw(0.75, 1.2) * mix(0.0255 + 0.0025 * young - 0.0065 * old, (0.040 - 0.010 * old) * (1 + 0.2 * stout), inner)"
-foot = "mix(mix(rgb(0.075, 0.045, 0.032), rgb(0.40, 0.27, 0.13), young), rgb(0.06, 0.05, 0.045), old)"
-taper = [[0, 1], [0.5, 0.72], [1, 0.06]]
-waist = "mix(mix(rgb(0.50, 0.345, 0.205), rgb(0.55, 0.42, 0.22), young), rgb(0.21, 0.19, 0.165), old)"
-tip = "mix(mix(rgb(0.20, 0.105, 0.060), rgb(0.62, 0.48, 0.27), young), rgb(0.10, 0.085, 0.075), old)"
+foot = { op = "mix", a = "mix(rgb(0.075, 0.045, 0.032), rgb(0.40, 0.27, 0.13), young)", b = "rgb(0.06, 0.05, 0.045)", by = "old" }
+taper = { op = "ramp", keys = [[0, 1], [0.5, 0.72], [1, 0.06]] }
+waist = { op = "mix", a = "mix(rgb(0.50, 0.345, 0.205), rgb(0.55, 0.42, 0.22), young)", b = "rgb(0.21, 0.19, 0.165)", by = "old" }
+tip = { op = "mix", a = "mix(rgb(0.20, 0.105, 0.060), rgb(0.62, 0.48, 0.27), young)", b = "rgb(0.10, 0.085, 0.075)", by = "old" }
 
 [nodes.cluster.spine.axis]
 op = "line"
@@ -285,7 +283,13 @@ to = "flesh"
 colour = "mix(foot, mix(waist, tip, clamp(2 * t - 1)), clamp(2 * t)) * draw(0.75, 1.2)"
 
 [nodes.cluster.out]
-op = "join"
+op = "part"
+what = "@all"
+called = ["SpinesYoung", "SpinesPrime", "SpinesOld"]
+pick = "kind"
+
+[nodes.cluster.all]
+op = "merge"
 of = ["@felt", "@hairs", "@spines_"]
 
 # A white waxy flower: a green tube, three rings of petals, and a brush of yellow threads.
@@ -321,7 +325,7 @@ turn = "(i + 0.33 * floor(i / 13)) * 360 / 13"
 with = { ring_ = "floor(i / 13)" }
 
 [nodes.flower.petal]
-broad = [[0, 0.45], [0.5, 1], [0.8, 0.7], [1, 0.25]]
+broad = { op = "ramp", keys = [[0, 0.45], [0.5, 1], [0.8, 0.7], [1, 0.25]] }
 
 [nodes.flower.petal.line]
 op = "line"
@@ -373,5 +377,5 @@ at = "@threads_at"
 fuse = true
 
 [nodes.flower.out]
-op = "join"
+op = "merge"
 of = ["@green_tube", "@petals", "@threads"]

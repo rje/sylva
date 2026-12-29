@@ -2,6 +2,7 @@
 //! docs/06-interactive-studio-ui.md lists what it can do. `--snapshot` draws the window into a file.
 
 mod fields;
+mod graph;
 mod photo;
 
 use anyhow::{Context, Result};
@@ -230,6 +231,9 @@ struct ExportRequest {
     rev: u64,
 }
 
+/// How high the graph is at first.
+const GRAPH_TALL: f32 = 380.0;
+
 struct StudioState {
     species_ids: Vec<&'static str>,
     species_labels: Vec<(String, String)>,
@@ -250,6 +254,7 @@ struct StudioState {
     /// The form of the plant to show, if it has it.
     level: Representation,
     fields: fields::Fields,
+    graph: graph::GraphView,
     /// A value of the field tree is being dragged.
     fields_dragging: bool,
     photo: photo::Photo,
@@ -356,6 +361,7 @@ impl StudioState {
             wind_preset: WindPreset::Calm,
             level: Representation::Instanced,
             fields: fields::Fields::default(),
+            graph: graph::GraphView::default(),
             fields_dragging: false,
             photo: photo::Photo::default(),
             seed,
@@ -422,6 +428,11 @@ impl StudioState {
         self.photo.look_for(&self.recipe.id);
         self.photo.show = !self.photo.files.is_empty() && matches!(args.mode, StudioMode::Fields);
         Ok(())
+    }
+
+    /// Whether the graph takes the place of the drawer.
+    fn graph_open(&self) -> bool {
+        self.ui_mode == UiMode::Graph && self.recipe.nodes.is_some()
     }
 
     fn frame_camera(&mut self) {
@@ -786,7 +797,7 @@ fn draw_studio_ui(
             ui.label(RichText::new("SYLVA STUDIO").strong().color(Color32::from_rgb(132, 206, 126)).size(14.0));
             ui.separator();
             ui.selectable_value(&mut state.ui_mode, UiMode::Quick, "Quick").on_hover_text("Quick preset authoring mode");
-            ui.selectable_value(&mut state.ui_mode, UiMode::Graph, "Graph DAG").on_hover_text("The steps from root to leaf, and the main numbers of each");
+            ui.selectable_value(&mut state.ui_mode, UiMode::Graph, "Graph").on_hover_text("The node graph, or the steps from root to leaf of species that have none yet");
             ui.selectable_value(&mut state.ui_mode, UiMode::Fields, "All fields").on_hover_text("Every field of the recipe, and its text");
             ui.separator();
             for (m, lbl, tip) in [
@@ -957,7 +968,9 @@ fn draw_studio_ui(
     });
 
     // Optional Bottom Drawer: Edit Stack | Seed Carousel | USD & usdchecker
-    if state.show_bottom_drawer {
+    if state.graph_open() {
+        draw_graph_panel(root_ui, state, &mut act);
+    } else if state.show_bottom_drawer {
         egui::Panel::bottom("bottom_drawer").exact_size(140.0).show(root_ui, |ui| {
             ui.horizontal(|ui| {
                 ui.selectable_value(&mut state.drawer_tab, DrawerTab::EditStack, "Edit Stack (Undo/Redo)");
@@ -1834,6 +1847,10 @@ fn draw_studio_ui(
                         .color(Color32::from_rgb(186, 198, 192)),
                 );
 
+                if state.recipe.nodes.is_some() {
+                    // A graph has no use for the numbers below.
+                    return;
+                }
                 ui.add_space(8.0);
                 ui.separator();
                 ui.heading(RichText::new("Macro Profile (Base->Tip)").size(13.0))
@@ -2162,10 +2179,21 @@ fn human_solver_name(s: sylva_core::GrowthSolver) -> &'static str {
     }
 }
 
+/// The node graph of a recipe that has one, under the picture of the plant.
+fn draw_graph_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut UiActions) {
+    let mut next = None;
+    egui::Panel::bottom("graph").default_size(GRAPH_TALL).min_size(160.0).resizable(true).show(ui, |ui| {
+        next = state.graph.canvas(ui, &state.recipe, state.seed, state.age, state.season);
+    });
+    if let Some(r) = next {
+        state.apply_fields(r, false, act);
+    }
+}
+
 fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut UiActions) {
     ui.add_space(4.0);
     ui.horizontal_wrapped(|ui| {
-        ui.heading(RichText::new("Generator DAG").size(14.5));
+        ui.heading(RichText::new("Graph").size(14.5));
         ui.label(
             RichText::new(format!("{} | {} | {:.1}ms", state.recipe.id, state.season.as_str(), state.last_asset.timings.total))
                 .small()
@@ -2228,6 +2256,14 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
         }
     });
     ui.separator();
+
+    if state.recipe.nodes.is_some() {
+        if let Some(r) = state.graph.inputs(ui, &state.recipe, state.seed, state.age, state.season) {
+            state.apply_fields(r, false, act);
+        }
+        return;
+    }
+    ui.label(RichText::new("This species still has a builder of its own. These are its steps, not a graph that can be rewired.").small().color(Color32::from_rgb(174, 198, 184)));
 
     // Family-aware DAG node labels + side-channel Forces & Edits modifier branch!
     let (n0_t, n1_t, n2_t, n4_t, n6_t) = match state.recipe.solver {
@@ -2660,7 +2696,7 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, args: &Args, out_path: &PathB
     let win_w = 1440u32;
     let win_h = 860u32;
     let vp_w = (win_w - 278 - if state.show_right_panel { 295 } else { 0 } - if state.photo.show { photo::WIDTH as u32 } else { 0 }).max(400);
-    let vp_h = (win_h - 65 - if state.show_bottom_drawer { 140 } else { 0 }).max(320);
+    let vp_h = (win_h - 65 - if state.graph_open() { GRAPH_TALL as u32 } else if state.show_bottom_drawer { 140 } else { 0 }).max(320);
 
     let gpu = renderer.upload_asset(&state.last_asset);
     let vp_target = renderer.create_target(vp_w * SCALE, vp_h * SCALE);

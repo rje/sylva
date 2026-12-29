@@ -14,7 +14,7 @@ pub(crate) struct Solid {
 
 const MOST: usize = 60_000_000;
 
-pub(super) fn fill(b: &Block) -> Res<Thing> {
+pub(super) fn solid(b: &Block) -> Res<Thing> {
     let inside = b.formula("inside", 0.0)?;
     let (low, high) = (b.vector("low", Vec3::splat(-1.0))?, b.vector("high", Vec3::ONE)?);
     let cell = b.number("cell", 0.05)?.max(1e-4) * if b.scope.world.draft { 2.5 } else { 1.0 };
@@ -76,6 +76,18 @@ impl Solid {
     fn at(&self, i: usize) -> Vec3 {
         let [nx, ny, _] = self.size;
         self.low + Vec3::new((i % nx) as f32, (i / nx % ny) as f32, (i / nx / ny) as f32) * self.cell
+    }
+
+    /// How deep inside a place is, read between the corners of the grid; beyond the box, the distance to it counts too.
+    pub(super) fn deep_at(&self, p: Vec3) -> f32 {
+        let [nx, ny, nz] = self.size;
+        let q = (p - self.low) / self.cell;
+        let held = q.clamp(Vec3::ZERO, Vec3::new((nx - 1) as f32, (ny - 1) as f32, (nz - 1) as f32) - 1e-3);
+        let (i, f) = (held.floor().as_uvec3(), held - held.floor());
+        let at = |x: usize, y: usize, z: usize| self.deep[((i.z as usize + z) * ny + i.y as usize + y) * nx + i.x as usize + x];
+        let mix = |a: f32, b: f32, t: f32| a + (b - a) * t;
+        let row = |y: usize, z: usize| mix(at(0, y, z), at(1, y, z), f.x);
+        mix(mix(row(0, 0), row(1, 0), f.y), mix(row(0, 1), row(1, 1), f.y), f.z) - q.distance(held) * self.cell
     }
 
     /// Its skin: one corner in every cell that the surface runs through, one square for every edge it crosses.

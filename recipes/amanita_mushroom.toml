@@ -45,7 +45,7 @@ volva_rings = [1.6, 3.4]
 [nodes]
 # 0 is an egg, 0.45 an open dome, 0.8 flat, 1 turned up and fading. One of each, then a few more at random.
 stage = "(0.3 + 0.7 * age) * mix(mix(mix(rand(0.15, 1), rand(0.10, 0.18), i < 2.5), rand(0.40, 0.55), i < 1.5), rand(0.72, 0.84), i < 0.5)"
-size = "rand(0.82, 1.15)"
+size = { op = "random", low = 0.82, high = 1.15 }
 cap = "cap_diameter / 2 * size * (0.35 + 0.65 * smooth(stage / 0.85))"
 
 [nodes.places]
@@ -61,7 +61,6 @@ at = "@places"
 turn = "rand(0, 360)"
 lean = "rand(0, 6)"
 tint = "rand(-0.3, 0.3)"
-still = true
 with = { g = "stage", s = "size", cap_r = "cap" }
 
 [nodes.mushroom]
@@ -79,19 +78,19 @@ wart_w = "cap_r * (0.105 - 0.052 * spread) * (1.12 - 0.5 * t * spread) * (0.45 +
 flesh = "cap_r * (0.040 + (0.15 + 0.11 * smooth(g * 1.6)) * max(0, 1 - r / cap_r) ^ 0.8)"
 
 bent = "draw(0.008, 0.020) * smooth(g * 1.4) + 0.022 * smooth((g - 0.75) / 0.25)"
-red = "mix(accent, rgb(0.56, 0.20, 0.055), 0.7 * ripe)"
+red = { op = "mix", a = "accent", b = "rgb(0.56, 0.20, 0.055)", by = "0.7 * ripe" }
 mottle = "0.5 + 0.25 * sin(a * 18.85 + t * 5) + 0.25 * sin(a * 44 - t * 11)"
 # What turns the scan's red into this mushroom's.
 skin_ = "min(1.1, 0.5 * mix(red * (0.82 + 0.3 * mottle), mix(red, rgb(0.62, 0.17, 0.025), 0.55), 0.6 * t ^ 9) / rgb(0.539, 0.048, 0.089))"
 kind_ = "i - 4 * floor(i / 4)"
 gill_from = "mix(mix(mix(0.42, 0.74, rand(0, 1)), 0.20 + 0.2 * rand(0, 1), kind_ > 1.5 and kind_ < 2.5), 0.17, kind_ < 0.5)"
-gill_x = "mix(gill_from, 1, t)"
+gill_x = { op = "mix", a = "gill_from", b = 1, by = "t" }
 
 # --- Stem -------------------------------------------------------------------------------------------------------------------
 # Relief as a share of the radius: torn fibres, wool, scales below the ring, and the veil's ridges on the bulb.
 ring_at = "0.87 - 0.12 * smooth((g - 0.4) / 0.5)"
 rise_ = "max(0, y) / (bulb * 2.3)"
-ragged = "ring(a, t * 30, 9)"
+ragged = { op = "pattern", kind = "ring", at = ["a", "t * 30", 9] }
 tilt = "0.55 * (ring(a, 0.3, 4) - 0.5) + 0.35 * (ragged - 0.5)"
 turns = "rise_ * round(volva_rings) + tilt"
 whole = "smooth((ring(a, floor(turns) * 3.7, 6) - 0.40) / 0.16)"
@@ -134,14 +133,14 @@ wide = "cap_r"
 rise = "-57.3 * ((2.05 - 2.25 * smooth(g * 0.62) - 0.55 * smooth((g - 0.5) / 0.5)) * t ^ 1.25 + 0.16 * smooth((g - 0.6) / 0.4) * cos(t * 5.03))"
 
 [nodes.mushroom.solid]
-op = "sweep"
-profile = "@outline"
+op = "revolve"
+line = "@outline"
 sides = 56
 thick = "flesh"
 
 # Hardly any cap is round or level.
 [nodes.mushroom.cap]
-op = "push"
+op = "displace"
 what = "@solid"
 along = "rgb(x, 0, z) / max(r, 0.0001)"
 by = "r * bent * (sin(a * 18.85) + 0.5 * sin(a * 31.4)) * (r / cap_r) ^ 2"
@@ -155,7 +154,7 @@ colour = "mix(skin_, base * rgb(0.92, 0.86, 0.72), side)"
 uv = ["mix(0.3125 + 0.3075 * min(1, r / cap_r) * cos(6.2832 * a), stem_u, side)", "mix(0.6875 + 0.3075 * min(1, r / cap_r) * sin(6.2832 * a), 0.54, side)"]
 
 [nodes.mushroom.gill_lines]
-op = "trace"
+op = "project"
 on = "@cap"
 count = 168
 steps = 6
@@ -193,7 +192,7 @@ size = "wart_w * rgb(rand(0.8, 1.25), 0.85 * min(rand(0.55, 1.05) * (1 - 0.48 * 
 with = { peak = "1 - 0.55 * spread" }
 
 [nodes.mushroom.head]
-op = "join"
+op = "merge"
 of = ["@cap_", "@gills_", "@warts_"]
 
 [nodes.mushroom.headed]
@@ -228,13 +227,13 @@ rise = -90
 shift = "rgb(0, 0, 1) * apart * (smooth(t * 2.4) - 0.30 * smooth((t - 0.45) / 0.55))"
 
 [nodes.mushroom.ring_.skirt]
-op = "sweep"
-profile = "@hang"
+op = "revolve"
+line = "@hang"
 sides = 122
 thick = "-0.0005 - 0.0003 * smooth((t - 0.86) / 0.14)"
 
 [nodes.mushroom.ring_.torn]
-op = "push"
+op = "displace"
 what = "@skirt"
 along = "rgb(x, 0, z) / max(r, 0.0001)"
 by = "max(r * t * (0.05 * sin(a * 18.85) + 0.30 * crease + 0.018 * sin(a * 75.4)), seat * 1.05 - r)"
@@ -265,17 +264,17 @@ face = [0, 1, 0]
 cell_ = "floor(draw(0, 3.99))"
 
 [nodes.mushroom.wart.shape]
-op = "path"
+op = "curve"
 through = [[0, "0.72 + 0.5 * peak", 0], [0, "0.52 + 0.12 * peak", 0.45], [0, 0.14, 1], [0, -0.3, 0.86]]
 
 [nodes.mushroom.wart.crumb]
-op = "sweep"
-profile = "@shape"
+op = "revolve"
+line = "@shape"
 sides = 12
 radius = "0.45 + 1.1 * ring(a, 0, 3) + rand(-0.15, 0.15)"
 
 [nodes.mushroom.wart.rough]
-op = "push"
+op = "displace"
 what = "@crumb"
 along = [0, 1, 0]
 by = "(t > 0.05) * (t < 0.75) * rand(-0.14, 0.22)"
@@ -304,5 +303,10 @@ turn = "rand(0, 360)"
 with = { peak = 0.6 }
 
 [nodes.mushroom.out]
-op = "join"
+op = "part"
+what = "@whole_"
+still = true
+
+[nodes.mushroom.whole_]
+op = "merge"
 of = ["@stem_", "@headed", "@ringed", "@scales"]

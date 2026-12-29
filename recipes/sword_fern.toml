@@ -55,11 +55,11 @@ stipe_diameter = [0.0034, 0.0039]
 long = "height * 1.035 * (0.35 + 0.65 * age)"
 crown = "trunk_radius * (0.5 + 0.5 * age)"
 heads = "1 + max(age > 0.5, round(draw(2, 6) * age))"
-facing = "draw(0, 360)"
+facing = { op = "random", low = 0, high = 360, per = "group" }
 # From the youngest frond to the dead ones: how steeply they rise, how far they turn down, how late, how dry, how bright.
-stubby = [[0, 0.6], [0.47, 0.9], [0.74, 0.82], [0.89, 0.47], [1, 0.10]]
+stubby = { op = "ramp", keys = [[0, 0.6], [0.47, 0.9], [0.74, 0.82], [0.89, 0.47], [1, 0.10]] }
 kind = "(j > 0.15) + (j > 0.35) + (j > 0.56) + (j > 0.76) + (j > 0.89)"
-j = "hash(i)"
+j = { op = "pattern", kind = "hash", at = ["i", 0, 0] }
 # Growing points: one in the middle, the others round it. Each frond belongs to one.
 head_a = "facing + 360 * k / max(1, heads - 1) + 57 * (hash(k) - 0.5)"
 head_r = "crown * mix(0.7 + 0.55 * hash(k, 1), 0.15, k < 0.5)"
@@ -128,7 +128,7 @@ at = "@stubs_at"
 fuse = true
 
 [nodes.out]
-op = "join"
+op = "merge"
 of = ["@stubs", "@fronds", "@coils"]
 
 # --- One frond: a stalk that arches over, with leaflets in two ranks ---------------------------------------------------------
@@ -137,16 +137,16 @@ dry = "0.28 * (kind > 3.5) + 0.72 * (kind > 4.5)"
 rise_ = "81 - 10.3 * kind - 1.1 * (kind > 3.5) - 5 * (kind > 4.5)"
 bend_ = "57.3 * (1.15 + 0.52 * smooth(kind / 1.6) - 0.23 * max(0, kind - 2)) * draw(0.72, 1.25)"
 late = "(2.6 - 0.55 * kind + 0.045 * kind * kind) * draw(0.85, 1.2)"
-bright = "mix(1.14 + 0.21 * spring, 1.03 - 0.07 * kind, kind > 0.5)"
-bare = "draw(0.20, 0.25)"
+bright = { op = "mix", a = "1.14 + 0.21 * spring", b = "1.03 - 0.07 * kind", by = "kind > 0.5" }
+bare = { op = "random", low = 0.20, high = 0.25, per = "group" }
 half_wide = "long * frond_width / 0.94 * draw(0.45, 0.55)"
-unrest = "draw(0.10, 0.55)"
+unrest = { op = "random", low = 0.10, high = 0.55, per = "group" }
 tired = "max(draw(0, 0.8) * max(0, 1 - abs(t - draw(0.25, 1)) / draw(0.03, 0.12)) * (draw(0, 1) > 0.5), draw(0, 0.8) * max(0, 1 - abs(t - draw(0.25, 1)) / draw(0.03, 0.12)) * (draw(0, 1) > 0.5))"
 f = "clamp((t - bare) / (1 - bare))"
 near = "min(1, f / 0.22)"
 sized = "(0.55 + 0.45 * near * (2 - near)) * max(0, 1 - f ^ 2.3) + 0.05"
-straw = "mix(leaf, rgb(0.20, 0.125, 0.05), 0.55 + 0.45 * dry)"
-green = "mix(leaf * bright, rgb(0.20, 0.125, 0.05), dry)"
+straw = { op = "mix", a = "leaf", b = "rgb(0.20, 0.125, 0.05)", by = "0.55 + 0.45 * dry" }
+green = { op = "mix", a = "leaf * bright", b = "rgb(0.20, 0.125, 0.05)", by = "dry" }
 flank = "1 - 2 * (i - 2 * floor(i / 2))"
 
 [nodes.frond.axis]
@@ -200,7 +200,7 @@ roll = "flank * 57.3 * (0.22 - unrest * rand(-0.45, 0.45) - tired * 0.5)"
 with = { size_ = "sized", at_ = "t", tired_ = "tired", flank_ = "flank", f_ = "f" }
 
 [nodes.frond.out]
-op = "join"
+op = "merge"
 of = ["@stalk_", "@scales", "@leaflets"]
 
 [nodes.frond.leaflet]
@@ -291,5 +291,5 @@ lean = 45
 size = "rand(0.004, 0.009)"
 
 [nodes.coil.out]
-op = "join"
+op = "merge"
 of = ["@stalk_", "@scales"]
