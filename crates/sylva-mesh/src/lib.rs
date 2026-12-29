@@ -8,7 +8,6 @@ mod parts;
 mod vines;
 mod herb;
 mod shrub;
-mod fronds;
 mod tussock;
 mod palm;
 mod nodes;

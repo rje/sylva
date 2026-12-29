@@ -247,9 +247,6 @@ pub struct SpeciesRecipe {
     /// A fountain of long blades with plumes.
     #[serde(default, skip_serializing_if = "is_default")]
     pub tussock: crate::TussockForm,
-    /// Fronds divided two or three times, and how they stand.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub fern: Option<crate::FernForm>,
     /// How a broadleaf tree differs from an oak.
     #[serde(default, skip_serializing_if = "is_default")]
     pub broadleaf: crate::BroadleafForm,
@@ -358,7 +355,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -393,7 +390,7 @@ impl SpeciesRecipe {
             return None;
         }
         let (solver, ways, ok) = match self.solver {
-            GrowthSolver::Fern => ("fern", " or [fern]", self.fern.is_some()),
+            GrowthSolver::Fern => ("fern", "", false),
             GrowthSolver::Grass => ("grass", ", or variant = \"meadow\" or \"tussock\"", named(&["meadow", "tussock"])),
             GrowthSolver::Fungi => ("fungi", "", false),
             GrowthSolver::Succulent => ("succulent", "", false),
@@ -418,7 +415,6 @@ impl SpeciesRecipe {
             _ if self.herb.is_some() => &["herb"],
             Vine => &["vine", "shrub"],
             Shrub => &["shrub"],
-            Fern if self.fern.is_some() => &["fern"],
             Grass if named("tussock") => &["tussock"],
             Palm => &["palm"],
             _ => &[],
@@ -431,7 +427,6 @@ impl SpeciesRecipe {
         let written = [
             ("herb", self.herb.is_some()),
             ("shrub", self.shrub.is_some()),
-            ("fern", self.fern.is_some()),
             ("palm", self.palm.is_some()),
             ("conifer", self.conifer.is_some()),
             ("vine", !is_default(&self.vine)),

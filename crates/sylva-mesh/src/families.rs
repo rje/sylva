@@ -24,7 +24,6 @@ pub fn build_specialized(
         _ if recipe.herb.is_some() => crate::herb::build(recipe, seed, age, season, draft),
         (GrowthSolver::Vine, _) => crate::vines::build(recipe, seed, age, season, draft),
         (GrowthSolver::Shrub, _) => crate::shrub::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Fern, _) if recipe.fern.is_some() => crate::fronds::build(recipe, seed, age, season, draft),
         (GrowthSolver::Grass, Some("tussock")) => crate::tussock::build(recipe, seed, age, season, draft),
         (GrowthSolver::Palm, _) => crate::palm::build(recipe, seed, age, season, draft),
         (GrowthSolver::Grass, Some("meadow")) => crate::grass::build(recipe, seed, age, season, draft),

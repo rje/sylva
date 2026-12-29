@@ -28,7 +28,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `herb` | [HerbForm](#herbform) |  | Herbs with upright stems, each ending in a head, a spike or an ear. |
 | `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
 | `tussock` | [TussockForm](#tussockform) |  | A fountain of long blades with plumes. |
-| `fern` | [FernForm](#fernform) |  | Fronds divided two or three times, and how they stand. |
 | `broadleaf` | [BroadleafForm](#broadleafform) |  | How a broadleaf tree differs from an oak. |
 | `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
 | `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
@@ -218,36 +217,6 @@ The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the
 | `plume_length` | number | `0.65` | Length of a plume in metres. |
 | `plume_open` | number | `0.46` | How far the plume's branches stand off its axis when fully open, in radians. |
 | `nod` | number | `0.25` | How far a cane and its plume lean over at the top, in radians. |
-
-### FernForm
-
-Lengths are in metres, angles in radians. A frond is a bare stalk and a blade; the blade's side branches are its pinnae, and theirs are the pinnules.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `stand` | [FernStand](#fernstand) | `"colony"` |  |
-| `fronds` | number | `16.0` | Living fronds of a grown plant. |
-| `skirt` | number | `0.0` | Dead fronds that hang around the trunk. |
-| `croziers` | number | `0.5` | Fronds still rolled up: a crown's number in spring, a colony's share of its fronds in spring. |
-| `rise` | number | `1.42` | How steeply a frond leaves its foot. |
-| `nod` | number | `0.9` | How far it bends back where the blade begins. |
-| `droop` | number | `0.5` | How far it arches over between foot and tip. |
-| `stalk` | number | `0.4` | Bare stalk, as a share of the frond. |
-| `stalk_radius` | number | `0.0028` | Radius of the stalk near its foot. |
-| `stalk_color` | 3 numbers | `[0.16, 0.20, 0.05]` | After `stalk_radius`. |
-| `rachis_color` | 3 numbers | `[0.16, 0.20, 0.05]` | Midribs of the blade. |
-| `hair_color` | 3 numbers | `[0.30, 0.17, 0.06]` | Hairs on young fronds and on the feet of old ones. |
-| `pinna` | number | `0.5` | Longest pinna, as a share of the blade. |
-| `widest` | number | `0.0` | Where along the blade the pinnae are longest, 0 to 1. |
-| `foot` | number | `1.0` | Length of the lowest pinnae, as a share of the longest. |
-| `tip` | number | `1.05` | How long the blade stays wide on its way to the tip: 1 tapers evenly, more is blunter. |
-| `lowest` | number | `0.2` | How much the lowest pinnae outgrow the others. |
-| `spacing` | number | `0.25` | Distance between pinnae, as a share of their length. |
-| `lean` | number | `0.45` | How far pinnae and pinnules lean toward the tip. |
-| `pinna_tip` | number | `1.5` | The same as `tip`, for a pinna. |
-| `pinnule` | 2 numbers | `[0.14, 0.25]` | Pinnule length as a share of its pinna: on short pinnae, and on the longest. |
-| `divided_from` | number | `0.042` | Pinnules longer than this carry leaflets of their own; shorter ones are lobed. |
-| `leaflet` | 2 numbers | `[0.024, 0.0055]` | Length and width of the largest leaflet without lobes. Lobes are as wide. |
 
 ### BroadleafForm
 
@@ -604,11 +573,6 @@ Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a
 | `spur` | number | `0.0` | Length of the spurs that carry them (m); 0 = they ring the shoot itself. |
 | `cone` | [ConeForm](#coneform) | `"hanging"` | After `spur`. |
 | `cones_from` | number | `0.62` | Height in the crown from which cones grow, as a share. |
-
-### FernStand
-
-- `"colony"`: Fronds rise one by one from stems that creep under the ground, `growth.trunk_radius` thick (bracken).
-- `"crown"`: Fronds spread from the top of a trunk, which a young plant does not have yet (tree ferns).
 
 ### CrownForm
 

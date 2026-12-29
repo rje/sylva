@@ -297,6 +297,22 @@ Written by hand, six plants from four builders, and compared old beside new in t
 
 A moss cushion is domes as one solid, with shoots spread evenly over its skin: the graph has 180 lines, the builder had 246 of code. A joint of bamboo is eight rows of the sweep, found with two ramps, one the inverse of the other. That is the least readable part so far.
 
+### Lady fern, bracken, tree fern
+
+Written by hand from one shared `frond`, compared old beside new (all in summer and spring, lady fern in autumn, bracken in winter). No new operation was needed.
+
+- **Division is a group that copies itself.** A bracken's long side branch carries smaller ones of the same group; a value handed along ends it at the second.
+- **A frond that is still rolled up** is a line whose rise turns through 612 degrees, with copies on both flanks. Bracken's side coils are the coil again, smaller.
+- **The tree fern's trunk** is a displaced sweep with copies of root mats, old frond feet and wool.
+
+| | Triangles before | after | Geometry before | after |
+|---|---:|---:|---:|---:|
+| Lady fern | 466K | 403K | 0.52 s | 0.70 s |
+| Bracken | 874K | 820K | 1.52 s | 2.47 s |
+| Tree fern | 1105K | 1131K | 1.89 s | 2.73 s |
+
+The geometry is slower by a third to two thirds, one run each. Wind and detail levels of the three have not been checked since.
+
 ### Still open
 
 
