@@ -120,7 +120,9 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
             l.at.iter_mut().for_each(|p| *p = first + (*p - first) * k);
         }
         if let Some(low) = &low {
-            l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&t(k))));
+            // From a foot that lies deeper it climbs there gently.
+            let foot = l.at[0].y;
+            l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&t(k)).min(foot + 0.25 * long * k as f32 / steps as f32)));
         }
         if let Some(twist) = &twist {
             for k in 0..=steps {
@@ -164,7 +166,24 @@ fn rounded(at: &[Vec3], steps: usize) -> Vec<Vec3> {
             ts[k] = w[0].1 + (w[1].1 - w[0].1) * (k - w[0].0) as f32 / (w[1].0 - w[0].0) as f32;
         }
     }
-    ts.iter().map(|t| Vec3::from_array(std::array::from_fn(|k| crate::rosette::curve(&keys[k], *t)))).collect()
+    ts.iter().map(|t| Vec3::from_array(std::array::from_fn(|k| curve_at(&keys[k], *t)))).collect()
+}
+
+/// A smooth curve through `points` that never swings past them.
+fn curve_at(points: &[[f32; 2]], t: f32) -> f32 {
+    let Some(i) = points.windows(2).position(|w| t <= w[1][0]) else {
+        return points.last().map_or(1.0, |p| p[1]);
+    };
+    let slope = |j: usize| (points[j + 1][1] - points[j][1]) / (points[j + 1][0] - points[j][0]).max(1e-6);
+    let steep = |j: usize| {
+        let (a, b) = (slope(j.max(1) - 1), slope(j.min(points.len() - 2)));
+        if a * b <= 0.0 { 0.0 } else { 2.0 * a * b / (a + b) }
+    };
+    let ([x0, y0], [x1, y1]) = (points[i], points[i + 1]);
+    let h = (x1 - x0).max(1e-6);
+    let u = ((t - x0) / h).clamp(0.0, 1.0);
+    let (u2, u3) = (u * u, u * u * u);
+    (2.0 * u3 - 3.0 * u2 + 1.0) * y0 + (u3 - 2.0 * u2 + u) * h * steep(i) + (3.0 * u2 - 2.0 * u3) * y1 + (u3 - u2) * h * steep(i + 1)
 }
 
 /// Lines drawn on a surface.
@@ -675,14 +694,21 @@ pub(super) fn displace(b: &Block) -> Res<Thing> {
     }
     let (by, lift, along) = (b.formula("by", 0.0)?, b.formula("lift", 0.0)?, b.has("along").then(|| b.formula("along", 0.0)).transpose()?);
     let s = &mut out.skin;
-    let moved: Vec<Vec3> = (0..s.place.len())
+    let mut moved: Vec<Vec3> = (0..s.place.len())
         .into_par_iter()
         .map(|i| {
             let p = &s.place[i];
-            s.m.positions[i] + along.as_ref().map_or(s.m.normals[i], |a| a.at(p)) * by.num(p) + Vec3::Y * lift.num(p)
+            along.as_ref().map_or(s.m.normals[i], |a| a.at(p)) * by.num(p) + Vec3::Y * lift.num(p)
         })
         .collect();
-    s.m.positions = moved;
+    // Corners at one place, such as those of a seam or in the middle of a lid, go the same way.
+    let mut sum = vec![(Vec3::ZERO, 0.0f32); s.weld.iter().max().map_or(0, |m| *m as usize + 1)];
+    for (w, by) in s.weld.iter().zip(&moved) {
+        let s = &mut sum[*w as usize];
+        *s = (s.0 + *by, s.1 + 1.0);
+    }
+    moved.iter_mut().zip(&s.weld).for_each(|(by, w)| *by = sum[*w as usize].0 / sum[*w as usize].1);
+    s.m.positions.iter_mut().zip(&moved).for_each(|(p, by)| *p += *by);
     s.smooth();
     Ok(out)
 }
@@ -700,15 +726,20 @@ pub(super) fn paint(b: &Block) -> Res<Thing> {
         Some(other) => return Err(format!("to: `{other}` is not wood, leaf or flesh")),
         None => None,
     };
-    let base = Vec3::from_array(b.scope.world.recipe.bark.base_color);
+    let recipe = b.scope.world.recipe;
+    // What the corners of an unshaded leaf or bark hold.
+    let base = if mat == Some(1) { b.scope.handed("leaf").unwrap_or(Vec3::from_array(recipe.foliage.summer_color)) } else { Vec3::from_array(recipe.bark.base_color) };
     let painted = b.has("picture") || b.has("tile");
     let (colour, uv) = (b.formula("colour", 0.5)?, [b.item("uv", 0, 0.0)?, b.item("uv", 1, 0.0)?]);
     let tile = b.number("tile", 0.0)?;
+    if mat == Some(2) && painted {
+        return Err("only wood and leaf take a picture; flesh has its colour on the corners".into());
+    }
     let s = &mut out.skin;
     if b.has("colour") {
-        // A picture holds the colour already; the corners only shift it.
+        // A picture holds the colour already; the corners only shift it. Nothing reflects more light than it gets.
         let tint = b.formula("tint", 1.0)?;
-        s.m.colors = if painted { s.place.par_iter().map(|p| base * tint.at(p)).collect() } else { s.place.par_iter().map(|p| colour.at(p).max(Vec3::ZERO)).collect() };
+        s.m.colors = if painted { s.place.par_iter().map(|p| base * tint.at(p)).collect() } else { s.place.par_iter().map(|p| colour.at(p).clamp(Vec3::ZERO, Vec3::ONE)).collect() };
     }
     if b.has("uv") {
         s.m.uvs = s.place.par_iter().map(|p| Vec2::new(uv[0].num(p), uv[1].num(p))).collect();

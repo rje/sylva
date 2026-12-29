@@ -25,11 +25,7 @@ pub fn build_specialized(
         (GrowthSolver::Vine, _) => crate::vines::build(recipe, seed, age, season, draft),
         (GrowthSolver::Shrub, _) => crate::shrub::build(recipe, seed, age, season, draft),
         (GrowthSolver::Fern, _) if recipe.fern.is_some() => crate::fronds::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Fungi, Some("cushion")) => crate::cushion::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Fungi, Some("funnel")) => crate::funnel::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Grass, Some("cane")) => crate::cane::build(recipe, seed, age, season, draft),
         (GrowthSolver::Grass, Some("tussock")) => crate::tussock::build(recipe, seed, age, season, draft),
-        _ if recipe.rosette.is_some() => crate::rosette::build(recipe, seed, age, season, draft),
         (GrowthSolver::Palm, _) => crate::palm::build(recipe, seed, age, season, draft),
         (GrowthSolver::Grass, Some("meadow")) => crate::grass::build(recipe, seed, age, season, draft),
         // `SpeciesRecipe::from_toml` refuses such recipes.

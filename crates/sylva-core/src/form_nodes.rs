@@ -41,7 +41,7 @@ pub const OPS: [(&str, &[&str]); 16] = [
     ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart"]),
     ("merge", &["@of"]),
     ("part", &["@what", "=called", "pick", "still"]),
-    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "tint", "flat"]),
+    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "tint", "flat"]),
 ];
 
 /// The operations whose result is a value: a number or colour that may differ from place to place.

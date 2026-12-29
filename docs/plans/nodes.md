@@ -287,10 +287,20 @@ The second program turned everything written as `[forb]` into graphs, compared o
 
 Triangles and times are again about those of the old builder (32 plants measured). A name handed to a group also reaches the groups inside it: a branch handed its `long` to its leaves until it was renamed. That is easy to get wrong by hand, and still open.
 
+### Agave, echeveria, bamboo, moss cushion, chanterelle
+
+Written by hand, six plants from four builders, and compared old beside new in two seasons. What was missing:
+
+- **A second picture.** `paint` with `tile` and `to = "leaf"` paints the leaf's picture, as it did the bark's: the marks that agave leaves press into each other are formulas now. `through` says how much light passes.
+- **A whole power of a negative number** is not 0 any more: `(1 - 3) ^ 2` is 4. Notches in some petals were wrong for that reason.
+- **Solids whose parts touch along an edge** are filled there, so that no edge has four faces.
+
+A moss cushion is domes as one solid, with shoots spread evenly over its skin: the graph has 180 lines, the builder had 246 of code. A joint of bamboo is eight rows of the sweep, found with two ramps, one the inverse of the other. That is the least readable part so far.
+
 ### Still open
 
 
 - Copy has 17 inputs.
-- One picture per graph.
+- One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
 - Not built: Blend, Fracture, Coat, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

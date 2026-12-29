@@ -27,15 +27,11 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
 | `herb` | [HerbForm](#herbform) |  | Herbs with upright stems, each ending in a head, a spike or an ear. |
 | `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
-| `cushion` | [CushionParams](#cushionparams) |  | Domes of moss shoots. |
-| `funnel` | [FunnelParams](#funnelparams) |  | Funnel-shaped mushrooms. |
-| `cane` | [CaneForm](#caneform) |  | A stand of jointed culms. |
 | `tussock` | [TussockForm](#tussockform) |  | A fountain of long blades with plumes. |
 | `fern` | [FernForm](#fernform) |  | Fronds divided two or three times, and how they stand. |
 | `broadleaf` | [BroadleafForm](#broadleafform) |  | How a broadleaf tree differs from an oak. |
 | `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
 | `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
-| `rosette` | [RosetteParams](#rosetteparams) |  | `foliage.leaf_length` and `leaf_width` are those of the longest leaf of a grown plant, `growth.height` is its height without flowers, and `growth.crown_radius` how far its offsets reach |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
 | `palm` | [PalmForm](#palmform) |  |  |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
@@ -210,55 +206,6 @@ The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the
 | `cushion` | number | `0.30` | Radius of a cushion of foliage in an `open` crown, as a share of the length of the limb that carries it. |
 | `needles` | [NeedleForm](#needleform) |  | Needles and scale leaves of conifer twigs |
 
-### CushionParams
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `domes` | whole number | `4` | The most domes that a grown cushion has merged from. |
-| `spacing` | number | `0.0044` | Distance between neighbouring shoots in metres. |
-| `leaves` | whole number | `26` | Leaves on the part of a shoot that shows. |
-| `splay` | number | `0.95` | How far the lowest leaves lean away from the shoot, in radians. |
-| `curl` | number | `0.7` | How far a leaf bends outward over its length, in radians. |
-| `channel` | number | `1.4` | How steeply the leaf margins are raised: 0 is a flat leaf, 1 a right-angled channel, more is nearly a tube. |
-| `tip_color` | 3 numbers | `[0.52, 0.61, 0.32]` | Colour of the leaf points; the rest of the leaf has the season's. |
-| `capsules` | number | `0.0` | Spore capsules on a grown cushion; `individuals` may give a range. |
-| `stalk_length` | number | `0.013` | Length of a capsule's stalk in metres. |
-| `capsule_length` | number | `0.00175` | Length of a capsule in metres. |
-
-### FunnelParams
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | [whole number; 2] | `[4, 8]` | Fewest and most mushrooms in a group. |
-| `cap_diameter` | number | `0.055` | Width of a grown cap in metres; `individuals` may give a range. |
-| `stem_diameter` | number | `0.012` | Thickness of a grown stem in metres; `individuals` may give a range. |
-| `hollow` | number | `1.0` | Depth of the hollow in a grown cap: 0 is flat, 1 a funnel. |
-| `wave` | number | `1.0` | How strongly the rim of a grown cap is waved and lobed: 0 is a plain circle. |
-| `ridge_spacing` | number | `0.0013` | Distance between neighbouring ridges in metres. A ridge forks where the cap widens beyond that. |
-| `ridge_height` | number | `0.0010` | Height of the ridges in metres. |
-| `ridge_run` | number | `0.45` | How far the ridges run down the stem, as a share of its length. |
-| `ridge_color` | 3 numbers | `[0.86, 0.52, 0.14]` | Colour of the ridges. |
-| `foot_color` | 3 numbers | `[0.72, 0.58, 0.28]` | Colour of the stem's foot. |
-
-### CaneForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `culms` | whole number | `16` | Culms of a grown stand. |
-| `internode` | number | `0.38` | Length of the longest internode of a grown culm, in metres. |
-| `branches` | whole number | `2` | Branches at a joint; the first is the strongest. |
-| `branch_length` | number | `1.5` | Length of the longest leafy branches, in metres. |
-| `nod` | number | `1.1` | How far the top of a culm bends over, in radians. |
-| `groove` | number | `0.13` | Depth of the hollow that runs up a culm above each branched joint, as a share of its radius. |
-| `bloom` | number | `0.75` | Strength of the white ring under the joints of young culms, 0 to 1. |
-| `color` | 3 numbers | `[0.075, 0.150, 0.040]` | Colour of grown culms, and of this year's. |
-| `fresh_color` | 3 numbers | `[0.047, 0.130, 0.046]` | After `color`. |
-| `aged` | number | `0.25` | Share of the culms that are old and have changed colour. |
-| `aged_color` | 3 numbers | `[0.34, 0.27, 0.075]` | Colour of old culms. |
-| `sheaths` | whole number | `4` | Joints from the ground up that may still wear their dry sheath. |
-| `sheath_color` | 3 numbers | `[0.44, 0.34, 0.19]` | Colour of dry sheaths, and of the ground under the blotches of fresh ones. |
-| `blotches` | number | `0.7` | How much of the sheaths of new shoots is covered by dark blotches, 0 to 1. |
-
 ### TussockForm
 
 | Field | Takes | Default | Meaning |
@@ -372,42 +319,6 @@ What sets one vine apart from another. Leaf and flower sizes in metres can also 
 | `flower` | number | `0.0235` | After `chain`. |
 | `pod` | number | `0.125` | After `chain`. |
 | `bud_color` | 3 numbers | `[0.24, 0.05, 0.36]` | Colour of closed flower buds. Open flowers have `accent_color`, paler above and deeper below. |
-
-### RosetteParams
-
-`foliage.leaf_length` and `leaf_width` are those of the longest leaf of a grown plant, `growth.height` is its height without flowers, and `growth.crown_radius` how far its offsets reach. Pairs hold a value for the youngest leaf, in the middle, and one for the oldest, at the rim. Angles are in degrees.  `[individuals]` may name `leaf_count`, `offset_count`, `tooth_length`, `tooth_spacing`, `end_spine_length`, `flower_stalk_length`, `flowers_per_stalk` and `flower_length`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `leaves` | number | `40.0` | Leaves of a grown plant. |
-| `matures` | number | `2.0` | How early a leaf is full-grown: 1 = evenly toward the rim, higher = sooner. |
-| `rise` | 2 numbers | `[85.0, 5.0]` | Angle above the horizon at which a leaf leaves the stem. |
-| `upright` | number | `1.0` | Below 1 more leaves lie low, above 1 more stand upright. |
-| `curl` | 2 numbers | `[0.0, 0.0]` | How far a leaf curves upward over its length; negative sags. |
-| `hollow` | 2 numbers | `[90.0, 40.0]` | How far the cross-section of a leaf closes: 0 = flat, 180 = half a pipe. |
-| `size` | 3 numbers | `[0.6, 1.0, 0.9]` | Length of the youngest, a full-grown and the oldest leaf, as shares of the longest. |
-| `bud_width` | number | `1.0` | Width of the youngest leaves in relation to their length, against 1 at the rim. |
-| `outline` | list of 2 numbers | `[[0.0, 0.7], [0.5, 1.0], [0.9, 0.35], [1.0, 0.03]]` | Width along a leaf: place from foot to tip, share of its full width. |
-| `thickness` | list of 2 numbers | `[[0.0, 0.4], [0.5, 0.2], [1.0, 0.04]]` | Thickness along a leaf: place from foot to tip, share of its full width. |
-| `edge` | number | `0.8` | How sharp the margins are: 0.5 = round, 1 = an edge. |
-| `keel` | number | `0.3` | How far the lower side is drawn out into a keel toward the tip, 0 to 1. |
-| `uneven` | number | `0.5` | How much leaves differ from a perfect spiral, 0 to 1. |
-| `bud_color` | 3 numbers | `[0.25, 0.40, 0.30]` | Colour of the youngest leaves. |
-| `old_color` | 3 numbers | `[0.22, 0.30, 0.20]` | Colour of the oldest living leaves. |
-| `edge_color` | 3 numbers | `[0.30, 0.36, 0.30]` | Colour of the margins, and how strongly it shows, 0 to 1. Sun and cold of autumn and winter bring it out. |
-| `blush` | number | `0.3` | After `edge_color`. |
-| `tip_color` | 3 numbers | `[0.20, 0.12, 0.08]` | Colour of the last bit of a leaf, and where that begins. |
-| `tip_from` | number | `0.98` | After `tip_color`. |
-| `foot` | number | `1.0` | Brightness of a leaf's foot. |
-| `bloom` | number | `0.5` | Powdery wax: how much its rubbed and thick patches show, 0 to 1. |
-| `fibres` | number | `0.0` | Fibres along the leaf and pale bands across it, 0 to 1. |
-| `prints` | list of 2 numbers |  | Outlines of neighbours pressed into a leaf in the bud: how much further out the neighbour stood, as a share of the leaf's length, and how far beside it, in half widths. |
-| `dry` | whole number | `0` | Dry leaves left below the living ones. |
-| `teeth` | [ToothParams](#toothparams) |  | Hooked teeth along the margins, in `accent_color`. |
-| `end_spine` | number | `0.0` | Length in metres of the spine that ends a leaf, in `accent_color`; 0 = none. |
-| `seedling` | [SeedlingParams](#seedlingparams) |  | What sets the smallest plant apart from a grown one; ages between are in between. |
-| `offsets` | [OffsetParams](#offsetparams) |  | Small rosettes round a grown plant. |
-| `flowers` | [FlowerStalkParams](#flowerstalkparams) |  | Stalks bent over at the top, with hanging bells in `accent_color`. |
 
 ### PalmForm
 
@@ -951,46 +862,6 @@ Flowers or fruits that a shrub bears in some seasons. Lengths in metres.
 
 - `"cling"`: Creeps over the surface and holds on to it, with undivided leaves in one layer.
 - `"twine"`: Woody stems wind round each other and spread in tiers along the wall, with divided leaves.
-
-### ToothParams
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `spacing` | number |  | Metres from one tooth to the next. |
-| `length` | number |  | Metres. |
-
-### SeedlingParams
-
-What sets the smallest plant apart from a grown one; ages between are in between.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `length` | number | `0.25` | Length of its leaves, against 1 when grown. |
-| `width` | number | `1.0` | Width of its leaves in relation to their length, against 1 when grown. |
-| `leaves` | number | `0.25` | Number of its leaves, against 1 when grown. |
-| `curl` | number | `0.0` | Added to `curl` of its oldest leaves, in degrees. |
-
-### OffsetParams
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number |  |  |
-| `size` | 2 numbers |  | Smallest and largest, against the plant itself. |
-| `leaves` | number |  | Share of the plant's number of leaves. |
-
-### FlowerStalkParams
-
-Stalks bent over at the top, with hanging bells in `accent_color`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `seasons` | list of [Season](#season) |  |  |
-| `stalks` | whole number |  | Most stalks on one plant; each has at least one. |
-| `length` | number |  | Metres. |
-| `flowers` | number |  | After `length`. |
-| `flower_length` | number |  | Metres. |
-| `stalk_color` | 3 numbers |  | After `flower_length`. |
-| `mouth_color` | 3 numbers |  | Colour of the mouth of a flower. |
 
 ### PalmBlade
 

@@ -4,7 +4,6 @@ id = "echeveria_rosette"
 display_name = "Echeveria Rosette (Echeveria elegans)"
 family = "succulent"              # botanical family taxonomy id
 solver = "succulent"              # procedural morphological solver
-variant = "echeveria"             # solver species sub-variant
 default_seed = 8011               # deterministic default RNG seed
 accent_color = [0.72, 0.17, 0.20] # blossom/fruit/cap accent linear RGB [0..1]
 
@@ -50,45 +49,361 @@ flower_stalk_length = [0.12, 0.22]
 flowers_per_stalk = [6, 9]
 flower_length = [0.0102, 0.0118]
 
-# Pairs: the youngest leaf, in the middle, and the oldest, at the rim. Angles in degrees.
-[rosette]
-leaves = 56
-matures = 1.4
-rise = [84, 8]
-upright = 0.72
-curl = [62, 30]
-hollow = [110, 50]
-size = [0.40, 1.0, 0.95]          # youngest, full-grown, oldest
-bud_width = 1.3
-outline = [[0.0, 0.44], [0.20, 0.50], [0.45, 0.82], [0.70, 1.0], [0.84, 0.95], [0.92, 0.74], [0.965, 0.42], [0.985, 0.15], [1.0, 0.04]]
-thickness = [[0.0, 0.24], [0.30, 0.27], [0.65, 0.30], [0.90, 0.22], [1.0, 0.05]]
-edge = 0.8
-keel = 0.6
-uneven = 0.5
-bud_color = [0.25, 0.42, 0.31]
-old_color = [0.36, 0.43, 0.38]
-edge_color = [0.55, 0.38, 0.36]
-blush = 0.5
-tip_color = [0.55, 0.10, 0.10]
-tip_from = 0.972
-foot = 0.85
-bloom = 0.9
-dry = 6
+[nodes]
+ripe = "min(age, 1)"
+grown = "0.35 + 0.65 * ripe + 0.2 * max(age - 1, 0)"
+long = "leaf_length * grown"
+wide_ = "leaf_width * grown"
+girth = "trunk_radius * grown"
+# As tall as it takes for the topmost leaf tips to reach the plant's height.
+stem = "clamp(grown * min((height - 0.345 * leaf_length) / 0.92, (height - 0.54 * leaf_length) / 0.773, (height - 0.6 * leaf_length) / 0.697, (height - 0.635 * leaf_length) / 0.618), 0.12 * height * grown, 0.65 * height * grown)"
+offset_n = "(age > 0.7) * round(offset_count * min((age - 0.6) / 0.4, 2))"
+offset_size = "rand(0.38, 0.62)"
+offset_way = "360 * draw(0, 1) + 360 / max(n, 1) * (i + rand(-0.2, 0.2))"
+offset_far = "max(crown_radius * grown - (long + girth) * offset_size * rand(0.8, 1.05), 1.5 * girth)"
 
-[rosette.seedling]
-length = 0.35
-leaves = 0.25
+[nodes.middle]
+op = "points"
 
-[rosette.offsets]
-count = 3
-size = [0.38, 0.62]
-leaves = 0.8
+[nodes.main]
+op = "copy"
+what = "@rosette"
+at = "@middle"
+with = { many = "leaf_count * mix(0.25, 1, age)", dried = 6 }
 
-[rosette.flowers]
-seasons = ["spring"]
-stalks = 3
-length = 0.17
-flowers = 7
-flower_length = 0.011
-stalk_color = [0.52, 0.20, 0.23]
-mouth_color = [0.85, 0.50, 0.10]
+[nodes.offset_at]
+op = "points"
+count = "offset_n"
+at = { x = "offset_far * sin(0.0174533 * offset_way)", z = "offset_far * cos(0.0174533 * offset_way)" }
+
+[nodes.offsets]
+op = "copy"
+what = "@rosette"
+at = "@offset_at"
+size = "offset_size"
+turn = "offset_way"
+with = { many = "leaf_count * mix(0.25, 1, age) * 0.8 * (0.5 + 0.806 * offset_size)", dried = "round(6 * sqrt(offset_size))" }
+
+# Out of the leaf axils halfway up.
+[nodes.stalk_at]
+op = "points"
+count = "spring * (age > 0.6) * floor(draw(1, 3.99))"
+at = { x = "0.5 * girth * sin(2.4 * i)", y = "0.5 * stem", z = "0.5 * girth * cos(2.4 * i)" }
+
+[nodes.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalk_at"
+size = "rand(0.88, 1.06)"
+turn = "360 * draw(0, 1) + 137.508 * i"
+variants = 2
+
+[nodes.out]
+op = "merge"
+of = ["@main", "@offsets", "@stalks"]
+
+[nodes.rosette]
+first = { op = "random", low = 0, high = 1, per = "group" }
+# From 0 in the bud to 1 at the rim.
+old_ = "1 - i / max(1, n - 1)"
+seat = "0.02 + 0.9 * (1 - old_) ^ 0.8"
+share = "mix(0.4, 1, 1 - (1 - old_) ^ 1.4) * mix(1, 0.95, smooth((old_ - 0.5) / 0.5)) * (1 + rand(-0.05, 0.027))"
+rises = "mix(84, 8, old_ ^ 0.72) + rand(-2.9, 2.9)"
+# The lowest leaves lie on the ground, not in it.
+lowest = "57.3 * clamp((0.2 * wide_ - seat * stem) / (long * share), -1, 1)"
+
+[nodes.rosette.axis]
+op = "line"
+start = [0, "-0.12 * stem", 0]
+length = "1.12 * stem"
+steps = 8
+rise = 90
+thick = "girth * sqrt(max(0.0004, 1 - (y / stem) ^ 2))"
+
+[nodes.rosette.body]
+op = "sweep"
+line = "@axis"
+sides = 16
+
+[nodes.rosette.stump]
+op = "paint"
+what = "@body"
+colour = "base"
+uv = ["a", "t"]
+
+[nodes.rosette.leaf_at]
+op = "points"
+on = "@axis"
+count = "max(5, round(many))"
+at = { t = "(seat + 0.12) / 1.12", a = "first - (i + dried) * 0.381966 + rand(-0.0088, 0.0088)" }
+
+[nodes.rosette.leaves]
+op = "copy"
+what = "@blade"
+at = "@leaf_at"
+size = "share"
+turn = 180
+lean = "0 - max(rises, lowest)"
+roll = "rand(-3.15, 3.15)"
+sink = "0.35 * r"
+variants = 2
+with = { old = "(floor(min(old_, 0.999) * 5) + 0.5) / 5", dry = 0 }
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rosette.dry_at]
+op = "points"
+on = "@axis"
+count = "dried"
+at = { t = "0.14 / 1.12", a = "first - i * 0.381966 + rand(-0.0088, 0.0088)" }
+
+[nodes.rosette.dry_leaves]
+op = "copy"
+what = "@blade"
+at = "@dry_at"
+size = "0.95 * rand(0.7, 0.95)"
+turn = 180
+lean = "0 - 57.3 * (0.2 * wide_ - 0.02 * stem) / (0.78 * long)"
+roll = "rand(-3.15, 3.15)"
+sink = "0.35 * r"
+variants = 2
+with = { old = 1, dry = 1 }
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rosette.out]
+op = "merge"
+of = ["@stump", "@leaves", "@dry_leaves"]
+
+# A thick leaf along its own length, the upper side hollow.
+[nodes.blade]
+ripeness = "1 - (1 - old) ^ 1.4"
+curl = "mix(62, 30, ripeness) + draw(-3.15, 3.15) * (1 + 2 * dry)"
+astray = "draw(-0.055, 0.055) * (1 + 2 * dry)"
+full = "wide_ * mix(1.3, 1, old)"
+outline = { op = "ramp", join = "curve", keys = [[0, 0.44], [0.2, 0.5], [0.45, 0.82], [0.7, 1], [0.84, 0.95], [0.92, 0.74], [0.965, 0.42], [0.985, 0.15], [1, 0.04]] }
+plump = { op = "ramp", join = "curve", keys = [[0, 0.24], [0.3, 0.27], [0.65, 0.3], [0.9, 0.22], [1, 0.05]] }
+broad = "max(full * outline, 0.0001)"
+deep_ = "min(full * plump * mix(1, 0.35, dry), 1.1 * broad)"
+closed = "max(0.0174533 * (mix(110, 50, ripeness) + 60 * dry) * (0.35 + 0.65 * smooth(3 * t)), 0.02)"
+across = "cos(6.2832 * a)"
+up_ = "sin(6.2832 * a)"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+off = "mix(0 - 0.66 * deep_ * mix(abs(up_) ^ 0.8, 1 - abs(across), 0.6 * smooth((t - 0.35) / 0.4)), min(0.34 * deep_ * abs(up_) ^ 0.8, 0.8 * turn_), up_ > 0)"
+bud = "rgb(0.25, 0.42, 0.31) * leaf / rgb(0.36, 0.47, 0.41)"
+prime = "leaf"
+living = "mix(mix(bud, prime, smooth(old / 0.35)), rgb(0.36, 0.43, 0.38) * leaf / rgb(0.36, 0.47, 0.41), smooth((old - 0.45) / 0.55)) * mix(0.85, 1, smooth(t / 0.3))"
+margin = "max(smooth((across ^ 4 - 0.55) / 0.45) * smooth((t - 0.25) / 0.3), 0.8 * smooth((t - 0.9) / 0.1)) * mix(0.5, 0.8, autumn + winter)"
+edged = "mix(living, rgb(0.55, 0.38, 0.36) * leaf / rgb(0.36, 0.47, 0.41), margin)"
+straw = "rgb(0.34, 0.22, 0.105) * (0.55 + 0.6 * (edged.x + edged.y + edged.z))"
+aged = "mix(edged, mix(edged, straw, 0.92) * (0.75 + 0.35 * t), dry)"
+tipped = "mix(aged, rgb(0.55, 0.1, 0.1), smooth((t - 0.972) / 0.028 * 1.6))"
+
+# The skin, over a square: u across the leaf, v along it. Powdery wax with rubbed spots.
+beside = "2 * u - 1"
+wax = "0.67 * noise(5 * u, 8 * v, 0) + 0.33 * noise(10 * u, 16 * v, 7)"
+grain = "noise(90 * u, 110 * v, 3) - 0.5"
+skin_tone = "0.5 + 0.9 * ((wax - 0.5) * 0.45 + 0.1 * grain - 0.16 * smooth((wax - 0.6) / 0.08))"
+
+[nodes.blade.axis]
+op = "line"
+length = "long"
+steps = 30
+rise = "90 + curl * t"
+shift = ["0.5 * long * astray * t ^ 2", 0, 0]
+thick = "0.5 * broad"
+
+[nodes.blade.body]
+op = "sweep"
+line = "@axis"
+sides = 24
+rings = 30
+pace = "1 - (1 - t) ^ 1.6"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
+
+[nodes.blade.out]
+op = "paint"
+what = "@body"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]
+tint = "tipped / prime"
+tile = 1
+colour = "leaf * (0.98 + 0.5 * (skin_tone - 0.5))"
+rough = "clamp(0.6 + (skin_tone - 0.5) * 0.2, 0.42, 0.84)"
+relief = "0.00027 * grain"
+through = "0.08 + 0.4 * smooth((abs(beside) - 0.8) / 0.2)"
+
+# A stalk that leans, and nods at the top under a one-sided row of bells.
+[nodes.stalk]
+tall = "flower_stalk_length * draw(0.9, 1.1)"
+thin = "0.0125 * tall"
+lean_ = "draw(71.6, 81.4)"
+green = "rgb(0.52, 0.2, 0.23)"
+bells = "round(flowers_per_stalk + draw(-1, 1))"
+side_ = "1 - 2 * (i - 2 * floor(i / 2))"
+young = "i / n"
+
+[nodes.stalk.axis]
+op = "line"
+length = "tall"
+steps = 34
+rise = "lean_ - 194.8 * smooth((t - 0.66) / 0.34)"
+thick = "thin * (1 - 0.55 * t)"
+
+[nodes.stalk.body]
+op = "sweep"
+line = "@axis"
+sides = 8
+
+[nodes.stalk.painted]
+op = "paint"
+what = "@body"
+to = "flesh"
+colour = "green * mix(0.9, 1.1, t)"
+uv = ["a", "t"]
+
+[nodes.stalk.bell_at]
+op = "points"
+on = "@axis"
+count = "bells"
+at = { t = "0.74 + 0.25 * i / max(1, n - 1)" }
+face = "sky"
+
+[nodes.stalk.flowers]
+op = "copy"
+what = "@flower"
+at = "@bell_at"
+size = "flower_length * (1.05 - 0.55 * young)"
+frame = "rgb(0.8 * side_, 0.1, 0.6)"
+turn = 180
+variants = 3
+fuse = true
+
+[nodes.stalk.scale_at]
+op = "points"
+on = "@axis"
+count = 5
+at = { t = "0.12 + 0.12 * i", a = "0.382 * i" }
+
+[nodes.stalk.scales]
+op = "copy"
+what = "@scale"
+at = "@scale_at"
+size = "0.8 * flower_length"
+turn = 180
+lean = -50
+sink = "0.5 * r"
+fuse = true
+
+[nodes.stalk.out]
+op = "merge"
+of = ["@painted", "@flowers", "@scales"]
+
+[nodes.scale.axis]
+op = "line"
+length = 1.1
+steps = 5
+rise = "80 + 40 * t"
+
+[nodes.scale.body]
+op = "sweep"
+line = "@axis"
+sides = 6
+radius = "0.09 * (1 - 0.8 * t ^ 2)"
+
+[nodes.scale.out]
+op = "paint"
+what = "@body"
+to = "flesh"
+colour = "rgb(0.52, 0.28, 0.3)"
+uv = ["a", "t"]
+
+# One bell on its own short stalk, a bell long. +Z is down.
+[nodes.flower.foot]
+op = "line"
+length = 1
+steps = 6
+rise = "105 - 70 * t"
+thick = "0.42 * 0.0125 * flower_stalk_length / flower_length"
+
+[nodes.flower.tube]
+op = "sweep"
+line = "@foot"
+sides = 6
+
+[nodes.flower.stem]
+op = "paint"
+what = "@tube"
+to = "flesh"
+colour = "rgb(0.52, 0.2, 0.23)"
+uv = ["a", "t"]
+
+[nodes.flower.end]
+op = "points"
+at = { y = 0.93, z = 0.27 }
+
+[nodes.flower.hung]
+op = "copy"
+what = "@bell"
+at = "@end"
+frame = "rgb(draw(-0.3, 0.3), draw(-0.1, 0.3), 1)"
+fuse = true
+
+[nodes.flower.out]
+op = "merge"
+of = ["@stem", "@hung"]
+
+# Five petals grown together, open at the mouth, under five spread sepals. It opens toward +Y.
+[nodes.bell]
+hue = { op = "ramp", by = "t", join = "straight", keys = [[0, "accent * 0.9"], [0.5, "accent * 1.06"], [0.66, "rgb(0.85, 0.5, 0.1)"], [0.72, "rgb(0.85, 0.5, 0.1)"], [1, "rgb(0.25, 0.15, 0.03)"]] }
+
+[nodes.bell.outline]
+op = "curve"
+through = [[0, 0, 0.1], [0, 0.03, 0.24], [0, 0.12, 0.31], [0, 0.35, 0.335], [0, 0.6, 0.29], [0, 0.82, 0.27], [0, 1.02, 0.36], [0, 1, 0.3], [0, 0.8, 0.21], [0, 0.5, 0.2]]
+
+[nodes.bell.cup]
+op = "revolve"
+line = "@outline"
+sides = 20
+radius = "1 + 0.07 * cos(31.416 * a)"
+
+[nodes.bell.petals]
+op = "paint"
+what = "@cup"
+to = "flesh"
+colour = "hue"
+uv = ["a", "t"]
+
+[nodes.bell.sepal_at]
+op = "points"
+count = 5
+at = { x = "0.08 * cos(1.2566 * (i + 0.5))", y = 0.02, z = "0.08 * sin(1.2566 * (i + 0.5))" }
+
+[nodes.bell.sepals]
+op = "copy"
+what = "@sepal"
+at = "@sepal_at"
+frame = "rgb(cos(1.2566 * (i + 0.5)), 0.5, sin(1.2566 * (i + 0.5)))"
+fuse = true
+
+[nodes.bell.out]
+op = "merge"
+of = ["@petals", "@sepals"]
+
+[nodes.sepal.axis]
+op = "line"
+length = 0.56
+steps = 4
+rise = 90
+
+[nodes.sepal.body]
+op = "sweep"
+line = "@axis"
+sides = 6
+radius = "0.09 * sqrt(max(0.02, 1 - (1.6 * t - 0.6) ^ 2))"
+
+[nodes.sepal.out]
+op = "paint"
+what = "@body"
+to = "flesh"
+colour = "rgb(0.52, 0.26, 0.29)"
+uv = ["a", "t"]

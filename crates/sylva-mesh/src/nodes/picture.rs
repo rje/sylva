@@ -12,18 +12,20 @@ struct Spot {
     rough: f32,
     relief: f32,
     cell: f32,
+    /// How much light passes.
+    through: f32,
 }
 
 /// Turns spots into pictures. Slopes come from the spots beside, those without width lie outside; `wraps` joins the edges.
-fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 4] {
+fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 5] {
     let painted = spots.iter().filter(|s| s.cell > 0.0);
     let (sum, count) = painted.fold((0.0f64, 0.0f64), |(s, c), p| (s + f64::from(p.relief.abs()), c + 1.0));
     let deep = (3.0 * sum / count.max(1.0)).max(1e-5) as f32;
     let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8;
-    let texel = |i: usize| -> [[u8; 4]; 4] {
+    let texel = |i: usize| -> [[u8; 4]; 5] {
         let (s, x, y) = (&spots[i], i % n, i / n);
         if s.cell <= 0.0 {
-            return [[128, 128, 128, 255], [128, 128, 255, 255], [255, 200, 0, 255], [128, 128, 128, 255]];
+            return [[128, 128, 128, 255], [128, 128, 255, 255], [255, 200, 0, 255], [128, 128, 128, 255], [0, 0, 0, 255]];
         }
         let beside = |dx: isize, dy: isize| {
             let (x, y) = (x as isize + dx, y as isize + dy);
@@ -41,7 +43,8 @@ fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 4] {
         // Hollows see less of the sky.
         let open = 1.0 - 0.6 * sylva_core::formula::smooth(-s.relief / deep);
         let h = byte(0.5 + 0.5 * s.relief / deep);
-        [[c[0], c[1], c[2], 255], [byte(way.x), byte(way.y), byte(way.z), 255], [byte(open), byte(s.rough), 0, 255], [h, h, h, 255]]
+        let l = byte(s.through);
+        [[c[0], c[1], c[2], 255], [byte(way.x), byte(way.y), byte(way.z), 255], [byte(open), byte(s.rough), 0, 255], [h, h, h, 255], [l, l, l, 255]]
     };
     let all: Vec<_> = (0..n * n).into_par_iter().map(texel).collect();
     std::array::from_fn(|k| {
@@ -51,13 +54,13 @@ fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 4] {
     })
 }
 
-/// The block that paints a picture, if there is one. One for each graph: engines get one bark.
-fn painter<'a>(group: &'a NodeGraph, path: &mut Vec<&'a str>) -> Option<&'a NodeGraph> {
+/// The block that paints a picture for the leaves, or for the wood, and the groups it is in. One for each: engines get one bark and one leaf.
+fn painter<'a>(group: &'a NodeGraph, leaves: bool, path: &mut Vec<&'a str>) -> Option<&'a NodeGraph> {
     for (name, node) in group {
         path.push(name);
         match op_of(node) {
-            Some(("paint", t)) if t.contains_key("picture") || t.contains_key("tile") => return Some(t),
-            None if let NodeInput::Table(t) = node && let Some(hit) = painter(t, path) => return Some(hit),
+            Some(("paint", t)) if (t.contains_key("picture") || t.contains_key("tile")) && matches!(t.get("to"), Some(NodeInput::Text(to)) if to == "leaf") == leaves => return Some(t),
+            None if let NodeInput::Table(t) = node && let Some(hit) = painter(t, leaves, path) => return Some(hit),
             _ => {}
         }
         path.pop();
@@ -66,8 +69,18 @@ fn painter<'a>(group: &'a NodeGraph, path: &mut Vec<&'a str>) -> Option<&'a Node
 }
 
 pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData) -> Res<()> {
+    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, false, seed, season, res, m)? {
+        (set.bark_albedo, set.bark_normal, set.bark_orm, set.bark_height) = (albedo, normal, orm, height);
+    }
+    if let Some([albedo, normal, orm, _, through]) = picture(recipe, group, true, seed, season, res.min(2048), m)? {
+        (set.leaf_albedo, set.leaf_normal, set.leaf_orm, set.leaf_sss) = (albedo, normal, orm, through);
+    }
+    Ok(())
+}
+
+fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, season: Season, res: u32, m: &mut MeshData) -> Res<Option<[ImageBuf; 5]>> {
     let mut path = Vec::new();
-    let Some(inputs) = painter(group, &mut path) else { return Ok(()) };
+    let Some(inputs) = painter(group, leaves, &mut path) else { return Ok(None) };
     let world = World { recipe, draft: false, needs: Mutex::default() };
     let mut given = root(recipe, recipe.age, season);
     // Inside a group, values that callers hand in do not exist here; the picture is the same for all of them.
@@ -76,12 +89,13 @@ pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season:
     let own = path.iter().try_fold(group, |g, n| match g.get(*n) { Some(NodeInput::Table(t)) => Ok(t), _ => Err("lost") })?;
     let inner = Scope { world: &world, group: own, given: HashMap::new(), outline: None, seed: scope.seed, deep: 0, stand: Stand::HOME, above: Some(&scope), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let b = Block { scope: if path.is_empty() { &scope } else { &inner }, inputs, seed: splitmix64(scope.seed ^ hash_str(name)) };
-    let f = b.several(&[("colour", 0.5), ("rough", recipe.bark.roughness), ("relief", 0.0)])?;
+    let rough = if leaves { recipe.foliage.roughness } else { recipe.bark.roughness };
+    let f = b.several(&[("colour", 0.5), ("rough", rough), ("relief", 0.0), ("through", 0.75)])?;
     let n = res as usize;
     let tile = b.number("tile", 0.0)?;
     let paint = |p: &Place, relief_there: f32| {
-        let [colour, rough, relief] = f.all::<3>(p);
-        Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - relief_there, cell: p.cell }
+        let [colour, rough, relief, through] = f.all::<4>(p);
+        Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - relief_there, cell: p.cell, through: through.x }
     };
     let spots = if tile > 0.0 {
         let cell = tile / n as f32;
@@ -92,6 +106,8 @@ pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season:
                 paint(&Place { cell, chart: [tile, tile], wrap: tile, ..Default::default() }.with(U, x * cell).with(V, y * cell), 0.0)
             })
             .collect()
+    } else if leaves {
+        return Err("a picture for leaves is a tile, which all of them share: give `tile`".into());
     } else {
         // In a small picture the gaps between patches may not fit; closer ones are better than none.
         let Some((mesh, tris)) = (0..4).find_map(|k| crate::skin::lay_out(m, n << k)) else { return Err("this surface is in too many pieces for a picture of its own".into()) };
@@ -133,9 +149,7 @@ pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season:
         *m = mesh;
         spots
     };
-    let [albedo, normal, orm, height] = develop(&spots, n, tile > 0.0);
-    (set.bark_albedo, set.bark_normal, set.bark_orm, set.bark_height) = (albedo, normal, orm, height);
-    Ok(())
+    Ok(Some(develop(&spots, n, tile > 0.0)))
 }
 
 fn mean_edge(m: &MeshData) -> f32 {

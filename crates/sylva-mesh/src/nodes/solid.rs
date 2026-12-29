@@ -90,10 +90,50 @@ impl Solid {
         mix(mix(row(0, 0), row(1, 0), f.y), mix(row(0, 1), row(1, 1), f.y), f.z) - q.distance(held) * self.cell
     }
 
+    /// Spots to fill where two parts touch along an edge only, or the skin would have four faces at one edge there.
+    fn touching(&self, level: f32) -> std::collections::HashSet<usize> {
+        let [nx, ny, nz] = self.size;
+        let step = [1, nx, nx * ny];
+        let mut filled = std::collections::HashSet::new();
+        // A filled spot may touch the next one.
+        for _ in 0..6 {
+            let inside = |i: usize| self.deep[i] > level || filled.contains(&i);
+            let more: Vec<usize> = (0..nz - 1)
+                .into_par_iter()
+                .flat_map_iter(|z| {
+                    let mut out = Vec::new();
+                    for y in 0..ny - 1 {
+                        for x in 0..nx - 1 {
+                            let i = (z * ny + y) * nx + x;
+                            for (u, v) in [(step[0], step[1]), (step[1], step[2]), (step[2], step[0])] {
+                                let [a, b, c, d] = [i, i + u, i + u + v, i + v];
+                                let across = inside(a);
+                                if across == inside(c) && across != inside(b) && inside(b) == inside(d) {
+                                    let [p, q] = if across { [b, d] } else { [a, c] };
+                                    out.push(if self.deep[p] > self.deep[q] { p } else { q });
+                                }
+                            }
+                        }
+                    }
+                    out
+                })
+                .collect();
+            if more.is_empty() {
+                break;
+            }
+            filled.extend(more);
+        }
+        filled
+    }
+
     /// Its skin: one corner in every cell that the surface runs through, one square for every edge it crosses.
     pub(super) fn skin(&self, level: f32) -> Skin {
         let [nx, ny, nz] = self.size;
-        let d = |p: IVec3| self.deep[(p.z as usize * ny + p.y as usize) * nx + p.x as usize] - level;
+        let filled = self.touching(level);
+        let d = |p: IVec3| {
+            let i = (p.z as usize * ny + p.y as usize) * nx + p.x as usize;
+            if !filled.is_empty() && filled.contains(&i) { 1e-3 * self.cell } else { self.deep[i] - level }
+        };
         let corner = |k: i32| IVec3::new(k & 1, k >> 1 & 1, k >> 2 & 1);
         let found: Vec<Vec<(usize, Vec3)>> = (0..nz - 1)
             .into_par_iter()

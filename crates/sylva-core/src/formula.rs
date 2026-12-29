@@ -426,8 +426,11 @@ fn op(o: Op, a: &[Known]) -> Known {
             (v(0) / d, w(0) / least + size(0) * w(1) / (least * least))
         }
         Op::Pow => {
-            let (b, e) = (v(0).max(Vec3::ZERO), v(1).x);
-            (Vec3::new(b.x.powf(e), b.y.powf(e), b.z.powf(e)), (e * b.max_element().max(1e-6).powf(e - 1.0)).abs().min(1e6) * w(0))
+            // Only whole powers of something below zero exist.
+            let (whole, e) = (v(1).x.fract() == 0.0 && v(1).x.abs() < 100.0, v(1).x);
+            let b = if whole { v(0) } else { v(0).max(Vec3::ZERO) };
+            let pow = |b: f32| if whole { b.powi(e as i32) } else { b.powf(e) };
+            (Vec3::new(pow(b.x), pow(b.y), pow(b.z)), (e * b.abs().max_element().max(1e-6).powf(e - 1.0)).abs().min(1e6) * w(0))
         }
         Op::Neg => (-v(0), w(0)),
         Op::Less => yes(v(0).x < v(1).x),
@@ -747,7 +750,7 @@ mod tests {
     #[test]
     fn sums_come_out_right() {
         let p = Place::default().with(T, 0.5);
-        for (text, want) in [("1 + 2 * 3", 7.0), ("-2 ^ 2", -4.0), ("(1 - t) * wide", 1.0), ("t > 0.2 and t < 0.4", 0.0), ("rgb(1, 2, 3).y", 2.0), ("8 / 2 / 2", 2.0), ("smooth(0, 1, t)", 0.5), ("rows(1, 2, 1 + 2 * k)", 0.25)] {
+        for (text, want) in [("1 + 2 * 3", 7.0), ("-2 ^ 2", -4.0), ("(1 - 3) ^ 2", 4.0), ("(1 - 3) ^ 3", -8.0), ("(1 - 3) ^ 0.5", 0.0), ("(1 - t) * wide", 1.0), ("t > 0.2 and t < 0.4", 0.0), ("rgb(1, 2, 3).y", 2.0), ("8 / 2 / 2", 2.0), ("smooth(0, 1, t)", 0.5), ("rows(1, 2, 1 + 2 * k)", 0.25)] {
             assert!((at(text, &p) - want).abs() < 1e-6, "{text} gave {}", at(text, &p));
         }
         for text in ["1 +", "foo(2)", "2 3", "(1", "min(1)", ""] {

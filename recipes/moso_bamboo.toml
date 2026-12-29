@@ -8,7 +8,6 @@ solver = "grass"
 default_seed = 31477
 age = 1.0
 season = "summer"
-variant = "cane"
 
 [growth]
 height = 17.5                     # target height (m)
@@ -44,22 +43,7 @@ autumn_color = [0.092, 0.172, 0.042] # autumn albedo linear RGB [0..1]
 sss_color = [0.38, 0.60, 0.12]    # backlit translucency linear RGB [0..1]
 roughness = 0.38                  # PBR roughness [0.2..1.0]
 
-[cane]
-culms = 14                        # culms of a grown stand
-internode = 0.4                  # longest internode (m)
-branches = 2                      # branches at a joint
-branch_length = 1.5               # longest leafy branches (m)
-nod = 1.2                         # how far the tops bend over (radians)
-groove = 0.08                     # hollow above branched joints, share of the radius
-aged = 0.25                        # share of old, yellowed culms
-aged_color = [0.19, 0.2, 0.095]
-bloom = 0.6
-
 # Each seed draws its own stand from these ranges, inside those of quality/species.
-color = [0.095, 0.155, 0.065]
-fresh_color = [0.075, 0.13, 0.075]
-
-# Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]
 height = [12.5, 22.0]
 trunk_radius = [0.043, 0.085]
@@ -70,3 +54,404 @@ leaf_width = [0.0082, 0.0099]
 culm_count = [9.0, 17.0]
 internode_length = [0.36, 0.44]
 nod_angle = [0.8, 1.5]
+
+[nodes]
+# Every year's culms come up thicker and taller. Those of a young stand are thin, short-jointed and leafy from low down.
+young = "min(age, 1)"
+tall = "height * (0.25 + 0.75 * age)"
+girth = "trunk_radius * (0.3 + 0.7 * young)"
+reach_ = "1.5 * (0.45 + 0.55 * young)"
+stand = "max(crown_radius * (0.4 + 0.6 * young) - 0.65 * reach_, 0.2 * crown_radius)"
+culms_n = "max(1, round(culm_count * (0.35 + 0.65 * young)))"
+far_ = "(i > 0) * stand * sqrt(rand(0, 1))"
+way_ = "rand(0, 6.2832)"
+vigour_ = "mix(1, rand(0.72, 1), i > 0)"
+
+[nodes.culm_at]
+op = "points"
+count = "culms_n"
+at = { x = "far_ * sin(way_)", z = "far_ * cos(way_)" }
+apart = "0.4 * stand / sqrt(culms_n) + girth"
+face = "rgb(x + 0.001, 0, z)"
+
+# The tops hang outward, more or less.
+[nodes.culms]
+op = "copy"
+what = "@culm"
+at = "@culm_at"
+frame = "sky"
+turn = "rand(-55, 55)"
+with = { vigour = "vigour_", edge = "sqrt(x ^ 2 + z ^ 2) / stand", sort = "rand(0, 1)" }
+
+# In spring new shoots come up between them, wrapped in sheaths.
+[nodes.shoot_at]
+op = "points"
+count = "spring * (age > 0.5) * (2 + floor(culms_n / 6))"
+at = { x = "stand * sqrt(rand(0, 1)) * sin(way_)", z = "stand * sqrt(rand(0, 1)) * cos(way_)" }
+
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@shoot_at"
+lean = "rand(-3, 3)"
+turn = "rand(0, 360)"
+
+[nodes.out]
+op = "merge"
+of = ["@culms", "@shoots"]
+
+# A culm: straight, bending over at the top, with a ridge, a scar and a ring of wax at every joint and a hollow above it.
+[nodes.culm]
+long = "1.03 * tall * vigour"
+thick_ = "girth * vigour ^ 1.2 * mix(1, draw(0.88, 1.1), edge > 0)"
+joints_n = "clamp(round(long / (0.655 * internode_length * (0.45 + 0.55 * young))), 8, 90)"
+bare_ = "crown_base * (0.3 + 0.7 * young) * draw(0.95 - 0.28 * edge, 1.1)"
+# This year's culms are dark with fresh white rings, the oldest yellow.
+new_ = "sort < 0.3"
+old_ = "sort > 0.75"
+skin_ = "mix(mix(rgb(0.095, 0.155, 0.065), rgb(0.19, 0.2, 0.095), old_ * draw(0.35, 1)), rgb(0.075, 0.13, 0.075), new_) * draw(0.88, 1.12)"
+bloom_ = "0.6 * mix(0.35 * (sort < 0.5), 1, new_)"
+scar_ = "mix(crevice, skin_, 0.2)"
+wax_ = "mix(skin_, rgb(0.55, 0.6, 0.5), bloom_)"
+# Joints are close together at the foot and the top. Where the joint with a given number is, and which number a place has:
+number_ = { op = "ramp", by = "t", join = "curve", keys = [[0.0, 0], [0.0195, 0.04], [0.0554, 0.09], [0.1133, 0.15], [0.1976, 0.22], [0.3095, 0.3], [0.4596, 0.4], [0.6009, 0.5], [0.7248, 0.6], [0.8284, 0.7], [0.9098, 0.8], [0.9578, 0.88], [0.9869, 0.95], [1.0, 1]] }
+near_ = "clamp(round(number_ * joints_n), 1, joints_n - 1)"
+near_t = { op = "ramp", by = "near_ / joints_n", join = "curve", keys = [[0, 0.0], [0.04, 0.0195], [0.09, 0.0554], [0.15, 0.1133], [0.22, 0.1976], [0.3, 0.3095], [0.4, 0.4596], [0.5, 0.6009], [0.6, 0.7248], [0.7, 0.8284], [0.8, 0.9098], [0.88, 0.9578], [0.95, 0.9869], [1, 1.0]] }
+taper = "max(thick_ * (1 - 0.93 * t ^ 1.45), 0.0016)"
+# From the nearest joint, in units of its ridge.
+past_ = "(t - near_t) * long / min(max(0.17 * taper, 0.0012), 0.028 * long / joints_n)"
+ridge = { op = "ramp", by = "past_", join = "straight", keys = [[-3.4, 0.985], [-3, 0.99], [-0.5, 1], [-0.2, 1.055], [0.15, 1.05], [0.5, 0.995], [1.5, 1.05], [3.4, 1]] }
+hollow = { op = "ramp", by = "past_", join = "straight", keys = [[-3, 1], [-0.5, 0.4], [-0.2, 0], [0.5, 0], [1.5, 0.3], [3.4, 1]] }
+tone = { op = "ramp", by = "past_", join = "straight", keys = [[-3.4, "skin_"], [-3, "wax_"], [-0.5, "wax_"], [-0.2, "1.2 * scar_"], [0.5, "scar_"], [1.5, "0.8 * skin_"], [3.4, "0.93 * skin_"], [8, "skin_"]] }
+# The hollow, like the branches, is on one side and the other in turn.
+inter = "near_ + (past_ > 0) - 1"
+flank = "0.5 * (inter - 2 * floor(inter / 2))"
+beside = "6.2832 * (fract(a - flank + 0.5) - 0.5)"
+groove_ = "0.08 * mix(0.15, 1, near_t > bare_ - 0.06) * hollow * exp(0 - (beside / 0.4) ^ 2)"
+
+up_ = "clamp((t - bare_) / (1 - bare_))"
+want_ = "(0.7 + 0.3 * min(up_ / 0.12, 1)) * (0.18 + 0.82 * (1 - up_) ^ 0.6) * mix(1, 0.68, i - 2 * floor(i / 2)) * rand(0.75, 1.15)"
+sort_ = "mix(mix(0.38, 0.66, want_ > 0.5), 1, want_ > 0.81)"
+
+[nodes.culm.axis]
+op = "line"
+start = [0, -0.06, 0]
+length = "long"
+steps = 60
+rise = "90 - 57.3 * (edge * draw(0.03, 0.12) + nod_angle * draw(0.6, 1.2) * max(0, (t - 0.45) / 0.55) ^ 2)"
+veer = "draw(-20, 20)"
+shift = ["draw(-0.02, 0.02) * long * t", 0, 0]
+thick = "taper"
+
+# Eight rows for every joint.
+[nodes.culm.body]
+row_ = "round(t * (8 * joints_n - 7))"
+joint_ = "floor((row_ - 1) / 8) + 1"
+place_ = { op = "ramp", by = "joint_ / joints_n", join = "curve", keys = [[0, 0.0], [0.04, 0.0195], [0.09, 0.0554], [0.15, 0.1133], [0.22, 0.1976], [0.3, 0.3095], [0.4, 0.4596], [0.5, 0.6009], [0.6, 0.7248], [0.7, 0.8284], [0.8, 0.9098], [0.88, 0.9578], [0.95, 0.9869], [1, 1.0]] }
+step_ = { op = "ramp", by = "row_ - 1 - 8 * (joint_ - 1)", join = "straight", keys = [[0, -3.4], [1, -3], [2, -0.5], [3, -0.2], [4, 0.15], [5, 0.5], [6, 1.5], [7, 3.4]] }
+at_ = "place_ + step_ * min(max(0.17 * thick_ * (1 - 0.93 * place_ ^ 1.45), 0.0012) / long, 0.028 / joints_n)"
+
+[nodes.culm.body.out]
+op = "sweep"
+line = "@axis"
+sides = 20
+rings = "8 * joints_n - 6"
+pace = "mix(mix(at_, 1, row_ > 8 * joints_n - 7.5), 0, row_ < 0.5)"
+radius = "taper * ridge * (1 - groove_)"
+
+[nodes.culm.painted]
+op = "paint"
+what = "@body"
+colour = "tone * mix(0.6, 1, smooth(t * 200))"
+uv = ["a", "v / (6.2832 * thick_)"]
+
+# Two branches stand either side of the hollow, longest a little above the lowest.
+[nodes.culm.branch_at]
+number = "floor(i / 2) + 1"
+seat = { op = "ramp", by = "number / joints_n", join = "curve", keys = [[0, 0.0], [0.04, 0.0195], [0.09, 0.0554], [0.15, 0.1133], [0.22, 0.1976], [0.3, 0.3095], [0.4, 0.4596], [0.5, 0.6009], [0.6, 0.7248], [0.7, 0.8284], [0.8, 0.9098], [0.88, 0.9578], [0.95, 0.9869], [1, 1.0]] }
+
+[nodes.culm.branch_at.out]
+op = "points"
+on = "@axis"
+count = "2 * (joints_n - 1)"
+at = { t = "seat + 0.2 * taper / long", a = "0.5 * (number - 2 * floor(number / 2)) + mix(-0.0557, 0.0716, i - 2 * floor(i / 2)) + rand(-0.048, 0.048)" }
+where = "t > bare_"
+
+[nodes.culm.branches]
+op = "copy"
+what = "@spray"
+at = "@branch_at"
+frame = "mix(way, sky, 0.5)"
+sink = "0.3 * r"
+size = "clamp(want_ / sort_, 0.7, 1.25)"
+with = { share = "sort_" }
+variants = 3
+tint = "rand(-0.8, 0.8)"
+
+# The culm itself ends in a leafy twig.
+[nodes.culm.tip_at]
+op = "points"
+on = "@axis"
+at = { t = 0.9995 }
+
+[nodes.culm.tip]
+op = "copy"
+what = "@spray"
+at = "@tip_at"
+frame = "way"
+lean = 45
+size = 0.8
+with = { share = 0.38 }
+variants = 3
+
+# Old sheaths stay on some of the lowest joints.
+[nodes.culm.husk_at]
+seat = { op = "ramp", by = "(i + 1) / joints_n", join = "curve", keys = [[0, 0.0], [0.04, 0.0195], [0.09, 0.0554], [0.15, 0.1133], [0.22, 0.1976], [0.3, 0.3095], [0.4, 0.4596], [0.5, 0.6009], [0.6, 0.7248], [0.7, 0.8284], [0.8, 0.9098], [0.88, 0.9578], [0.95, 0.9869], [1, 1.0]] }
+
+[nodes.culm.husk_at.out]
+op = "points"
+on = "@axis"
+count = 4
+at = { t = "seat" }
+where = "(1 - old_) * (rand(0, 1) < 0.45) * (t < bare_)"
+
+[nodes.culm.husks]
+op = "copy"
+what = "@husk"
+at = "@husk_at"
+frame = "way"
+spin = "rand(0, 360)"
+size = "taper / girth"
+with = { blotched = 0 }
+variants = 3
+tint = "rand(-0.6, 0.6)"
+
+[nodes.culm.out]
+op = "merge"
+of = ["@painted", "@branches", "@tip", "@husks"]
+
+# A leafy branch: twigs to either side in a flat spray that droops at the end.
+[nodes.spray]
+long = "reach_ * share"
+stout = "(0.0004 + 0.003 * long) * (1 - t) + 0.0008"
+twigs_n = "max(3, round(long / 0.085))"
+twig_long = "(0.1 + 0.24 * long ^ 0.6 * (1 - 0.75 * t)) * rand(0.75, 1.2)"
+
+[nodes.spray.axis]
+op = "line"
+length = "long"
+steps = 14
+rise = "48.7 - 57.3 * draw(1.2, 1.7) * t ^ 1.25"
+shift = ["draw(-0.12, 0.12) * long * t ^ 2", 0, 0]
+thick = "stout"
+
+[nodes.spray.wood]
+op = "sweep"
+line = "@axis"
+sides = 5
+
+[nodes.spray.bark_]
+op = "paint"
+what = "@wood"
+colour = "rgb(0.17, 0.215, 0.09) * (1 + 0.1 * t)"
+uv = ["a", "8 * v"]
+
+[nodes.spray.twig_at]
+op = "points"
+on = "@axis"
+count = "twigs_n"
+at = { t = "0.16 + 0.8 * (i + rand(0, 0.4)) / n" }
+
+[nodes.spray.twigs]
+op = "copy"
+what = "@twig"
+at = "@twig_at"
+frame = "0.8 * way + (1 - 2 * (i - 2 * floor(i / 2))) * rgb(0.75, 0, 0) + sky * rand(-0.05, 0.25)"
+with = { far = "twig_long", forks = "twig_long > 0.2", thin = "0.6 * r" }
+fuse = true
+
+[nodes.spray.end_at]
+op = "points"
+on = "@axis"
+at = { t = 0.995 }
+
+[nodes.spray.end]
+op = "copy"
+what = "@twig"
+at = "@end_at"
+frame = "way"
+with = { far = 0.07, forks = 0, thin = 0.0008 }
+fuse = true
+
+[nodes.spray.out]
+op = "merge"
+of = ["@bark_", "@twigs", "@end"]
+
+# A thin twig that sinks toward its end, where its leaves stand; a longer one forks twice.
+[nodes.twig]
+leaves_n = "clamp(round(far / 0.032), 3, 6)"
+side_ = "1 - 2 * (i - 2 * floor(i / 2))"
+apart_ = "rand(0.45, 0.8) * (i < n - 1.5)"
+# To the side of the way, level.
+level_ = "rgb(way.y * sky.z - way.z * sky.y, way.z * sky.x - way.x * sky.z, way.x * sky.y - way.y * sky.x)"
+
+[nodes.twig.axis]
+op = "line"
+length = "far"
+steps = 5
+rise = 90
+toward = "0 - sky"
+pull = "0.65"
+thick = "max(thin, 0.0007) * (1 - 0.45 * t)"
+
+[nodes.twig.wood]
+op = "sweep"
+line = "@axis"
+sides = 3
+
+[nodes.twig.bark_]
+op = "paint"
+what = "@wood"
+colour = "rgb(0.17, 0.215, 0.09) * (1 + 0.15 * t)"
+uv = ["a", "8 * v"]
+
+[nodes.twig.fork_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = "0.3 + 0.28 * i" }
+when = "forks > 0.5"
+
+[nodes.twig.forked]
+op = "copy"
+what = "@twig"
+at = "@fork_at"
+frame = "0.75 * way + side_ * 0.7 * level_"
+with = { far = "0.42 * far", forks = 0, thin = 0.0008 }
+fuse = true
+
+[nodes.twig.leaf_at]
+op = "points"
+on = "@axis"
+count = "leaves_n"
+at = { t = "min(0.985, 1 - 0.6 * (1 - (i + 1) / n))" }
+face = "sky"
+
+[nodes.twig.leaves]
+op = "copy"
+what = "@blade"
+at = "@leaf_at"
+frame = "way * cos(apart_) + side_ * sin(apart_) * level_ - sky * rand(0.05, 0.45)"
+turn = 180
+spin = "rand(-31, 31)"
+size = "rand(0.68, 1.15)"
+fuse = true
+
+[nodes.twig.out]
+op = "merge"
+of = ["@bark_", "@forked", "@leaves"]
+
+# One leaf: a short stalk, widest at a quarter of its length, then a long fine point.
+[nodes.blade]
+half = { op = "ramp", join = "straight", keys = [[0, 0.08], [0.035, 0.1], [0.11, 0.66], [0.25, 1], [0.45, 0.94], [0.66, 0.66], [0.84, 0.3], [1, 0]] }
+row_ = { op = "ramp", join = "straight", keys = [[0, 0], [0.1429, 0.035], [0.2857, 0.11], [0.4286, 0.25], [0.5714, 0.45], [0.7143, 0.66], [0.8571, 0.84], [1, 1]] }
+wide_ = "0.5 * leaf_width * draw(0.95, 1.2) * half"
+green = "mix(leaf, rgb(0.4, 0.32, 0.05), spring * (draw(0, 1) < 0.07)) * draw(0.8, 1.2)"
+
+[nodes.blade.rib]
+op = "line"
+length = "leaf_length"
+steps = 8
+rise = "90 - 57.3 * draw(0.16, 0.6) * t"
+
+[nodes.blade.sheet_]
+op = "sheet"
+line = "@rib"
+left = "wide_"
+right = "wide_"
+columns = 1
+rings = 7
+pace = "row_"
+fold = 9
+
+[nodes.blade.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "green * (0.94 + 0.12 * t + 0.04 * abs(2 * q - 1))"
+uv = ["q", "t"]
+
+# The husk of a joint, wrapped round it: a thin crescent, for a culm as thick as the thickest.
+[nodes.husk]
+long = "mix(6.5, 5.2, blotched) * girth"
+s_ = "cos(6.2832 * a)"
+round_ = "s_ * mix(2.2, 2.75, blotched) * max(0.02, 1 - t ^ 1.6) + draw(-0.25, 0.25) * t"
+off = "girth * (mix(1.09 + draw(0.4, 1.6) * max(0, t - 0.35) ^ 2, 1.08 - 0.26 * t, blotched) + 0.02 * sin(6.2832 * a)) * mix(0.85, 1, t > 0.005)"
+stained = "blotched * 0.7 * (0.45 + 0.8 * t) * mix(1.4 * noise(a * 40, t * 14, 3) + 0.2, 0.1, abs(s_) > 0.9)"
+
+[nodes.husk.axis]
+op = "line"
+length = "long"
+steps = 10
+rise = 90
+
+[nodes.husk.skin]
+op = "sweep"
+line = "@axis"
+sides = 22
+rings = 12
+# It comes out of the culm at once, so that its lower edge is a clean ring.
+pace = "max(0, (t - 0.08) / 0.92) + 0.006 * (t > 0.05) * (t < 0.9)"
+section = ["off * sin(round_)", "off * cos(round_)"]
+
+[nodes.husk.out]
+op = "paint"
+what = "@skin"
+to = "flesh"
+colour = "mix(rgb(0.44, 0.34, 0.19) * draw(0.85, 1.15), rgb(0.085, 0.04, 0.028), min(stained, 0.95))"
+uv = ["a", "t"]
+
+# A new shoot: a pointed cone, all of it wrapped in overlapping sheaths.
+[nodes.shoot]
+thick_ = "girth * draw(0.75, 1)"
+long = "thick_ * draw(8, 36)"
+
+[nodes.shoot.axis]
+op = "line"
+start = [0, -0.06, 0]
+length = "long + 0.06"
+steps = 10
+rise = 90
+thick = "max(thick_ * (1 - t), 0.0012)"
+
+[nodes.shoot.core]
+op = "sweep"
+line = "@axis"
+sides = 12
+
+[nodes.shoot.cone]
+op = "paint"
+what = "@core"
+colour = "rgb(0.3, 0.25, 0.1)"
+uv = ["a", "v / (6.2832 * thick_)"]
+
+# The higher, the thinner the shoot and the closer they stand.
+[nodes.shoot.wrap_at]
+op = "points"
+on = "@axis"
+count = "max(4, round(1.1 * long / thick_))"
+at = { t = "0.02 + 0.92 * (1 - (1 - i / n) ^ 1.6)" }
+
+[nodes.shoot.wraps]
+op = "copy"
+what = "@husk"
+at = "@wrap_at"
+frame = "way"
+spin = "180 * i + rand(-17, 17)"
+size = "r / girth"
+with = { blotched = 1 }
+variants = 4
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@cone", "@wraps"]

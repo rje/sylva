@@ -1,12 +1,11 @@
 # Sylva Species Recipe — Golden Chanterelle (Cantharellus cibarius) (fungi family)
-# `accent_color` is the cap, `[bark]` base_color the stem; ridges, foot and shape are in `[funnel]`.
+# `accent_color` is the cap, `[bark]` base_color the stem.
 # Units: lengths/heights/radii in meters; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/chanterelle_cluster.toml.
 id = "chanterelle_cluster"
 display_name = "Golden Chanterelle (Cantharellus cibarius)"
 family = "fungi"                  # botanical family taxonomy id
 solver = "fungi"                  # procedural morphological solver
-variant = "funnel"                # the form: cap and stem in one, ridges in place of gills
 default_seed = 9144               # deterministic default RNG seed
 accent_color = [0.68, 0.225, 0.008] # egg-yolk yellow cap linear RGB [0..1]
 accent_roughness = 0.62           # smooth, matt
@@ -17,18 +16,6 @@ crown_radius = 0.085              # radius of the group (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.012              # radius of the axis that rigs use (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
-
-[funnel]
-count = [4, 8]                    # mushrooms in a group
-cap_diameter = 0.06               # grown cap (m)
-stem_diameter = 0.0125            # grown stem (m)
-hollow = 1.0                      # depth of the funnel
-wave = 1.0                        # waves and lobes of the rim
-ridge_spacing = 0.0013            # distance between ridges (m)
-ridge_height = 0.0010             # height of the ridges (m)
-ridge_run = 0.45                  # share of the stem they run down
-ridge_color = [0.78, 0.38, 0.055]  # paler than the cap
-foot_color = [0.70, 0.50, 0.20]   # whitish foot
 
 [wind]
 sway = 0.0                        # how far the plant swings (m)
@@ -51,3 +38,179 @@ height = [0.044, 0.062]
 crown_radius = [0.065, 0.105]
 cap_diameter = [0.045, 0.078]
 stem_diameter = [0.010, 0.015]
+
+[nodes]
+# Spring brings the first buttons.
+ripe = "(0.3 + 0.7 * age) * mix(1, 0.4, spring)"
+many = "max(3, floor(draw(4, 8.99))) * (0.4 + 0.6 * min(age, 1))"
+# One mushroom of each stage, then others at random.
+stage_ = "min(1, ripe * mix(mix(mix(rand(0.15, 1), rand(0.12, 0.3), i < 2.5), rand(0.55, 0.75), i < 1.5), rand(0.82, 1), i < 0.5))"
+big_ = "rand(0.82, 1.15)"
+wide_ = "0.5 * cap_diameter * big_ * (0.22 + 0.78 * smooth(stage_ / 0.9) ^ 0.9)"
+# Mostly right beside the first one, else anywhere in the group.
+far_ = "(i > 0) * mix(max(crown_radius - wide_, wide_) * rand(0.45, 1), (0.5 * cap_diameter + wide_) * rand(0.95, 1.2), rand(0, 1) < 0.6)"
+way_ = "rand(0, 6.2832)"
+
+[nodes.places]
+op = "points"
+count = "many"
+at = { x = "far_ * cos(way_)", z = "far_ * sin(way_)" }
+apart = "0.95 * wide_"
+
+[nodes.out]
+op = "copy"
+what = "@fruit"
+at = "@places"
+with = { stage = "stage_", big = "big_" }
+frame = "rgb(4 * x + rand(-0.12, 0.12), 1, 4 * z + rand(-0.12, 0.12))"
+spin = "rand(0, 360)"
+tint = "rand(-0.3, 0.3)"
+
+# One mushroom: a button, then a round cap with a rolled rim, then a wide funnel with a waved rim.
+[nodes.fruit]
+open_ = "smooth((stage - 0.25) / 0.6)"
+h_ = "height * big * (0.3 + 0.7 * smooth(stage / 0.8))"
+c_ = "0.5 * cap_diameter * big * (0.22 + 0.78 * smooth(stage / 0.9) ^ 0.9)"
+s_ = "0.5 * stem_diameter * big * (0.72 + 0.28 * stage)"
+sink_ = "0.008 * big"
+neck = "max(mix(h_ - 0.98 * c_ - 0.55 * (0.7 * c_ - s_) - 0.7 * s_, h_ - 0.23 * c_ - 1.1 * (0.65 * c_ - s_) - 0.7 * s_, open_), 0.24 * h_)"
+# Waves, lobes and folds, growing toward the rim.
+q_ = "min(r / c_, 1.1)"
+wave_ = "smooth((stage - 0.2) / 0.6) * draw(0.75, 1.2) * q_ ^ 2.2"
+round_ = "6.2832 * a"
+p1 = "draw(0, 6.28)"
+p2 = "draw(0, 6.28)"
+p3 = "draw(0, 6.28)"
+p4 = "draw(0, 6.28)"
+fold1 = "draw(0, 0.2) * exp(0 - ((fract(a - draw(0, 1) + 0.5) - 0.5) * 23) ^ 2)"
+fold2 = "draw(-0.1, 0.2) * exp(0 - ((fract(a - draw(0, 1) + 0.5) - 0.5) * 26) ^ 2)"
+folds = "max(fold1, 0) + max(fold2, 0)"
+wider = "0.05 * sin(2 * round_ + p1) + 0.06 * sin(3 * round_ + p2) + 0.045 * sin(5 * round_ + p3) + (0.022 * sin(11 * round_ + p4) + 0.014 * sin(19 * round_ + p1)) * q_ ^ 4 - folds"
+higher = "0.13 * sin(2 * round_ + p2) + 0.1 * sin(3 * round_ + p3) + 0.075 * sin(5 * round_ + p4) + (0.035 * sin(9 * round_ + p1) + 0.02 * sin(16 * round_ + p2)) * q_ ^ 4 + 0.5 * folds"
+bow = "draw(0, 0.16) * h_ * sin(2.6 * clamp(y / h_))"
+hue = "mix(accent, rgb(0.78, 0.38, 0.055), draw(0, 0.25) * open_)"
+upper = "smooth((ny + 0.05) / 0.2) * (y > neck)"
+top_hue = "mix(mix(hue * (0.8 + 0.25 * q_), rgb(0.78, 0.38, 0.055), 0.35 * q_ ^ 6), hue * rgb(0.78, 0.62, 0.5), open_ * (1 - smooth(q_ / 0.35)))"
+stem_hue = "mix(rgb(0.7, 0.5, 0.2), base, smooth(y / (0.35 * h_)))"
+low_hue = "mix(stem_hue, rgb(0.484, 0.236, 0.034), smooth((y - 0.75 * neck) / (0.25 * h_)))"
+soiled = "mix(rgb(0.085, 0.058, 0.036), low_hue, 0.25 + 0.75 * smooth((y + 0.001) / 0.005))"
+mottled = "1 + 0.06 * sin(3 * round_ + p1 + 5 * q_) + 0.05 * sin(7 * round_ - 9 * q_)"
+
+[nodes.fruit.profile]
+op = "curve"
+steps = 46
+through = [
+  [0, "0 - sink_", "0.45 * s_"],
+  [0, "0.03 * h_", "0.86 * s_"],
+  [0, "0.5 * neck", "s_"],
+  [0, "neck", "s_"],
+  [0, "mix(mix(neck, h_ - 0.98 * c_, 0.75), mix(neck, h_ - 0.23 * c_, 0.6), open_)", "mix(mix(s_, 0.7 * c_, 0.42), mix(s_, 0.65 * c_, 0.36), open_)"],
+  [0, "mix(h_ - 0.98 * c_, h_ - 0.23 * c_, open_)", "mix(0.7 * c_, 0.65 * c_, open_)"],
+  [0, "mix(h_ - 1.03 * c_, h_ - 0.13 * c_, open_)", "0.9 * c_"],
+  [0, "mix(h_ - 0.92 * c_, h_ - 0.13 * c_, open_)", "mix(c_, 1.01 * c_, open_)"],
+  [0, "mix(h_ - 0.74 * c_, h_ - 0.065 * c_, open_)", "1.02 * c_"],
+  [0, "mix(h_ - 0.4 * c_, h_, open_)", "mix(0.88 * c_, 0.87 * c_, open_)"],
+  [0, "mix(h_ - 0.15 * c_, h_ - 0.09 * c_, open_)", "mix(0.6 * c_, 0.62 * c_, open_)"],
+  [0, "mix(h_ - 0.05 * c_, h_ - 0.28 * c_, open_)", "mix(0.35 * c_, 0.38 * c_, open_)"],
+  [0, "mix(h_ - 0.01 * c_, h_ - 0.5 * c_, open_)", "mix(0.15 * c_, 0.18 * c_, open_)"],
+  [0, "mix(h_, h_ - 0.62 * c_, open_)", "0.02 * c_"],
+]
+
+[nodes.fruit.turned]
+op = "revolve"
+line = "@profile"
+sides = 96
+radius = "1 + wave_ * wider"
+
+[nodes.fruit.flesh]
+op = "displace"
+what = "@turned"
+along = "rgb(cos(p3), 0, sin(p3))"
+by = "bow"
+lift = "c_ * wave_ * higher + draw(0.02, 0.13) * wave_ * x"
+
+[nodes.fruit.body]
+op = "paint"
+what = "@flesh"
+to = "flesh"
+colour = "mix(soiled, top_hue, upper) * mottled"
+uv = ["a", "mix(0.5 * y / h_, 0.5 + 0.4 * q_, upper)"]
+
+# Blunt ridges run down the underside onto the stem. Where they have grown too far apart each forks, and there again.
+[nodes.fruit.under_line]
+op = "curve"
+steps = 34
+through = [
+  [0, "0 - sink_", "0.45 * s_"],
+  [0, "0.03 * h_", "0.86 * s_"],
+  [0, "0.5 * neck", "s_"],
+  [0, "neck", "s_"],
+  [0, "mix(mix(neck, h_ - 0.98 * c_, 0.75), mix(neck, h_ - 0.23 * c_, 0.6), open_)", "mix(mix(s_, 0.7 * c_, 0.42), mix(s_, 0.65 * c_, 0.36), open_)"],
+  [0, "mix(h_ - 0.98 * c_, h_ - 0.23 * c_, open_)", "mix(0.7 * c_, 0.65 * c_, open_)"],
+  [0, "mix(h_ - 1.03 * c_, h_ - 0.13 * c_, open_)", "0.9 * c_"],
+  [0, "mix(h_ - 0.92 * c_, h_ - 0.13 * c_, open_)", "mix(c_, 1.01 * c_, open_)"],
+]
+
+[nodes.fruit.under_turned]
+op = "revolve"
+line = "@under_line"
+sides = 96
+radius = "1 + wave_ * wider"
+
+[nodes.fruit.under]
+op = "displace"
+what = "@under_turned"
+along = "rgb(cos(p3), 0, sin(p3))"
+by = "bow"
+lift = "c_ * wave_ * higher + draw(0.02, 0.13) * wave_ * x"
+
+[nodes.fruit.ridges]
+first = "round(6.2832 * s_ / 0.0015)"
+fork1 = "0.45 + 0.4 * (1.9 * 0.0013 * first / 6.2832 - s_) / max(0.65 * c_ - s_, 0.001)"
+fork2 = "0.45 + 0.4 * (3.8 * 0.0013 * first / 6.2832 - s_) / max(0.65 * c_ - s_, 0.001)"
+# Four lines belong together: which one, and on which side of each fork.
+four = "floor(i / 4)"
+which = "i - 4 * four"
+side1 = "1 - 2 * (which > 1.5)"
+side2 = "1 - 2 * (which - 2 * floor(which / 2))"
+starts = "mix(mix(0.2 + 0.14 * hash(four, 3), fork1, which > 1.5), fork2, which - 2 * floor(which / 2))"
+to_ = "mix(starts, 0.95, t)"
+strays = "0.1 * sin(four * 2.1 + 14 * to_) * smooth(to_)"
+turn_ = "(four + 0.4 * hash(four, 1) - 0.2 + 0.25 * side1 * smooth((to_ - fork1) / 0.08) + 0.125 * side2 * smooth((to_ - fork2) / 0.08) + strays) / first"
+rise_ = "min(smooth(t / 0.4 + 0.5 * (which > 0)), smooth((1 - t) / 0.12))"
+wanted = "mix(mix(1, fork1 < 0.93, which > 1.5), fork2 < 0.93, which - 2 * floor(which / 2))"
+
+[nodes.fruit.ridges.lines]
+op = "project"
+on = "@under"
+count = "4 * first"
+steps = 18
+round = "turn_"
+along = "to_"
+
+[nodes.fruit.ridges.skin]
+op = "sweep"
+line = "@lines"
+sides = 6
+section = ["wanted * 0.00035 * (0.4 + 0.6 * rise_) * cos(6.2832 * a)", "wanted * (0.001 * sqrt(big) * rise_ * (0.5 + 0.7 * to_) * sin(6.2832 * a) - 0.0003)"]
+
+[nodes.fruit.ridges.out]
+op = "paint"
+what = "@skin"
+to = "flesh"
+colour = "mix(base, rgb(0.78, 0.38, 0.055), smooth((t + 0.1) * 3)) * mix(0.6, 1.1, smooth(0.5 + sin(6.2832 * a)))"
+uv = ["a", "t"]
+
+[nodes.fruit.ridged]
+op = "copy"
+what = "@ridges"
+at = "@origin"
+fuse = true
+when = "stage > 0.1"
+
+[nodes.fruit.origin]
+op = "points"
+
+[nodes.fruit.out]
+op = "merge"
+of = ["@body", "@ridged"]

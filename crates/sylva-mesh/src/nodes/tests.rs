@@ -249,3 +249,29 @@ fn the_fold_of_a_sheet_is_in_degrees() {
         assert!(far < 1e-3, "{more}: {far}");
     }
 }
+
+#[test]
+fn parts_that_touch_along_an_edge_share_no_edge_of_four_faces() {
+    let t = thing("out = { op = \"solid\", inside = \"max(0.4 - max(abs(x + 0.5), abs(y + 0.5)), 0.4 - max(abs(x - 0.4), abs(y - 0.4)))\", cell = 0.1 }").unwrap();
+    let skin = t.meshed();
+    let mut faces: HashMap<(u32, u32), i32> = HashMap::new();
+    for t in skin.m.indices.as_chunks::<3>().0 {
+        for k in 0..3 {
+            let (a, b) = (t[k], t[(k + 1) % 3]);
+            *faces.entry((a.min(b), a.max(b))).or_default() += 1;
+        }
+    }
+    assert!(!faces.is_empty() && faces.values().all(|n| *n == 2));
+}
+
+#[test]
+fn a_leaf_has_a_picture_of_its_own() {
+    let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/agave.toml")).unwrap();
+    let group: NodeGraph = toml::from_str("out = { op = \"paint\", what = \"@blade\", to = \"leaf\", tile = 1, colour = \"rgb(u > 0.5, 0, 0)\", through = 0.2 }\nblade = { op = \"solid\", inside = \"0.5 - r\" }").unwrap();
+    let mut set = crate::textures::bake_textures(&recipe, Season::Summer, 1, 128);
+    let bark = set.bark_albedo.data.clone();
+    picture::bake(&recipe, &group, 1, Season::Summer, 128, &mut set, &mut MeshData::default()).unwrap();
+    assert_eq!(bark, set.bark_albedo.data);
+    let red = |x: usize| set.leaf_albedo.data[(64 * 128 + x) * 4];
+    assert!(red(20) < 5 && red(100) > 250 && (50..53).contains(&set.leaf_sss.data[0]));
+}

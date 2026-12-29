@@ -4,7 +4,6 @@ id = "agave"
 display_name = "Blue Agave (Agave tequilana)"
 family = "succulent"              # botanical family taxonomy id
 solver = "succulent"              # procedural morphological solver
-variant = "agave"                 # solver species sub-variant
 default_seed = 8055               # deterministic default RNG seed
 accent_color = [0.15, 0.08, 0.045] # blossom/fruit/cap accent linear RGB [0..1]
 
@@ -50,45 +49,267 @@ tooth_length = [0.0038, 0.0056]
 end_spine_length = [0.012, 0.019]
 offset_count = [0, 3.4]
 
-# Pairs: the youngest leaf, in the middle, and the oldest, at the rim. Angles in degrees.
-[rosette]
-leaves = 88
-matures = 3.0
-rise = [88, -6]
-upright = 1.05
-curl = [2, -5]
-hollow = [120, 34]
-size = [0.84, 1.0, 0.76]          # youngest, full-grown, oldest
-bud_width = 0.9
-outline = [[0.0, 1.12], [0.08, 1.02], [0.25, 0.94], [0.45, 1.0], [0.62, 0.90], [0.78, 0.63], [0.90, 0.33], [0.97, 0.115], [1.0, 0.02]]
-thickness = [[0.0, 0.46], [0.10, 0.40], [0.30, 0.20], [0.60, 0.10], [0.90, 0.055], [1.0, 0.03]]
-edge = 1.0
-keel = 0.25
-uneven = 0.55
-bud_color = [0.25, 0.36, 0.33]
-old_color = [0.21, 0.265, 0.19]
-edge_color = [0.30, 0.36, 0.32]
-blush = 0.4
-tip_color = [0.10, 0.08, 0.06]
-tip_from = 0.985
-foot = 1.25
-bloom = 0.45
-fibres = 0.6
-prints = [[0.13, 0.12], [0.30, -0.18]]
-dry = 5
-end_spine = 0.016
+[nodes]
+ripe = "min(age, 1)"
+grown = "0.2 + 0.8 * ripe + 0.2 * max(age - 1, 0)"
+long = "leaf_length * grown"
+wide_ = "leaf_width * grown * mix(1.7, 1, ripe)"
+girth = "trunk_radius * grown"
+# As tall as it takes for the topmost leaf tips to reach the plant's height.
+stem = "clamp((height * grown - 0.84 * long) / 0.92, 0.12 * height * grown, 0.65 * height * grown)"
+offset_n = "(age > 0.7) * round(offset_count * min((age - 0.6) / 0.4, 2))"
+offset_size = "rand(0.2, 0.34)"
+offset_way = "360 * draw(0, 1) + 360 / max(n, 1) * (i + rand(-0.2, 0.2))"
+offset_far = "max(crown_radius * grown - (long + girth) * offset_size * rand(0.8, 1.05), 1.5 * girth)"
 
-[rosette.teeth]
-spacing = 0.015
-length = 0.0048
+[nodes.middle]
+op = "points"
 
-[rosette.seedling]
-length = 0.2
-width = 1.7
-leaves = 0.15
-curl = -40
+[nodes.main]
+op = "copy"
+what = "@rosette"
+at = "@middle"
+with = { many = "leaf_count * mix(0.15, 1, age)", dried = 5 }
 
-[rosette.offsets]
-count = 2
-size = [0.20, 0.34]
-leaves = 0.2
+[nodes.offset_at]
+op = "points"
+count = "offset_n"
+at = { x = "offset_far * sin(0.0174533 * offset_way)", z = "offset_far * cos(0.0174533 * offset_way)" }
+
+[nodes.offsets]
+op = "copy"
+what = "@rosette"
+at = "@offset_at"
+size = "offset_size"
+turn = "offset_way"
+with = { many = "leaf_count * mix(0.15, 1, age) * 0.2 * (0.5 + 1.47 * offset_size)", dried = "round(5 * sqrt(offset_size))" }
+
+[nodes.out]
+op = "merge"
+of = ["@main", "@offsets"]
+
+[nodes.rosette]
+first = { op = "random", low = 0, high = 1, per = "group" }
+# From 0 in the bud to 1 at the rim.
+old_ = "1 - i / max(1, n - 1)"
+seat = "0.02 + 0.9 * (1 - old_) ^ 0.8"
+share = "mix(0.84, 1, 1 - (1 - old_) ^ 3) * mix(1, 0.76, smooth((old_ - 0.5) / 0.5)) * (1 + rand(-0.05, 0.027))"
+rises = "mix(88, -6, old_ ^ 1.05) + rand(-3.15, 3.15)"
+# The lowest leaves lie on the ground, not in it.
+lowest = "57.3 * clamp((0.2 * wide_ - seat * stem) / (long * share), -1, 1) + 0.5 * (5 + 40 * (1 - ripe))"
+
+[nodes.rosette.axis]
+op = "line"
+start = [0, "-0.12 * stem", 0]
+length = "1.12 * stem"
+steps = 8
+rise = 90
+thick = "girth * sqrt(max(0.0004, 1 - (y / stem) ^ 2))"
+
+[nodes.rosette.body]
+op = "sweep"
+line = "@axis"
+sides = 16
+
+[nodes.rosette.stump]
+op = "paint"
+what = "@body"
+colour = "base"
+uv = ["a", "t"]
+
+[nodes.rosette.leaf_at]
+op = "points"
+on = "@axis"
+count = "max(5, round(many))"
+at = { t = "(seat + 0.12) / 1.12", a = "first - (i + dried) * 0.381966 + rand(-0.0088, 0.0088)" }
+
+[nodes.rosette.leaves]
+op = "copy"
+what = "@blade"
+at = "@leaf_at"
+size = "share"
+turn = 180
+lean = "0 - max(rises, lowest)"
+roll = "rand(-3.15, 3.15)"
+sink = "0.35 * r"
+variants = 2
+with = { old = "(floor(min(old_, 0.999) * 5) + 0.5) / 5", dry = 0 }
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rosette.dry_at]
+op = "points"
+on = "@axis"
+count = "dried"
+at = { t = "0.14 / 1.12", a = "first - i * 0.381966 + rand(-0.0088, 0.0088)" }
+
+[nodes.rosette.dry_leaves]
+op = "copy"
+what = "@blade"
+at = "@dry_at"
+size = "0.76 * rand(0.7, 0.95)"
+turn = 180
+lean = "0 - 57.3 * (0.2 * wide_ - 0.02 * stem) / (0.6 * long) - 0.5 * (5 + 40 * (1 - ripe))"
+roll = "rand(-3.15, 3.15)"
+sink = "0.35 * r"
+variants = 2
+with = { old = 1, dry = 1 }
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rosette.out]
+op = "merge"
+of = ["@stump", "@leaves", "@dry_leaves"]
+
+# A thick leaf along its own length, the upper side hollow.
+[nodes.blade]
+ripeness = "1 - (1 - old) ^ 3"
+curl = "mix(2 - 12 * (1 - ripe), -5 - 40 * (1 - ripe), ripeness) + draw(-3.15, 3.15) * (1 + 2 * dry)"
+astray = "draw(-0.055, 0.055) * (1 + 2 * dry)"
+full = "wide_ * mix(0.9, 1, old)"
+outline = { op = "ramp", join = "curve", keys = [[0, 1.12], [0.08, 1.02], [0.25, 0.94], [0.45, 1], [0.62, 0.9], [0.78, 0.63], [0.9, 0.33], [0.97, 0.115], [1, 0.02]] }
+plump = { op = "ramp", join = "curve", keys = [[0, 0.46], [0.1, 0.4], [0.3, 0.2], [0.6, 0.1], [0.9, 0.055], [1, 0.03]] }
+broad = "max(full * outline, 0.0001)"
+deep_ = "min(full * plump * mix(1, 0.35, dry), 1.1 * broad)"
+closed = "max(0.0174533 * (mix(120, 34, ripeness) + 60 * dry) * (0.35 + 0.65 * smooth(3 * t)), 0.02)"
+across = "cos(6.2832 * a)"
+up_ = "sin(6.2832 * a)"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+off = "mix(0 - 0.66 * deep_ * mix(abs(up_), 1 - abs(across), 0.25 * smooth((t - 0.35) / 0.4)), min(0.34 * deep_ * abs(up_), 0.8 * turn_), up_ > 0)"
+bud = "rgb(0.25, 0.36, 0.33)"
+prime = "rgb(0.225, 0.325, 0.335)"
+living = "mix(mix(bud, prime, smooth(old / 0.35)), rgb(0.21, 0.265, 0.19), smooth((old - 0.45) / 0.55)) * mix(1.25, 1, smooth(t / 0.3))"
+margin = "max(smooth((across ^ 4 - 0.55) / 0.45) * smooth((t - 0.25) / 0.3), 0.8 * smooth((t - 0.9) / 0.1)) * mix(0.4, 0.64, autumn + winter)"
+edged = "mix(living, rgb(0.3, 0.36, 0.32), margin)"
+straw = "rgb(0.34, 0.22, 0.105) * (0.55 + 0.6 * (edged.x + edged.y + edged.z))"
+aged = "mix(edged, mix(edged, straw, 0.92) * (0.75 + 0.35 * t), dry)"
+tipped = "mix(aged, rgb(0.1, 0.08, 0.06), smooth((t - 0.985) / 0.015 * 1.6))"
+
+# The skin, over a square: u across the leaf, v along it. Wax with rubbed spots, fibres, and the outlines of the
+# leaves that lay on this one in the bud.
+beside = "2 * u - 1"
+wax = "0.67 * noise(5 * u, 8 * v, 0) + 0.33 * noise(10 * u, 16 * v, 7)"
+grain = "noise(90 * u, 110 * v, 3) - 0.5"
+fibre = "noise(70 * u, 3 * v, 5) - 0.5"
+stripe = "noise(2 * u, 26 * v, 9) - 0.5"
+skin_tone = "0.5 + 0.45 * ((wax - 0.5) * 0.45 + 0.1 * grain - 0.16 * smooth((wax - 0.6) / 0.08)) + 0.18 * (fibre + stripe)"
+here = { op = "ramp", by = "v", join = "curve", keys = [[0, 1.12], [0.08, 1.02], [0.25, 0.94], [0.45, 1], [0.62, 0.9], [0.78, 0.63], [0.9, 0.33], [0.97, 0.115], [1, 0.02]] }
+one = { op = "ramp", by = "v + 0.13", join = "curve", keys = [[0, 1.12], [0.08, 1.02], [0.25, 0.94], [0.45, 1], [0.62, 0.9], [0.78, 0.63], [0.9, 0.33], [0.97, 0.115], [1, 0.02]] }
+two = { op = "ramp", by = "v + 0.3", join = "curve", keys = [[0, 1.12], [0.08, 1.02], [0.25, 0.94], [0.45, 1], [0.62, 0.9], [0.78, 0.63], [0.9, 0.33], [0.97, 0.115], [1, 0.02]] }
+bite = "0.035 * abs(sin(3.1416 * v / 0.0158))"
+# How far outside the print of the first and the second neighbour.
+past_one = "abs(beside - 0.12) - one / max(here, 0.02) + bite"
+past_two = "abs(beside + 0.18) - two / max(here, 0.02) + bite"
+shown = "smooth(6 * v - 0.6) * smooth((0.94 - abs(beside)) / 0.06)"
+in_one = "shown * (v < 0.87)"
+in_two = "shown * (v < 0.7)"
+lip = "0.125 * max(in_one * exp(0 - ((past_one + 0.03) / 0.03) ^ 2), in_two * exp(0 - ((past_two + 0.03) / 0.03) ^ 2))"
+skin_high = "0.03 * fibre + 0.02 * grain + in_one * (0.09 * exp(0 - ((past_one + 0.05) / 0.03) ^ 2) - 0.18 * exp(0 - (past_one / 0.022) ^ 2)) + in_two * (0.09 * exp(0 - ((past_two + 0.05) / 0.03) ^ 2) - 0.18 * exp(0 - (past_two / 0.022) ^ 2))"
+skin_colour = "mix(leaf * (0.98 + 0.5 * (skin_tone - 0.5)), leaf * 1.4 + rgb(0.035, 0.035, 0.015), lip)"
+
+[nodes.blade.axis]
+op = "line"
+length = "long"
+steps = 30
+rise = "90 + curl * t"
+shift = ["0.5 * long * astray * t ^ 2", 0, 0]
+thick = "0.5 * broad"
+
+[nodes.blade.body]
+op = "sweep"
+line = "@axis"
+sides = 24
+rings = 30
+pace = "1 - (1 - t) ^ 1.6"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
+
+[nodes.blade.painted]
+op = "paint"
+what = "@body"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]
+tint = "tipped / prime"
+tile = 1
+colour = "skin_colour"
+rough = "clamp(0.526 + (skin_tone - 0.5) * 0.2 + 0.3 * lip, 0.42, 0.84)"
+relief = "0.006 * skin_high"
+through = "0.08 + 0.4 * smooth((abs(beside) - 0.8) / 0.2)"
+
+[nodes.blade.tooth_at]
+op = "points"
+on = "@body"
+count = "2 * floor(0.935 * long / tooth_spacing)"
+at = { t = "0.05 + 0.935 * (floor(i / 2) + 0.5 + rand(-0.2, 0.2)) * 2 / n", a = "0.5 * (i - 2 * floor(i / 2))" }
+
+[nodes.blade.teeth]
+op = "copy"
+what = "@tooth"
+at = "@tooth_at"
+size = "rand(0.75, 1.2) * (0.5 + 0.5 * min(1, 8 * (1 - t)))"
+turn = 180
+variants = 4
+fuse = true
+
+[nodes.blade.end_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.blade.end]
+op = "copy"
+what = "@spine"
+at = "@end_at"
+turn = 180
+lean = -90
+sink = "r"
+fuse = true
+
+[nodes.blade.out]
+op = "merge"
+of = ["@painted", "@teeth", "@end"]
+
+[nodes.tooth]
+horn = "accent * draw(0.8, 1.2)"
+
+[nodes.tooth.axis]
+op = "line"
+start = [0, "-0.3 * tooth_length", 0]
+length = "1.35 * tooth_length"
+steps = 4
+rise = "75 + 60 * t"
+
+[nodes.tooth.body]
+op = "sweep"
+line = "@axis"
+sides = 4
+rings = 4
+section = ["tooth_length * mix(0.2, 0.03, t) * cos(6.2832 * a)", "tooth_length * mix(0.55, 0.03, smooth(1.3 * t)) * sin(6.2832 * a)"]
+
+[nodes.tooth.out]
+op = "paint"
+what = "@body"
+to = "flesh"
+colour = "horn * mix(1.8, 0.9, t)"
+uv = ["a", "t"]
+
+[nodes.spine]
+shape = { op = "ramp", join = "curve", keys = [[0, 0.05], [0.35, 0.13], [0.55, 0.115], [0.78, 0.06], [1, 0.01]] }
+
+[nodes.spine.axis]
+op = "line"
+start = [0, "0 - end_spine_length", 0]
+length = "2 * end_spine_length"
+steps = 8
+rise = 90
+
+[nodes.spine.body]
+op = "sweep"
+line = "@axis"
+sides = 8
+radius = "end_spine_length * shape"
+
+[nodes.spine.out]
+op = "paint"
+what = "@body"
+to = "flesh"
+colour = "accent * mix(0.8, 0.3, smooth(1.4 * t))"
+uv = ["a", "t"]

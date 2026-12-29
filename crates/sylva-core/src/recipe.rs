@@ -244,15 +244,6 @@ pub struct SpeciesRecipe {
     /// Shape of an `excurrent` tree's crown.
     #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
     pub crown: crate::CrownParams,
-    /// Domes of moss shoots.
-    #[serde(default, skip_serializing_if = "is_default")]
-    pub cushion: crate::CushionParams,
-    /// Funnel-shaped mushrooms.
-    #[serde(default, skip_serializing_if = "is_default")]
-    pub funnel: crate::FunnelParams,
-    /// A stand of jointed culms.
-    #[serde(default, skip_serializing_if = "is_default")]
-    pub cane: crate::CaneForm,
     /// A fountain of long blades with plumes.
     #[serde(default, skip_serializing_if = "is_default")]
     pub tussock: crate::TussockForm,
@@ -268,8 +259,6 @@ pub struct SpeciesRecipe {
     /// Climbers: stems, how they hold on, leaves and flowers.
     #[serde(default, skip_serializing_if = "is_default")]
     pub vine: crate::VineForm,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rosette: Option<crate::RosetteParams>,
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
@@ -369,7 +358,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -405,10 +394,10 @@ impl SpeciesRecipe {
         }
         let (solver, ways, ok) = match self.solver {
             GrowthSolver::Fern => ("fern", " or [fern]", self.fern.is_some()),
-            GrowthSolver::Grass => ("grass", ", or variant = \"meadow\", \"tussock\" or \"cane\"", named(&["meadow", "tussock", "cane"])),
-            GrowthSolver::Fungi => ("fungi", ", or variant = \"funnel\" or \"cushion\"", named(&["funnel", "cushion"])),
-            GrowthSolver::Succulent => ("succulent", " or [rosette]", self.rosette.is_some()),
-            GrowthSolver::Herbaceous => ("herbaceous", " or [rosette]", self.rosette.is_some()),
+            GrowthSolver::Grass => ("grass", ", or variant = \"meadow\" or \"tussock\"", named(&["meadow", "tussock"])),
+            GrowthSolver::Fungi => ("fungi", "", false),
+            GrowthSolver::Succulent => ("succulent", "", false),
+            GrowthSolver::Herbaceous => ("herbaceous", "", false),
             GrowthSolver::Deadwood => ("deadwood", "", false),
             _ => return None,
         };
@@ -430,11 +419,7 @@ impl SpeciesRecipe {
             Vine => &["vine", "shrub"],
             Shrub => &["shrub"],
             Fern if self.fern.is_some() => &["fern"],
-            Fungi if named("cushion") => &["cushion"],
-            Fungi if named("funnel") => &["funnel"],
-            Grass if named("cane") => &["cane"],
             Grass if named("tussock") => &["tussock"],
-            _ if self.rosette.is_some() => &["rosette"],
             Palm => &["palm"],
             _ => &[],
         }
@@ -445,7 +430,6 @@ impl SpeciesRecipe {
         let read = self.read_tables();
         let written = [
             ("herb", self.herb.is_some()),
-            ("rosette", self.rosette.is_some()),
             ("shrub", self.shrub.is_some()),
             ("fern", self.fern.is_some()),
             ("palm", self.palm.is_some()),
@@ -454,9 +438,6 @@ impl SpeciesRecipe {
             ("crown", !crate::CrownParams::is_default(&self.crown)),
             ("collar", !CollarParams::is_default(&self.collar)),
             ("broadleaf", !is_default(&self.broadleaf)),
-            ("cushion", !is_default(&self.cushion)),
-            ("funnel", !is_default(&self.funnel)),
-            ("cane", !is_default(&self.cane)),
             ("tussock", !is_default(&self.tussock)),
         ];
         written.into_iter().filter(|(name, on)| *on && !read.contains(name)).map(|(name, _)| name).collect()
@@ -1264,7 +1245,7 @@ mod tests {
     #[test]
     fn a_recipe_that_no_builder_can_make_is_refused() {
         let with = |solver: &str| SpeciesRecipe::from_toml(&TOML.replacen("solver = \"palubicki_self_org\"", solver, 1));
-        for ok in ["solver = \"shrub\"", "solver = \"palm\"", "solver = \"grass\"\nvariant = \"cane\""] {
+        for ok in ["solver = \"shrub\"", "solver = \"palm\"", "solver = \"grass\"\nvariant = \"tussock\""] {
             assert!(with(ok).is_ok(), "{ok}");
         }
         for wrong in ["solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
@@ -1274,7 +1255,7 @@ mod tests {
 
     #[test]
     fn old_tables_are_told_what_became_of_them() {
-        for old in ["[[assembly.part]]\nname = \"plant\"", "[forb]\nfoot = 0.1", "[forb.leaf.blade]\nbend = 20.0"] {
+        for old in ["[[assembly.part]]\nname = \"plant\"", "[forb]\nfoot = 0.1", "[forb.leaf.blade]\nbend = 20.0", "[cane]\nculms = 9"] {
             let e = SpeciesRecipe::from_toml(&format!("{TOML}\n{old}\n")).unwrap_err();
             assert!(e.to_string().contains("[nodes]"), "{e}");
         }

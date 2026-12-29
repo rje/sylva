@@ -169,7 +169,6 @@ op = "sweep"
 radius = "girth * (1 + 0.28 * pinch)"
 line = "@axis"
 sides = 7
-rings = 25
 
 [nodes.vine.painted]
 op = "paint"
@@ -191,7 +190,7 @@ size = "branch_size / scale"
 with = { scale = 1, old = "(floor(min(branch_old, 0.999) * 14) + 0.5) / 14" }
 lean = "90 - rand(-6, 40)"
 frame = "sky"
-sink = "0.2 * r"
+sink = "0.9 * r"
 variants = 1
 tint = "rand(-0.4, 0.4)"
 
@@ -209,7 +208,7 @@ size = "leaf_stalk_size / scale"
 with = { scale = 1, old = "(floor(min(leaf_stalk_old, 0.999) * 12) + 0.5) / 12" }
 lean = "90 - rand(0, 46)"
 frame = "sky"
-sink = "0.2 * r"
+sink = "0.9 * r"
 variants = 1
 tint = "rand(-0.4, 0.4)"
 

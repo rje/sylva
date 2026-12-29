@@ -253,6 +253,11 @@ impl<'a> Scope<'a> {
         out
     }
 
+    /// A value that came with the plant or from a caller, from here outward.
+    fn handed(&self, name: &str) -> Option<Vec3> {
+        self.given.get(name).copied().or_else(|| self.above.and_then(|s| s.handed(name)))
+    }
+
     /// Runs a block or group of this scope with values of its own.
     fn run(&self, name: &str, seed: u64, given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>, deep: u32, stand: Stand) -> Res<Thing> {
         let node = self.group.get(name).ok_or("gone")?;

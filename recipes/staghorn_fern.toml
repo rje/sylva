@@ -133,7 +133,7 @@ op = "merge"
 of = ["@painted", "@plantlets"]
 
 [nodes.plantlet]
-long = "0.02 * draw(0.952, 1.048)"
+long = "0.006 * draw(0.952, 1.048)"
 half = 0
 girth = 0
 old_shield_n = "(round(draw(1.51, 3.49)))"

@@ -19,8 +19,10 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Silk floss tree** stands still in the wind.
 - **Tufts in the wind:** feet of `lavender` stalks part from the wood by 1 mm; cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
-- **Geometry, 3 of 533 species** (one plant of each, 26 December 2026). `forest_floor_debris`: leaves lie on leaves, and the check looks for what holds each one only at its foot; to the eye it is fine.
-  `live_oak`: a joint that looks natural close up. `crystal_tree`: two edges shared by four faces, in 2 of 36 plants.
+- **Geometry.** The 278 plants that became graphs on 29 December 2026 were checked that day, 36 plants each: 270 are clean (about a hundred of them were checked before the last small changes). The others:
+  `forest_floor_debris`: leaves lie on leaves, and the check looks for what holds each one only at its foot; to the eye it is fine. `crystal_tree` (237) and `spore_shrub` (417, in 3 of 36): crystals and stalks that end short of what carries them.
+  `soybean`: 37 of some thousand hairs on the pods stand clear of them. `singing_reeds`: 96 open edges in very young plants. Some triangles inside out in very young plants: `banana_plant` (23), `tinder_fungus` (61) and `bladder_wrack` (14).
+  Not a graph: `live_oak`, a joint that looks natural close up.
 - **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `silver_birch` LOD3 1.20 from the side under a high sun, and thin from above
   (coverage 0.84). Impostors: `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
 - **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 23% and those of the `coconut_palm` by 6.5% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose. The `date_palm` stretches by 5.3% (limit 5%) and shifts by 9 pixels where LOD3 takes over.

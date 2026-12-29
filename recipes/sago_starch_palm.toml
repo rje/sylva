@@ -509,7 +509,7 @@ size = "mix(0.4, 0.8, spine_old) * rand(0.892, 1.108)"
 with = { old = 0.5 }
 turn = 180
 lean = "mix(58, 84, spine_old) + rand(-7.56, 7.56) - 90"
-sink = "0.1 * r"
+sink = "0.4 * r"
 variants = 4
 fuse = true
 
@@ -585,7 +585,7 @@ size = "mix(0.5, 1, spine_old) * rand(0.892, 1.108)"
 with = { old = 0.5 }
 turn = 180
 lean = "mix(58, 84, spine_old) + rand(-7.56, 7.56) - 90"
-sink = "0.1 * r"
+sink = "0.4 * r"
 variants = 4
 fuse = true
 

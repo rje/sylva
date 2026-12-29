@@ -122,7 +122,8 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail` | `[nodes]` | the same |
 | Huge leaves on thick stalks | `taro`, `lobster_claw_heliconia` | `[nodes]` | the same |
 | Mat with flowers on short stems | `white_clover`, `wood_anemone` | `[nodes]` | the same |
-| Low grass; big tussock; bamboo | `meadow_grass`; `pampas_grass`; `giant_bamboo` | none; `[tussock]`; `[cane]` | `form_tussock.rs`, `form_cane.rs` |
+| Low grass; big tussock | `meadow_grass`; `pampas_grass` | none; `[tussock]` | `form_tussock.rs` |
+| Bamboo; moss cushion | `giant_bamboo`; `forest_moss_cushion` | `[nodes]` | `form_nodes.rs` |
 | Fern with divided fronds | `bracken_fern` (single fronds), `tree_fern` (on a trunk) | `[fern]` | `form_fern.rs` |
 | Fern with simple leaflets, in a funnel | `sword_fern` | `[nodes]` | `form_nodes.rs` |
 | Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) | `[nodes]` | the same |
@@ -130,7 +131,7 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | ... in a clump, or with leaves divided twice | `areca_palm` | `[nodes]` | `form_nodes.rs` |
 | Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` | `[nodes]` | the same |
 | Grass with a dense spike, millet, timothy | `pearl_millet` | `[nodes]` | `form_nodes.rs` |
-| Rosette of thick leaves | `agave`, `echeveria_rosette`; `aloe_vera` as a graph | `[rosette]`; `[nodes]` | `form_rosette.rs`; `form_nodes.rs` |
+| Rosette of thick leaves | `agave`, `echeveria_rosette`, `aloe_vera` | `[nodes]` | `form_nodes.rs` |
 | Cactus, pads on pads, forked limbs with tufts | `golden_barrel_cactus`, `prickly_pear`, `joshua_tree` | `[nodes]` | `form_nodes.rs` |
 | Clump of cactus columns | `tree_euphorbia`, with the spines of `golden_barrel_cactus` | `[nodes]` | the same |
 | Bromeliad: a funnel of stiff leaves round a flower or fruit | `tank_bromeliad` | `[nodes]` | the same |
@@ -215,7 +216,9 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
   every group knows: `height`, `trunk_radius`, `crown_radius`, `age`, `spring summer autumn winter` and `dead` (1 or 0), the recipe's colours `base crevice leaf accent`, `sky` (the way up, seen from inside the group), and every
   name in `[individuals]`.
 - **Directions.** A thing grows along its own Y, and its upper side looks to −Z. `rise = 90` is straight up. A copy on a line stands out from it; `turn = 180, lean = L - 90` leans it by `L` degrees from the way along.
-- **Material.** `to` in `paint` is `bark`, `leaf` or `accent`. `[foliage] veins` says how the picture of a leaf looks: `plain`, `along`, `across` or `net`; `side_veins` gives the pairs, lean and strength of a net.
+- **Material.** `to` in `paint` is `wood`, `leaf` or `flesh`. `[foliage] veins` says how the picture of a leaf looks: `plain`, `along`, `across` or `net`; `side_veins` gives the pairs, lean and strength of a net.
+- **Pictures of its own.** `paint` with `tile = 1` draws the picture of the bark, or with `to = "leaf"` that of the leaf, from formulas over a square `u v`: `colour`, `rough`, `relief`, and `through` for the light a leaf lets pass.
+  What differs from leaf to leaf then goes into `tint`. One picture for each of the two; `agave` paints the marks that its leaves leave on each other in the bud.
 - **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending.
 
 **Herbs and flowers** share one layout; `oxeye_daisy` is a good one to read, and to change by a few numbers.
