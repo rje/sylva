@@ -81,24 +81,43 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
     let (steps, count) = counts(b)?;
     let (rise, veer, length, start, shift) = (b.formula("rise", 0.0)?, b.formula("veer", 0.0)?, b.formula("length", 1.0)?, b.formula("start", 0.0)?, b.formula("shift", 0.0)?);
     let (low, twist) = (b.has("low").then(|| b.formula("low", 0.0)).transpose()?, b.has("twist").then(|| b.formula("twist", 0.0)).transpose()?);
+    let (toward, pull) = (b.formula("toward", 0.0)?, b.has("pull").then(|| b.formula("pull", 0.0)).transpose()?);
     let mut all = Vec::new();
     for i in 0..count {
         let place = place_of(i, count);
         let t = |k: usize| place.with(T, k as f32 / steps as f32);
         let mut l = Line { place, ..Default::default() };
         let (mut p, long) = (start.at(&place), length.num(&place));
+        // What the pull has turned it by so far.
+        let mut pulled = Quat::IDENTITY;
         for k in 0..=steps {
             l.at.push(p + if b.has("shift") { shift.at(&t(k)) } else { Vec3::ZERO });
             let half = place.with(T, (k as f32 + 0.5) / steps as f32);
             let (r, v) = (rise.num(&half).to_radians(), veer.num(&half).to_radians());
+            let (mut way, mut up) = (Vec3::new(r.cos() * v.sin(), r.sin(), r.cos() * v.cos()), Vec3::new(-r.sin() * v.sin(), r.cos(), -r.sin() * v.cos()));
+            if let Some(pull) = &pull {
+                let now = pulled * way;
+                let to = (now + toward.at(&half).normalize_or_zero() * (pull.num(&half) / steps as f32)).normalize_or(now);
+                pulled = (Quat::from_rotation_arc(now, to) * pulled).normalize();
+                (way, up) = (pulled * way, pulled * up);
+            }
             // The upper side of a line that has turned over looks down.
-            l.up.push(Vec3::new(-r.sin() * v.sin(), r.cos(), -r.sin() * v.cos()));
-            p += Vec3::new(r.cos() * v.sin(), r.sin(), r.cos() * v.cos()) * (long / steps as f32);
+            l.up.push(up);
+            p += way * (long / steps as f32);
         }
         if b.has("wide") {
             let widest = l.at.iter().map(|p| p.z).fold(1e-9, f32::max);
             let k = b.number("wide", 1.0)? / widest;
             l.at.iter_mut().for_each(|p| *p *= k);
+        }
+        if b.has("until") {
+            // Longer or shorter, so that its end comes to this height. The formula sees the end's place in the plant.
+            let here = &b.scope.stand;
+            let (foot, tip) = (here.point(l.at[0]), here.point(l.at[steps]));
+            let goal = b.formula("until", 0.0)?.num(&place.at(tip).with(R, Vec2::new(tip.x, tip.z).length()));
+            let k = ((goal - foot.y) / (tip.y - foot.y).max(0.05 * long * here.size)).clamp(0.25, 4.0);
+            let first = l.at[0];
+            l.at.iter_mut().for_each(|p| *p = first + (*p - first) * k);
         }
         if let Some(low) = &low {
             l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&t(k))));
@@ -118,7 +137,34 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
 pub(super) fn curve(b: &Block) -> Res<Thing> {
     let Some(NodeInput::List(l)) = b.inputs.get("through") else { return Err("`through` must be a list of places".into()) };
     let at = l.iter().enumerate().map(|(k, n)| Ok(b.bind(&format!("through.{k}"), n)?.at(&Place::default()))).collect::<Res<Vec<_>>>()?;
+    let at = if b.has("steps") { rounded(&at, (b.number("steps", 32.0)? as usize).clamp(2, 4000)) } else { at };
     lines(b, vec![Line { place: place_of(0, 1), up: vec![Vec3::Y; at.len()], at, ..Default::default() }])
+}
+
+/// A smooth line through the places, in even steps. Sharp corners stay, with a step on each.
+fn rounded(at: &[Vec3], steps: usize) -> Vec<Vec3> {
+    let run = run_of(at);
+    let total = run[run.len() - 1].max(1e-9);
+    let keys: [Vec<[f32; 2]>; 3] = std::array::from_fn(|k| at.iter().zip(&run).map(|(p, r)| [r / total, p[k]]).collect());
+    let mut ts: Vec<f32> = (0..=steps).map(|i| i as f32 / steps as f32).collect();
+    // Where each stretch between two corners begins, and at which place.
+    let mut fixed = vec![(0usize, 0.0f32)];
+    for i in 1..at.len().max(2) - 1 {
+        let u = run[i] / total;
+        if (at[i] - at[i - 1]).normalize_or_zero().dot((at[i + 1] - at[i]).normalize_or_zero()) < 0.82 {
+            let near = ((u * steps as f32).round() as usize).max(fixed[fixed.len() - 1].0 + 1);
+            if near < steps {
+                fixed.push((near, u));
+            }
+        }
+    }
+    fixed.push((steps, 1.0));
+    for w in fixed.windows(2) {
+        for k in w[0].0..=w[1].0 {
+            ts[k] = w[0].1 + (w[1].1 - w[0].1) * (k - w[0].0) as f32 / (w[1].0 - w[0].0) as f32;
+        }
+    }
+    ts.iter().map(|t| Vec3::from_array(std::array::from_fn(|k| crate::rosette::curve(&keys[k], *t)))).collect()
 }
 
 /// Lines drawn on a surface.
@@ -173,6 +219,7 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
     }
     let radius = b.formula("radius", if turned { 1.0 } else { 0.01 })?;
     let angle = b.formula("angle", 0.0)?;
+    let section = b.has("section").then(|| Ok::<_, String>([b.item("section", 0, 0.0)?, b.item("section", 1, 0.0)?])).transpose()?;
     let given = b.has("radius");
     let panels = b.item("panels", 0, 1.0)?.num(&Place::default()).round().max(1.0) as usize;
     let long = b.item("panels", 1, 0.0)?.num(&Place::default());
@@ -198,7 +245,7 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
         let size = |row: &Row, s: usize| {
             let p = place(row, s).at(row.at);
             (match row.out {
-                Some(z) => z * radius.num(&p),
+                Some(z) => z * radius.num(&p.with(R, z)),
                 None if given => radius.num(&p),
                 None => l.at(&run, row.t).3,
             }) * row.share
@@ -207,12 +254,17 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
             .par_iter()
             .flat_map_iter(|row| {
                 (0..around).map(|s| {
+                    if let Some([x, y]) = &section {
+                        let (_, way, up, _) = l.at(&run, row.t);
+                        let p = place(row, s).at(row.at);
+                        return row.at + up.cross(way) * x.num(&p) + up * y.num(&p);
+                    }
                     let a = if b.has("angle") { angle.num(&place(row, s)) } else { s as f32 / around as f32 } * TAU;
                     row.at + (row.frame[0] * a.cos() + row.frame[1] * a.sin()) * size(row, s)
                 }).collect::<Vec<_>>()
             })
             .collect();
-        if !turned {
+        if !turned && section.is_none() {
             uncross(&mut loops, &rows.iter().map(|r| r.at).collect::<Vec<_>>());
         }
         let girth = rows.iter().enumerate().map(|(i, r)| (0..around).map(|s| loops[i * around + s].distance(r.at)).sum::<f32>() / around as f32).fold(0.0, f32::max) * TAU;
@@ -349,11 +401,154 @@ fn profile(b: &Block, l: &Line, run: &[f32]) -> Res<Vec<Row>> {
     Ok(rows)
 }
 
+/// The whole width of a sheet in its middle.
+fn left_right(b: &Block, p: &Place) -> Res<f32> {
+    Ok(b.formula("left", 0.02)?.num(p) + b.formula("right", 0.02)?.num(p))
+}
+
+/// A sheet with several columns on either side of its line: it can hang, wave, and reach ahead at its edges.
+fn broad(b: &Block, source: &Thing) -> Res<Thing> {
+    let (left, right, fold, ahead, lift) = (b.formula("left", 0.0)?, b.formula("right", 0.0)?, b.formula("fold", 0.0)?, b.formula("ahead", 0.0)?, b.formula("lift", 0.0)?);
+    let few = if b.scope.world.draft { 0.5 } else { 1.0 };
+    let side = (b.number("columns", 4.0)? * few).round().clamp(2.0, 64.0) as usize;
+    if b.has("cuts") {
+        return split(b, source, side);
+    }
+    let mut skin = Skin::default();
+    for l in &source.lines {
+        let run = run_of(&l.at);
+        let total = run[run.len() - 1].max(1e-9);
+        let rings = if b.has("rings") { (b.number("rings", 12.0)? * few).round().clamp(2.0, 2000.0) as usize } else { l.at.len() - 1 };
+        let (first, weld) = (skin.m.positions.len() as u32, skin.weld.last().map_or(0, |w| w + 1));
+        let all = 2 * side + 1;
+        for i in 0..=rings {
+            let t = i as f32 / rings as f32;
+            let mut p = l.place.with(T, t).with(V, t * total);
+            p.element = splitmix64(l.place.element ^ (i as u64) << 20);
+            let wide = [left.num(&p).max(0.0), right.num(&p).max(0.0)];
+            for j in 0..all {
+                let s = (j as f32 - side as f32) / side as f32;
+                let s = s.signum() * s.abs().powf(0.85);
+                let x = s * wide[usize::from(s > 0.0)];
+                let q = p.with(U, x).with(Q, 0.5 + 0.5 * s);
+                // Beyond an end the line goes on straight.
+                let far = t * total + ahead.num(&q);
+                let (at, way, up, _) = l.at(&run, (far / total).clamp(0.0, 1.0));
+                let at = at + way * (far - far.clamp(0.0, total));
+                let a = fold.num(&q).to_radians();
+                let at = at + up.cross(way) * (x * a.cos()) + up * (x.abs() * a.sin() + lift.num(&q));
+                skin.corner(at, Vec2::new(0.5 + 0.5 * s, t), 1, Place { chart: [2.0 * wide[0].max(wide[1]), total], ..q }.at(at), weld + (i * all + j) as u32);
+            }
+        }
+        for i in 0..rings {
+            for j in 0..all - 1 {
+                let (a, d) = (first + (i * all + j) as u32, first + ((i + 1) * all + j) as u32);
+                skin.face([a, a + 1, d + 1]);
+                skin.face([a, d + 1, d]);
+            }
+        }
+    }
+    skin.smooth();
+    let l = &source.lines;
+    let sways = l.first().map(|l| Stem { line: l.at.clone(), radius: l.thick.iter().map(|r| r.max(1e-4)).collect(), ..Default::default() });
+    Ok(Thing { skin, lines: l.clone(), sways, ..Default::default() })
+}
+
+/// A sheet that is split from its edges toward the line: `cuts` strips on either side, `cut` deep. `gap` opens them, `tips` rounds
+/// them, and by `droop` they hang.
+fn split(b: &Block, source: &Thing, side: usize) -> Res<Thing> {
+    let all = [("left", 0.0), ("right", 0.0), ("fold", 0.0), ("ahead", 0.0), ("lift", 0.0), ("cut", 0.5), ("droop", 0.0)];
+    let field = b.several(&all)?;
+    let (cuts, gap, tips) = (b.number("cuts", 5.0)?.round().max(1.0) as usize, b.number("gap", 0.1)?, b.number("tips", 0.0)?);
+    let rings = b.number("rings", 40.0)? * if b.scope.world.draft { 0.5 } else { 1.0 };
+    let mut rng = sylva_core::LineageRng::new(b.seed);
+    let mut skin = Skin::default();
+    for l in &source.lines {
+        let run = run_of(&l.at);
+        let total = run[run.len() - 1].max(1e-9);
+        for sign in [-1.0f32, 1.0] {
+            // Where it is split and how deep.
+            let mut ends = vec![(0.0f32, 0.0f32)];
+            for i in 1..cuts {
+                let t = ((i as f32 + rng.signed() * 0.3) / cuts as f32).clamp(0.01, 0.99);
+                let p = Place { element: rng.next_u64(), ..l.place }.with(T, t).with(SIDE, sign);
+                ends.push((t, field.all::<7>(&p)[5].x.clamp(0.0, 0.97)));
+            }
+            ends.push((1.0, 0.0));
+            for w in ends.windows(2) {
+                let (from, to) = (w[0], w[1]);
+                let columns = (((to.0 - from.0) * rings).ceil() as usize).max(if tips > 0.0 { 4 } else { 2 });
+                let cut = from.1.max(to.1) > 0.01;
+                let (hang, short, twist) = if cut { (rng.next_f32().powi(2), 1.0 - 0.12 * rng.next_f32(), rng.signed()) } else { (0.0, 1.0, 0.0) };
+                let (first, weld) = (skin.m.positions.len() as u32, skin.weld.last().map_or(0, |w| w + 1));
+                let own = rng.next_u64();
+                for k in 0..=columns {
+                    let q = k as f32 / columns as f32;
+                    let mix = |a: f32, b: f32, t: f32| a + (b - a) * t;
+                    let (t, depth) = (mix(from.0, to.0, q), mix(from.1, to.1, q));
+                    let (mut x, mut y, mut s0) = (0.0f32, 0.0f32, 0.0f32);
+                    for j in 0..=side {
+                        let s = (j as f32 / side as f32).powf(0.85);
+                        let open = if depth > 0.0 { sylva_core::formula::smooth((s - 1.0 + depth) / depth.max(0.05) * 1.3) } else { 0.0 };
+                        // Toward its end a strip narrows.
+                        let narrow = if cut { gap * open + tips * (1.0 - gap) * ((s - 0.6) / 0.4).clamp(0.0, 1.0).powi(3) } else { 0.0 };
+                        let tt = mix(t, 0.5 * (from.0 + to.0), narrow.min(0.96));
+                        let p = Place { element: own, ..l.place }.with(T, t).with(V, t * total).with(Q, 0.5 + 0.5 * sign * s).with(SIDE, sign);
+                        let [left, right, fold, _, lift, _, droop] = field.all::<7>(&p).map(|v| v.x);
+                        let half = if sign < 0.0 { left } else { right }.max(0.0) * short;
+                        let ahead = field.all::<7>(&p.with(T, tt).with(V, tt * total))[3].x;
+                        let angle = (fold - if cut { droop * (0.25 + hang) * open * s } else { 0.0 }).to_radians();
+                        x += half * (s - s0) * angle.cos();
+                        y += half * (s - s0) * angle.sin();
+                        s0 = s;
+                        let far = tt * total + ahead;
+                        let (at, way, up, _) = l.at(&run, (far / total).clamp(0.0, 1.0));
+                        let at = at + way * (far - far.clamp(0.0, total)) + up.cross(way) * (sign * x) + up * (y + lift + twist * 0.1 * open * half * (q - 0.5));
+                        let chart = [2.0 * half, total];
+                        skin.corner(at, Vec2::new(0.5 + 0.5 * sign * s, tt), 1, Place { chart, ..p.with(U, sign * x) }.at(at), weld + (k * (side + 1) + j) as u32);
+                    }
+                }
+                let row = side + 1;
+                for k in 0..columns {
+                    for j in 0..side {
+                        let [a, b, c, d] = [k * row + j, k * row + j + 1, (k + 1) * row + j + 1, (k + 1) * row + j].map(|i| first + i as u32);
+                        for t in if sign > 0.0 { [[a, b, c], [a, c, d]] } else { [[a, c, b], [a, d, c]] } {
+                            skin.face(t);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    skin.smooth();
+    let l = &source.lines;
+    let sways = l.first().map(|l| Stem { line: l.at.clone(), radius: l.thick.iter().map(|r| r.max(1e-4)).collect(), ..Default::default() });
+    Ok(Thing { skin, lines: l.clone(), sways, ..Default::default() })
+}
+
 pub(super) fn sheet(b: &Block) -> Res<Thing> {
     let source = b.thing("line")?;
     let (left, right, fold, ear, back) = (b.formula("left", 0.0)?, b.formula("right", 0.0)?, b.formula("fold", 0.0)?, b.formula("ear", 0.0)?, b.number("back", 0.0)?);
     let across = b.has("across").then(|| b.formula("across", 0.0)).transpose()?;
+    if let Some(name) = b.word("scan").filter(|n| crate::surfaces::strips(n).is_none()) {
+        // A whole leaf that was traced, laid along the line's length.
+        let (Some(l), mut rng) = (source.lines.first(), sylva_core::LineageRng::new(b.seed)) else { return Ok(Thing::default()) };
+        let total = run_of(&l.at).last().copied().unwrap_or(0.0);
+        let p = l.place.with(T, 0.5);
+        let lobes = rng.range(2.5, 4.5);
+        let m = crate::surfaces::leaf(name, &mut rng, total, left_right(b, &p)?, lobes, 0.06, Vec3::ONE).ok_or(format!("no scan is called `{name}`"))?;
+        let mut skin = Skin::default();
+        for (i, v) in m.positions.iter().enumerate() {
+            skin.corner(Vec3::new(v.x, v.z, -v.y), m.uvs[i], 1, Place { chart: [total, total], ..p.with(T, m.uvs[i].y) }, i as u32);
+        }
+        m.indices.as_chunks::<3>().0.iter().for_each(|t| skin.face(*t));
+        skin.smooth();
+        return Ok(Thing { skin, lines: source.lines.clone(), ..Default::default() });
+    }
     let scan = b.word("scan").map(|s| crate::surfaces::strips(s).ok_or(format!("no scan is called `{s}`"))).transpose()?;
+    if b.has("columns") || b.has("cuts") {
+        return broad(b, &source);
+    }
     let one = !b.has("left");
     // The picture's near side, with its ear, is on the right unless mirrored.
     let mirror = b.number("mirror", 0.0)? > 0.0;
@@ -398,7 +593,7 @@ pub(super) fn sheet(b: &Block) -> Res<Thing> {
                 let corners: &[(usize, f32)] = if one { &[(1, 0.0), (2, hi)] } else { &[(0, -lo), (1, 0.0), (2, hi)] };
                 for &(k, x) in corners {
                     let q = p.with(U, x).with(Q, k as f32 * 0.5);
-                    skin.corner(at + side * x + up * (x.abs() * fold.num(&q)), uv[k], 1, Place { chart: [widest, total], ..q }, weld + (i * 3 + k) as u32);
+                    skin.corner(at + side * x + up * (x.abs() * fold.num(&q).to_radians().tan()), uv[k], 1, Place { chart: [widest, total], ..q }, weld + (i * 3 + k) as u32);
                 }
                 let c = corners.len() as u32;
                 if i > 0 {
@@ -416,6 +611,47 @@ pub(super) fn sheet(b: &Block) -> Res<Thing> {
     }
     skin.smooth();
     Ok(Thing { skin, lines: source.lines.clone(), ..Default::default() })
+}
+
+/// Lays a thing that stands upright along a line. What lies beyond an end goes on straight.
+pub(super) fn bend(b: &Block) -> Res<Thing> {
+    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let along = b.thing("along")?;
+    let Some(l) = along.lines.first() else { return Ok(out) };
+    if out.solid.is_some() && out.skin.m.positions.is_empty() {
+        out.skin = out.meshed().into_owned();
+    }
+    out.solid = None;
+    let run = run_of(&l.at);
+    let total = run[run.len() - 1].max(1e-9);
+    // Its foot there, and what the turn is.
+    let at = |y: f32| {
+        let (p, way, up, _) = l.at(&run, (y / total).clamp(0.0, 1.0));
+        (p + way * (y - y.clamp(0.0, total)), Quat::from_mat3(&glam::Mat3::from_cols(up.cross(way), way, -up)))
+    };
+    let go = |p: Vec3| {
+        let (foot, q) = at(p.y);
+        (foot + q * p.with_y(0.0), q)
+    };
+    out.skin.m.positions.par_iter_mut().for_each(|p| *p = go(*p).0);
+    out.skin.smooth();
+    for p in &mut out.points {
+        let (to, q) = go(p.at);
+        (p.at, p.out, p.up) = (to, q * p.out, q * p.up);
+        p.place = p.place.at(to).facing(p.out);
+    }
+    for m in &mut out.lines {
+        m.up = m.at.iter().zip(&m.up).map(|(p, up)| go(*p).1 * *up).collect();
+        m.at.iter_mut().for_each(|p| *p = go(*p).0);
+    }
+    for c in &mut out.copies {
+        let (to, q) = go(c.at);
+        (c.at, c.turn) = (to, (q * c.turn).normalize());
+    }
+    if let Some(s) = &mut out.sways {
+        s.line.iter_mut().for_each(|p| *p = go(*p).0);
+    }
+    Ok(out)
 }
 
 pub(super) fn displace(b: &Block) -> Res<Thing> {
@@ -469,7 +705,25 @@ pub(super) fn paint(b: &Block) -> Res<Thing> {
     if let Some(mat) = mat {
         s.m.mat_ids.fill(mat);
     }
+    if b.number("flat", 0.0)? > 0.0 {
+        faceted(s);
+    }
     Ok(out)
+}
+
+/// Plane faces with sharp edges: every face gets corners of its own.
+fn faceted(s: &mut Skin) {
+    let mut out = Skin::default();
+    for t in s.m.indices.as_chunks::<3>().0 {
+        let first = out.m.positions.len() as u32;
+        for (k, i) in t.map(|i| i as usize).into_iter().enumerate() {
+            out.corner(s.m.positions[i], s.m.uvs[i], s.m.mat_ids[i], s.place[i], first + k as u32);
+            out.m.colors[first as usize + k] = s.m.colors[i];
+        }
+        out.face([first, first + 1, first + 2]);
+    }
+    out.smooth();
+    *s = out;
 }
 
 /// A repeating picture seen from the side that each face looks to. Corners between two sides are doubled.

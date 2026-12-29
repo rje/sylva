@@ -37,7 +37,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
 | `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
 | `rosette` | [RosetteParams](#rosetteparams) |  | `foliage.leaf_length` and `leaf_width` are those of the longest leaf of a grown plant, `growth.height` is its height without flowers, and `growth.crown_radius` how far its offsets reach |
-| `assembly` | [AssemblyForm](#assemblyform) |  | A plant put together from described parts. |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
 | `palm` | [PalmForm](#palmform) |  |  |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
@@ -427,16 +426,6 @@ What sets one vine apart from another. Leaf and flower sizes in metres can also 
 | `offsets` | [OffsetParams](#offsetparams) |  | Small rosettes round a grown plant. |
 | `flowers` | [FlowerStalkParams](#flowerstalkparams) |  | Stalks bent over at the top, with hanging bells in `accent_color`. |
 
-### AssemblyForm
-
-The first part is the plant itself. It stands at the origin and grows straight up.  Lengths are in metres, angles in degrees. A part grows from its foot along its own axis, and its upper side is the one that faces the axis of the part it grows on. `[individuals]` may name `<part>_length`, `<part>_width` and `<part>_count`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `veins` | [VeinStyle](#veinstyle) |  | Pattern of the leaves' texture. |
-| `seedling` | number |  | Size of the smallest plant against a grown one; ages between are in between. |
-| `part` | list of [PartForm](#partform) |  |  |
-
 ### PalmForm
 
 | Field | Takes | Default | Meaning |
@@ -475,6 +464,7 @@ The first part is the plant itself. It stands at the origin and grows straight u
 |---|---|---|---|
 | `leaf_shape` | [LeafShape](#leafshape) | `"oak_lobed"` |  |
 | `scan` | text |  | Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`. |
+| `veins` | [VeinStyle](#veinstyle) |  | How the picture of a leaf shows its veins, for leaves that a node graph makes. |
 | `deciduous` | true or false | `false` | Whether this species sheds leaves in winter (false for evergreen conifers). |
 | `prototype_count` | whole number | `0` | Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended). |
 | `leaves_per_prototype` | whole number | `0` | Leaves or needle clusters per twig prototype; for `excurrent` trees, needles per metre of shoot. |
@@ -1109,69 +1099,6 @@ Stalks bent over at the top, with hanging bells in `accent_color`.
 | `stalk_color` | 3 numbers |  | After `flower_length`. |
 | `mouth_color` | 3 numbers |  | Colour of the mouth of a flower. |
 
-### VeinStyle
-
-- `"plain"`: Smooth skin with a little wax; hardly lets light through.
-- `"along"`: Parallel lines from foot to tip; on a round leaf, spokes from the middle.
-- `"across"`: Many fine parallel side veins from the midrib to the margin.
-- `"net"`: A midrib with side veins and a net between them.
-
-### PartForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `name` | text |  |  |
-| `shape` | [PartShape](#partshape) | `"point"` |  |
-| `material` | [PartMaterial](#partmaterial) | `"leaf"` |  |
-| `variants` | whole number | `4` | Models made of this part and shared by all places where it grows. 0 = every one is its own, which limbs need. |
-| `length` | number | `0.1` | After `variants`. |
-| `width` | number | `0.05` | Full width, or diameter. |
-| `uneven` | number | `0.3` | How much single parts stray in size and bend, 0 to 1. |
-| `stretch` | true or false | `false` | Its length is what makes the plant as tall as `growth.height`. |
-| `level` | 2 numbers |  | Its length is such that its tip ends at this share of `growth.height`: above the middle of the plant, and at `growth.crown_radius`. |
-| `outline` | list of 2 numbers | `[[0.0, 1.0], [1.0, 1.0]]` | Place from foot to tip, share of the full width. |
-| `profile` | list of 2 numbers |  | `turned`: distance from the axis as a share of half the width, and height as a share of the length. Runs from the axis at the foot, round the outside, to the axis again; the outside lies to its right. |
-| `thickness` | list of 2 numbers | `[[0.0, 0.04]]` | `blade`: place from foot to tip, share of the full width. `paddle`: the first value is the midrib's thickness. |
-| `curl` | 2 numbers | `[0.0; 2]` | Bend over its length for the youngest and the oldest: positive toward the upper side, negative sags. |
-| `curl_at` | 2 numbers | `[0.0, 1.0]` | The shares of the length between which it bends. |
-| `seek` | number | `0.0` | How strongly an own stem turns up (positive) or down on its way. |
-| `wiggle` | number | `0.0` | Crookedness of a stem. |
-| `hollow` | 2 numbers | `[0.0; 2]` | Blades and paddles: how far the cross-section closes, for the youngest and the oldest. 0 = flat. |
-| `foot_hollow` | number |  | The same at the foot of a blade, where it may clasp what it grows on. |
-| `flat` | number | `1.0` | Thickness from upper to lower side against the width. |
-| `foot_flat` | number |  | The same at the foot of a turned part, where it may be rounder. |
-| `sides` | whole number | `12` | After `foot_flat`. |
-| `rings` | whole number | `12` | After `foot_flat`. |
-| `facets` | true or false | `false` | Sharp edges and plane faces. |
-| `coil` | [CoilForm](#coilform) |  | A spring round the part's axis. |
-| `ribs` | [RibForm](#ribform) |  |  |
-| `joints` | [JointForm](#jointform) |  | Narrow places at which a stem's segments meet. |
-| `lobes` | [LobeForm](#lobeform) |  |  |
-| `notch` | 2 numbers |  | A slit from the edge toward the middle of a round leaf: its angle, and its depth as a share of the radius. |
-| `wave` | 2 numbers | `[0.0; 2]` | Waves round the rim or along a margin, and their height as a share of the width. |
-| `lumps` | 2 numbers | `[0.0, 3.0]` | Lumps and dents: their height as a share of the width, and how many fit round it. |
-| `furrows` | 2 numbers | `[0.0; 2]` | Relief of the recipe's bark style: its depth, and its turn per metre of length. |
-| `fit` | number |  | Parts beside each other on the ground share it out: each fills the cell between its neighbours, less a gap this wide. |
-| `ragged` | number | `0.0` | Jagged end of broken wood or a torn rim, as a share of the width. |
-| `cuts` | [CutForm](#cutform) |  | Splits from the margin toward the midrib. |
-| `teeth` | 2 numbers | `[0.0; 2]` | Teeth along each edge of a paddle: how many, and how deep, as a share of half its width. |
-| `color` | 3 numbers | `[0.2, 0.3, 0.1]` | After `teeth`. |
-| `old_color` | 3 numbers |  | Colour of the oldest, against `color` of the youngest. |
-| `foot_color` | 3 numbers |  | Colour at the foot, and up to which share of the length. |
-| `foot_to` | number | `0.3` | After `foot_color`. |
-| `tip_color` | 3 numbers |  | Colour at the tip, and from which share of the length. |
-| `tip_from` | number | `0.8` | After `tip_color`. |
-| `edge_color` | 3 numbers |  | Colour of the margins, and of the rim of a turned part. |
-| `edge` | number | `0.12` | After `edge_color`. |
-| `under_color` | 3 numbers |  | Colour of the lower side; on a coil, of its inner side. |
-| `valley_color` | 3 numbers |  | Colour in the valleys between ribs and in dents. |
-| `top_color` | 3 numbers |  | Colour of what faces the sky, in patches: how much of it they cover. |
-| `top` | 2 numbers | `[0.5; 2]` | For the youngest and the oldest. |
-| `bands` | [BandForm](#bandform) |  |  |
-| `mottle` | number | `0.15` | Blotches of lighter and darker colour, 0 to 1. |
-| `tile` | number | `0.5` | Size of one tile of the bark's texture. |
-| `grows` | list of [GrowthForm](#growthform) |  | Parts that grow on another part |
-
 ### PalmBlade
 
 - `"feather"`: Two rows of leaflets along a midrib.
@@ -1213,6 +1140,13 @@ The branched clusters that bear flowers and then fruit.
 - `"ivy_lobed"`
 - `"rhododendron_oblong"`
 - `"buxus_oval"`
+
+### VeinStyle
+
+- `"plain"`: Smooth skin with a little wax; hardly lets light through.
+- `"along"`: Parallel lines from foot to tip; on a round leaf, spokes from the middle.
+- `"across"`: Many fine parallel side veins from the midrib to the margin.
+- `"net"`: A midrib with side veins and a net between them.
 
 ### ImpostorUse
 
@@ -1526,125 +1460,6 @@ How the flowers or fruits of one head stand.
 - `"cone"`: Wide below, narrowing to its tip.
 - `"spike"`: Close along one stalk.
 
-### PartShape
-
-- `"point"`: Nothing to see: a place from which others grow.
-- `"stem"`: A round stem of `width`, narrowed along its length by `outline`.
-- `"turned"`: `profile` turned about the axis: caps, cups, pads, fruits, round leaves.
-- `"blade"`: A thick, closed leaf with `outline`, `thickness` and `hollow`.
-- `"paddle"`: A thin leaf on a midrib, which `cuts` may split along its side veins.
-- `"scan"`: A scanned leaf, see `foliage.scan`.
-
-### PartMaterial
-
-- `"bark"`
-- `"leaf"`
-- `"flesh"`: Flowers, fruit, spines, fungi.
-
-### CoilForm
-
-A spring round the part's axis.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `turns` | 2 numbers |  |  |
-| `width` | 2 numbers |  | Width of the coil at its foot and at its top. |
-| `free` | number |  | Share of the length, at the end, that reaches out sideways instead. |
-
-### RibForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | 2 numbers |  |  |
-| `depth` | number |  | Depth of the valleys as a share of the radius. |
-| `sharp` | number |  | 1 = V-shaped valleys, below 1 broad ribs with narrow gaps, above 1 thin wings. |
-| `from` | number |  | Shares of the way along the outline between which there are ribs. |
-| `to` | number | `1.0` | After `from`. |
-| `fork` | number | `2.0` | Share from which a rib is split in two; above 1 never. |
-
-### JointForm
-
-Narrow places at which a stem's segments meet.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `every` | 2 numbers |  | Length of a segment, least and most. |
-| `depth` | number |  | How deep the waist is, as a share of the radius; negative makes a raised ring. |
-| `wide` | number |  | Share of a segment that the waist takes up. |
-
-### LobeForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | 2 numbers |  | A single one leaves a gap toward the bearer: a half-round shelf. As many as there are ribs: one on each rib. |
-| `depth` | number |  | How far the gaps reach toward the middle, as a share of the radius. |
-| `gap` | number |  | Width of a gap, as a share of a lobe. |
-| `lift` | number |  | How far lobes bend up along the axis, as a share of the width. |
-
-### CutForm
-
-Splits from the margin toward the midrib.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | 2 numbers |  | On each side: fewest and most, the youngest and the oldest leaf differ in `depth`. |
-| `depth` | 2 numbers |  | Depth for the youngest and the oldest, as a share of the way to the midrib. |
-| `gap` | number |  | Share of a strip's width that is lost at the margin. |
-| `round` | number |  | How round the ends of the strips are, 0 to 1. |
-| `droop` | number |  | How far single strips hang down, for the oldest. |
-| `slant` | 2 numbers | `[70.0, 50.0]` | Angle between midrib and side veins, at the foot and at the tip. Above 90 they point back. |
-
-### BandForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number |  |  |
-| `color` | 3 numbers |  |  |
-| `wide` | number |  | Share of a band's distance that it covers. |
-| `uneven` | number |  | How ragged and faint they are in places, 0 to 1. |
-| `fade` | number |  | How far they have faded on the oldest, 0 to 1. |
-
-### GrowthForm
-
-Parts that grow on another part. Pairs hold a value for the youngest, at `to`, and one for the oldest, at `from`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `part` | text |  |  |
-| `arrange` | [Arrange](#arrange) | `"along"` |  |
-| `count` | list of 2 numbers | `[[1.0, 1.0]]` | Fewest and most, for each generation of a part that grows on its own kind; the last goes for all later ones. |
-| `spacing` | number | `0.0` | Distance between them. `along`: takes the place of `count` when it is set. |
-| `rows` | whole number | `1` | After `spacing`. |
-| `from` | number | `0.0` | Shares of the length, or of the way along the outline, between which they grow. |
-| `to` | number | `1.0` | After `from`. |
-| `young_from` | number |  | `from` on the smallest plant; ages between are in between. A young conifer bears limbs down to the ground, an old one lost them. |
-| `keep` | number | `0.0` | How far they keep their grown size on a young plant: 0 = they shrink with it, 1 = full size from the start, as the leaves of plants whose trunk grows up under them. |
-| `reach` | 2 numbers | `[0.0; 2]` | `ground`: distance from the foot. |
-| `turn` | number | `137.507_77` | After `reach`. |
-| `lean` | 2 numbers | `[0.0; 2]` | Angle away from the axis, or from the surface's own direction. |
-| `ease` | number | `1.0` | Below 1 more of them lean like the oldest, above 1 more like the youngest. |
-| `roll` | 2 numbers | `[0.0; 2]` | Turn about their own axis, least and most, to either side. |
-| `size` | 2 numbers | `[1.0; 2]` | After `roll`. |
-| `shrink` | number | `1.0` | Size of each further generation against the one before. |
-| `inherit` | true or false | `true` | A small bearer bears small ones. |
-| `jitter` | number | `0.3` | How irregular place, angle and size are, 0 to 1. |
-| `sink` | number | `0.3` | How deep the foot is sunk in, as a share of the bearer's radius. |
-| `raise` | 2 numbers | `[0.0; 2]` | Distance from the surface, least and most, in metres. |
-| `flat` | true or false | `false` | They lie in the bearer's own plane, side by side with it. |
-| `upright` | number | `0.0` | Turns their axis toward the sky, 0 to 1. |
-| `rise` | 2 numbers |  | Angle above the horizon, least and most, in place of `lean`. |
-| `compass` | whole number | `0` | They point in only so many directions of the compass. |
-| `clear` | number | `0.0` | No two come closer than this share of their size. |
-| `generations` | [whole number; 2] | `[0, 99]` | Generations of the bearer that bear them. |
-| `ends` | true or false | `false` | Only where nothing named before them grows. |
-| `facing` | number | `-2.0` | Only where the surface faces the sky at least this much, -1 to 1. |
-| `bare` | number | `0.0` | Leaves out this share, in patches as wide as `patch`. |
-| `patch` | number | `0.1` | After `bare`. |
-| `seasons` | list of [Season](#season) |  | After `bare`. |
-| `chance` | number | `1.0` | Share of the bearers that have them. |
-| `age` | number | `0.0` | Age from which they grow. |
-| `bake` | true or false | `false` | Part of the bearer's model, rather than placed one by one. |
-
 ### ForbSpots
 
 Dots on a petal.
@@ -1669,15 +1484,3 @@ Dots on a petal.
 ### LeafCurve
 
 - `"sine"`
-
-### Arrange
-
-- `"along"`: One after the other along the axis, each `turn` further round: 137.5 is a spiral, 180 a flat fan, 0 a row.
-- `"tip"`: At the tip, going on in the same direction.
-- `"whorl"`: Rings of `count`, evenly round, at `rows` heights. A count of 0 on a lobed part puts one in the middle of each lobe.
-- `"rim"`: Round the edge of a flat part, in its plane.
-- `"faces"`: In a diagonal grid on both faces of a flat part, `spacing` apart.
-- `"crests"`: In a row on every rib, `spacing` apart.
-- `"margins"`: Along both margins, `spacing` apart.
-- `"surface"`: Evenly over the surface, by `count` or `spacing`.
-- `"ground"`: Evenly over the ground, up to `reach` from the foot.

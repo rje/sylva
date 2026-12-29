@@ -1,7 +1,6 @@
 pub mod collision;
 pub mod cost;
 pub mod delivery;
-pub mod form_assembly;
 pub mod form_nodes;
 pub mod form_view;
 pub mod form_palm;
@@ -29,7 +28,6 @@ pub mod wind;
 
 pub use cost::*;
 pub use delivery::*;
-pub use form_assembly::*;
 pub use form_nodes::{NodeGraph, NodeInput};
 pub use form_palm::*;
 pub use form_rosette::*;

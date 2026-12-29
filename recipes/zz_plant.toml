@@ -31,6 +31,7 @@ upper_color = [0.33, 0.28, 0.22]
 roughness = 0.85
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.092
@@ -48,88 +49,306 @@ leaflet_length = [0.100, 0.128]
 leaflet_width = [0.046, 0.05]
 wand_length = [0.74, 0.88]
 
-[assembly]
-veins = "plain"
-seedling = 0.25
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "wand", arrange = "ground", count = [[17, 21]], reach = [0.01, 0.13], raise = [-0.02, -0.02], lean = [7, 23], size = [1.0, 0.8], jitter = 0.7, clear = 0.03 },
-  { part = "fresh", arrange = "ground", count = [[1, 2]], reach = [0.03, 0.08], raise = [-0.02, -0.02], lean = [2, 10], jitter = 0.6 },
-]
+[nodes.ground]
+op = "points"
 
-# One leaf: the bare lower third is swollen like a club.
-[[assembly.part]]
-name = "wand"
-shape = "stem"
-material = "leaf"
-variants = 0
-length = 0.8
-width = 0.025
-uneven = 0.6
-outline = [[0.0, 0.8], [0.04, 1.0], [0.12, 0.92], [0.3, 0.62], [0.6, 0.36], [1.0, 0.12]]
-curl = [-10, -46]
-curl_at = [0.15, 1.0]
-wiggle = 3
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+wand_n = "(round(draw(16.51, 21.49) * (0.35 + 0.65 * min(age, 1.3))))"
+wand_old = "sqrt((i + 0.5) / n)"
+wand_way = "draw(0, 360) + i * 137.508 + rand(-23.8, 23.8)"
+wand_far = "mix(0.01, 0.13, clamp(wand_old + rand(-0.175, 0.175) / sqrt(n)))"
+fresh_n = "(round(draw(0.51, 2.49)))"
+fresh_old = "sqrt((i + 0.5) / n)"
+fresh_way = "draw(0, 360) + i * 137.508 + rand(-20.4, 20.4)"
+fresh_far = "mix(0.03, 0.08, clamp(fresh_old + rand(-0.15, 0.15) / sqrt(n)))"
+
+[nodes.plant.wand_at]
+op = "points"
+count = "wand_n"
+at = { x = "wand_far * sin(0.0174533 * wand_way)", z = "wand_far * cos(0.0174533 * wand_way)", y = -0.02 }
+
+[nodes.plant.wands]
+op = "copy"
+what = "@wand"
+at = "@wand_at"
+size = "mix(1, 0.8, wand_old) * rand(0.874, 1.126)"
+with = { old = "wand_old" }
+turn = "wand_way"
+lean = "mix(7, 23, wand_old) + rand(-8.82, 8.82)"
+tint = "rand(-0.4, 0.4)"
+apart = [0.8, 0.03]
+
+[nodes.plant.fresh_at]
+op = "points"
+count = "fresh_n"
+at = { x = "fresh_far * sin(0.0174533 * fresh_way)", z = "fresh_far * cos(0.0174533 * fresh_way)", y = -0.02 }
+
+[nodes.plant.freshs]
+op = "copy"
+what = "@fresh"
+at = "@fresh_at"
+size = "rand(0.892, 1.108)"
+with = { old = "fresh_old" }
+turn = "fresh_way"
+lean = "mix(2, 10, fresh_old) + rand(-7.56, 7.56)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@wands", "@freshs"]
+
+[nodes.wand]
+long = "wand_length * draw(0.904, 1.096)"
+half = "0.0125 * draw(0.94, 1.06)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.8], [0.04, 1], [0.12, 0.92], [0.3, 0.62], [0.6, 0.36], [1, 0.12]] }
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+stripe = "fract(t * 26 + 0.9 * (noise(x / half * 1.15, y / half * 0.45, z / half * 1.15) - 0.5) * 1.6)"
+banded = { op = "mix", a = "rgb(0.055, 0.115, 0.028)", b = "rgb(0.045, 0.085, 0.025)", by = "(smooth((0.15 - abs(stripe - 0.5)) / 0.1 + 0.5)) * (clamp(1 - 0.9 * (0.35 + grain)))" }
+footed = { op = "mix", a = "banded", b = "rgb(0.075, 0.135, 0.035)", by = "1 - smooth(t / 0.3)" }
+leaflet_n = "(round(draw(14.51, 16.49) * (0.35 + 0.65 * min(age, 1.3))))"
+leaflet_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+leaflet2_old = "old"
+
+[nodes.wand.axis]
+op = "line"
+length = "long"
+steps = 13
+rise = "90 + (mix(-10, -46, old) * draw(0.82, 1.18)) * (clamp((t - 0.15) / 0.85)) + 1.83 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.003833 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.wand.body]
+op = "sweep"
+line = "@axis"
 sides = 10
 rings = 26
-color = [0.055, 0.115, 0.028]
-foot_color = [0.075, 0.135, 0.035]
-bands = { count = 26, color = [0.045, 0.085, 0.025], wide = 0.3, uneven = 0.9, fade = 0.0 }
-mottle = 0.3
-grows = [
-  { part = "leaflet", count = [[15, 16]], from = 0.42, to = 0.985, turn = 180, lean = [36, 62], size = [0.78, 1.0], sink = 0.3, jitter = 0.35 },
-  { part = "leaflet", arrange = "tip", size = [0.62, 0.62], sink = 0.3, jitter = 0.3 },
-]
 
-[[assembly.part]]
-name = "leaflet"
-shape = "paddle"
-variants = 12
-length = 0.112
-width = 0.047
-uneven = 0.4
-outline = [[0.0, 0.1], [0.05, 0.28], [0.18, 0.68], [0.38, 0.96], [0.52, 1.0], [0.7, 0.85], [0.86, 0.48], [0.95, 0.18], [1.0, 0.0]]
-thickness = [[0.0, 0.05]]
-hollow = [20, 22]
-curl = [-4, -24]
-wave = [2, 0.012]
-sides = 8
-rings = 12
-color = [0.022, 0.076, 0.015]
-old_color = [0.018, 0.062, 0.014]
-mottle = 0.1
+[nodes.wand.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (leaf / rgb(0.03, 0.095, 0.02)) * (1 + 0.48 * grain)"
+to = "leaf"
+uv = ["a", "t"]
 
-# A new leaf, still short and light green.
-[[assembly.part]]
-name = "fresh"
-shape = "stem"
-material = "leaf"
-variants = 0
-length = 0.5
-width = 0.018
-outline = [[0.0, 0.8], [0.05, 1.0], [0.3, 0.7], [1.0, 0.2]]
-curl = [-6, -16]
+[nodes.wand.leaflet_at]
+op = "points"
+on = "@axis"
+count = "leaflet_n"
+at = { t = "mix(0.42, 0.985, 1 - leaflet_old) + rand(-0.14, 0.14) * 0.565 / max(1, n - 1)", a = "i * 0.5 + rand(-0.01671, 0.01671)" }
+
+[nodes.wand.leaflets]
+op = "copy"
+what = "@leaflet"
+at = "@leaflet_at"
+size = "mix(0.78, 1, leaflet_old) * rand(0.937, 1.063)"
+with = { old = "(floor(min(leaflet_old, 0.999) * 12) + 0.5) / 12" }
+turn = 180
+lean = "mix(36, 62, leaflet_old) + rand(-4.41, 4.41) - 90"
+sink = "0.3 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.wand.leaflet2_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.wand.leaflet2s]
+op = "copy"
+what = "@leaflet"
+at = "@leaflet2_at"
+size = "0.62 * rand(0.946, 1.054)"
+with = { old = "(floor(min(leaflet2_old, 0.999) * 12) + 0.5) / 12" }
+turn = 180
+lean = "rand(-3.78, 3.78) - 90"
+sink = "r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.wand.out]
+op = "merge"
+of = ["@painted", "@leaflets", "@leaflet2s"]
+
+[nodes.fresh]
+long = "0.5 * draw(0.952, 1.048)"
+half = "0.009 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.8], [0.05, 1], [0.3, 0.7], [1, 0.2]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+freshleaflet_n = "(round(draw(12.51, 15.49) * (0.35 + 0.65 * min(age, 1.3))))"
+freshleaflet_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+freshleaflet2_old = "old"
+
+[nodes.fresh.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-6, -16, old) * draw(0.91, 1.09)) * t"
+thick = "girth"
+
+[nodes.fresh.body]
+op = "sweep"
+line = "@axis"
 sides = 9
 rings = 16
-color = [0.19, 0.33, 0.06]
-grows = [
-  { part = "freshleaflet", count = [[13, 15]], from = 0.48, to = 0.98, turn = 180, lean = [14, 40], size = [0.7, 1.0], sink = 0.3, jitter = 0.3 },
-  { part = "freshleaflet", arrange = "tip", size = [0.7, 0.7], sink = 0.3, jitter = 0.3 },
-]
-[[assembly.part]]
-name = "freshleaflet"
-shape = "paddle"
-variants = 5
-length = 0.07
-width = 0.029
-uneven = 0.4
-outline = [[0.0, 0.1], [0.05, 0.28], [0.18, 0.68], [0.38, 0.96], [0.52, 1.0], [0.7, 0.85], [0.86, 0.48], [0.95, 0.18], [1.0, 0.0]]
-thickness = [[0.0, 0.05]]
-hollow = [60, 40]
-curl = [4, -12]
+
+[nodes.fresh.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.19, 0.33, 0.06) * (leaf / rgb(0.03, 0.095, 0.02)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.fresh.freshleaflet_at]
+op = "points"
+on = "@axis"
+count = "freshleaflet_n"
+at = { t = "mix(0.48, 0.98, 1 - freshleaflet_old) + rand(-0.12, 0.12) * 0.5 / max(1, n - 1)", a = "i * 0.5 + rand(-0.01432, 0.01432)" }
+
+[nodes.fresh.freshleaflets]
+op = "copy"
+what = "@freshleaflet"
+at = "@freshleaflet_at"
+size = "mix(0.7, 1, freshleaflet_old) * rand(0.946, 1.054)"
+with = { old = "(floor(min(freshleaflet_old, 0.999) * 5) + 0.5) / 5" }
+turn = 180
+lean = "mix(14, 40, freshleaflet_old) + rand(-3.78, 3.78) - 90"
+sink = "0.3 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.fresh.freshleaflet2_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.fresh.freshleaflet2s]
+op = "copy"
+what = "@freshleaflet"
+at = "@freshleaflet2_at"
+size = "0.7 * rand(0.946, 1.054)"
+with = { old = "(floor(min(freshleaflet2_old, 0.999) * 5) + 0.5) / 5" }
+turn = 180
+lean = "rand(-3.78, 3.78) - 90"
+sink = "r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.fresh.out]
+op = "merge"
+of = ["@painted", "@freshleaflets", "@freshleaflet2s"]
+
+[nodes.leaflet]
+long = "leaflet_length * draw(0.936, 1.064)"
+half = "leaflet_width / 2 * draw(0.96, 1.04)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.1], [0.05, 0.28], [0.18, 0.68], [0.38, 0.96], [0.52, 1], [0.7, 0.85], [0.86, 0.48], [0.95, 0.18], [1, 0]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.022, 0.076, 0.015)", b = "rgb(0.018, 0.062, 0.014)", by = "old" }
+thick_ = "0.05 * half"
+r_ = "thick_ * (1 - 0.85 * t)"
+
+[nodes.leaflet.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-4, -24, old) * draw(0.88, 1.12)) * t"
+thick = "max(0.05 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.leaflet.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 6
+rings = 12
+fold = "mix(10, 11, old) * (1 - 0.18 * off)"
+ahead = "min(half * shape * (0.466 + 0.373 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+lift = "0.024 * half * shape * off ^ 2 * wave(2 * t + draw(0, 1) + 0.16 * (q > 0.5))"
+
+[nodes.leaflet.painted]
+op = "paint"
+what = "@blade"
+colour = "aged * (leaf / rgb(0.03, 0.095, 0.02)) * (1 + 0.16 * grain)"
+to = "leaf"
+
+[nodes.leaflet.rib_]
+op = "sweep"
+line = "@axis"
 sides = 6
+rings = 10
+section = ["r_ * cos(6.2832 * a)", "r_ * sin(6.2832 * a) - 0.4 * thick_"]
+
+[nodes.leaflet.rib]
+op = "paint"
+what = "@rib_"
+to = "leaf"
+colour = "rgb(0.0674, 0.1592, 0.0555) * (leaf / rgb(0.03, 0.095, 0.02))"
+uv = [0.5, "t"]
+
+[nodes.leaflet.out]
+op = "merge"
+of = ["@painted", "@rib"]
+
+[nodes.freshleaflet]
+long = "0.07 * draw(0.936, 1.064)"
+half = "0.0145 * draw(0.96, 1.04)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.1], [0.05, 0.28], [0.18, 0.68], [0.38, 0.96], [0.52, 1], [0.7, 0.85], [0.86, 0.48], [0.95, 0.18], [1, 0]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+thick_ = "0.05 * half"
+r_ = "thick_ * (1 - 0.85 * t)"
+
+[nodes.freshleaflet.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(4, -12, old) * draw(0.88, 1.12)) * t"
+thick = "max(0.05 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.freshleaflet.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 5
 rings = 9
-color = [0.17, 0.36, 0.05]
-mottle = 0.1
+fold = "mix(30, 20, old) * (1 - 0.18 * off)"
+ahead = "min(half * shape * (0.466 + 0.373 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+
+[nodes.freshleaflet.painted]
+op = "paint"
+what = "@blade"
+colour = "rgb(0.17, 0.36, 0.05) * (leaf / rgb(0.03, 0.095, 0.02)) * (1 + 0.16 * grain)"
+to = "leaf"
+
+[nodes.freshleaflet.rib_]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 10
+section = ["r_ * cos(6.2832 * a)", "r_ * sin(6.2832 * a) - 0.4 * thick_"]
+
+[nodes.freshleaflet.rib]
+op = "paint"
+what = "@rib_"
+to = "leaf"
+colour = "rgb(0.319, 0.642, 0.115) * (leaf / rgb(0.03, 0.095, 0.02))"
+uv = [0.5, "t"]
+
+[nodes.freshleaflet.out]
+op = "merge"
+of = ["@painted", "@rib"]

@@ -28,6 +28,7 @@ upper_color = [0.45, 0.4, 0.32]
 roughness = 0.5
 
 [foliage]
+veins = "along"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 1
@@ -44,170 +45,549 @@ roughness = 0.38
 height = [10.0, 13.4]
 mast_width = [0.34, 0.47]
 
-[assembly]
-veins = "along"
-seedling = 0.2
-[[assembly.part]]
-name = "plant"
-grows = [{ part = "mast", arrange = "ground", count = [[1, 1]], lean = [0, 2] }]
+[nodes]
+grown = "0.2 + 0.8 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "mast"
-shape = "stem"
-material = "bark"
-variants = 0
-stretch = true
-length = 10.0
-width = 0.40
-uneven = 0.0
-outline = [[0.0, 1.15], [0.05, 1.0], [0.5, 0.75], [1.0, 0.36]]
-joints = { every = [0.45, 0.75], depth = -0.12, wide = 0.10 }
-wiggle = 1.5
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+mast_old = "sqrt((i + 0.5) / n)"
+mast_way = "draw(0, 360) + i * 137.508 + rand(-10.2, 10.2)"
+
+[nodes.plant.mast_at]
+op = "points"
+
+[nodes.plant.out]
+op = "copy"
+what = "@mast"
+at = "@mast_at"
+size = "rand(0.946, 1.054)"
+with = { old = "mast_old" }
+turn = "mast_way"
+lean = "mix(0, 2, mast_old) + rand(-3.78, 3.78)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.mast]
+long = "0.8624 * height - 0.03988"
+half = "mast_width / 2"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.15], [0.05, 1], [0.5, 0.75], [1, 0.36]] }
+joint = "v / 0.6 + 0.25 * (noise(v / 1.02) - 0.5)"
+pinch = "(joint > 0.5) * (1 - smooth(min(fract(joint), 1 - fract(joint)) / 0.05))"
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+torn_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+torn_first = { op = "random", low = 0, high = 1, per = "group" }
+canopy_n = "(round(3 * (0.35 + 0.65 * min(age, 1.3))))"
+canopy_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+canopy_first = { op = "random", low = 0, high = 1, per = "group" }
+dead_rib_n = "(round(draw(6.51, 9.49)))"
+dead_rib_old = 1
+dead_rib_first = { op = "random", low = 0, high = 1, per = "group" }
+spear_old = "old"
+thread_n = "9 * ((summer))"
+thread_old = 1
+thread_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.mast.axis]
+op = "line"
+length = "long"
+steps = 45
+rise = "90 + 0.915 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.001916 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.mast.body]
+op = "sweep"
+radius = "girth * (1 + 0.12 * pinch)"
+line = "@axis"
 sides = 28
 rings = 90
-color = [0.52, 0.47, 0.38]
-mottle = 0.12
-grows = [
-  { part = "torn", from = 0.455, to = 0.455, sink = 1.0, lean = [3, 3], upright = 0.5, jitter = 0.3 },
-  { part = "canopy", count = [[3, 3]], from = 0.555, to = 0.955, turn = 20, sink = 1.0, lean = [0, 4], upright = 0.5, size = [0.60, 0.98], jitter = 0.15 },
-  { part = "dead_rib", arrange = "whorl", count = [[7, 9]], from = 0.40, to = 0.40, lean = [160, 168], sink = 0.1, jitter = 0.6 },
-  { part = "spear", arrange = "tip", sink = 0.8, jitter = 0.2 },
-  { part = "thread", arrange = "whorl", count = [[9, 9]], from = 0.545, to = 0.545, lean = [130, 150], sink = 0.0, jitter = 0.5, seasons = ["summer"] },
-]
 
-# One skin, sagging between its ribs and scalloped at the edge.
-[[assembly.part]]
-name = "canopy"
-shape = "turned"
-variants = 0
-length = 1.0
-width = 7.2
-uneven = 0.0
-profile = [[0.0, 0.0], [0.036, 0.099], [0.14, 0.262], [0.288, 0.416], [0.44, 0.487], [0.594, 0.456], [0.746, 0.32], [0.874, 0.135], [0.949, 0.002], [1.0, -0.069], [0.945, 0.012], [0.87, 0.145], [0.742, 0.33], [0.59, 0.466], [0.436, 0.497], [0.284, 0.426], [0.136, 0.272], [0.032, 0.109], [0.0, 0.03]]
-lobes = { count = [9, 9], depth = 0.16, gap = 1.0, lift = 0.018 }
-wave = [3, 0.006]
-sides = 144
-rings = 60
-color = [0.075, 0.017, 0.032]
-under_color = [0.40, 0.20, 0.31]
-edge_color = [0.11, 0.03, 0.05]
-edge = 0.02
-mottle = 0.25
-grows = [
-  { part = "rib", arrange = "whorl", count = [[0, 0]], from = 0.0, to = 0.0, lean = [61, 61], sink = 1.0, jitter = 0.0 },
-  { part = "collar", from = 0.0, to = 0.0, sink = 1.0, jitter = 0.0 },
-]
+[nodes.mast.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.52, 0.47, 0.38) * (1 + 0.192 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 
-[[assembly.part]]
-name = "torn"
-shape = "turned"
-variants = 0
-length = 1.0
-width = 7.6
-uneven = 0.0
-profile = [[0.0, 0.0], [0.036, 0.099], [0.14, 0.262], [0.288, 0.416], [0.44, 0.487], [0.594, 0.456], [0.746, 0.32], [0.874, 0.135], [0.949, 0.002], [1.0, -0.069], [0.945, 0.012], [0.87, 0.145], [0.742, 0.33], [0.59, 0.466], [0.436, 0.497], [0.284, 0.426], [0.136, 0.272], [0.032, 0.109], [0.0, 0.03]]
-lobes = { count = [9, 9], depth = 0.74, gap = 0.60, lift = 0.018 }
-wave = [7, 0.012]
-sides = 144
-rings = 60
-color = [0.085, 0.028, 0.035]
-under_color = [0.30, 0.17, 0.22]
-edge_color = [0.16, 0.08, 0.05]
-edge = 0.12
-mottle = 0.6
-grows = [
-  { part = "rib", arrange = "whorl", count = [[0, 0]], from = 0.0, to = 0.0, lean = [61, 61], sink = 1.0, jitter = 0.0, size = [1.0, 1.0] },
-  { part = "collar", from = 0.0, to = 0.0, sink = 1.0, jitter = 0.0 },
-]
+[nodes.mast.torn_at]
+op = "points"
+on = "@axis"
+at = { t = "mix(0.455, 0.455, 1 - torn_old) + rand(-0.12, 0.12) * 0 / max(1, n - 1)", a = "torn_first - i * 0.382 + rand(-0.01432, 0.01432)" }
 
-[[assembly.part]]
-name = "rib"
-shape = "stem"
-material = "flesh"
-variants = 1
-length = 3.70
-width = 0.085
-uneven = 0.0
-flat = 1.3
-curl = [-57, -57]
-outline = [[0.0, 1.0], [0.6, 0.7], [1.0, 0.3]]
-sides = 8
-rings = 26
-color = [0.10, 0.030, 0.025]
-grows = [{ part = "freckle", spacing = 0.16, from = 0.12, to = 0.88, turn = 0, lean = [-90, -90], sink = 1.0, jitter = 0.0, bake = true }]
+[nodes.mast.torns]
+op = "copy"
+what = "@torn"
+at = "@torn_at"
+size = "rand(0.946, 1.054)"
+with = { old = "torn_old" }
+turn = 180
+lean = "3 + rand(-3.78, 3.78) - 90"
+upright = 0.5
+sink = "1 * r"
+tint = "rand(-0.4, 0.4)"
 
-# By day the lights are pale freckles.
-[[assembly.part]]
-name = "freckle"
-shape = "stem"
-material = "flesh"
-length = 0.050
-width = 0.028
-uneven = 0.0
-sides = 8
-rings = 3
-color = [0.52, 0.47, 0.66]
+[nodes.mast.canopy_at]
+op = "points"
+on = "@axis"
+count = "canopy_n"
+at = { t = "mix(0.555, 0.955, 1 - canopy_old) + rand(-0.06, 0.06) * 0.4 / max(1, n - 1)", a = "canopy_first - i * 0.05556 + rand(-0.007162, 0.007162)" }
 
-[[assembly.part]]
-name = "collar"
-shape = "turned"
-material = "flesh"
-variants = 1
-length = 0.16
-width = 0.46
-uneven = 0.0
-profile = [[0.0, -0.6], [0.8, -0.6], [1.0, 0.0], [0.7, 0.7], [0.0, 0.8]]
-sides = 24
-rings = 10
-color = [0.13, 0.05, 0.04]
+[nodes.mast.canopys]
+op = "copy"
+what = "@canopy"
+at = "@canopy_at"
+size = "mix(0.6, 0.98, canopy_old) * rand(0.973, 1.027)"
+with = { old = "canopy_old" }
+turn = 180
+lean = "mix(0, 4, canopy_old) + rand(-1.89, 1.89) - 90"
+upright = 0.5
+sink = "1 * r"
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "dead_rib"
-shape = "stem"
-material = "flesh"
+[nodes.mast.dead_rib_at]
+op = "points"
+on = "@axis"
+count = "dead_rib_n"
+at = { t = 0.4, a = "dead_rib_first + i / n + rand(-0.15, 0.15) / dead_rib_n" }
+
+[nodes.mast.dead_ribs]
+op = "copy"
+what = "@dead_rib"
+at = "@dead_rib_at"
+size = "rand(0.892, 1.108)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(160, 168, dead_rib_old) + rand(-7.56, 7.56) - 90"
+sink = "0.1 * r"
 variants = 3
-length = 1.9
-width = 0.055
-uneven = 1.0
-curl = [30, 30]
-outline = [[0.0, 1.0], [1.0, 0.4]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.mast.spear_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.mast.spears]
+op = "copy"
+what = "@spear"
+at = "@spear_at"
+size = "rand(0.964, 1.036)"
+with = { old = 0.5 }
+turn = 180
+lean = "rand(-2.52, 2.52) - 90"
+sink = "r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.mast.thread_at]
+op = "points"
+on = "@axis"
+count = "thread_n"
+at = { t = 0.545, a = "thread_first + i / n + rand(-0.125, 0.125) / thread_n" }
+
+[nodes.mast.threads]
+op = "copy"
+what = "@thread"
+at = "@thread_at"
+size = "rand(0.91, 1.09)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(130, 150, thread_old) + rand(-6.3, 6.3) - 90"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+
+[nodes.mast.out]
+op = "merge"
+of = ["@painted", "@torns", "@canopys", "@dead_ribs", "@spears", "@threads"]
+
+[nodes.torn]
+long = 1
+half = 3.8
+lobes = 9
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.085, 0.028, 0.035)", b = "rgb(0.3, 0.17, 0.22)", by = "t < 0.5004" }
+edged = { op = "mix", a = "below", b = "rgb(0.16, 0.08, 0.05)", by = "smooth((r / half - 0.88) / 0.12)" }
+rib_old = 1
+rib_first = { op = "random", low = 0, high = 1, per = "group" }
+collar_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+collar_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.torn.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.099 * long", "0.036 * half"], [0, "0.262 * long", "0.14 * half"], [0, "0.416 * long", "0.288 * half"], [0, "0.487 * long", "0.44 * half"], [0, "0.456 * long", "0.594 * half"], [0, "0.32 * long", "0.746 * half"], [0, "0.135 * long", "0.874 * half"], [0, "0.002 * long", "0.949 * half"], [0, "-0.069 * long", "1 * half"], [0, "0.012 * long", "0.945 * half"], [0, "0.145 * long", "0.87 * half"], [0, "0.33 * long", "0.742 * half"], [0, "0.466 * long", "0.59 * half"], [0, "0.497 * long", "0.436 * half"], [0, "0.426 * long", "0.284 * half"], [0, "0.272 * long", "0.136 * half"], [0, "0.109 * long", "0.032 * half"], [0, "0.03 * long", 0]]
+steps = 60
+
+[nodes.torn.turned]
+op = "revolve"
+line = "@outline"
+sides = 144
+radius = "(max(1 - 0.74 * own * (1 - smooth(off / 0.6)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.torn.rough]
+op = "displace"
+what = "@turned"
+lift = "0.036 * half * smooth(off) * own * smooth((r / half - 0.25) / 0.75) ^ 2 + 0.024 * r ^ 2 / half * (wave(7 * a + draw(0, 1)) + 0.5 * wave(11 * a + draw(0, 1)))"
+
+[nodes.torn.painted]
+op = "paint"
+what = "@rough"
+colour = "edged * (leaf / rgb(0.075, 0.02, 0.032)) * (1 + 0.96 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.torn.rib_at]
+op = "points"
+on = "@rough"
+count = "lobes"
+at = { t = 0, a = "rib_first + i / n" }
+face = "rgb(x, 0, z)"
+
+[nodes.torn.ribs]
+op = "copy"
+what = "@rib_"
+at = "@rib_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 61
+sink = "1 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.torn.collar_at]
+op = "points"
+on = "@rough"
+at = { t = 0, a = "collar_first - i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.torn.collars]
+op = "copy"
+what = "@collar"
+at = "@collar_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.torn.out]
+op = "merge"
+of = ["@painted", "@ribs", "@collars"]
+
+[nodes.canopy]
+long = 1
+half = 3.6
+lobes = 9
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.075, 0.017, 0.032)", b = "rgb(0.4, 0.2, 0.31)", by = "t < 0.5004" }
+edged = { op = "mix", a = "below", b = "rgb(0.11, 0.03, 0.05)", by = "smooth((r / half - 0.98) / 0.02)" }
+rib_old = 1
+rib_first = { op = "random", low = 0, high = 1, per = "group" }
+collar_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+collar_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.canopy.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.099 * long", "0.036 * half"], [0, "0.262 * long", "0.14 * half"], [0, "0.416 * long", "0.288 * half"], [0, "0.487 * long", "0.44 * half"], [0, "0.456 * long", "0.594 * half"], [0, "0.32 * long", "0.746 * half"], [0, "0.135 * long", "0.874 * half"], [0, "0.002 * long", "0.949 * half"], [0, "-0.069 * long", "1 * half"], [0, "0.012 * long", "0.945 * half"], [0, "0.145 * long", "0.87 * half"], [0, "0.33 * long", "0.742 * half"], [0, "0.466 * long", "0.59 * half"], [0, "0.497 * long", "0.436 * half"], [0, "0.426 * long", "0.284 * half"], [0, "0.272 * long", "0.136 * half"], [0, "0.109 * long", "0.032 * half"], [0, "0.03 * long", 0]]
+steps = 60
+
+[nodes.canopy.turned]
+op = "revolve"
+line = "@outline"
+sides = 144
+radius = "(max(1 - 0.16 * own * (1 - smooth(off / 1)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.canopy.rough]
+op = "displace"
+what = "@turned"
+lift = "0.036 * half * smooth(off) * own * smooth((r / half - 0.25) / 0.75) ^ 2 + 0.012 * r ^ 2 / half * (wave(3 * a + draw(0, 1)) + 0.5 * wave(5 * a + draw(0, 1)))"
+
+[nodes.canopy.painted]
+op = "paint"
+what = "@rough"
+colour = "edged * (leaf / rgb(0.075, 0.02, 0.032)) * (1 + 0.4 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.canopy.rib_at]
+op = "points"
+on = "@rough"
+count = "lobes"
+at = { t = 0, a = "rib_first + i / n" }
+face = "rgb(x, 0, z)"
+
+[nodes.canopy.ribs]
+op = "copy"
+what = "@rib_"
+at = "@rib_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 61
+sink = "1 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.canopy.collar_at]
+op = "points"
+on = "@rough"
+at = { t = 0, a = "collar_first - i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.canopy.collars]
+op = "copy"
+what = "@collar"
+at = "@collar_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.canopy.out]
+op = "merge"
+of = ["@painted", "@ribs", "@collars"]
+
+[nodes.dead_rib]
+long = "1.9 * draw(0.84, 1.16)"
+half = "0.0275 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [1, 0.4]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.dead_rib.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (30 * draw(0.7, 1.3)) * t"
+thick = "girth"
+
+[nodes.dead_rib.body]
+op = "sweep"
+line = "@axis"
 sides = 6
 rings = 12
-color = [0.12, 0.055, 0.04]
 
-[[assembly.part]]
-name = "spear"
-shape = "turned"
-variants = 1
-length = 1.75
-width = 0.34
-profile = [[0.0, 0.0], [0.5, 0.0], [0.85, 0.18], [1.0, 0.36], [0.72, 0.68], [0.28, 0.92], [0.0, 1.0]]
-ribs = { count = [9, 9], depth = 0.30, sharp = 0.8 }
+[nodes.dead_rib.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.12, 0.055, 0.04) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.spear]
+long = "1.75 * draw(0.952, 1.048)"
+half = "0.17 * draw(0.97, 1.03)"
+ribs = 9
+valley = "(1 - (1 - abs(2 * fract(a * ribs) - 1)) ^ 0.8)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.spear.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.5 * half"], [0, "0.18 * long", "0.85 * half"], [0, "0.36 * long", "1 * half"], [0, "0.68 * long", "0.72 * half"], [0, "0.92 * long", "0.28 * half"], [0, "1 * long", 0]]
+steps = 40
+
+[nodes.spear.turned]
+op = "revolve"
+line = "@outline"
 sides = 72
-rings = 40
-color = [0.30, 0.035, 0.075]
 
-[[assembly.part]]
-name = "thread"
-shape = "stem"
-material = "flesh"
-variants = 3
-length = 0.45
-width = 0.008
-seek = 0
-curl = [-20, -20]
+[nodes.spear.rough]
+op = "displace"
+what = "@turned"
+by = "0 - 0.3 * valley * min(half * min(2 * r / half, 1), 0.9 * r)"
+
+[nodes.spear.out]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.3, 0.035, 0.075) * (leaf / rgb(0.075, 0.02, 0.032)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.thread]
+long = "0.45 * draw(0.952, 1.048)"
+half = "0.004 * draw(0.97, 1.03)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+seed_old = "old"
+
+[nodes.thread.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + ((-20) * draw(0.91, 1.09)) * t"
+thick = "girth"
+
+[nodes.thread.body]
+op = "sweep"
+line = "@axis"
 sides = 5
 rings = 6
-color = [0.35, 0.28, 0.14]
-grows = [{ part = "seed", arrange = "tip", sink = 0.0, bake = true }]
 
-[[assembly.part]]
-name = "seed"
-shape = "turned"
-material = "flesh"
-length = 0.06
-width = 0.06
-profile = [[0.0, 0.0], [0.7, 0.15], [1.0, 0.5], [0.7, 0.85], [0.0, 1.0]]
+[nodes.thread.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.35, 0.28, 0.14) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.thread.seed_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.thread.seeds]
+op = "copy"
+what = "@seed"
+at = "@seed_at"
+size = "rand(0.946, 1.054)"
+with = { old = 0.5 }
+turn = 180
+lean = "rand(-3.78, 3.78) - 90"
+sink = "r"
+variants = 4
+fuse = true
+
+[nodes.thread.out]
+op = "merge"
+of = ["@painted", "@seeds"]
+
+[nodes.rib_]
+long = 3.7
+half = 0.0425
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.6, 0.7], [1, 0.3]] }
+girth = "half * shape"
+wide_at = "girth"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+freckle_n = "round(long * 0.76 / 0.16 + 1)"
+freckle_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+
+[nodes.rib_.axis]
+op = "line"
+length = "long"
+steps = 13
+rise = "90 + (-57) * t"
+thick = "girth"
+
+[nodes.rib_.body]
+op = "sweep"
+section = ["wide_at * cos(6.2832 * a)", "wide_at * 1.3 * sin(6.2832 * a)"]
+line = "@axis"
+sides = 8
+rings = 26
+
+[nodes.rib_.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.1, 0.03, 0.025) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.rib_.freckle_at]
+op = "points"
+on = "@axis"
+count = "freckle_n"
+at = { t = "mix(0.12, 0.88, 1 - freckle_old)", a = "i * 0" }
+
+[nodes.rib_.freckles]
+op = "copy"
+what = "@freckle"
+at = "@freckle_at"
+with = { old = 0.5 }
+turn = 180
+lean = "-90 - 90"
+sink = "1 * r"
+variants = 4
+fuse = true
+
+[nodes.rib_.out]
+op = "merge"
+of = ["@painted", "@freckles"]
+
+[nodes.collar]
+long = 0.16
+half = 0.23
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.collar.outline]
+op = "curve"
+through = [[0, "-0.6 * long", 0], [0, "-0.6 * long", "0.8 * half"], [0, 0, "1 * half"], [0, "0.7 * long", "0.7 * half"], [0, "0.8 * long", 0]]
+steps = 10
+
+[nodes.collar.turned]
+op = "revolve"
+line = "@outline"
+sides = 24
+
+[nodes.collar.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.13, 0.05, 0.04) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.seed]
+long = "0.06 * draw(0.952, 1.048)"
+half = "0.03 * draw(0.97, 1.03)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.seed.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.15 * long", "0.7 * half"], [0, "0.5 * long", "1 * half"], [0, "0.85 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 9
+
+[nodes.seed.turned]
+op = "revolve"
+line = "@outline"
 sides = 12
-rings = 9
-color = [0.58, 0.46, 0.20]
+
+[nodes.seed.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.58, 0.46, 0.2) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.freckle]
+long = 0.05
+half = 0.014
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.freckle.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.freckle.body]
+op = "sweep"
+line = "@axis"
+sides = 8
+rings = 3
+
+[nodes.freckle.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.52, 0.47, 0.66) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]

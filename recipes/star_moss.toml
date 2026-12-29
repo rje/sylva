@@ -31,6 +31,7 @@ upper_color = [0.012, 0.036, 0.036]
 roughness = 0.85
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.002
@@ -49,105 +50,355 @@ plant_length = [0.075, 0.125]
 stalk_length = [0.040, 0.055]
 arm_length = [0.0108, 0.0145]
 
-[assembly]
-veins = "plain"
-seedling = 0.3
-[[assembly.part]]
-name = "plant"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.100
-width = 0.42
-profile = [[0.0, -0.1], [0.97, -0.1], [1.0, 0.05], [0.93, 0.38], [0.74, 0.70], [0.42, 0.92], [0.0, 1.0]]
-lumps = [0.02, 4]
-sides = 72
-rings = 40
-color = [0.007, 0.022, 0.022]
-grows = [
-  { part = "tuft", arrange = "surface", spacing = 0.0043, from = 0.10, to = 0.997, sink = 0.0, size = [0.85, 1.15], jitter = 0.9 },
-  { part = "stalk", arrange = "surface", spacing = 0.028, from = 0.30, to = 0.985, sink = 0.0, facing = 0.12, lean = [0, 0], jitter = 0.35, seasons = ["spring", "summer"] },
-  { part = "stubble", arrange = "surface", spacing = 0.028, from = 0.30, to = 0.985, sink = 0.0, facing = 0.12, jitter = 0.8, seasons = ["autumn", "winter"] },
-]
+[nodes]
+grown = "0.3 + 0.7 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "tuft"
-shape = "stem"
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+long = "plant_length * draw(0.952, 1.048)"
+half = "plant_width / 2 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.019 * min(r / half, 1), sin(6.2832 * a) * 1.019 * min(r / half, 1), y / half * 1.019) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tuft_n = "(round(min(844054.2530795 * long * half, 30000)))"
+tuft_old = "rand(0, 1)"
+tuft_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.1], [0.08333, 0.2045], [0.1667, 0.2742], [0.25, 0.3363], [0.3333, 0.4006], [0.4167, 0.4604], [0.5, 0.5037], [0.5833, 0.5486], [0.6667, 0.5986], [0.75, 0.6523], [0.8333, 0.7176], [0.9167, 0.7998], [1, 0.997]] }
+stalk_n = "(round(min(15907.0568046 * long * half, 30000))) * ((spring + summer))"
+stalk_old = "rand(0, 1)"
+stalk_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.3], [0.08333, 0.3492], [0.1667, 0.4012], [0.25, 0.4533], [0.3333, 0.4863], [0.4167, 0.5208], [0.5, 0.5589], [0.5833, 0.5986], [0.6667, 0.6405], [0.75, 0.6903], [0.8333, 0.7468], [0.9167, 0.8206], [1, 0.985]] }
+stubble_n = "(round(min(15907.0568046 * long * half, 30000))) * ((autumn + winter))"
+stubble_old = "rand(0, 1)"
+stubble_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.3], [0.08333, 0.3492], [0.1667, 0.4012], [0.25, 0.4533], [0.3333, 0.4863], [0.4167, 0.5208], [0.5, 0.5589], [0.5833, 0.5986], [0.6667, 0.6405], [0.75, 0.6903], [0.8333, 0.7468], [0.9167, 0.8206], [1, 0.985]] }
+
+[nodes.plant.outline]
+op = "curve"
+through = [[0, "-0.1 * long", 0], [0, "-0.1 * long", "0.97 * half"], [0, "0.05 * long", "1 * half"], [0, "0.38 * long", "0.93 * half"], [0, "0.7 * long", "0.74 * half"], [0, "0.92 * long", "0.42 * half"], [0, "1 * long", 0]]
+steps = 40
+
+[nodes.plant.turned]
+op = "revolve"
+line = "@outline"
+sides = 72
+
+[nodes.plant.rough]
+op = "displace"
+what = "@turned"
+by = "0.04 * lump * min(half, 2 * r)"
+
+[nodes.plant.painted]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.007, 0.022, 0.022) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.plant.tuft_at]
+op = "points"
+on = "@rough"
+count = "tuft_n"
+at = { t = "tuft_even", a = "i * 0.381966 + rand(-0.216, 0.216) / sqrt(n)" }
+
+[nodes.plant.tufts]
+op = "copy"
+what = "@tuft"
+at = "@tuft_at"
+size = "mix(0.85, 1.15, tuft_old) * rand(0.838, 1.162)"
+with = { old = 0.5 }
+turn = "180 + rand(-162, 162)"
+lean = "rand(-11.34, 11.34)"
+sink = 0
 variants = 6
-length = 0.0016
-width = 0.0008
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.stalk_at]
+op = "points"
+on = "@rough"
+count = "stalk_n"
+at = { t = "stalk_even", a = "i * 0.381966 + rand(-0.084, 0.084) / sqrt(n)" }
+where = "((nx * sky.x + ny * sky.y + nz * sky.z > 0.12))"
+
+[nodes.plant.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalk_at"
+size = "rand(0.937, 1.063)"
+with = { old = "(floor(min(stalk_old, 0.999) * 6) + 0.5) / 6" }
+turn = "180 + rand(-63, 63)"
+lean = "rand(-4.41, 4.41)"
+sink = 0
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.stubble_at]
+op = "points"
+on = "@rough"
+count = "stubble_n"
+at = { t = "stubble_even", a = "i * 0.381966 + rand(-0.192, 0.192) / sqrt(n)" }
+where = "((nx * sky.x + ny * sky.y + nz * sky.z > 0.12))"
+
+[nodes.plant.stubbles]
+op = "copy"
+what = "@stubble"
+at = "@stubble_at"
+size = "rand(0.856, 1.144)"
+with = { old = 0.5 }
+turn = "180 + rand(-144, 144)"
+lean = "rand(-10.08, 10.08)"
+sink = 0
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@tufts", "@stalks", "@stubbles"]
+
+[nodes.tuft]
+long = "0.0016 * draw(0.952, 1.048)"
+half = "0.0004 * draw(0.97, 1.03)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+leaflet_n = "(round(7 * (0.35 + 0.65 * min(age, 1.3))))"
+leaflet_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+leaflet_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.tuft.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.tuft.body]
+op = "sweep"
+line = "@axis"
 sides = 3
 rings = 2
-color = [0.012, 0.040, 0.040]
-grows = [{ part = "leaflet", count = [[7, 7]], from = 0.2, to = 1.0, lean = [10, 66], sink = 0.4, jitter = 0.7, bake = true }]
 
-[[assembly.part]]
-name = "leaflet"
-shape = "paddle"
-length = 0.0030
-width = 0.0013
-outline = [[0.0, 0.8], [0.4, 1.0], [1.0, 0.05]]
-thickness = [[0.0, 0.0]]
-hollow = [60, 60]
-sides = 2
-rings = 2
-color = [0.013, 0.047, 0.047]
+[nodes.tuft.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.012, 0.04, 0.04) * (leaf / rgb(0.02, 0.045, 0.045)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
 
-# Hair-thin, dark red, all of one length; the star lies flat on its end.
-[[assembly.part]]
-name = "stalk"
-shape = "stem"
-material = "flesh"
-variants = 6
-length = 0.047
-width = 0.0010
-uneven = 0.12
-curl = [-3, 3]
+[nodes.tuft.leaflet_at]
+op = "points"
+on = "@axis"
+count = "leaflet_n"
+at = { t = "mix(0.2, 1, 1 - leaflet_old) + rand(-0.28, 0.28) * 0.8 / max(1, n - 1)", a = "leaflet_first - i * 0.382 + rand(-0.03342, 0.03342)" }
+
+[nodes.tuft.leaflets]
+op = "copy"
+what = "@leaflet"
+at = "@leaflet_at"
+size = "rand(0.874, 1.126)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(10, 66, leaflet_old) + rand(-8.82, 8.82) - 90"
+sink = "0.4 * r"
+variants = 4
+fuse = true
+
+[nodes.tuft.out]
+op = "merge"
+of = ["@painted", "@leaflets"]
+
+[nodes.stalk]
+long = "stalk_length * draw(0.9808, 1.019)"
+half = "0.0005 * draw(0.988, 1.012)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+disc_old = "old"
+
+[nodes.stalk.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-3, 3, old) * draw(0.964, 1.036)) * t"
+thick = "girth"
+
+[nodes.stalk.body]
+op = "sweep"
+line = "@axis"
 sides = 5
 rings = 5
-color = [0.12, 0.015, 0.015]
-grows = [
-  { part = "disc", arrange = "tip", sink = 0.0, jitter = 0.35, bake = true },
-]
 
-[[assembly.part]]
-name = "stubble"
-shape = "stem"
-material = "flesh"
+[nodes.stalk.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.12, 0.015, 0.015) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.stalk.disc_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.stalk.discs]
+op = "copy"
+what = "@disc"
+at = "@disc_at"
+size = "rand(0.937, 1.063)"
+with = { old = 0.5 }
+turn = 180
+lean = "rand(-4.41, 4.41) - 90"
+sink = "r"
 variants = 4
-length = 0.014
-width = 0.0010
-uneven = 1.0
+fuse = true
+
+[nodes.stalk.out]
+op = "merge"
+of = ["@painted", "@discs"]
+
+[nodes.stubble]
+long = "0.014 * draw(0.84, 1.16)"
+half = "0.0005 * draw(0.9, 1.1)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.stubble.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.stubble.body]
+op = "sweep"
+line = "@axis"
 sides = 4
 rings = 3
-color = [0.12, 0.015, 0.015]
 
-[[assembly.part]]
-name = "disc"
-shape = "turned"
-material = "flesh"
-length = 0.0010
-width = 0.0048
-uneven = 0.1
-profile = [[0.0, 0.0], [1.0, 0.0], [1.0, 0.7], [0.62, 0.8], [0.5, 1.4], [0.0, 1.7]]
+[nodes.stubble.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.12, 0.015, 0.015) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.leaflet]
+long = "0.003 * draw(0.952, 1.048)"
+half = "0.00065 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.8], [0.4, 1], [1, 0.05]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.leaflet.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "max(0 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.leaflet.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 3
+rings = 2
+fold = "30 * (1 - 0.18 * off)"
+ahead = "min(half * shape * (0.466 + 0.373 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+
+[nodes.leaflet.out]
+op = "paint"
+what = "@blade"
+colour = "rgb(0.013, 0.047, 0.047) * (leaf / rgb(0.02, 0.045, 0.045)) * (1 + 0.24 * grain)"
+to = "leaf"
+
+[nodes.disc]
+long = "0.001 * draw(0.984, 1.016)"
+half = "0.0024 * draw(0.99, 1.01)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.7, 0.62, 0.22)", b = "rgb(0.78, 0.78, 0.74)", by = "t < 0.4054" }
+arm_old = 1
+arm_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.disc.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "1 * half"], [0, "0.7 * long", "1 * half"], [0, "0.8 * long", "0.62 * half"], [0, "1.4 * long", "0.5 * half"], [0, "1.7 * long", 0]]
+steps = 9
+
+[nodes.disc.turned]
+op = "revolve"
+line = "@outline"
 sides = 12
-rings = 9
-color = [0.70, 0.62, 0.22]
-under_color = [0.78, 0.78, 0.74]
-grows = [{ part = "arm", arrange = "whorl", count = [[6, 6]], from = 0.3, to = 0.3, lean = [87, 87], sink = 0.3, jitter = 0.05, bake = true }]
 
-[[assembly.part]]
-name = "arm"
-shape = "blade"
-material = "flesh"
-length = 0.0125
-width = 0.0040
-uneven = 0.1
-outline = [[0.0, 1.0], [0.35, 0.72], [1.0, 0.04]]
-thickness = [[0.0, 0.14], [1.0, 0.1]]
-hollow = [30, 30]
-curl = [6, 6]
+[nodes.disc.painted]
+op = "paint"
+what = "@turned"
+colour = "below * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.disc.arm_at]
+op = "points"
+on = "@turned"
+count = 6
+at = { t = 0.46, a = "arm_first + i / n + rand(-0.0125, 0.0125) / 6" }
+face = "rgb(x, 0, z)"
+
+[nodes.disc.arms]
+op = "copy"
+what = "@arm"
+at = "@arm_at"
+size = "rand(0.991, 1.009)"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = "87 + rand(-0.63, 0.63)"
+sink = "0.3 * r"
+variants = 4
+fuse = true
+
+[nodes.disc.out]
+op = "merge"
+of = ["@painted", "@arms"]
+
+[nodes.arm]
+long = "arm_length * draw(0.984, 1.016)"
+half = "0.002 * draw(0.99, 1.01)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.35, 0.72], [1, 0.04]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.14], [1, 0.1]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(30, 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.arm.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (6 * draw(0.97, 1.03)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.arm.body]
+op = "sweep"
+line = "@axis"
 sides = 6
 rings = 6
-color = [0.80, 0.80, 0.76]
-mottle = 0.02
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
+
+[nodes.arm.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.8, 0.8, 0.76) * (1 + 0.032 * grain)"
+to = "flesh"
+uv = ["0.5 + 0.5 * across", "t"]

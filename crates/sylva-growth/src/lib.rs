@@ -270,7 +270,6 @@ mod tests {
             shrub: None,
             vine: Default::default(),
             rosette: None,
-            assembly: None,
             nodes: None,
             forb: None,
             palm: None,

@@ -29,6 +29,7 @@ roughness = 0.85
 displacement_freq = 12.0
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.5
@@ -45,123 +46,415 @@ roughness = 0.72
 antler_length = [0.22, 0.31]
 shield_width = [0.20, 0.28]
 
-[assembly]
-veins = "plain"
-seedling = 0.4
-# It grows on the bark of a tree, so a piece of trunk comes with it. Leave out the part "host" to put it on another one.
-[[assembly.part]]
-name = "plant"
-grows = [{ part = "host", arrange = "ground", count = [[1, 1]], jitter = 0.0, lean = [0, 0] }]
+[nodes]
+grown = "0.4 + 0.6 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "host"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 1.25
-width = 0.21
-outline = [[0.0, 1.1], [0.1, 1.0], [0.97, 0.94], [1.0, 0.8]]
-furrows = [0.006, 0]
-lumps = [0.03, 4]
-wiggle = 2
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+host_old = "sqrt((i + 0.5) / n)"
+host_way = "draw(0, 360) + i * 137.508"
+
+[nodes.plant.host_at]
+op = "points"
+
+[nodes.plant.out]
+op = "copy"
+what = "@host"
+at = "@host_at"
+with = { old = "host_old" }
+turn = "host_way"
+lean = 0
+tint = "rand(-0.4, 0.4)"
+
+[nodes.host]
+long = "1.25 * draw(0.952, 1.048)"
+half = "0.105 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.1], [0.1, 1], [0.97, 0.94], [1, 0.8]] }
+lump = "2 * noise(cos(6.2832 * a) * 1.019 * shape, sin(6.2832 * a) * 1.019 * shape, v / half * 1.019) - 1"
+bark_ = "2 * ((0.5 + 0.5 * sin(6.2832 * a * 12 + 1.87 * noise(cos(6.2832 * a) * 4.2 * 0.5, v * 0.6468, sin(6.2832 * a) * 4.2 * 0.5))) ^ 0.75 * 0.68 + 0.32 * noise(cos(6.2832 * a) * 4.2 * 1.4, v * 1.663, sin(6.2832 * a) * 4.2 * 1.4)) - 1"
+deep = "clamp(max(0 - 0.8 * lump, 0 - 0.6 * bark_))"
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(0.15, 0.125, 0.1)", b = "rgb(0.06, 0.05, 0.04)", by = "smooth(1.3 * deep)" }
+plantlet_n = "(round(draw(4.51, 8.49) * (0.35 + 0.65 * min(age, 1.3))))"
+plantlet_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+plantlet_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.host.axis]
+op = "line"
+length = "long"
+steps = 25
+rise = "90 + 1.22 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.002555 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.host.body]
+op = "sweep"
+radius = "girth * (1 + 0.06 * lump) + 0.006 * bark_"
+line = "@axis"
 sides = 48
 rings = 50
-color = [0.15, 0.125, 0.10]
-valley_color = [0.06, 0.05, 0.04]
-grows = [{ part = "plantlet", count = [[5, 8]], from = 0.52, to = 0.86, turn = 62, lean = [90, 90], sink = 0.0, size = [0.8, 1.05], jitter = 0.7 }]
 
-# Its axis is the way out of the bark.
-[[assembly.part]]
-name = "plantlet"
-shape = "point"
-variants = 0
-length = 0.02
-grows = [
-  { part = "old_shield", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [0, 14], sink = 0.0, jitter = 1.0 },
-  { part = "shield", arrange = "tip", count = [[1, 2]], turn = 137.5, lean = [2, 12], sink = 0.0, jitter = 1.0 },
-  { part = "antler", arrange = "tip", count = [[5, 7]], turn = 30, rise = [-25, 60], sink = 0.0, jitter = 0.9 },
-]
+[nodes.host.painted]
+op = "paint"
+what = "@body"
+colour = "hollows * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 
-[[assembly.part]]
-name = "shield"
-shape = "turned"
+[nodes.host.plantlet_at]
+op = "points"
+on = "@axis"
+count = "plantlet_n"
+at = { t = "mix(0.52, 0.86, 1 - plantlet_old) + rand(-0.28, 0.28) * 0.34 / max(1, n - 1)", a = "plantlet_first - i * 0.1722 + rand(-0.03342, 0.03342)" }
+
+[nodes.host.plantlets]
+op = "copy"
+what = "@plantlet"
+at = "@plantlet_at"
+size = "mix(0.8, 1.05, plantlet_old) * rand(0.874, 1.126)"
+with = { old = "plantlet_old" }
+turn = 180
+lean = "90 + rand(-8.82, 8.82) - 90"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.host.out]
+op = "merge"
+of = ["@painted", "@plantlets"]
+
+[nodes.plantlet]
+long = "0.02 * draw(0.952, 1.048)"
+half = 0
+girth = 0
+old_shield_n = "(round(draw(1.51, 3.49)))"
+old_shield_old = "rand(0, 1)"
+old_shield_first = { op = "random", low = 0, high = 1, per = "group" }
+shield_n = "(round(draw(0.51, 2.49)))"
+shield_old = "rand(0, 1)"
+shield_first = { op = "random", low = 0, high = 1, per = "group" }
+antler_n = "(round(draw(4.51, 7.49)))"
+antler_old = "rand(0, 1)"
+antler_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.plantlet.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+
+[nodes.plantlet.old_shield_at]
+op = "points"
+on = "@axis"
+count = "old_shield_n"
+at = { t = 1, a = "old_shield_first - i / n + rand(-0.04775, 0.04775)" }
+
+[nodes.plantlet.old_shields]
+op = "copy"
+what = "@old_shield"
+at = "@old_shield_at"
+size = "rand(0.82, 1.18)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(0, 14, old_shield_old) + rand(-12.6, 12.6) - 90"
+sink = "r"
 variants = 4
-length = 0.035
-width = 0.24
-uneven = 0.8
-profile = [[0.0, 0.0], [0.6, -0.05], [0.92, -0.75], [1.0, -1.0], [0.96, -0.85], [0.62, 0.15], [0.0, 0.3]]
-lobes = { count = [6, 9], depth = 0.10, gap = 0.7 }
-wave = [5, 0.02]
-sides = 60
-rings = 18
-color = [0.17, 0.24, 0.085]
-edge_color = [0.22, 0.24, 0.10]
-mottle = 0.4
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "old_shield"
-shape = "turned"
+[nodes.plantlet.shield_at]
+op = "points"
+on = "@axis"
+count = "shield_n"
+at = { t = 1, a = "shield_first - i / n + rand(-0.04775, 0.04775)" }
+
+[nodes.plantlet.shields]
+op = "copy"
+what = "@shield"
+at = "@shield_at"
+size = "rand(0.82, 1.18)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(2, 12, shield_old) + rand(-12.6, 12.6) - 90"
+sink = "r"
 variants = 4
-length = 0.045
-width = 0.26
-uneven = 1.0
-profile = [[0.0, -0.3], [0.6, -0.35], [0.92, -0.9], [1.0, -1.05], [0.96, -0.9], [0.62, -0.2], [0.0, 0.0]]
-lobes = { count = [6, 9], depth = 0.20, gap = 0.6 }
-wave = [6, 0.04]
-sides = 60
-rings = 18
-color = [0.27, 0.165, 0.085]
-edge_color = [0.19, 0.11, 0.055]
-mottle = 0.6
+tint = "rand(-0.4, 0.4)"
 
-# A wedge that forks in two again and again.
-[[assembly.part]]
-name = "antler"
-shape = "blade"
-variants = 10
-length = 0.26
-width = 0.060
-uneven = 0.8
-outline = [[0.0, 0.24], [0.4, 0.42], [0.85, 0.95], [1.0, 0.9]]
-thickness = [[0.0, 0.10], [0.5, 0.05], [1.0, 0.04]]
-hollow = [30, 10]
-curl = [-22, -45]
+[nodes.plantlet.antler_at]
+op = "points"
+on = "@axis"
+count = "antler_n"
+at = { t = 1 }
+face = "rgb(0, 1, 0) - sky * sky.y + 0.001 * rgb(1, 0, 0)"
+
+[nodes.plantlet.antlers]
+op = "copy"
+what = "@antler"
+at = "@antler_at"
+size = "rand(0.838, 1.162)"
+with = { old = "(floor(min(antler_old, 0.999) * 10) + 0.5) / 10" }
+lean = "90 - rand(-25, 60)"
+frame = "sky"
+turn = "(i - 0.5 * (n - 1)) * 30 + rand(-15.3, 15.3)"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plantlet.out]
+op = "merge"
+of = ["@old_shields", "@shields", "@antlers"]
+
+[nodes.old_shield]
+long = "0.045 * draw(0.84, 1.16)"
+half = "0.13 * draw(0.9, 1.1)"
+lobes = "round(draw(5.51, 9.49))"
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+edged = { op = "mix", a = "rgb(0.27, 0.165, 0.085)", b = "rgb(0.19, 0.11, 0.055)", by = "smooth((r / half - 0.88) / 0.12)" }
+
+[nodes.old_shield.outline]
+op = "curve"
+through = [[0, "-0.3 * long", 0], [0, "-0.35 * long", "0.6 * half"], [0, "-0.9 * long", "0.92 * half"], [0, "-1.05 * long", "1 * half"], [0, "-0.9 * long", "0.96 * half"], [0, "-0.2 * long", "0.62 * half"], [0, 0, 0]]
+steps = 18
+
+[nodes.old_shield.turned]
+op = "revolve"
+line = "@outline"
+sides = 60
+radius = "(max(1 - 0.2 * own * (1 - smooth(off / 0.6)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.old_shield.rough]
+op = "displace"
+what = "@turned"
+lift = "0.08 * r ^ 2 / half * (wave(6 * a + draw(0, 1)) + 0.5 * wave(10 * a + draw(0, 1)))"
+
+[nodes.old_shield.out]
+op = "paint"
+what = "@rough"
+colour = "edged * (leaf / rgb(0.185, 0.245, 0.14)) * (1 + 0.96 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.shield]
+long = "0.035 * draw(0.872, 1.128)"
+half = "shield_width / 2 * draw(0.92, 1.08)"
+lobes = "round(draw(5.51, 9.49))"
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+edged = { op = "mix", a = "rgb(0.17, 0.24, 0.085)", b = "rgb(0.22, 0.24, 0.1)", by = "smooth((r / half - 0.88) / 0.12)" }
+
+[nodes.shield.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "-0.05 * long", "0.6 * half"], [0, "-0.75 * long", "0.92 * half"], [0, "-1 * long", "1 * half"], [0, "-0.85 * long", "0.96 * half"], [0, "0.15 * long", "0.62 * half"], [0, "0.3 * long", 0]]
+steps = 18
+
+[nodes.shield.turned]
+op = "revolve"
+line = "@outline"
+sides = 60
+radius = "(max(1 - 0.1 * own * (1 - smooth(off / 0.7)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.shield.rough]
+op = "displace"
+what = "@turned"
+lift = "0.04 * r ^ 2 / half * (wave(5 * a + draw(0, 1)) + 0.5 * wave(8 * a + draw(0, 1)))"
+
+[nodes.shield.out]
+op = "paint"
+what = "@rough"
+colour = "edged * (leaf / rgb(0.185, 0.245, 0.14)) * (1 + 0.64 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.antler]
+long = "antler_length * draw(0.872, 1.128)"
+half = "0.03 * draw(0.92, 1.08)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.24], [0.4, 0.42], [0.85, 0.95], [1, 0.9]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.1], [0.5, 0.05], [1, 0.04]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(mix(30, 10, old), 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.185, 0.245, 0.14)", b = "rgb(0.15, 0.17, 0.09)", by = "1 - smooth(t / 0.3)" }
+prong_old = "rand(0, 1)"
+
+[nodes.antler.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-22, -45, old) * draw(0.76, 1.24)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.antler.body]
+op = "sweep"
+line = "@axis"
 sides = 12
 rings = 16
-color = [0.185, 0.245, 0.140]
-foot_color = [0.15, 0.17, 0.09]
-mottle = 0.2
-grows = [
-  { part = "prong", arrange = "tip", count = [[2, 2]], turn = 180, flat = true, lean = [17, 27], sink = 0.75, jitter = 0.6, bake = true },
-]
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
 
-[[assembly.part]]
-name = "prong"
-shape = "blade"
-length = 0.145
-width = 0.040
-uneven = 1.0
-outline = [[0.0, 0.85], [0.3, 0.72], [0.85, 0.95], [1.0, 0.8]]
-thickness = [[0.0, 0.06], [1.0, 0.05]]
-curl = [-14, -26]
+[nodes.antler.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (leaf / rgb(0.185, 0.245, 0.14)) * (1 + 0.32 * grain)"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]
+
+[nodes.antler.prong_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = 1, a = "0.25 - i * 0.5" }
+
+[nodes.antler.prongs]
+op = "copy"
+what = "@prong"
+at = "@prong_at"
+size = "rand(0.892, 1.108)"
+with = { old = "(floor(min(prong_old, 0.999) * 4) + 0.5) / 4", prong_deep = 0 }
+turn = 180
+lean = "mix(17, 27, prong_old) + rand(-7.56, 7.56) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+sink = "r"
+variants = 2
+fuse = true
+
+[nodes.antler.out]
+op = "merge"
+of = ["@painted", "@prongs"]
+
+[nodes.prong]
+long = "0.145 * draw(0.84, 1.16)"
+half = "0.02 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.85], [0.3, 0.72], [0.85, 0.95], [1, 0.8]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.06], [1, 0.05]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(0, 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+prong_n = "2 * ((draw(0, 1) < 0.85)) * ((prong_deep < max(1, round(2 * (0.25 + 0.75 * age))) - 0.5))"
+prong_old = "rand(0, 1)"
+finger_old = "rand(0, 1)"
+
+[nodes.prong.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-14, -26, old) * draw(0.7, 1.3)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.prong.body]
+op = "sweep"
+line = "@axis"
 sides = 10
 rings = 10
-color = [0.185, 0.245, 0.140]
-grows = [
-  { part = "prong", arrange = "tip", count = [[2, 2]], turn = 180, flat = true, lean = [17, 30], shrink = 0.74, sink = 0.75, jitter = 0.8, generations = [0, 1], chance = 0.85, bake = true },
-  { part = "finger", arrange = "tip", count = [[2, 2]], turn = 180, flat = true, lean = [12, 24], size = [0.75, 1.0], sink = 0.6, jitter = 1.0, ends = true, bake = true },
-]
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
 
-[[assembly.part]]
-name = "finger"
-shape = "blade"
-length = 0.115
-width = 0.026
-uneven = 1.0
-outline = [[0.0, 0.8], [0.4, 0.8], [0.8, 0.6], [1.0, 0.15]]
-thickness = [[0.0, 0.08], [1.0, 0.06]]
-curl = [-8, -26]
+[nodes.prong.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.185, 0.245, 0.14) * (leaf / rgb(0.185, 0.245, 0.14)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]
+
+[nodes.prong.prong_at]
+op = "points"
+on = "@axis"
+count = "prong_n"
+at = { t = 1, a = "0.25 - i * 0.5" }
+
+[nodes.prong.prongs]
+op = "copy"
+what = "@prong"
+at = "@prong_at"
+size = "0.74 * rand(0.856, 1.144)"
+with = { old = "(floor(min(prong_old, 0.999) * 4) + 0.5) / 4", prong_deep = "prong_deep + 1" }
+turn = 180
+lean = "mix(17, 30, prong_old) + rand(-10.08, 10.08) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+sink = "r"
+variants = 2
+fuse = true
+
+[nodes.prong.finger_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = 1, a = "0.25 - i * 0.5" }
+
+[nodes.prong.fingers]
+op = "copy"
+what = "@finger"
+at = "@finger_at"
+size = "mix(0.75, 1, finger_old) * rand(0.82, 1.18)"
+with = { old = "(floor(min(finger_old, 0.999) * 4) + 0.5) / 4" }
+turn = 180
+lean = "mix(12, 24, finger_old) + rand(-12.6, 12.6) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+sink = "r"
+variants = 2
+fuse = true
+
+[nodes.prong.out]
+op = "merge"
+of = ["@painted", "@prongs", "@fingers"]
+
+[nodes.finger]
+long = "0.115 * draw(0.84, 1.16)"
+half = "0.013 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.8], [0.4, 0.8], [0.8, 0.6], [1, 0.15]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.08], [1, 0.06]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(0, 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.18, 0.24, 0.135)", b = "rgb(0.24, 0.17, 0.1)", by = "sin(6.2832 * a) < -0.05" }
+
+[nodes.finger.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-8, -26, old) * draw(0.7, 1.3)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.finger.body]
+op = "sweep"
+line = "@axis"
 sides = 8
 rings = 9
-color = [0.18, 0.24, 0.135]
-under_color = [0.24, 0.17, 0.10]
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
+
+[nodes.finger.out]
+op = "paint"
+what = "@body"
+colour = "below * (leaf / rgb(0.185, 0.245, 0.14)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]

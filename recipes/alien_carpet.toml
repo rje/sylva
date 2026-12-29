@@ -32,6 +32,7 @@ upper_color = [0.085, 0.04, 0.04]
 roughness = 0.22
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.17
@@ -47,94 +48,248 @@ roughness = 0.22
 [individuals]
 cushion_length = [0.048, 0.066]
 
-[assembly]
-veins = "plain"
-seedling = 0.3
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "gel", arrange = "ground", count = [[1, 1]], jitter = 0.0 },
-  { part = "cushion", arrange = "ground", count = [[185, 205]], reach = [0.0, 1.0], raise = [-0.004, 0.0], jitter = 0.13, size = [1.0, 1.0] },
-  { part = "button", arrange = "ground", count = [[90, 110]], reach = [1.02, 1.07], jitter = 1.0, clear = 0.70, size = [0.8, 1.2] },
-  { part = "runner", arrange = "ground", count = [[16, 26]], reach = [1.06, 1.10], raise = [0.0, 0.002], lean = [90, 90], jitter = 0.4 },
-]
+[nodes]
+grown = "0.3 + 0.7 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-# The gel in the seams.
-[[assembly.part]]
-name = "gel"
-shape = "turned"
-material = "flesh"
-variants = 0
-length = 0.034
-width = 2.10
-uneven = 0.0
-profile = [[0.0, -0.3], [1.0, -0.3], [1.0, 0.3], [0.985, 0.8], [0.97, 1.0], [0.5, 1.0], [0.0, 1.0]]
-wave = [9, 0.0]
-lobes = { count = [15, 17], depth = 0.03, gap = 0.9 }
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+gel_old = "sqrt((i + 0.5) / n)"
+gel_way = "draw(0, 360) + i * 137.508"
+cushion_n = "(round(draw(184.5, 205.5) * (0.35 + 0.65 * min(age, 1.3))))"
+cushion_old = "sqrt((i + 0.5) / n)"
+cushion_way = "draw(0, 360) + i * 137.508 + rand(-4.42, 4.42)"
+cushion_far = "mix(0, 1, clamp(cushion_old + rand(-0.0325, 0.0325) / sqrt(n)))"
+button_n = "(round(draw(89.51, 110.5) * (0.35 + 0.65 * min(age, 1.3))))"
+button_old = "sqrt((i + 0.5) / n)"
+button_way = "draw(0, 360) + i * 137.508 + rand(-34, 34)"
+button_far = "mix(1.02, 1.07, clamp(button_old + rand(-0.25, 0.25) / sqrt(n)))"
+runner_n = "(round(draw(15.51, 26.49) * (0.35 + 0.65 * min(age, 1.3))))"
+runner_old = "sqrt((i + 0.5) / n)"
+runner_way = "draw(0, 360) + i * 137.508 + rand(-13.6, 13.6)"
+runner_far = "mix(1.06, 1.1, clamp(runner_old + rand(-0.1, 0.1) / sqrt(n)))"
+
+[nodes.plant.gel_at]
+op = "points"
+
+[nodes.plant.gels]
+op = "copy"
+what = "@gel"
+at = "@gel_at"
+with = { old = "gel_old" }
+turn = "gel_way"
+lean = 0
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.cushion_at]
+op = "points"
+count = "cushion_n"
+at = { x = "cushion_far * sin(0.0174533 * cushion_way)", z = "cushion_far * cos(0.0174533 * cushion_way)", y = "rand(-0.004, 0)" }
+
+[nodes.plant.cushions]
+op = "copy"
+what = "@cushion"
+at = "@cushion_at"
+size = "rand(0.9766, 1.023)"
+with = { old = "cushion_old" }
+turn = "cushion_way"
+lean = "rand(-1.638, 1.638)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.button_at]
+op = "points"
+count = "button_n"
+at = { x = "button_far * sin(0.0174533 * button_way)", z = "button_far * cos(0.0174533 * button_way)" }
+
+[nodes.plant.buttons]
+op = "copy"
+what = "@button"
+at = "@button_at"
+size = "mix(0.8, 1.2, button_old) * rand(0.82, 1.18)"
+with = { old = 0.5 }
+turn = "button_way"
+lean = "rand(-12.6, 12.6)"
+variants = 6
+tint = "rand(-0.4, 0.4)"
+apart = [0.042, 0.7]
+
+[nodes.plant.runner_at]
+op = "points"
+count = "runner_n"
+at = { x = "runner_far * sin(0.0174533 * runner_way)", z = "runner_far * cos(0.0174533 * runner_way)", y = "rand(0, 0.002)" }
+
+[nodes.plant.runners]
+op = "copy"
+what = "@runner"
+at = "@runner_at"
+size = "rand(0.928, 1.072)"
+with = { old = 0.5 }
+turn = "runner_way"
+lean = "90 + rand(-5.04, 5.04)"
+variants = 6
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@gels", "@cushions", "@buttons", "@runners"]
+
+[nodes.gel]
+long = 0.034
+half = 1.05
+lobes = "round(draw(14.51, 17.49))"
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.gel.outline]
+op = "curve"
+through = [[0, "-0.3 * long", 0], [0, "-0.3 * long", "1 * half"], [0, "0.3 * long", "1 * half"], [0, "0.8 * long", "0.985 * half"], [0, "1 * long", "0.97 * half"], [0, "1 * long", "0.5 * half"], [0, "1 * long", 0]]
+steps = 24
+
+[nodes.gel.turned]
+op = "revolve"
+line = "@outline"
 sides = 160
-rings = 24
-color = [0.45, 0.55, 0.03]
-mottle = 0.10
+radius = "(max(1 - 0.03 * own * (1 - smooth(off / 0.9)) * smooth((r / half - 0.25) / 0.75), 0.12))"
 
-# As wide as its neighbours let it be.
-[[assembly.part]]
-name = "cushion"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.063
-width = 0.19
-uneven = 0.6
-fit = 0.012
-profile = [[0.0, 0.0], [0.93, 0.0], [0.985, 0.22], [1.0, 0.48], [0.965, 0.72], [0.86, 0.92], [0.66, 1.02], [0.36, 1.0], [0.17, 0.90], [0.10, 0.80], [0.06, 0.80], [0.0, 0.84]]
-lumps = [0.006, 20]
+[nodes.gel.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.45, 0.55, 0.03) * (1 + 0.16 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.cushion]
+long = "cushion_length * draw(0.904, 1.096)"
+half = "0.095 * draw(0.94, 1.06)"
+lump = "2 * noise(cos(6.2832 * a) * 5.093 * min(r / half, 1), sin(6.2832 * a) * 5.093 * min(r / half, 1), y / half * 5.093) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.018, 0.015, 0.045)", b = "rgb(0.42, 0.12, 0.015)", by = "1 - smooth(y / long / 0.8)" }
+pore_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+pore_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.cushion.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.93 * half"], [0, "0.22 * long", "0.985 * half"], [0, "0.48 * long", "1 * half"], [0, "0.72 * long", "0.965 * half"], [0, "0.92 * long", "0.86 * half"], [0, "1.02 * long", "0.66 * half"], [0, "1 * long", "0.36 * half"], [0, "0.9 * long", "0.17 * half"], [0, "0.8 * long", "0.1 * half"], [0, "0.8 * long", "0.06 * half"], [0, "0.84 * long", 0]]
+steps = 30
+
+[nodes.cushion.turned]
+op = "revolve"
+line = "@outline"
 sides = 48
-rings = 30
-color = [0.018, 0.015, 0.045]
-foot_color = [0.42, 0.12, 0.015]
-foot_to = 0.80
-mottle = 0.3
-grows = [{ part = "pore", arrange = "along", from = 0.80, to = 0.80, sink = 1.0, jitter = 0.0 }]
 
-[[assembly.part]]
-name = "pore"
-shape = "turned"
-material = "flesh"
+[nodes.cushion.rough]
+op = "displace"
+what = "@turned"
+by = "0.012 * lump * min(half, 2 * r)"
+
+[nodes.cushion.painted]
+op = "paint"
+what = "@rough"
+colour = "footed * (1 + 0.48 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.cushion.pore_at]
+op = "points"
+on = "@rough"
+at = { t = 0.96, a = "pore_first - i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.cushion.pores]
+op = "copy"
+what = "@pore"
+at = "@pore_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
 variants = 3
-length = 0.005
-width = 0.013
-profile = [[0.0, 0.0], [1.0, 0.0], [1.0, 0.7], [0.8, 1.0], [0.5, 0.9], [0.2, 0.5], [0.0, 0.4]]
-sides = 14
-rings = 10
-color = [0.40, 0.33, 0.25]
-foot_color = [0.10, 0.07, 0.06]
-foot_to = 0.7
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "button"
-shape = "turned"
-material = "bark"
-variants = 6
-length = 0.036
-width = 0.042
-uneven = 1.0
-profile = [[0.0, -0.1], [0.9, -0.1], [1.0, 0.3], [0.88, 0.72], [0.5, 0.98], [0.15, 0.95], [0.0, 0.88]]
+[nodes.cushion.out]
+op = "merge"
+of = ["@painted", "@pores"]
+
+[nodes.button]
+long = "0.036 * draw(0.84, 1.16)"
+half = "0.021 * draw(0.9, 1.1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.03, 0.024, 0.065)", b = "rgb(0.42, 0.13, 0.02)", by = "1 - smooth(y / long / 0.75)" }
+
+[nodes.button.outline]
+op = "curve"
+through = [[0, "-0.1 * long", 0], [0, "-0.1 * long", "0.9 * half"], [0, "0.3 * long", "1 * half"], [0, "0.72 * long", "0.88 * half"], [0, "0.98 * long", "0.5 * half"], [0, "0.95 * long", "0.15 * half"], [0, "0.88 * long", 0]]
+steps = 14
+
+[nodes.button.turned]
+op = "revolve"
+line = "@outline"
 sides = 20
-rings = 14
-color = [0.030, 0.024, 0.065]
-foot_color = [0.42, 0.13, 0.02]
-foot_to = 0.75
 
-[[assembly.part]]
-name = "runner"
-shape = "stem"
-material = "flesh"
-variants = 6
-length = 0.15
-width = 0.005
-uneven = 1.0
-outline = [[0.0, 1.0], [0.9, 0.8], [1.0, 0.4]]
-wiggle = 14
+[nodes.button.out]
+op = "paint"
+what = "@turned"
+colour = "footed * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.runner]
+long = "0.15 * draw(0.84, 1.16)"
+half = "0.0025 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.9, 0.8], [1, 0.4]] }
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.runner.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + 8.54 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.01789 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.runner.body]
+op = "sweep"
+line = "@axis"
 sides = 6
 rings = 14
-color = [0.66, 0.64, 0.56]
+
+[nodes.runner.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.66, 0.64, 0.56) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.pore]
+long = "0.005 * draw(0.952, 1.048)"
+half = "0.0065 * draw(0.97, 1.03)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.4, 0.33, 0.25)", b = "rgb(0.1, 0.07, 0.06)", by = "1 - smooth(y / long / 0.7)" }
+
+[nodes.pore.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "1 * half"], [0, "0.7 * long", "1 * half"], [0, "1 * long", "0.8 * half"], [0, "0.9 * long", "0.5 * half"], [0, "0.5 * long", "0.2 * half"], [0, "0.4 * long", 0]]
+steps = 10
+
+[nodes.pore.turned]
+op = "revolve"
+line = "@outline"
+sides = 14
+
+[nodes.pore.out]
+op = "paint"
+what = "@turned"
+colour = "footed * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]

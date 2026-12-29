@@ -103,8 +103,8 @@ pub enum Formula {
     /// Another number for every element (`rand`), or for every run of the block (`draw`).
     Rand(u32, Box<[Formula; 2]>),
     Draw(u32, Box<[Formula; 2]>),
-    /// Values at places, joined smoothly.
-    Keys(Box<Formula>, Arc<Vec<(f32, Formula)>>),
+    /// Values at places, and how they are joined.
+    Keys(Box<Formula>, Arc<Vec<(f32, Formula)>>, Join),
     /// `rows(s, n, width)`: how far `s` of `n` lies along a row whose members, `k`, have these widths; the row is 1 long.
     Rows(Box<[Formula; 3]>),
     /// A value that several formulas name. Worked out once for each place.
@@ -113,6 +113,16 @@ pub enum Formula {
     Edge(Box<[Formula; 2]>, Arc<Vec<glam::Vec2>>),
     /// What only a thing can answer: how far it is, or how hollow it is here.
     Ask(Arc<dyn Probe>),
+}
+
+/// How the values of a ramp are joined.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Join {
+    /// Level at every value.
+    Eased,
+    /// One smooth curve through all, that never swings beyond a value.
+    Curve,
+    Straight,
 }
 
 pub trait Probe: std::fmt::Debug + Send + Sync {
@@ -161,7 +171,7 @@ impl Formula {
                 let f = unit(mix(*site));
                 Op(Op::Mix, vec![a[0].clone(), a[1].clone(), num(f)])
             }
-            Keys(at, keys) => Keys(Box::new(at.bind(names)?), Arc::new(keys.iter().map(|(t, f)| Ok((*t, f.bind(names)?))).collect::<Result<_, String>>()?)),
+            Keys(at, keys, join) => Keys(Box::new(at.bind(names)?), Arc::new(keys.iter().map(|(t, f)| Ok((*t, f.bind(names)?))).collect::<Result<_, String>>()?), *join),
             Rows(a) => Rows(Box::new([a[0].bind(names)?, a[1].bind(names)?, a[2].bind(names)?])),
             Edge(a, _) => Edge(two(a)?, names.outline().ok_or("`edge` needs an outline, and nothing hands one in")?),
         };
@@ -178,7 +188,7 @@ impl Formula {
             Op(_, a) | Pattern(_, _, a) => a.iter().for_each(|f| f.names(out)),
             Rand(_, a) | Draw(_, a) | Edge(a, _) => a.iter().for_each(|f| f.names(out)),
             Rows(a) => a.iter().for_each(|f| f.names(out)),
-            Keys(at, k) => {
+            Keys(at, k, _) => {
                 at.names(out);
                 k.iter().for_each(|k| k.1.names(out));
             }
@@ -192,7 +202,7 @@ impl Formula {
             Var(_) | Name(_) | Rand(..) | Edge(..) | Ask(_) => false,
             Draw(_, a) => a.iter().all(Self::fixed),
             Op(_, a) | Pattern(_, _, a) => a.iter().all(Self::fixed),
-            Keys(a, k) => a.fixed() && k.iter().all(|k| k.1.fixed()),
+            Keys(a, k, _) => a.fixed() && k.iter().all(|k| k.1.fixed()),
             // `k` belongs to the row itself.
             Rows(a) => a.iter().all(|f| f.without_k().fixed()),
         }
@@ -225,7 +235,7 @@ enum Step {
     Many(Op, Vec<u32>),
     Pattern(Pattern, u32, [u32; 4], u8),
     Rand(u32, [u32; 2]),
-    Keys(u32, Vec<(f32, u32)>),
+    Keys(u32, Vec<(f32, u32)>, Join),
     Rows(u32, u32, Box<Field>),
     Edge([u32; 2], Arc<Vec<glam::Vec2>>),
     Ask(Arc<dyn Probe>),
@@ -273,7 +283,7 @@ impl Field {
                 Step::Pattern(*p, *seed, std::array::from_fn(|k| ids.get(k).copied().unwrap_or(0)), ids.len().min(4) as u8)
             }
             Rand(site, a) | Draw(site, a) => Step::Rand(*site, [self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)]),
-            Keys(at, keys) => Step::Keys(self.lay(at, shared, same), keys.iter().map(|k| (k.0, self.lay(&k.1, shared, same))).collect()),
+            Keys(at, keys, join) => Step::Keys(self.lay(at, shared, same), keys.iter().map(|k| (k.0, self.lay(&k.1, shared, same))).collect(), *join),
             Rows(a) => Step::Rows(self.lay(&a[0], shared, same), self.lay(&a[1], shared, same), Box::new(Field::new(&a[2]))),
             Edge(a, l) => Step::Edge([self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)], l.clone()),
             Ask(p) => Step::Ask(p.clone()),
@@ -334,7 +344,7 @@ impl Step {
                 let f = unit(splitmix64(p.element ^ 0x5EED) ^ (u64::from(*site) << 20));
                 (v(a[0]).0.lerp(v(a[1]).0, f), 0.0)
             }
-            Step::Keys(at, keys) => {
+            Step::Keys(at, keys, join) => {
                 let (t, w) = (v(*at).0.x, v(*at).1);
                 let k = keys.partition_point(|k| k.0 < t);
                 if k == 0 {
@@ -345,7 +355,21 @@ impl Step {
                 }
                 let (a, b) = (keys[k - 1], keys[k]);
                 let (long, from, to) = ((b.0 - a.0).max(1e-6), v(a.1).0, v(b.1).0);
-                (from.lerp(to, smooth((t - a.0) / long)), 1.5 * w / long * (to - from).abs().max_element())
+                let far = (t - a.0) / long;
+                let now = match join {
+                    Join::Eased => from.lerp(to, smooth(far)),
+                    Join::Straight => from.lerp(to, far),
+                    Join::Curve => {
+                        let slope = |j: usize| (v(keys[j + 1].1).0 - v(keys[j].1).0) / (keys[j + 1].0 - keys[j].0).max(1e-6);
+                        let steep = |j: usize| {
+                            let (a, b) = (slope(j.max(1) - 1), slope(j.min(keys.len() - 2)));
+                            Vec3::from_array(std::array::from_fn(|k| if a[k] * b[k] <= 0.0 { 0.0 } else { 2.0 * a[k] * b[k] / (a[k] + b[k]) }))
+                        };
+                        let (u2, u3) = (far * far, far * far * far);
+                        (2.0 * u3 - 3.0 * u2 + 1.0) * from + (u3 - 2.0 * u2 + far) * long * steep(k - 1) + (3.0 * u2 - 2.0 * u3) * to + (u3 - u2) * long * steep(k)
+                    }
+                };
+                (now, 1.5 * w / long * (to - from).abs().max_element())
             }
             Step::Rows(s, n, width) => {
                 let (s, n) = (v(*s).0.x, v(*n).0.x.round().max(1.0));

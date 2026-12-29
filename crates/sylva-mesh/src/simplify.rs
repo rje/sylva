@@ -732,8 +732,14 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
     let mut tear = false;
     let mut count = w.tri.len();
     let mut out = Vec::with_capacity(budgets.len());
+    let mut room = heap.len() + heap.len() / 4;
     for &budget in budgets {
         while count > budget {
+            if heap.len() > room {
+                // Most of a full heap is out of date, and slows every step.
+                heap.retain(|c| c.to == REMOVE || c.stamp == w.stamp[c.from as usize].wrapping_add(w.stamp[c.to as usize]));
+                room = (heap.len() * 3 / 2).max(4096);
+            }
             let Some(c) = heap.pop() else {
                 if tear {
                     break;

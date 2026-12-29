@@ -32,6 +32,7 @@ upper_color = [0.1, 0.05, 0.04]
 roughness = 0.82
 
 [foliage]
+veins = "net"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 1.5
@@ -47,192 +48,676 @@ roughness = 0.4
 [individuals]
 height = [0.95, 1.4]
 
-[assembly]
-veins = "net"
-seedling = 0.2
-# growth.height is the depth of the water: leaves lie at that height, without a surface to show it.
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "rootstock", arrange = "ground", count = [[1, 1]], lean = [0, 4] },
-]
+[nodes]
+grown = "0.2 + 0.8 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "rootstock"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 0.18
-width = 0.17
-outline = [[0.0, 0.8], [0.5, 1.0], [0.9, 0.8], [1.0, 0.3]]
-lumps = [0.12, 7]
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0, scale = 1 }
+fuse = true
+
+[nodes.plant]
+rootstock_old = "sqrt((i + 0.5) / n)"
+rootstock_way = "draw(0, 360) + i * 137.508 + rand(-10.2, 10.2)"
+rootstock_size = "rand(0.946, 1.054)"
+
+[nodes.plant.rootstock_at]
+op = "points"
+
+[nodes.plant.out]
+op = "copy"
+what = "@rootstock"
+at = "@rootstock_at"
+size = "rootstock_size"
+with = { scale = "rootstock_size", old = "rootstock_old" }
+turn = "rootstock_way"
+lean = "mix(0, 4, rootstock_old) + rand(-3.78, 3.78)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rootstock]
+long = "0.18 * draw(0.952, 1.048)"
+half = "0.085 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.8], [0.5, 1], [0.9, 0.8], [1, 0.3]] }
+lump = "2 * noise(cos(6.2832 * a) * 1.783 * shape, sin(6.2832 * a) * 1.783 * shape, v / half * 1.783) - 1"
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+leaf_stalk_old = 1
+leaf_stalk_first = { op = "random", low = 0, high = 1, per = "group" }
+leaf_stalk_size = "rand(0.9784, 1.022)"
+young_stalk_old = 1
+young_stalk_first = { op = "random", low = 0, high = 1, per = "group" }
+young_stalk_size = "rand(0.946, 1.054)"
+flower_stalk_n = "2 * ((summer + autumn))"
+flower_stalk_old = 1
+flower_stalk_first = { op = "random", low = 0, high = 1, per = "group" }
+flower_stalk_size = "rand(0.892, 1.108)"
+
+[nodes.rootstock.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.rootstock.body]
+op = "sweep"
+radius = "girth * (1 + 0.24 * lump)"
+line = "@axis"
 sides = 20
 rings = 14
-color = [0.09, 0.06, 0.04]
-# Six leaves share the water round the middle, and the young ones open between them.
-grows = [
-  { part = "leaf_stalk", arrange = "whorl", count = [[6, 6]], from = 0.62, to = 0.62, lean = [60.6, 60.6], sink = 0.5, jitter = 0.12, inherit = false },
-  { part = "young_stalk", arrange = "whorl", count = [[2, 2]], from = 0.82, to = 0.82, lean = [18, 22], sink = 0.5, jitter = 0.3, inherit = false },
-  { part = "flower_stalk", arrange = "whorl", count = [[2, 2]], from = 0.74, to = 0.74, lean = [27, 33], sink = 0.5, jitter = 0.6, inherit = false, seasons = ["summer", "autumn"] },
-]
 
-[[assembly.part]]
-name = "leaf_stalk"
-shape = "stem"
-material = "leaf"
-variants = 0
-level = [0.95, 0.95]
-length = 1.0
-width = 0.026
-seek = 0.05
-wiggle = 3
+[nodes.rootstock.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.09, 0.06, 0.04) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+
+[nodes.rootstock.leaf_stalk_at]
+op = "points"
+on = "@axis"
+count = 6
+at = { t = 0.62, a = "leaf_stalk_first + i / n + rand(-0.03, 0.03) / 6" }
+
+[nodes.rootstock.leaf_stalks]
+op = "copy"
+what = "@leaf_stalk"
+at = "@leaf_stalk_at"
+size = "leaf_stalk_size / scale"
+with = { scale = "leaf_stalk_size", old = "leaf_stalk_old" }
+turn = 180
+lean = "60.6 + rand(-1.512, 1.512) - 90"
+sink = "0.5 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rootstock.young_stalk_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = 0.82, a = "young_stalk_first + i / n + rand(-0.075, 0.075) / 2" }
+
+[nodes.rootstock.young_stalks]
+op = "copy"
+what = "@young_stalk"
+at = "@young_stalk_at"
+size = "young_stalk_size / scale"
+with = { scale = "young_stalk_size", old = "young_stalk_old" }
+turn = 180
+lean = "mix(18, 22, young_stalk_old) + rand(-3.78, 3.78) - 90"
+sink = "0.5 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rootstock.flower_stalk_at]
+op = "points"
+on = "@axis"
+count = "flower_stalk_n"
+at = { t = 0.74, a = "flower_stalk_first + i / n + rand(-0.15, 0.15) / flower_stalk_n" }
+
+[nodes.rootstock.flower_stalks]
+op = "copy"
+what = "@flower_stalk"
+at = "@flower_stalk_at"
+size = "flower_stalk_size / scale"
+with = { scale = "flower_stalk_size", old = "flower_stalk_old" }
+turn = 180
+lean = "mix(27, 33, flower_stalk_old) + rand(-7.56, 7.56) - 90"
+sink = "0.5 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.rootstock.out]
+op = "merge"
+of = ["@painted", "@leaf_stalks", "@young_stalks", "@flower_stalks"]
+
+[nodes.leaf_stalk]
+long = "1 * draw(0.952, 1.048)"
+half = "0.013 * draw(0.97, 1.03)"
+shape = 1
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.17, 0.13, 0.05)", b = "rgb(0.16, 0.07, 0.05)", by = "1 - smooth(t / 0.3)" }
+tray_old = "old"
+tray_size = "mix(0.86, 1, tray_old) * rand(0.946, 1.054)"
+prickle_n = "(round(min(8830 * long * half, 30000)))"
+prickle_old = "rand(0, 1)"
+prickle_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.03], [0.08333, 0.1092], [0.1667, 0.1883], [0.25, 0.2675], [0.3333, 0.3467], [0.4167, 0.4258], [0.5, 0.505], [0.5833, 0.5842], [0.6667, 0.6633], [0.75, 0.7425], [0.8333, 0.8217], [0.9167, 0.9008], [1, 0.98]] }
+prickle_size = "mix(0.4, 1, prickle_old) * rand(0.856, 1.144)"
+
+[nodes.leaf_stalk.axis]
+op = "line"
+length = "long"
+steps = 11
+rise = "90 + 1.83 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.003833 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+until = "height * grown * 0.95"
+toward = "sky"
+pull = 0.15
+
+[nodes.leaf_stalk.body]
+op = "sweep"
+line = "@axis"
 sides = 9
 rings = 22
-color = [0.17, 0.13, 0.05]
-foot_color = [0.16, 0.07, 0.05]
-grows = [
-  { part = "tray", arrange = "tip", upright = 1.0, roll = [0, 180], sink = 0.0, jitter = 0.3, size = [0.86, 1.0], inherit = false },
-  { part = "prickle", arrange = "surface", spacing = 0.026, from = 0.03, to = 0.98, lean = [0, 20], size = [0.4, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
-]
 
-[[assembly.part]]
-name = "young_stalk"
-shape = "stem"
-material = "leaf"
-variants = 0
-level = [0.98, 0.98]
-length = 1.0
-width = 0.02
-seek = 0.1
-wiggle = 5
+[nodes.leaf_stalk.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (leaf / rgb(0.07, 0.155, 0.032)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.leaf_stalk.tray_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.leaf_stalk.trays]
+op = "copy"
+what = "@tray"
+at = "@tray_at"
+size = "tray_size / scale"
+with = { scale = 0.93, old = "(floor(min(tray_old, 0.999) * 6) + 0.5) / 6" }
+turn = 180
+lean = "rand(-3.78, 3.78) - 90"
+spin = "rand(0, 180) * (1 - 2 * (rand(0, 1) < 0.5))"
+upright = 1
+sink = "r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.leaf_stalk.prickle_at]
+op = "points"
+on = "@body"
+count = "prickle_n"
+at = { t = "prickle_even", a = "i * 0.381966 + rand(-0.192, 0.192) / sqrt(n)" }
+
+[nodes.leaf_stalk.prickles]
+op = "copy"
+what = "@prickle"
+at = "@prickle_at"
+size = "prickle_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-144, 144)"
+lean = "mix(0, 20, prickle_old) + rand(-10.08, 10.08)"
+sink = "0.05 * half"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.leaf_stalk.out]
+op = "merge"
+of = ["@painted", "@trays", "@prickles"]
+
+[nodes.young_stalk]
+long = "1 * draw(0.952, 1.048)"
+half = "0.01 * draw(0.97, 1.03)"
+shape = 1
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+bowl_old = "old"
+bowl_size = "mix(0.7, 1, bowl_old) * rand(0.91, 1.09)"
+prickle_n = "(round(min(8830 * long * half, 30000)))"
+prickle_old = "rand(0, 1)"
+prickle_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.03], [0.08333, 0.1092], [0.1667, 0.1883], [0.25, 0.2675], [0.3333, 0.3467], [0.4167, 0.4258], [0.5, 0.505], [0.5833, 0.5842], [0.6667, 0.6633], [0.75, 0.7425], [0.8333, 0.8217], [0.9167, 0.9008], [1, 0.98]] }
+prickle_size = "mix(0.4, 1, prickle_old) * rand(0.856, 1.144)"
+
+[nodes.young_stalk.axis]
+op = "line"
+length = "long"
+steps = 9
+rise = "90 + 3.05 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.006388 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+until = "height * grown * 0.98"
+toward = "sky"
+pull = 0.3
+
+[nodes.young_stalk.body]
+op = "sweep"
+line = "@axis"
 sides = 9
 rings = 18
-color = [0.17, 0.12, 0.05]
-grows = [
-  { part = "bowl", arrange = "tip", upright = 0.9, sink = 0.0, jitter = 0.5, size = [0.7, 1.0], inherit = false },
-  { part = "prickle", arrange = "surface", spacing = 0.026, from = 0.03, to = 0.98, lean = [0, 20], size = [0.4, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
-]
 
-# The tray: flat floor, rim standing straight up.
-[[assembly.part]]
-name = "tray"
-shape = "turned"
-variants = 6
-length = 0.13
-width = 1.5
-uneven = 0.12
-profile = [[0.0, 0.0], [0.5, 0.0], [0.955, 0.0], [0.985, 0.12], [1.0, 0.6], [1.005, 1.0], [0.997, 1.0], [0.99, 0.6], [0.97, 0.17], [0.94, 0.085], [0.5, 0.085], [0.0, 0.085]]
-notch = [2.2, 0.05]
-wave = [5, 0.006]
-sides = 120
-rings = 44
-color = [0.07, 0.155, 0.032]
-old_color = [0.10, 0.165, 0.034]
-under_color = [0.23, 0.05, 0.055]
-mottle = 0.35
-grows = [
-  { part = "prickle", arrange = "surface", count = [[420, 460]], from = 0.428, to = 0.5, lean = [0, 20], size = [0.5, 1.0], sink = 0.002, jitter = 0.8, inherit = false },
-]
+[nodes.young_stalk.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.17, 0.12, 0.05) * (leaf / rgb(0.07, 0.155, 0.032)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
 
-[[assembly.part]]
-name = "bowl"
-shape = "turned"
+[nodes.young_stalk.bowl_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.young_stalk.bowls]
+op = "copy"
+what = "@bowl"
+at = "@bowl_at"
+size = "bowl_size / scale"
+with = { scale = 0.85, old = 0.5 }
+turn = 180
+lean = "rand(-6.3, 6.3) - 90"
+upright = 0.9
+sink = "r"
 variants = 3
-length = 0.17
-width = 0.42
-uneven = 0.4
-profile = [[0.0, 0.0], [0.45, 0.05], [0.85, 0.35], [1.0, 0.75], [0.98, 1.0], [0.95, 1.0], [0.955, 0.76], [0.8, 0.42], [0.42, 0.14], [0.0, 0.1]]
-wave = [4, 0.03]
-sides = 40
-rings = 24
-color = [0.17, 0.16, 0.045]
-under_color = [0.22, 0.075, 0.055]
-edge_color = [0.24, 0.1, 0.06]
-edge = 0.06
-mottle = 0.3
-grows = [{ part = "prickle", arrange = "surface", count = [[170, 190]], from = 0.1, to = 0.5, lean = [0, 20], size = [0.5, 1.0], sink = 0.005, jitter = 0.8, inherit = false }]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "prickle"
-shape = "stem"
-material = "flesh"
+[nodes.young_stalk.prickle_at]
+op = "points"
+on = "@body"
+count = "prickle_n"
+at = { t = "prickle_even", a = "i * 0.381966 + rand(-0.192, 0.192) / sqrt(n)" }
+
+[nodes.young_stalk.prickles]
+op = "copy"
+what = "@prickle"
+at = "@prickle_at"
+size = "prickle_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-144, 144)"
+lean = "mix(0, 20, prickle_old) + rand(-10.08, 10.08)"
+sink = "0.05 * half"
 variants = 4
-length = 0.02
-width = 0.0045
-uneven = 0.6
-outline = [[0.0, 1.2], [0.3, 0.6], [1.0, 0.05]]
-sides = 4
-rings = 3
-color = [0.40, 0.20, 0.12]
-tip_color = [0.2, 0.08, 0.05]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "flower_stalk"
-shape = "stem"
-material = "leaf"
-variants = 0
-level = [1.05, 1.05]
-length = 1.0
-width = 0.024
-seek = 0.1
-wiggle = 5
+[nodes.young_stalk.out]
+op = "merge"
+of = ["@painted", "@bowls", "@prickles"]
+
+[nodes.flower_stalk]
+long = "1 * draw(0.952, 1.048)"
+half = "0.012 * draw(0.97, 1.03)"
+shape = 1
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+flower_old = "old"
+flower_size = "rand(0.946, 1.054)"
+prickle_n = "(round(min(8737 * long * half, 30000)))"
+prickle_old = "rand(0, 1)"
+prickle_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.03], [0.08333, 0.1083], [0.1667, 0.1867], [0.25, 0.265], [0.3333, 0.3433], [0.4167, 0.4217], [0.5, 0.5], [0.5833, 0.5783], [0.6667, 0.6567], [0.75, 0.735], [0.8333, 0.8133], [0.9167, 0.8917], [1, 0.97]] }
+prickle_size = "mix(0.4, 1, prickle_old) * rand(0.856, 1.144)"
+
+[nodes.flower_stalk.axis]
+op = "line"
+length = "long"
+steps = 10
+rise = "90 + 3.05 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.006388 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+until = "height * grown * 1.05"
+toward = "sky"
+pull = 0.3
+
+[nodes.flower_stalk.body]
+op = "sweep"
+line = "@axis"
 sides = 9
 rings = 20
-color = [0.17, 0.12, 0.05]
-grows = [
-  { part = "flower", arrange = "tip", upright = 0.95, sink = 0.0, inherit = false },
-  { part = "prickle", arrange = "surface", spacing = 0.026, from = 0.03, to = 0.97, lean = [0, 20], size = [0.4, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
-]
 
-# Opening on the second evening: outer petals white, inner ones pink.
-[[assembly.part]]
-name = "flower"
-shape = "turned"
-material = "flesh"
+[nodes.flower_stalk.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.17, 0.12, 0.05) * (leaf / rgb(0.07, 0.155, 0.032)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.flower_stalk.flower_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.flower_stalk.flowers]
+op = "copy"
+what = "@flower"
+at = "@flower_at"
+size = "flower_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "rand(-3.78, 3.78) - 90"
+upright = 0.95
+sink = "r"
 variants = 2
-length = 0.05
-width = 0.085
-profile = [[0.0, 0.0], [0.5, 0.0], [0.95, 0.35], [1.0, 0.7], [0.7, 0.95], [0.0, 1.0]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.flower_stalk.prickle_at]
+op = "points"
+on = "@body"
+count = "prickle_n"
+at = { t = "prickle_even", a = "i * 0.381966 + rand(-0.192, 0.192) / sqrt(n)" }
+
+[nodes.flower_stalk.prickles]
+op = "copy"
+what = "@prickle"
+at = "@prickle_at"
+size = "prickle_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-144, 144)"
+lean = "mix(0, 20, prickle_old) + rand(-10.08, 10.08)"
+sink = "0.05 * half"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.flower_stalk.out]
+op = "merge"
+of = ["@painted", "@flowers", "@prickles"]
+
+[nodes.tray]
+long = "0.13 * draw(0.9808, 1.019)"
+half = "0.75 * draw(0.988, 1.012)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.07, 0.155, 0.032)", b = "rgb(0.1, 0.165, 0.034)", by = "old" }
+below = { op = "mix", a = "aged", b = "rgb(0.23, 0.05, 0.055)", by = "t < 0.5038" }
+prickle_n = "(round(draw(419.5, 460.5) * (0.35 + 0.65 * min(age, 1.3))))"
+prickle_old = "rand(0, 1)"
+prickle_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.428], [0.08333, 0.4339], [0.1667, 0.4414], [0.25, 0.4481], [0.3333, 0.4542], [0.4167, 0.46], [0.5, 0.4658], [0.5833, 0.4718], [0.6667, 0.4775], [0.75, 0.4824], [0.8333, 0.4871], [0.9167, 0.4922], [1, 0.5]] }
+prickle_size = "mix(0.5, 1, prickle_old) * rand(0.856, 1.144)"
+
+[nodes.tray.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.5 * half"], [0, 0, "0.955 * half"], [0, "0.12 * long", "0.985 * half"], [0, "0.6 * long", "1 * half"], [0, "1 * long", "1.005 * half"], [0, "1 * long", "0.997 * half"], [0, "0.6 * long", "0.99 * half"], [0, "0.17 * long", "0.97 * half"], [0, "0.085 * long", "0.94 * half"], [0, "0.085 * long", "0.5 * half"], [0, "0.085 * long", 0]]
+steps = 44
+
+[nodes.tray.turned]
+op = "revolve"
+line = "@outline"
+sides = 120
+radius = "(1 - 0.05 * (a < 0.004167))"
+angle = "mix(0.003056, 0.9969, (a * 120 - 1) / 118) * (a > 0)"
+
+[nodes.tray.rough]
+op = "displace"
+what = "@turned"
+lift = "0.012 * r ^ 2 / half * (wave(5 * a + draw(0, 1)) + 0.5 * wave(8 * a + draw(0, 1)))"
+
+[nodes.tray.painted]
+op = "paint"
+what = "@rough"
+colour = "below * (leaf / rgb(0.07, 0.155, 0.032)) * (1 + 0.56 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.tray.prickle_at]
+op = "points"
+on = "@rough"
+count = "prickle_n"
+at = { t = "prickle_even", a = "i * 0.381966 + rand(-0.192, 0.192) / sqrt(n)" }
+
+[nodes.tray.prickles]
+op = "copy"
+what = "@prickle"
+at = "@prickle_at"
+size = "prickle_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-144, 144)"
+lean = "mix(0, 20, prickle_old) + rand(-10.08, 10.08)"
+sink = "0.002 * half"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tray.out]
+op = "merge"
+of = ["@painted", "@prickles"]
+
+[nodes.prickle]
+long = "0.02 * draw(0.904, 1.096)"
+half = "0.00225 * draw(0.94, 1.06)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.2], [0.3, 0.6], [1, 0.05]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.4, 0.2, 0.12)", b = "rgb(0.2, 0.08, 0.05)", by = "smooth((t - 0.8) * 7)" }
+
+[nodes.prickle.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.prickle.body]
+op = "sweep"
+line = "@axis"
+sides = 4
+rings = 3
+
+[nodes.prickle.out]
+op = "paint"
+what = "@body"
+colour = "tipped * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.bowl]
+long = "0.17 * draw(0.936, 1.064)"
+half = "0.21 * draw(0.96, 1.04)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.17, 0.16, 0.045)", b = "rgb(0.22, 0.075, 0.055)", by = "t < 0.4427" }
+edged = { op = "mix", a = "below", b = "rgb(0.24, 0.1, 0.06)", by = "smooth((r / half - 0.94) / 0.06)" }
+prickle_n = "(round(draw(169.5, 190.5) * (0.35 + 0.65 * min(age, 1.3))))"
+prickle_old = "rand(0, 1)"
+prickle_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.1], [0.08333, 0.1695], [0.1667, 0.2159], [0.25, 0.2527], [0.3333, 0.2864], [0.4167, 0.3204], [0.5, 0.3513], [0.5833, 0.378], [0.6667, 0.4034], [0.75, 0.4293], [0.8333, 0.4547], [0.9167, 0.4748], [1, 0.5]] }
+prickle_size = "mix(0.5, 1, prickle_old) * rand(0.856, 1.144)"
+
+[nodes.bowl.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.05 * long", "0.45 * half"], [0, "0.35 * long", "0.85 * half"], [0, "0.75 * long", "1 * half"], [0, "1 * long", "0.98 * half"], [0, "1 * long", "0.95 * half"], [0, "0.76 * long", "0.955 * half"], [0, "0.42 * long", "0.8 * half"], [0, "0.14 * long", "0.42 * half"], [0, "0.1 * long", 0]]
+steps = 24
+
+[nodes.bowl.turned]
+op = "revolve"
+line = "@outline"
+sides = 40
+
+[nodes.bowl.rough]
+op = "displace"
+what = "@turned"
+lift = "0.06 * r ^ 2 / half * (wave(4 * a + draw(0, 1)) + 0.5 * wave(6 * a + draw(0, 1)))"
+
+[nodes.bowl.painted]
+op = "paint"
+what = "@rough"
+colour = "edged * (leaf / rgb(0.07, 0.155, 0.032)) * (1 + 0.48 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.bowl.prickle_at]
+op = "points"
+on = "@rough"
+count = "prickle_n"
+at = { t = "prickle_even", a = "i * 0.381966 + rand(-0.192, 0.192) / sqrt(n)" }
+
+[nodes.bowl.prickles]
+op = "copy"
+what = "@prickle"
+at = "@prickle_at"
+size = "prickle_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-144, 144)"
+lean = "mix(0, 20, prickle_old) + rand(-10.08, 10.08)"
+sink = "0.005 * half"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.bowl.out]
+op = "merge"
+of = ["@painted", "@prickles"]
+
+[nodes.flower]
+long = "0.05 * draw(0.952, 1.048)"
+half = "0.0425 * draw(0.97, 1.03)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.3, 0.1, 0.08)", b = "rgb(0.62, 0.2, 0.26)", by = "smooth((y / long - 0.7) * 4.667)" }
+sepal_old = 1
+sepal_first = { op = "random", low = 0, high = 1, per = "group" }
+sepal_size = "rand(0.964, 1.036)"
+petal_row = "floor(i / 13)"
+petal_old = "1 - petal_row / 4"
+petal_first = { op = "random", low = 0, high = 1, per = "group" }
+petal_high = "mix(0.5, 0.86, petal_row / 4)"
+petal_up = { op = "ramp", by = "petal_high", join = "curve", keys = [[0, 0], [0.1, 0.29], [0.2, 0.345], [0.3, 0.395], [0.4, 0.445], [0.5, 0.49], [0.6, 0.53], [0.7, 0.575], [0.8, 0.625], [0.9, 0.68], [1, 1]] }
+petal_size = "mix(0.62, 1, petal_old) * rand(0.937, 1.063)"
+prickle_n = "(round(draw(33.51, 40.49) * (0.35 + 0.65 * min(age, 1.3))))"
+prickle_old = "rand(0, 1)"
+prickle_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.05], [0.08333, 0.1221], [0.1667, 0.1687], [0.25, 0.2088], [0.3333, 0.2398], [0.4167, 0.265], [0.5, 0.2869], [0.5833, 0.3069], [0.6667, 0.3257], [0.75, 0.3439], [0.8333, 0.3621], [0.9167, 0.3806], [1, 0.4]] }
+prickle_size = "mix(0.4, 0.8, prickle_old) * rand(0.874, 1.126)"
+
+[nodes.flower.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.5 * half"], [0, "0.35 * long", "0.95 * half"], [0, "0.7 * long", "1 * half"], [0, "0.95 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 10
+
+[nodes.flower.turned]
+op = "revolve"
+line = "@outline"
 sides = 22
-rings = 10
-color = [0.30, 0.1, 0.08]
-tip_color = [0.62, 0.2, 0.26]
-tip_from = 0.7
-grows = [
-  { part = "sepal", arrange = "whorl", count = [[4, 4]], from = 0.42, to = 0.42, lean = [48, 48], sink = 0.3, jitter = 0.2, bake = true },
-  { part = "petal", arrange = "whorl", count = [[13, 13]], rows = 5, from = 0.5, to = 0.86, lean = [14, 66], size = [0.62, 1.0], sink = 0.25, jitter = 0.35, bake = true },
-  { part = "prickle", arrange = "surface", count = [[34, 40]], from = 0.05, to = 0.4, lean = [0, 20], size = [0.4, 0.8], sink = 0.1, jitter = 0.7, bake = true },
-]
 
-[[assembly.part]]
-name = "petal"
-shape = "blade"
-material = "flesh"
-length = 0.125
-width = 0.05
-outline = [[0.0, 0.45], [0.3, 0.85], [0.6, 1.0], [0.85, 0.75], [0.96, 0.35], [1.0, 0.1]]
-thickness = [[0.0, 0.08], [0.5, 0.04], [1.0, 0.025]]
-hollow = [80, 50]
-curl = [30, 6]
-sides = 10
-rings = 10
-color = [0.80, 0.42, 0.52]
-old_color = [0.84, 0.76, 0.76]
-foot_color = [0.72, 0.26, 0.38]
-foot_to = 0.4
-mottle = 0.04
+[nodes.flower.painted]
+op = "paint"
+what = "@turned"
+colour = "tipped * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
 
-[[assembly.part]]
-name = "sepal"
-shape = "blade"
-material = "flesh"
-length = 0.12
-width = 0.075
-outline = [[0.0, 0.6], [0.35, 1.0], [0.75, 0.8], [1.0, 0.12]]
-thickness = [[0.0, 0.08], [1.0, 0.04]]
-hollow = [70, 70]
-curl = [10, 10]
+[nodes.flower.sepal_at]
+op = "points"
+on = "@turned"
+count = 4
+at = { t = 0.455, a = "sepal_first + i / n + rand(-0.05, 0.05) / 4" }
+face = "rgb(x, 0, z)"
+
+[nodes.flower.sepals]
+op = "copy"
+what = "@sepal"
+at = "@sepal_at"
+size = "sepal_size"
+with = { scale = 1, old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = "48 + rand(-2.52, 2.52)"
+sink = "0.3 * r"
+variants = 4
+fuse = true
+
+[nodes.flower.petal_at]
+op = "points"
+on = "@turned"
+count = "5 * 13"
+at = { t = "petal_up", a = "petal_first + (i + 0.5 * (petal_row - 2 * floor(petal_row / 2))) / 13 + rand(-0.0875, 0.0875) / 13" }
+face = "rgb(x, 0, z)"
+
+[nodes.flower.petals]
+op = "copy"
+what = "@petal"
+at = "@petal_at"
+size = "petal_size"
+with = { scale = 1, old = "(floor(min(petal_old, 0.999) * 4) + 0.5) / 4" }
+frame = "rgb(0, 1, 0)"
+lean = "mix(14, 66, petal_old) + rand(-4.41, 4.41)"
+sink = "0.25 * r"
+variants = 2
+fuse = true
+
+[nodes.flower.prickle_at]
+op = "points"
+on = "@turned"
+count = "prickle_n"
+at = { t = "prickle_even", a = "i * 0.381966 + rand(-0.168, 0.168) / sqrt(n)" }
+
+[nodes.flower.prickles]
+op = "copy"
+what = "@prickle"
+at = "@prickle_at"
+size = "prickle_size"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-126, 126)"
+lean = "mix(0, 20, prickle_old) + rand(-8.82, 8.82)"
+sink = "0.1 * half"
+variants = 4
+fuse = true
+
+[nodes.flower.out]
+op = "merge"
+of = ["@painted", "@sepals", "@petals", "@prickles"]
+
+[nodes.sepal]
+long = "0.12 * draw(0.952, 1.048)"
+half = "0.0375 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.6], [0.35, 1], [0.75, 0.8], [1, 0.12]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.08], [1, 0.04]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(70, 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.7, 0.55, 0.52)", b = "rgb(0.22, 0.1, 0.07)", by = "sin(6.2832 * a) < -0.05" }
+
+[nodes.sepal.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (10 * draw(0.91, 1.09)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.sepal.body]
+op = "sweep"
+line = "@axis"
 sides = 12
 rings = 10
-color = [0.70, 0.55, 0.52]
-under_color = [0.22, 0.10, 0.07]
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
+
+[nodes.sepal.out]
+op = "paint"
+what = "@body"
+colour = "below * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["0.5 + 0.5 * across", "t"]
+
+[nodes.petal]
+long = "0.125 * draw(0.952, 1.048)"
+half = "0.025 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.45], [0.3, 0.85], [0.6, 1], [0.85, 0.75], [0.96, 0.35], [1, 0.1]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.08], [0.5, 0.04], [1, 0.025]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(mix(80, 50, old), 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.8, 0.42, 0.52)", b = "rgb(0.84, 0.76, 0.76)", by = "old" }
+footed = { op = "mix", a = "aged", b = "rgb(0.72, 0.26, 0.38)", by = "1 - smooth(t / 0.4)" }
+
+[nodes.petal.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(30, 6, old) * draw(0.91, 1.09)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.petal.body]
+op = "sweep"
+line = "@axis"
+sides = 10
+rings = 10
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi)"]
+
+[nodes.petal.out]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.064 * grain)"
+to = "flesh"
+uv = ["0.5 + 0.5 * across", "t"]

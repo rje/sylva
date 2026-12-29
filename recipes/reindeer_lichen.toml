@@ -31,6 +31,7 @@ upper_color = [0.14, 0.135, 0.11]
 roughness = 0.85
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.02
@@ -47,73 +48,231 @@ roughness = 0.5
 plant_width = [0.22, 0.38]
 stalk_length = [0.017, 0.024]
 
-[assembly]
-veins = "plain"
-seedling = 0.45
-[[assembly.part]]
-name = "plant"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.018
-width = 0.30
-profile = [[0.0, -0.6], [0.9, -0.6], [1.0, -0.25], [0.8, 0.5], [0.4, 0.9], [0.0, 1.0]]
-lobes = { count = [3, 5], depth = 0.14, gap = 0.9 }
-lumps = [0.02, 8]
-sides = 48
-rings = 20
-color = [0.05, 0.05, 0.044]
-grows = [
-  { part = "stalk", arrange = "surface", spacing = 0.0088, from = 0.47, to = 0.995, facing = -0.3, lean = [0, 12], upright = 0.5, sink = 0.003, size = [0.86, 1.10], jitter = 0.9 },
-]
+[nodes]
+grown = "0.45 + 0.55 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-# Each stalk forks into three or four, again and again; the last twigs nod.
-[[assembly.part]]
-name = "stalk"
-shape = "stem"
-material = "flesh"
-variants = 9
-length = 0.021
-width = 0.0015
-uneven = 0.4
-outline = [[0.0, 1.0], [1.0, 0.72]]
-curl = [-20, 20]
-wiggle = 12
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+long = "0.018 * draw(0.952, 1.048)"
+half = "plant_width / 2 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 2.037 * min(r / half, 1), sin(6.2832 * a) * 2.037 * min(r / half, 1), y / half * 2.037) - 1"
+lobes = "round(draw(2.51, 5.49))"
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+stalk_n = "(round(min(386133.5047303 * long * half, 30000)))"
+stalk_old = "rand(0, 1)"
+stalk_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.47], [0.08333, 0.499], [0.1667, 0.5323], [0.25, 0.554], [0.3333, 0.5746], [0.4167, 0.5981], [0.5, 0.6283], [0.5833, 0.6611], [0.6667, 0.6969], [0.75, 0.7372], [0.8333, 0.7851], [0.9167, 0.8481], [1, 0.995]] }
+
+[nodes.plant.outline]
+op = "curve"
+through = [[0, "-0.6 * long", 0], [0, "-0.6 * long", "0.9 * half"], [0, "-0.25 * long", "1 * half"], [0, "0.5 * long", "0.8 * half"], [0, "0.9 * long", "0.4 * half"], [0, "1 * long", 0]]
+steps = 20
+
+[nodes.plant.turned]
+op = "revolve"
+line = "@outline"
+sides = 48
+radius = "(max(1 - 0.14 * own * (1 - smooth(off / 0.9)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.plant.rough]
+op = "displace"
+what = "@turned"
+by = "0.04 * lump * min(half, 2 * r)"
+
+[nodes.plant.painted]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.05, 0.05, 0.044) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.plant.stalk_at]
+op = "points"
+on = "@rough"
+count = "stalk_n"
+at = { t = "stalk_even", a = "i * 0.381966 + rand(-0.216, 0.216) / sqrt(n)" }
+where = "((nx * sky.x + ny * sky.y + nz * sky.z > -0.3))"
+
+[nodes.plant.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalk_at"
+size = "mix(0.86, 1.1, stalk_old) * rand(0.838, 1.162)"
+with = { old = "(floor(min(stalk_old, 0.999) * 9) + 0.5) / 9", stalk_deep = 0 }
+turn = "180 + rand(-162, 162)"
+lean = "mix(0, 12, stalk_old) + rand(-11.34, 11.34)"
+upright = 0.5
+sink = "0.003 * half"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@stalks"]
+
+[nodes.stalk]
+long = "stalk_length * draw(0.936, 1.064)"
+half = "0.00075 * draw(0.96, 1.04)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [1, 0.72]] }
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.35, 0.37, 0.345)", b = "rgb(0.19, 0.2, 0.18)", by = "1 - smooth(t / 0.3)" }
+stalk_n = "(round(draw(2.51, 4.49))) * ((stalk_deep < max(1, round(2 * (0.25 + 0.75 * age))) - 0.5))"
+stalk_old = "rand(0, 1)"
+stalk_first = { op = "random", low = 0, high = 1, per = "group" }
+twig_old = "rand(0, 1)"
+twig_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.stalk.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-20, 20, old) * draw(0.88, 1.12)) * t + 7.32 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.01533 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.stalk.body]
+op = "sweep"
+line = "@axis"
 sides = 5
 rings = 4
-color = [0.35, 0.37, 0.345]
-foot_color = [0.19, 0.20, 0.18]
-grows = [
-  { part = "stalk", arrange = "tip", count = [[3, 4]], lean = [22, 46], shrink = 0.72, sink = 0.6, jitter = 1.0, generations = [0, 1], bake = true },
-  { part = "twig", arrange = "tip", count = [[4, 4]], lean = [25, 60], size = [0.8, 1.1], sink = 0.6, jitter = 1.0, ends = true, bake = true },
-]
 
-[[assembly.part]]
-name = "twig"
-shape = "stem"
-material = "flesh"
-length = 0.0105
-width = 0.0012
-uneven = 1.0
-outline = [[0.0, 1.0], [0.8, 0.7], [1.0, 0.4]]
-curl = [-85, -40]
+[nodes.stalk.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.stalk.stalk_at]
+op = "points"
+on = "@axis"
+count = "stalk_n"
+at = { t = 1, a = "stalk_first - i / n + rand(-0.04775, 0.04775)" }
+
+[nodes.stalk.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalk_at"
+size = "0.72 * rand(0.82, 1.18)"
+with = { old = "(floor(min(stalk_old, 0.999) * 9) + 0.5) / 9", stalk_deep = "stalk_deep + 1" }
+turn = 180
+lean = "mix(22, 46, stalk_old) + rand(-12.6, 12.6) - 90"
+sink = "r"
+variants = 2
+fuse = true
+
+[nodes.stalk.twig_at]
+op = "points"
+on = "@axis"
+count = 4
+at = { t = 1, a = "twig_first - i / n + rand(-0.04775, 0.04775)" }
+
+[nodes.stalk.twigs]
+op = "copy"
+what = "@twig"
+at = "@twig_at"
+size = "mix(0.8, 1.1, twig_old) * rand(0.82, 1.18)"
+with = { old = "(floor(min(twig_old, 0.999) * 4) + 0.5) / 4" }
+turn = 180
+lean = "mix(25, 60, twig_old) + rand(-12.6, 12.6) - 90"
+sink = "r"
+variants = 2
+fuse = true
+
+[nodes.stalk.out]
+op = "merge"
+of = ["@painted", "@stalks", "@twigs"]
+
+[nodes.twig]
+long = "0.0105 * draw(0.84, 1.16)"
+half = "0.0006 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.8, 0.7], [1, 0.4]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.42, 0.445, 0.415)", b = "rgb(0.17, 0.11, 0.075)", by = "smooth((t - 0.86) * 10)" }
+twiglet_n = "(round(draw(1.51, 3.49) * (0.35 + 0.65 * min(age, 1.3))))"
+twiglet_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+twiglet_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.twig.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-85, -40, old) * draw(0.7, 1.3)) * t"
+thick = "girth"
+
+[nodes.twig.body]
+op = "sweep"
+line = "@axis"
 sides = 4
 rings = 5
-color = [0.42, 0.445, 0.415]
-tip_color = [0.17, 0.11, 0.075]
-tip_from = 0.86
-grows = [{ part = "twiglet", arrange = "along", count = [[2, 3]], from = 0.45, to = 0.8, lean = [40, 60], sink = 0.5, jitter = 1.0, bake = true }]
 
-[[assembly.part]]
-name = "twiglet"
-shape = "stem"
-material = "flesh"
-length = 0.0055
-width = 0.0010
-outline = [[0.0, 1.0], [1.0, 0.4]]
-curl = [-60, -60]
+[nodes.twig.painted]
+op = "paint"
+what = "@body"
+colour = "tipped * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.twig.twiglet_at]
+op = "points"
+on = "@axis"
+count = "twiglet_n"
+at = { t = "mix(0.45, 0.8, 1 - twiglet_old) + rand(-0.4, 0.4) * 0.35 / max(1, n - 1)", a = "twiglet_first - i * 0.382 + rand(-0.04775, 0.04775)" }
+
+[nodes.twig.twiglets]
+op = "copy"
+what = "@twiglet"
+at = "@twiglet_at"
+size = "rand(0.82, 1.18)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(40, 60, twiglet_old) + rand(-12.6, 12.6) - 90"
+sink = "0.5 * r"
+variants = 4
+fuse = true
+
+[nodes.twig.out]
+op = "merge"
+of = ["@painted", "@twiglets"]
+
+[nodes.twiglet]
+long = "0.0055 * draw(0.952, 1.048)"
+half = "0.0005 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [1, 0.4]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.43, 0.455, 0.425)", b = "rgb(0.17, 0.11, 0.075)", by = "smooth((t - 0.8) * 7)" }
+
+[nodes.twiglet.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + ((-60) * draw(0.91, 1.09)) * t"
+thick = "girth"
+
+[nodes.twiglet.body]
+op = "sweep"
+line = "@axis"
 sides = 3
 rings = 3
-color = [0.43, 0.455, 0.425]
-tip_color = [0.17, 0.11, 0.075]
-tip_from = 0.8
+
+[nodes.twiglet.out]
+op = "paint"
+what = "@body"
+colour = "tipped * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]

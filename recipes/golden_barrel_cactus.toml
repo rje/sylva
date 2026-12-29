@@ -28,6 +28,7 @@ upper_color = [0.085, 0.155, 0.05]
 roughness = 0.45
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.03
@@ -44,139 +45,476 @@ roughness = 0.5
 height = [0.52, 0.86]
 ball_width = [0.52, 0.72]
 
-[assembly]
-veins = "plain"
-seedling = 0.2
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "ball", arrange = "ground", count = [[1, 1]], lean = [0, 4], jitter = 0.2 },
-  { part = "offset", arrange = "ground", count = [[1, 3]], reach = [0.36, 0.40], lean = [4, 12], jitter = 0.6, chance = 0.35, clear = 0.8, age = 0.9 },
-]
+[nodes]
+grown = "0.2 + 0.8 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "ball"
-shape = "turned"
-material = "bark"
-variants = 0
-stretch = true
-length = 0.62
-width = 0.60
-profile = [[0.0, 0.0], [0.55, 0.0], [0.78, 0.08], [0.94, 0.25], [1.0, 0.45], [0.96, 0.66], [0.82, 0.84], [0.60, 0.95], [0.36, 1.0], [0.18, 0.985], [0.0, 0.965]]
-ribs = { count = [22, 34], depth = 0.17, sharp = 0.85 }
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0, scale = 1 }
+fuse = true
+
+[nodes.plant]
+ball_old = "sqrt((i + 0.5) / n)"
+ball_way = "draw(0, 360) + i * 137.508 + rand(-6.8, 6.8)"
+ball_size = "rand(0.964, 1.036)"
+offset_n = "(round(draw(0.51, 3.49) * (0.35 + 0.65 * min(age, 1.3)))) * ((age > -0.001 + 0.9)) * ((draw(0, 1) < 0.35))"
+offset_old = "sqrt((i + 0.5) / n)"
+offset_way = "draw(0, 360) + i * 137.508 + rand(-20.4, 20.4)"
+offset_far = "mix(0.36, 0.4, clamp(offset_old + rand(-0.15, 0.15) / sqrt(n)))"
+offset_size = "rand(0.892, 1.108)"
+
+[nodes.plant.ball_at]
+op = "points"
+
+[nodes.plant.balls]
+op = "copy"
+what = "@ball"
+at = "@ball_at"
+size = "ball_size"
+with = { scale = "ball_size", old = "ball_old" }
+turn = "ball_way"
+lean = "mix(0, 4, ball_old) + rand(-2.52, 2.52)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.offset_at]
+op = "points"
+count = "offset_n"
+at = { x = "offset_far * sin(0.0174533 * offset_way)", z = "offset_far * cos(0.0174533 * offset_way)" }
+
+[nodes.plant.offsets]
+op = "copy"
+what = "@offset"
+at = "@offset_at"
+size = "offset_size"
+with = { scale = "offset_size", old = "offset_old" }
+turn = "offset_way"
+lean = "mix(4, 12, offset_old) + rand(-7.56, 7.56)"
+tint = "rand(-0.4, 0.4)"
+apart = [0.27, 0.8]
+
+[nodes.plant.out]
+op = "merge"
+of = ["@balls", "@offsets"]
+
+[nodes.ball]
+long = "1.012 * height - 0.04662"
+half = "ball_width / 2 * draw(0.97, 1.03)"
+ribs = "round(draw(21.51, 34.49))"
+valley = "(1 - (1 - abs(2 * fract(a * ribs) - 1)) ^ 0.85)"
+deep = "clamp(valley)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.085, 0.155, 0.05)", b = "rgb(0.24, 0.19, 0.11)", by = "1 - smooth(y / long / 0.16)" }
+hollows = { op = "mix", a = "footed", b = "rgb(0.045, 0.085, 0.03)", by = "smooth(1.3 * deep)" }
+spines_n = "(round(ribs * floor(half * 142.3)))"
+spines_row = "(floor(i / ribs) + 0.5 + rand(-0.075, 0.075)) * ribs / n"
+spines_old = "1 - spines_row"
+spines_size = "mix(0.85, 1, spines_old) * rand(0.91, 1.09)"
+wool_n = "(round(min(4692 * long * half, 30000)))"
+wool_old = "rand(0, 1)"
+wool_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.86], [0.08333, 0.8658], [0.1667, 0.8718], [0.25, 0.8784], [0.3333, 0.8854], [0.4167, 0.8931], [0.5, 0.9013], [0.5833, 0.91], [0.6667, 0.9194], [0.75, 0.93], [0.8333, 0.9426], [0.9167, 0.9592], [1, 0.995]] }
+wool_size = "rand(0.82, 1.18)"
+flower_n = "(round(draw(8.51, 15.49) * (0.35 + 0.65 * min(age, 1.3)))) * ((age > -0.001 + 0.9)) * ((summer)) * ((draw(0, 1) < 0.8))"
+flower_old = "rand(0, 1)"
+flower_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.86], [0.08333, 0.8628], [0.1667, 0.8656], [0.25, 0.8685], [0.3333, 0.8715], [0.4167, 0.8746], [0.5, 0.8779], [0.5833, 0.8812], [0.6667, 0.8847], [0.75, 0.8883], [0.8333, 0.8921], [0.9167, 0.896], [1, 0.9]] }
+flower_size = "rand(0.946, 1.054)"
+
+[nodes.ball.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.55 * half"], [0, "0.08 * long", "0.78 * half"], [0, "0.25 * long", "0.94 * half"], [0, "0.45 * long", "1 * half"], [0, "0.66 * long", "0.96 * half"], [0, "0.84 * long", "0.82 * half"], [0, "0.95 * long", "0.6 * half"], [0, "1 * long", "0.36 * half"], [0, "0.985 * long", "0.18 * half"], [0, "0.965 * long", 0]]
+steps = 60
+
+[nodes.ball.turned]
+op = "revolve"
+line = "@outline"
 sides = 240
-rings = 60
-color = [0.085, 0.155, 0.050]
-foot_color = [0.24, 0.19, 0.11]
-foot_to = 0.16
-valley_color = [0.045, 0.085, 0.030]
-mottle = 0.2
-grows = [
-  { part = "spines", arrange = "crests", spacing = 0.0175, from = 0.05, to = 0.985, sink = 0.0, lean = [0, 0], jitter = 0.5, size = [0.85, 1.0] },
-  { part = "wool", arrange = "surface", spacing = 0.0085, from = 0.86, to = 0.995, sink = 0.0, jitter = 1.0, lean = [0, 20] },
-  { part = "flower", arrange = "surface", count = [[9, 15]], from = 0.86, to = 0.90, sink = 0.0, upright = 0.4, seasons = ["summer"], chance = 0.8, age = 0.9 },
-]
 
-[[assembly.part]]
-name = "offset"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.26
-width = 0.27
-uneven = 1.0
-profile = [[0.0, 0.0], [0.55, 0.0], [0.78, 0.08], [0.94, 0.25], [1.0, 0.45], [0.96, 0.66], [0.82, 0.84], [0.60, 0.95], [0.36, 1.0], [0.0, 0.985]]
-ribs = { count = [15, 18], depth = 0.17, sharp = 0.85 }
-sides = 120
-rings = 36
-color = [0.09, 0.165, 0.052]
-valley_color = [0.045, 0.085, 0.030]
-grows = [
-  { part = "spines", arrange = "crests", spacing = 0.0165, from = 0.05, to = 0.98, sink = 0.0, jitter = 0.5, size = [0.62, 0.72], inherit = false },
-  { part = "wool", arrange = "surface", spacing = 0.008, from = 0.90, to = 0.995, sink = 0.0, jitter = 1.0, inherit = false },
-]
+[nodes.ball.rough]
+op = "displace"
+what = "@turned"
+by = "0 - 0.17 * valley * min(half * min(2 * r / half, 1), 0.9 * r)"
 
-# Nine spread like a star, four longer ones in the middle.
-[[assembly.part]]
-name = "spines"
-shape = "turned"
-material = "flesh"
+[nodes.ball.painted]
+op = "paint"
+what = "@rough"
+colour = "hollows * (1 + 0.32 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.ball.spines_at]
+op = "points"
+on = "@rough"
+count = "spines_n"
+at = { t = "mix(0.22, 0.945, spines_row)", a = "(i - ribs * floor(i / ribs) + 0.5) / ribs" }
+
+[nodes.ball.spiness]
+op = "copy"
+what = "@spines"
+at = "@spines_at"
+size = "spines_size"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "rand(-6.3, 6.3)"
+sink = 0
 variants = 8
-length = 0.003
-width = 0.009
-profile = [[0.0, -0.5], [1.0, -0.5], [0.8, 0.6], [0.0, 1.0]]
-sides = 7
-rings = 4
-color = [0.52, 0.42, 0.22]
-grows = [
-  { part = "spine", arrange = "tip", count = [[8, 10]], turn = 137.5, lean = [62, 82], jitter = 0.8, sink = 0.2, bake = true },
-  { part = "long_spine", arrange = "tip", count = [[3, 5]], turn = 137.5, lean = [8, 44], jitter = 0.9, sink = 0.2, bake = true },
-]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "spine"
-shape = "stem"
-material = "flesh"
-length = 0.030
-width = 0.0011
-uneven = 1.0
-outline = [[0.0, 1.0], [0.6, 0.8], [1.0, 0.08]]
-curl = [-14, -14]
-sides = 4
-rings = 4
-color = [0.80, 0.60, 0.17]
-foot_color = [0.60, 0.30, 0.08]
+[nodes.ball.wool_at]
+op = "points"
+on = "@rough"
+count = "wool_n"
+at = { t = "wool_even", a = "i * 0.381966 + rand(-0.24, 0.24) / sqrt(n)" }
 
-[[assembly.part]]
-name = "long_spine"
-shape = "stem"
-material = "flesh"
-length = 0.044
-width = 0.0017
-uneven = 0.8
-outline = [[0.0, 1.0], [0.6, 0.85], [1.0, 0.08]]
-curl = [-18, 8]
-sides = 4
-rings = 5
-color = [0.84, 0.62, 0.16]
-foot_color = [0.62, 0.30, 0.07]
-
-[[assembly.part]]
-name = "wool"
-shape = "turned"
-material = "flesh"
+[nodes.ball.wools]
+op = "copy"
+what = "@wool"
+at = "@wool_at"
+size = "wool_size"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-180, 180)"
+lean = "mix(0, 20, wool_old) + rand(-12.6, 12.6)"
+sink = 0
 variants = 4
-length = 0.012
-width = 0.014
-uneven = 1.0
-profile = [[0.0, -0.3], [0.9, -0.3], [1.0, 0.3], [0.6, 0.8], [0.0, 1.0]]
-lumps = [0.15, 5]
-sides = 10
-rings = 7
-color = [0.50, 0.40, 0.22]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "flower"
-shape = "stem"
-material = "flesh"
+[nodes.ball.flower_at]
+op = "points"
+on = "@rough"
+count = "flower_n"
+at = { t = "flower_even", a = "i * 0.381966 + rand(-0.072, 0.072) / sqrt(n)" }
+
+[nodes.ball.flowers]
+op = "copy"
+what = "@flower"
+at = "@flower_at"
+size = "flower_size"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-54, 54)"
+lean = "rand(-3.78, 3.78)"
+upright = 0.4
+sink = 0
 variants = 2
-length = 0.030
-width = 0.016
-outline = [[0.0, 0.7], [1.0, 1.0]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.ball.out]
+op = "merge"
+of = ["@painted", "@spiness", "@wools", "@flowers"]
+
+[nodes.offset]
+long = "0.26 * draw(0.84, 1.16)"
+half = "0.135 * draw(0.9, 1.1)"
+ribs = "round(draw(14.51, 18.49))"
+valley = "(1 - (1 - abs(2 * fract(a * ribs) - 1)) ^ 0.85)"
+deep = "clamp(valley)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(0.09, 0.165, 0.052)", b = "rgb(0.045, 0.085, 0.03)", by = "smooth(1.3 * deep)" }
+spines_n = "(round(ribs * floor(half * 123.1)))"
+spines_row = "(floor(i / ribs) + 0.5 + rand(-0.075, 0.075)) * ribs / n"
+spines_old = "1 - spines_row"
+spines_size = "mix(0.62, 0.72, spines_old) * rand(0.91, 1.09)"
+wool_n = "(round(min(2754 * long * half, 30000)))"
+wool_old = "rand(0, 1)"
+wool_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.9], [0.08333, 0.9044], [0.1667, 0.9089], [0.25, 0.9137], [0.3333, 0.9187], [0.4167, 0.924], [0.5, 0.9296], [0.5833, 0.9358], [0.6667, 0.9425], [0.75, 0.9502], [0.8333, 0.9592], [0.9167, 0.9709], [1, 0.995]] }
+wool_size = "rand(0.82, 1.18)"
+
+[nodes.offset.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.55 * half"], [0, "0.08 * long", "0.78 * half"], [0, "0.25 * long", "0.94 * half"], [0, "0.45 * long", "1 * half"], [0, "0.66 * long", "0.96 * half"], [0, "0.84 * long", "0.82 * half"], [0, "0.95 * long", "0.6 * half"], [0, "1 * long", "0.36 * half"], [0, "0.985 * long", 0]]
+steps = 36
+
+[nodes.offset.turned]
+op = "revolve"
+line = "@outline"
+sides = 120
+
+[nodes.offset.rough]
+op = "displace"
+what = "@turned"
+by = "0 - 0.17 * valley * min(half * min(2 * r / half, 1), 0.9 * r)"
+
+[nodes.offset.painted]
+op = "paint"
+what = "@rough"
+colour = "hollows * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.offset.spines_at]
+op = "points"
+on = "@rough"
+count = "spines_n"
+at = { t = "mix(0.23, 0.845, spines_row)", a = "(i - ribs * floor(i / ribs) + 0.5) / ribs" }
+
+[nodes.offset.spiness]
+op = "copy"
+what = "@spines"
+at = "@spines_at"
+size = "spines_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "rand(-6.3, 6.3)"
+sink = 0
+variants = 8
+tint = "rand(-0.4, 0.4)"
+
+[nodes.offset.wool_at]
+op = "points"
+on = "@rough"
+count = "wool_n"
+at = { t = "wool_even", a = "i * 0.381966 + rand(-0.24, 0.24) / sqrt(n)" }
+
+[nodes.offset.wools]
+op = "copy"
+what = "@wool"
+at = "@wool_at"
+size = "wool_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-180, 180)"
+lean = "rand(-12.6, 12.6)"
+sink = 0
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.offset.out]
+op = "merge"
+of = ["@painted", "@spiness", "@wools"]
+
+[nodes.spines]
+long = "0.003 * draw(0.952, 1.048)"
+half = "0.0045 * draw(0.97, 1.03)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+spine_n = "(round(draw(7.51, 10.49)))"
+spine_old = "rand(0, 1)"
+spine_first = { op = "random", low = 0, high = 1, per = "group" }
+spine_size = "rand(0.856, 1.144)"
+long_spine_n = "(round(draw(2.51, 5.49)))"
+long_spine_old = "rand(0, 1)"
+long_spine_first = { op = "random", low = 0, high = 1, per = "group" }
+long_spine_size = "rand(0.838, 1.162)"
+
+[nodes.spines.outline]
+op = "curve"
+through = [[0, "-0.5 * long", 0], [0, "-0.5 * long", "1 * half"], [0, "0.6 * long", "0.8 * half"], [0, "1 * long", 0]]
+steps = 4
+
+[nodes.spines.turned]
+op = "revolve"
+line = "@outline"
+sides = 7
+
+[nodes.spines.painted]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.52, 0.42, 0.22) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.spines.spine_at]
+op = "points"
+on = "@turned"
+count = "spine_n"
+at = { t = 1, a = "spine_first - i / n + rand(-0.0382, 0.0382)" }
+face = "rgb(x, 0, z)"
+
+[nodes.spines.spines]
+op = "copy"
+what = "@spine"
+at = "@spine_at"
+size = "spine_size"
+with = { scale = 1, old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = "mix(62, 82, spine_old) + rand(-10.08, 10.08)"
+variants = 4
+fuse = true
+
+[nodes.spines.long_spine_at]
+op = "points"
+on = "@turned"
+count = "long_spine_n"
+at = { t = 1, a = "long_spine_first - i / n + rand(-0.04297, 0.04297)" }
+face = "rgb(x, 0, z)"
+
+[nodes.spines.long_spines]
+op = "copy"
+what = "@long_spine"
+at = "@long_spine_at"
+size = "long_spine_size"
+with = { scale = 1, old = "(floor(min(long_spine_old, 0.999) * 4) + 0.5) / 4" }
+frame = "rgb(0, 1, 0)"
+lean = "mix(8, 44, long_spine_old) + rand(-11.34, 11.34)"
+variants = 2
+fuse = true
+
+[nodes.spines.out]
+op = "merge"
+of = ["@painted", "@spines", "@long_spines"]
+
+[nodes.wool]
+long = "0.012 * draw(0.84, 1.16)"
+half = "0.007 * draw(0.9, 1.1)"
+lump = "2 * noise(cos(6.2832 * a) * 1.273 * min(r / half, 1), sin(6.2832 * a) * 1.273 * min(r / half, 1), y / half * 1.273) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.wool.outline]
+op = "curve"
+through = [[0, "-0.3 * long", 0], [0, "-0.3 * long", "0.9 * half"], [0, "0.3 * long", "1 * half"], [0, "0.8 * long", "0.6 * half"], [0, "1 * long", 0]]
+steps = 7
+
+[nodes.wool.turned]
+op = "revolve"
+line = "@outline"
+sides = 10
+
+[nodes.wool.rough]
+op = "displace"
+what = "@turned"
+by = "0.3 * lump * min(half, 2 * r)"
+
+[nodes.wool.out]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.5, 0.4, 0.22) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.flower]
+long = "0.03 * draw(0.952, 1.048)"
+half = "0.008 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.7], [1, 1]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+petal_row = "floor(i / 11)"
+petal_old = "1 - petal_row / 1"
+petal_first = { op = "random", low = 0, high = 1, per = "group" }
+petal_size = "rand(0.946, 1.054)"
+
+[nodes.flower.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.flower.body]
+op = "sweep"
+line = "@axis"
 sides = 9
 rings = 5
-color = [0.42, 0.33, 0.10]
-grows = [{ part = "petal", arrange = "whorl", count = [[11, 11]], rows = 2, from = 0.9, to = 0.98, lean = [22, 48], sink = 0.3, bake = true }]
 
-[[assembly.part]]
-name = "petal"
-shape = "paddle"
-material = "flesh"
-length = 0.022
-width = 0.007
-outline = [[0.0, 0.7], [0.5, 1.0], [1.0, 0.1]]
-thickness = [[0.0, 0.0]]
-hollow = [40, 40]
-rings = 5
+[nodes.flower.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.42, 0.33, 0.1) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.flower.petal_at]
+op = "points"
+on = "@axis"
+count = "2 * 11"
+at = { t = "mix(0.9, 0.98, petal_row / 1)", a = "petal_first + (i + 0.5 * (petal_row - 2 * floor(petal_row / 2))) / 11 + rand(-0.075, 0.075) / 11" }
+
+[nodes.flower.petals]
+op = "copy"
+what = "@petal"
+at = "@petal_at"
+size = "petal_size"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "mix(22, 48, petal_old) + rand(-3.78, 3.78) - 90"
+sink = "0.3 * r"
+variants = 4
+fuse = true
+
+[nodes.flower.out]
+op = "merge"
+of = ["@painted", "@petals"]
+
+[nodes.spine]
+long = "0.03 * draw(0.84, 1.16)"
+half = "0.00055 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.6, 0.8], [1, 0.08]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.8, 0.6, 0.17)", b = "rgb(0.6, 0.3, 0.08)", by = "1 - smooth(t / 0.3)" }
+
+[nodes.spine.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + ((-14) * draw(0.7, 1.3)) * t"
+thick = "girth"
+
+[nodes.spine.body]
+op = "sweep"
+line = "@axis"
 sides = 4
-color = [0.90, 0.66, 0.05]
+rings = 4
+
+[nodes.spine.out]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.long_spine]
+long = "0.044 * draw(0.872, 1.128)"
+half = "0.00085 * draw(0.92, 1.08)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.6, 0.85], [1, 0.08]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.84, 0.62, 0.16)", b = "rgb(0.62, 0.3, 0.07)", by = "1 - smooth(t / 0.3)" }
+
+[nodes.long_spine.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-18, 8, old) * draw(0.76, 1.24)) * t"
+thick = "girth"
+
+[nodes.long_spine.body]
+op = "sweep"
+line = "@axis"
+sides = 4
+rings = 5
+
+[nodes.long_spine.out]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.petal]
+long = "0.022 * draw(0.952, 1.048)"
+half = "0.0035 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.7], [0.5, 1], [1, 0.1]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.petal.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "max(0 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.petal.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 4
+rings = 5
+fold = "20 * (1 - 0.18 * off)"
+ahead = "min(half * shape * (0.466 + 0.373 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+
+[nodes.petal.out]
+op = "paint"
+what = "@blade"
+colour = "rgb(0.9, 0.66, 0.05) * (1 + 0.24 * grain)"
+to = "flesh"

@@ -1,22 +1,22 @@
 # Families
 
-Which builder makes which plants. `family` in a recipe is a label for people. For trees `solver` chooses the code. For all others a table does, whatever the solver: first `[forb]`, then
-`[assembly]`, then `[herb]`; without them `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
+Which builder makes which plants. `family` in a recipe is a label for people. For trees `solver` chooses the code. For all others a table does, whatever the solver: first `[nodes]`, then
+`[forb]`, then `[herb]`; without them `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
 
 | `solver` or table | Makes | Built-in examples |
 |---|---|---|
 | `[forb]` | Soft plants from named leaves, stems and flowers: herbs, reeds, cereals | oxeye daisy, foxglove, common reed |
-| `[assembly]` | Parts that grow on parts: cacti, succulents, water plants, deadwood, fungi, fantasy | prickly pear, joshua tree, fallen log, giant glowcap |
+| `[nodes]` | A graph of general operations: 119 plants, among them cacti, succulents, palms in clumps, climbers, water plants, deadwood, fungi, fantasy | saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
 | `decurrent` | Trees whose trunk dissolves into a crown | oak, birch, willow, olive, maple |
 | `excurrent` | Trees with one leader | spruce, pine, cypress |
 | `palm` | Palms, with feather or fan leaves | coconut, date, fan palm |
-| `fern` | Ferns, with or without a trunk | sword fern, bracken, tree fern |
+| `fern` | Ferns, with or without a trunk | bracken, tree fern |
 | `shrub` | Mounds, canes, creeping stems, low carpets, clipped hedges | common hazel, dog rose, golden pothos, bilberry, boxwood |
 | `vine` | Climbers on a wall | ivy, wisteria |
 | `grass` | Meadow grass, tussocks and canes | meadow grass, pampas, bamboo |
 | `[herb]` | An older builder for three crops | sunflower, lavender, wheat |
-| `succulent` | Cacti and rosettes | saguaro, agave, echeveria |
-| `fungi` | Mushrooms and moss cushions | fly agaric, chanterelle, moss |
+| `succulent` | Rosettes | agave, echeveria |
+| `fungi` | Mushrooms and moss cushions | chanterelle, moss |
 
 `palubicki_self_org` and `conifer_whorled` are older tree builders that no built-in recipe used on 24 December 2026.
 
@@ -26,7 +26,7 @@ The recipe closest to your plant shows which tables and fields its builder reads
 
 - A way of growing that no builder knows needs Rust.
 - Climbers grow on a wall that Sylva makes itself, not on your geometry.
-- Fungi and moss cannot be put onto another plant's trunk; they can be parts of the same assembly.
+- Fungi and moss cannot be put onto another plant's trunk; they can be parts of the same graph.
 - Age changes the structure of trees; for other plants it is mostly size.
 
 ## Styles

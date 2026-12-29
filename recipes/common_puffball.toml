@@ -34,6 +34,7 @@ upper_color = [0.2, 0.17, 0.14]
 roughness = 0.85
 
 [foliage]                         # not used: a fungus has no leaves
+veins = "plain"
 leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.1
@@ -46,86 +47,259 @@ sss_color = [1, 0.99, 0.825]
 roughness = 0.5
 
 # A few white pears on the ground, their round heads set with short cone-shaped spines, each with a ring of finer warts round it.
-[assembly]
-veins = "plain"
-seedling = 0.45
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "ball", arrange = "ground", count = [[1, 1]], lean = [1, 5], jitter = 0.3 },
-  { part = "small_ball", arrange = "ground", count = [[4, 6]], reach = [0.046, 0.078], lean = [3, 11], size = [1.0, 0.65], jitter = 0.7, clear = 0.8 },
-]
+[nodes]
+grown = "0.45 + 0.55 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "ball"
-shape = "turned"
-material = "flesh"
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+ball_old = "sqrt((i + 0.5) / n)"
+ball_way = "draw(0, 360) + i * 137.508 + rand(-10.2, 10.2)"
+small_ball_n = "(round(draw(3.51, 6.49) * (0.35 + 0.65 * min(age, 1.3))))"
+small_ball_old = "sqrt((i + 0.5) / n)"
+small_ball_way = "draw(0, 360) + i * 137.508 + rand(-23.8, 23.8)"
+small_ball_far = "mix(0.046, 0.078, clamp(small_ball_old + rand(-0.175, 0.175) / sqrt(n)))"
+
+[nodes.plant.ball_at]
+op = "points"
+
+[nodes.plant.balls]
+op = "copy"
+what = "@ball"
+at = "@ball_at"
+size = "rand(0.946, 1.054)"
+with = { old = 0.5 }
+turn = "ball_way"
+lean = "mix(1, 5, ball_old) + rand(-3.78, 3.78)"
 variants = 2
-stretch = true
-length = 0.066
-width = 0.050
-uneven = 0.2
-profile = [[0.0, 0.0], [0.50, -0.025], [0.55, 0.02], [0.55, 0.12], [0.62, 0.25], [0.78, 0.39], [0.93, 0.53], [1.0, 0.68], [0.95, 0.82], [0.76, 0.93], [0.46, 0.985], [0.16, 1.0], [0.0, 1.012]]
-lumps = [0.018, 4]
-sides = 72
-rings = 56
-color = [0.42, 0.33, 0.225]
-foot_color = [0.56, 0.48, 0.36]
-foot_to = 0.40
-tip_color = [0.20, 0.125, 0.07]
-tip_from = 0.90
-mottle = 0.15
-grows = [
-  { part = "spine", arrange = "surface", count = [[820, 880]], from = 0.35, to = 0.995, lean = [0, 14], size = [0.7, 1.2], jitter = 0.35, sink = 0.012, bake = true },
-  { part = "wart", arrange = "surface", count = [[420, 460]], from = 0.20, to = 0.995, lean = [0, 14], size = [0.6, 1.2], jitter = 0.5, sink = 0.008, bake = true },
-]
-[[assembly.part]]
-name = "small_ball"
-shape = "turned"
-tip_from = 0.90
-tip_color = [0.30, 0.21, 0.13]
-material = "flesh"
-variants = 3
-length = 0.048
-width = 0.041
-uneven = 0.5
-profile = [[0.0, 0.0], [0.50, -0.035], [0.55, 0.02], [0.54, 0.14], [0.62, 0.28], [0.82, 0.43], [0.97, 0.58], [1.0, 0.70], [0.93, 0.84], [0.72, 0.945], [0.42, 0.99], [0.0, 1.01]]
-lumps = [0.018, 4]
-sides = 60
-rings = 44
-color = [0.46, 0.375, 0.265]
-foot_color = [0.58, 0.50, 0.385]
-foot_to = 0.4
-mottle = 0.12
-grows = [
-  { part = "spine", arrange = "surface", count = [[620, 680]], from = 0.32, to = 0.995, lean = [0, 14], size = [0.65, 1.15], jitter = 0.35, sink = 0.012, bake = true },
-  { part = "wart", arrange = "surface", count = [[300, 330]], from = 0.20, to = 0.995, lean = [0, 14], size = [0.6, 1.2], jitter = 0.5, sink = 0.008, bake = true },
-]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "spine"
-shape = "turned"
-material = "flesh"
-length = 0.0015
-width = 0.0021
-uneven = 0.7
-profile = [[0.0, -0.3], [1.0, -0.3], [0.80, 0.15], [0.42, 0.62], [0.12, 0.97], [0.0, 1.0]]
+[nodes.plant.small_ball_at]
+op = "points"
+count = "small_ball_n"
+at = { x = "small_ball_far * sin(0.0174533 * small_ball_way)", z = "small_ball_far * cos(0.0174533 * small_ball_way)" }
+
+[nodes.plant.small_balls]
+op = "copy"
+what = "@small_ball"
+at = "@small_ball_at"
+size = "mix(1, 0.65, small_ball_old) * rand(0.874, 1.126)"
+with = { old = 0.5 }
+turn = "small_ball_way"
+lean = "mix(3, 11, small_ball_old) + rand(-8.82, 8.82)"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+apart = [0.048, 0.8]
+
+[nodes.plant.out]
+op = "merge"
+of = ["@balls", "@small_balls"]
+
+[nodes.ball]
+long = "1.059 * height"
+half = "ball_width / 2 * draw(0.98, 1.02)"
+lump = "2 * noise(cos(6.2832 * a) * 1.019 * min(r / half, 1), sin(6.2832 * a) * 1.019 * min(r / half, 1), y / half * 1.019) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.42, 0.33, 0.225)", b = "rgb(0.56, 0.48, 0.36)", by = "1 - smooth(y / long / 0.4)" }
+tipped = { op = "mix", a = "footed", b = "rgb(0.2, 0.125, 0.07)", by = "smooth((y / long - 0.9) * 14)" }
+spine_n = "(round(draw(819.5, 880.5) * (0.35 + 0.65 * min(age, 1.3))))"
+spine_old = "rand(0, 1)"
+spine_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.35], [0.08333, 0.4056], [0.1667, 0.4553], [0.25, 0.5008], [0.3333, 0.5439], [0.4167, 0.5847], [0.5, 0.6251], [0.5833, 0.6647], [0.6667, 0.7063], [0.75, 0.7494], [0.8333, 0.797], [0.9167, 0.857], [1, 0.995]] }
+wart_n = "(round(draw(419.5, 460.5) * (0.35 + 0.65 * min(age, 1.3))))"
+wart_old = "rand(0, 1)"
+wart_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.2], [0.08333, 0.2844], [0.1667, 0.3598], [0.25, 0.4236], [0.3333, 0.4798], [0.4167, 0.532], [0.5, 0.5806], [0.5833, 0.6284], [0.6667, 0.6754], [0.75, 0.7262], [0.8333, 0.7777], [0.9167, 0.845], [1, 0.995]] }
+
+[nodes.ball.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "-0.025 * long", "0.5 * half"], [0, "0.02 * long", "0.55 * half"], [0, "0.12 * long", "0.55 * half"], [0, "0.25 * long", "0.62 * half"], [0, "0.39 * long", "0.78 * half"], [0, "0.53 * long", "0.93 * half"], [0, "0.68 * long", "1 * half"], [0, "0.82 * long", "0.95 * half"], [0, "0.93 * long", "0.76 * half"], [0, "0.985 * long", "0.46 * half"], [0, "1 * long", "0.16 * half"], [0, "1.012 * long", 0]]
+steps = 56
+
+[nodes.ball.turned]
+op = "revolve"
+line = "@outline"
+sides = 72
+
+[nodes.ball.rough]
+op = "displace"
+what = "@turned"
+by = "0.036 * lump * min(half, 2 * r)"
+
+[nodes.ball.painted]
+op = "paint"
+what = "@rough"
+colour = "tipped * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.ball.spine_at]
+op = "points"
+on = "@rough"
+count = "spine_n"
+at = { t = "spine_even", a = "i * 0.381966 + rand(-0.084, 0.084) / sqrt(n)" }
+
+[nodes.ball.spines]
+op = "copy"
+what = "@spine"
+at = "@spine_at"
+size = "mix(0.7, 1.2, spine_old) * rand(0.937, 1.063)"
+with = { old = 0.5 }
+turn = "180 + rand(-63, 63)"
+lean = "mix(0, 14, spine_old) + rand(-4.41, 4.41)"
+sink = "0.012 * half"
+variants = 4
+fuse = true
+
+[nodes.ball.wart_at]
+op = "points"
+on = "@rough"
+count = "wart_n"
+at = { t = "wart_even", a = "i * 0.381966 + rand(-0.12, 0.12) / sqrt(n)" }
+
+[nodes.ball.warts]
+op = "copy"
+what = "@wart"
+at = "@wart_at"
+size = "mix(0.6, 1.2, wart_old) * rand(0.91, 1.09)"
+with = { old = 0.5 }
+turn = "180 + rand(-90, 90)"
+lean = "mix(0, 14, wart_old) + rand(-6.3, 6.3)"
+sink = "0.008 * half"
+variants = 4
+fuse = true
+
+[nodes.ball.out]
+op = "merge"
+of = ["@painted", "@spines", "@warts"]
+
+[nodes.small_ball]
+long = "0.048 * draw(0.92, 1.08)"
+half = "0.0205 * draw(0.95, 1.05)"
+lump = "2 * noise(cos(6.2832 * a) * 1.019 * min(r / half, 1), sin(6.2832 * a) * 1.019 * min(r / half, 1), y / half * 1.019) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.46, 0.375, 0.265)", b = "rgb(0.58, 0.5, 0.385)", by = "1 - smooth(y / long / 0.4)" }
+tipped = { op = "mix", a = "footed", b = "rgb(0.3, 0.21, 0.13)", by = "smooth((y / long - 0.9) * 14)" }
+spine_n = "(round(draw(619.5, 680.5) * (0.35 + 0.65 * min(age, 1.3))))"
+spine_old = "rand(0, 1)"
+spine_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.32], [0.08333, 0.3844], [0.1667, 0.4382], [0.25, 0.486], [0.3333, 0.5301], [0.4167, 0.573], [0.5, 0.6138], [0.5833, 0.6545], [0.6667, 0.6957], [0.75, 0.7413], [0.8333, 0.7887], [0.9167, 0.8521], [1, 0.995]] }
+wart_n = "(round(draw(299.5, 330.5) * (0.35 + 0.65 * min(age, 1.3))))"
+wart_old = "rand(0, 1)"
+wart_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.2], [0.08333, 0.2851], [0.1667, 0.3623], [0.25, 0.4265], [0.3333, 0.4819], [0.4167, 0.5321], [0.5, 0.5804], [0.5833, 0.6269], [0.6667, 0.6728], [0.75, 0.7229], [0.8333, 0.7745], [0.9167, 0.8427], [1, 0.995]] }
+
+[nodes.small_ball.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "-0.035 * long", "0.5 * half"], [0, "0.02 * long", "0.55 * half"], [0, "0.14 * long", "0.54 * half"], [0, "0.28 * long", "0.62 * half"], [0, "0.43 * long", "0.82 * half"], [0, "0.58 * long", "0.97 * half"], [0, "0.7 * long", "1 * half"], [0, "0.84 * long", "0.93 * half"], [0, "0.945 * long", "0.72 * half"], [0, "0.99 * long", "0.42 * half"], [0, "1.01 * long", 0]]
+steps = 44
+
+[nodes.small_ball.turned]
+op = "revolve"
+line = "@outline"
+sides = 60
+
+[nodes.small_ball.rough]
+op = "displace"
+what = "@turned"
+by = "0.036 * lump * min(half, 2 * r)"
+
+[nodes.small_ball.painted]
+op = "paint"
+what = "@rough"
+colour = "tipped * (1 + 0.192 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.small_ball.spine_at]
+op = "points"
+on = "@rough"
+count = "spine_n"
+at = { t = "spine_even", a = "i * 0.381966 + rand(-0.084, 0.084) / sqrt(n)" }
+
+[nodes.small_ball.spines]
+op = "copy"
+what = "@spine"
+at = "@spine_at"
+size = "mix(0.65, 1.15, spine_old) * rand(0.937, 1.063)"
+with = { old = 0.5 }
+turn = "180 + rand(-63, 63)"
+lean = "mix(0, 14, spine_old) + rand(-4.41, 4.41)"
+sink = "0.012 * half"
+variants = 4
+fuse = true
+
+[nodes.small_ball.wart_at]
+op = "points"
+on = "@rough"
+count = "wart_n"
+at = { t = "wart_even", a = "i * 0.381966 + rand(-0.12, 0.12) / sqrt(n)" }
+
+[nodes.small_ball.warts]
+op = "copy"
+what = "@wart"
+at = "@wart_at"
+size = "mix(0.6, 1.2, wart_old) * rand(0.91, 1.09)"
+with = { old = 0.5 }
+turn = "180 + rand(-90, 90)"
+lean = "mix(0, 14, wart_old) + rand(-6.3, 6.3)"
+sink = "0.008 * half"
+variants = 4
+fuse = true
+
+[nodes.small_ball.out]
+op = "merge"
+of = ["@painted", "@spines", "@warts"]
+
+[nodes.spine]
+long = "0.0015 * draw(0.888, 1.112)"
+half = "0.00105 * draw(0.93, 1.07)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.66, 0.59, 0.475)", b = "rgb(0.5, 0.4, 0.28)", by = "smooth((y / long - 0.55) * 3.111)" }
+
+[nodes.spine.outline]
+op = "curve"
+through = [[0, "-0.3 * long", 0], [0, "-0.3 * long", "1 * half"], [0, "0.15 * long", "0.8 * half"], [0, "0.62 * long", "0.42 * half"], [0, "0.97 * long", "0.12 * half"], [0, "1 * long", 0]]
+steps = 5
+
+[nodes.spine.turned]
+op = "revolve"
+line = "@outline"
 sides = 5
-rings = 5
-color = [0.66, 0.59, 0.475]
-tip_color = [0.50, 0.40, 0.28]
-tip_from = 0.55
-[[assembly.part]]
-name = "wart"
-shape = "turned"
-material = "flesh"
-length = 0.0005
-width = 0.0010
-uneven = 0.7
-profile = [[0.0, -0.3], [1.0, -0.3], [0.7, 0.6], [0.0, 1.0]]
+
+[nodes.spine.out]
+op = "paint"
+what = "@turned"
+colour = "tipped * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.wart]
+long = "0.0005 * draw(0.888, 1.112)"
+half = "0.0005 * draw(0.93, 1.07)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.wart.outline]
+op = "curve"
+through = [[0, "-0.3 * long", 0], [0, "-0.3 * long", "1 * half"], [0, "0.6 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 3
+
+[nodes.wart.turned]
+op = "revolve"
+line = "@outline"
 sides = 4
-rings = 3
-color = [0.62, 0.54, 0.42]
+
+[nodes.wart.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.62, 0.54, 0.42) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
 
 # Each seed draws its own group from these ranges, inside those of quality/species.
 [individuals]

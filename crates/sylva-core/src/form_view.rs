@@ -53,6 +53,7 @@ pub fn about(op: &str) -> &'static str {
         "revolve" => "Turns an outline round the upright axis.",
         "sheet" => "A thin blade along a line, with its own outline and fold.",
         "solid" => "Fills wherever a value is above zero.",
+        "bend" => "Lays an upright thing along a line.",
         "displace" => "Moves a surface by a value.",
         "wear" => "Rounds what sticks out of a solid, soft places first.",
         "voronoi" => "Divides a face into pieces that fit together.",

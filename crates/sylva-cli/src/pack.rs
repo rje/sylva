@@ -474,20 +474,9 @@ mod tests {
         autumn_color = [0.2, 0.2, 0.2]
         sss_color = [0.2, 0.2, 0.2]
         roughness = 0.5
-        [assembly]
-        veins = "plain"
-        [[assembly.part]]
-        name = "plant"
-        grows = [{ part = "post", arrange = "ground", count = [[1, 1]] }]
-        [[assembly.part]]
-        name = "post"
-        shape = "stem"
-        material = "bark"
-        outline = [[0.0, 1.0], [1.0, 0.8]]
-        length = 1.0
-        width = 0.1
-        sides = 6
-        rings = 4"#;
+        [nodes]
+        line = { op = "line", length = 1 , rise = 90 }
+        out = { op = "sweep", line = "@line", radius = "0.05 * (1 - 0.2 * t)", sides = 6, rings = 4 }"#;
 
     /// An empty folder of its own for each test.
     fn folder(name: &str) -> PathBuf {

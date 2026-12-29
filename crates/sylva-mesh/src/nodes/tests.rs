@@ -4,8 +4,8 @@ fn thing(text: &str) -> Res<Thing> {
     let group: NodeGraph = toml::from_str(text).unwrap();
     let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
     sylva_core::form_nodes::check(&group, std::iter::empty())?;
-    let world = World { recipe: &recipe, draft: false };
-    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, above: None, made: Mutex::default(), known: Mutex::default() };
+    let world = World { recipe: &recipe, draft: false, needs: Mutex::default() };
+    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     scope.thing("out").map(Arc::unwrap_or_clone)
 }
 
@@ -101,8 +101,8 @@ fn values(text: &str) -> Vec<f32> {
     let group: NodeGraph = toml::from_str(&format!("{text}\nout = {{ op = \"line\" }}")).unwrap();
     let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
     sylva_core::form_nodes::check(&group, std::iter::empty()).unwrap();
-    let world = World { recipe: &recipe, draft: false };
-    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, above: None, made: Mutex::default(), known: Mutex::default() };
+    let world = World { recipe: &recipe, draft: false, needs: Mutex::default() };
+    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let f = Field::new(&scope.value("val").unwrap());
     (0..40).map(|k| f.num(&Place { element: k, ..Default::default() }.at(Vec3::X * k as f32 * 0.1).facing(Vec3::Y).with(0, k as f32 / 40.0))).collect()
 }
@@ -130,4 +130,122 @@ fn a_thing_can_be_measured() {
     assert!((d[5] + 0.5).abs() < 0.03 && (d[15] - 0.5).abs() < 0.03 && (d[25] - 0.5).abs() < 0.03, "{d:?}");
     let at = values("dots = { op = \"points\", count = 40, at = { x = \"i * 0.31\", y = \"rand(0, 1)\", z = 2 } }\nval = { op = \"measure\", what = \"distance\", to = \"@dots\" }");
     assert!(at.iter().all(|d| (2.0..2.7).contains(d)), "{at:?}");
+}
+
+#[test]
+fn a_bent_thing_follows_its_line() {
+    let t = thing("up = { op = \"line\", length = 1, rise = 90, steps = 20 }\nrod = { op = \"sweep\", line = \"@up\", radius = 0.02, rings = 20 }\nway = { op = \"line\", length = 1, rise = \"90 - 90 * t\", steps = 20 }\nout = { op = \"bend\", what = \"@rod\", along = \"@way\" }").unwrap();
+    let hi = t.skin.m.positions.iter().fold(Vec3::MIN, |a, p| a.max(*p));
+    // A quarter of a circle is as high as it is wide: 2 / pi of its length.
+    assert!((hi.y - 0.64).abs() < 0.04 && (hi.z - 0.64).abs() < 0.04, "{hi}");
+}
+
+#[test]
+fn copies_keep_apart_and_turn_to_the_sky() {
+    let t = thing("rod = { op = \"line\", length = 1 }\nball = { up = { op = \"line\", length = 0.1 }, out = { op = \"sweep\", line = \"@up\", radius = 0.01 } }\nat = { op = \"points\", count = 40, at = { x = \"rand(0, 1)\", z = \"rand(0, 1)\" } }\nout = { op = \"copy\", what = \"@ball\", at = \"@at\", lean = \"rand(-60, 60)\", upright = 1, apart = [0.2, 1], variants = 2 }").unwrap();
+    assert!(t.copies.len() > 5, "{}", t.copies.len());
+    for (i, a) in t.copies.iter().enumerate() {
+        assert!((a.turn * Vec3::Y).distance(Vec3::Y) < 1e-3);
+        assert!(t.copies[..i].iter().all(|b| a.at.distance(b.at) > 0.19));
+    }
+    // Two kinds serve them all.
+    let kinds: std::collections::HashSet<_> = t.copies.iter().map(|c| Arc::as_ptr(&c.piece)).collect();
+    assert!(kinds.len() <= 2, "{}", kinds.len());
+}
+
+#[test]
+fn a_group_may_copy_itself_until_it_ends() {
+    let tree = |end: &str| format!("one = {{ op = \"points\" }}\nout = {{ op = \"copy\", what = \"@stem\", at = \"@one\", with = {{ deep = 0 }} }}\n[stem]\ntwo = \"2 * (deep < {end})\"\nline = {{ op = \"line\", length = 1, rise = 90 }}\nwood = {{ op = \"sweep\", line = \"@line\", radius = 0.02 }}\nends = {{ op = \"points\", on = \"@line\", count = \"two\", at = {{ t = 1, a = \"i / n\" }} }}\nmore = {{ op = \"copy\", what = \"@stem\", at = \"@ends\", with = {{ deep = \"deep + 1\" }}, turn = 180, lean = -60 }}\nout = {{ op = \"merge\", of = [\"@wood\", \"@more\"] }}\n");
+    fn count(t: &Thing) -> usize { t.copies.iter().map(|c| 1 + count(&c.piece)).sum() }
+    let t = thing(&tree("3")).unwrap();
+    assert_eq!(count(&t), 1 + 2 + 4 + 8);
+    assert!(thing(&tree("99")).err().unwrap().contains("copies itself for ever"));
+}
+
+#[test]
+fn a_line_ends_where_it_is_told_and_a_sheet_is_split() {
+    let t = thing("up = { op = \"line\", length = 1, rise = 60, steps = 8, until = 2 }\nout = { op = \"sheet\", line = \"@up\", left = 0.2, right = 0.2, cuts = 6, cut = 0.8, gap = 0.3 }").unwrap();
+    assert!((t.lines[0].at.last().unwrap().y - 2.0).abs() < 1e-3);
+    let area = |s: &Skin| s.m.indices.as_chunks::<3>().0.iter().map(|t| { let [a, b, c] = t.map(|i| s.m.positions[i as usize]); (b - a).cross(c - a).length() * 0.5 }).sum::<f32>();
+    let whole = thing("up = { op = \"line\", length = 1, rise = 60, steps = 8, until = 2 }\nout = { op = \"sheet\", line = \"@up\", left = 0.2, right = 0.2 }").unwrap();
+    assert!(area(&t.skin) < 0.95 * area(&whole.skin), "{} of {}", area(&t.skin), area(&whole.skin));
+}
+
+#[test]
+fn young_plants_hold_together_like_grown_ones() {
+    let recipe = SpeciesRecipe::from_toml(include_str!("../../../../recipes/ember_tree.toml")).unwrap();
+    for age in [0.05, 0.4, 1.0] {
+        let (_, body, _) = build(&recipe.individual(1), 1, age, Season::Summer, true);
+        let high = body.positions.iter().map(|p| p.y).fold(0.0, f32::max);
+        // The urn at the bottom and the chimneys on it: no height between them without bark.
+        for k in 0..40 {
+            let y = high * k as f32 / 40.0;
+            let crossed = body.indices.as_chunks::<3>().0.iter().any(|t| {
+                let h = t.map(|i| body.positions[i as usize].y);
+                h.iter().any(|h| *h <= y) && h.iter().any(|h| *h > y)
+            });
+            assert!(crossed, "a gap at {y} m of {high} m at age {age}");
+        }
+    }
+}
+
+#[test]
+fn pairs_on_a_compass_part_ways() {
+    let recipe = SpeciesRecipe::from_toml(include_str!("../../../../recipes/crystal_tree.toml")).unwrap();
+    for seed in [recipe.default_seed, recipe.default_seed + 7919] {
+        let (_, body, _) = build(&recipe.individual(seed), seed, 1.0, Season::Summer, true);
+        let mut seen = HashMap::new();
+        for t in body.indices.as_chunks::<3>().0 {
+            let middle = t.iter().map(|&i| body.positions[i as usize]).sum::<Vec3>() / 3.0;
+            *seen.entry((middle * 2e4).round().as_ivec3()).or_insert(0) += 1;
+        }
+        let twice = seen.values().filter(|n| **n > 1).count();
+        assert!(twice < 4, "{twice} faces lie on another one");
+    }
+}
+
+/// Stems of their own colour, leaves on a trunk, small things on long threads.
+#[test]
+fn parts_stay_on_their_limbs_in_a_gale() {
+    use sylva_core::wind::{Address, Point, Pose, Wind, move_point};
+    let texts = [
+        include_str!("../../../../recipes/banana_plant.toml"),
+        include_str!("../../../../recipes/sacred_lotus.toml"),
+        include_str!("../../../../recipes/tendril_shrub.toml"),
+    ];
+    for text in texts {
+        let recipe = SpeciesRecipe::from_toml(text).unwrap();
+        let graph = PlantGraph { species_seed: recipe.default_seed, ..Default::default() };
+        let a = crate::mesh_plant(graph, &recipe, Season::Summer, crate::MeshOptions::hero_with_tex(64).without_lods(), 0.0);
+        let block = a.wind.block();
+        let pose = Pose::at_limit(&block, Wind { dir: Vec3::X, speed: 19.0, time: 3.0, delay: 0.0, size: 1.0, gain: 1.0, seed: 2 });
+        let go = |p: Vec3, by: Address| move_point(Point { pos: p, nrm: Vec3::Y, tan: Vec3::X }, by.attributes(), &pose).pos;
+        let limbs = a.graph.limbs.as_ref().unwrap();
+        let (mut worst, mut far) = (0.0f32, 0.0f32);
+        for (k, (limb, t, hold)) in limbs.organs.iter().enumerate() {
+            let (at, p) = (a.graph.organs.matrix(k), &a.prototypes[a.graph.organs.proto_id[k].0 as usize]);
+            let points = || [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| m.positions.iter().copied().zip(m.wind.iter().copied()));
+            let moved = |(v, own): (Vec3, Address)| {
+                let v = at.transform_point3(v);
+                go(v, a.wind.organ(k).vertex(own)) - v
+            };
+            far = points().map(|v| moved(v).length()).fold(far, f32::max);
+            if let (Some(limb), true) = (limb, *hold != sylva_core::Hold::Limb) {
+                let foot = points().min_by(|a, b| a.0.length().total_cmp(&b.0.length())).unwrap();
+                let v = at.transform_point3(foot.0);
+                worst = worst.max(moved(foot).distance(go(v, a.wind.wood(*limb, *t)) - v));
+            }
+        }
+        assert!(worst < 0.004 && far > 0.1, "{}: a part comes {:.1} mm off its limb, and the farthest goes {far:.2} m", recipe.id, worst * 1e3);
+    }
+}
+
+#[test]
+fn the_fold_of_a_sheet_is_in_degrees() {
+    for more in ["", ", columns = 4", ", cuts = 3, cut = 0"] {
+        let t = thing(&format!("up = {{ op = \"line\", length = 1, rise = 90 }}\nout = {{ op = \"sheet\", line = \"@up\", left = 0.1, right = 0.1, fold = 45{more} }}")).unwrap();
+        // The upper side of a line that stands looks to -Z.
+        let far = t.skin.m.positions.iter().map(|p| (p.z + p.x.abs()).abs()).fold(0.0, f32::max);
+        assert!(far < 1e-3, "{more}: {far}");
+    }
 }

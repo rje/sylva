@@ -31,6 +31,7 @@ upper_color = [0.16, 0.13, 0.10]
 roughness = 0.9
 
 [foliage]
+veins = "along"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 1.1
@@ -50,114 +51,360 @@ ribbon_width = [0.13, 0.20]
 
 # The plant has two leaves for life. Both are split into ribbons, so each leaf is a fan of ribbons on its half of the rim: a turn of 188.5 degrees
 # from one ribbon to the next lays them down on the two halves by turns and leaves a gap between the leaves.
-[assembly]
-veins = "along"
-seedling = 0.14
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "crown", arrange = "ground", count = [[1, 1]], raise = [-0.07, -0.05], lean = [0, 6] },
-  { part = "fray", arrange = "ground", count = [[16, 22]], reach = [0.45, 0.80], rise = [0, 4], raise = [-0.004, 0.004], roll = [0, 60], size = [0.6, 1.2], jitter = 1.0, age = 0.5 },
-]
+[nodes]
+grown = "0.14 + 0.86 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "crown"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.30
-width = 0.44
-profile = [[0.0, 0.0], [0.62, 0.0], [0.78, 0.35], [0.93, 0.62], [1.0, 0.82], [0.96, 0.96], [0.84, 1.0], [0.62, 0.90], [0.35, 0.80], [0.0, 0.76]]
-flat = 0.78
-lobes = { count = [2, 2], depth = 0.22, gap = 0.16, lift = 0.0 }
-lumps = [0.05, 9]
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+crown_old = "sqrt((i + 0.5) / n)"
+crown_way = "draw(0, 360) + i * 137.508 + rand(-10.2, 10.2)"
+fray_n = "(round(draw(15.51, 22.49) * (0.35 + 0.65 * min(age, 1.3)))) * ((age > -0.001 + 0.5))"
+fray_old = "sqrt((i + 0.5) / n)"
+fray_way = "draw(0, 360) + i * 137.508 + rand(-34, 34)"
+fray_far = "mix(0.45, 0.8, clamp(fray_old + rand(-0.25, 0.25) / sqrt(n)))"
+
+[nodes.plant.crown_at]
+op = "points"
+at = { y = "rand(-0.07, -0.05)" }
+
+[nodes.plant.crowns]
+op = "copy"
+what = "@crown"
+at = "@crown_at"
+size = "rand(0.946, 1.054)"
+with = { old = "crown_old" }
+turn = "crown_way"
+lean = "mix(0, 6, crown_old) + rand(-3.78, 3.78)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.fray_at]
+op = "points"
+count = "fray_n"
+at = { x = "fray_far * sin(0.0174533 * fray_way)", z = "fray_far * cos(0.0174533 * fray_way)", y = "rand(-0.004, 0.004)" }
+
+[nodes.plant.frays]
+op = "copy"
+what = "@fray"
+at = "@fray_at"
+size = "mix(0.6, 1.2, fray_old) * rand(0.82, 1.18)"
+with = { old = "(floor(min(fray_old, 0.999) * 12) + 0.5) / 12" }
+turn = "fray_way"
+lean = "90 - rand(0, 4)"
+frame = "sky"
+spin = "rand(0, 60) * (1 - 2 * (rand(0, 1) < 0.5))"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@crowns", "@frays"]
+
+[nodes.crown]
+long = "0.3 * draw(0.952, 1.048)"
+half = "crown_width / 2 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 2.292 * min(r / half, 1), sin(6.2832 * a) * 2.292 * min(r / half, 1), y / half * 2.292) - 1"
+deep = "clamp(0 - 0.8 * lump)"
+lobes = 2
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(0.085, 0.062, 0.045)", b = "rgb(0.045, 0.034, 0.026)", by = "smooth(1.3 * deep)" }
+to_sky = "nx * sky.x + ny * sky.y + nz * sky.z"
+patch = "noise(x / half * 0.85, y / half * 0.85, z / half * 0.85)"
+topped = { op = "mix", a = "hollows", b = "rgb(0.17, 0.135, 0.1) * (0.7 + 0.6 * patch)", by = "smooth((to_sky * 0.6 + patch - 1.25 + 1.1 * 0.4) / 0.22) * smooth((to_sky + 0.1) / 0.4)" }
+ribbon_n = "(round(16 * (0.35 + 0.65 * min(age, 1.3))))"
+ribbon_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+ribbon_first = { op = "random", low = 0, high = 1, per = "group" }
+ribbon_high = "mix(0.68, 0.88, 1 - ribbon_old) + rand(-0.28, 0.28) * 0.2 / max(1, n - 1)"
+ribbon_up = { op = "ramp", by = "ribbon_high", join = "curve", keys = [[0, 0], [0.1, 0.275], [0.2, 0.31], [0.3, 0.35], [0.4, 0.395], [0.5, 0.44], [0.6, 0.49], [0.7, 0.535], [0.8, 0.885], [0.9, 0.625], [1, 0.7]] }
+conestalk_n = "(round(draw(12.51, 18.49) * (0.35 + 0.65 * min(age, 1.3)))) * ((age > -0.001 + 0.6))"
+conestalk_old = "rand(0, 1)"
+conestalk_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.6], [0.08333, 0.6097], [0.1667, 0.6191], [0.25, 0.6288], [0.3333, 0.6393], [0.4167, 0.6518], [0.5, 0.6657], [0.5833, 0.6763], [0.6667, 0.6864], [0.75, 0.698], [0.8333, 0.7124], [0.9167, 0.7264], [1, 0.74]] }
+
+[nodes.crown.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.62 * half"], [0, "0.35 * long", "0.78 * half"], [0, "0.62 * long", "0.93 * half"], [0, "0.82 * long", "1 * half"], [0, "0.96 * long", "0.96 * half"], [0, "1 * long", "0.84 * half"], [0, "0.9 * long", "0.62 * half"], [0, "0.8 * long", "0.35 * half"], [0, "0.76 * long", 0]]
+steps = 34
+
+[nodes.crown.turned]
+op = "revolve"
+line = "@outline"
 sides = 56
-rings = 34
-color = [0.085, 0.062, 0.045]
-valley_color = [0.045, 0.034, 0.026]
-top_color = [0.17, 0.135, 0.10]
-top = [0.4, 0.4]
-mottle = 0.5
-grows = [
-  { part = "ribbon", arrange = "along", count = [[16, 16]], turn = 188.5, from = 0.68, to = 0.88, rise = [14, 56], roll = [0, 16], size = [0.8, 1.08], sink = 0.22, jitter = 0.7 },
-  { part = "conestalk", arrange = "surface", count = [[13, 18]], from = 0.60, to = 0.74, rise = [48, 84], size = [0.7, 1.05], sink = 0.06, jitter = 0.9, age = 0.6 },
-]
+radius = "(max(1 - 0.22 * own * (1 - smooth(off / 0.16)) * smooth((r / half - 0.25) / 0.75), 0.12))"
 
-[[assembly.part]]
-name = "ribbon"
-shape = "blade"
-variants = 0
-length = 1.08
-width = 0.165
-uneven = 0.9
-outline = [[0.0, 0.62], [0.08, 0.80], [0.3, 1.0], [0.6, 0.98], [0.80, 0.72], [0.93, 0.46], [1.0, 0.24]]
-thickness = [[0.0, 0.05], [0.6, 0.03], [1.0, 0.018]]
-hollow = [14, 60]
-curl = [-86, -120]
-curl_at = [0.02, 0.86]
-wave = [5, 0.06]
-sides = 14
-rings = 40
-ragged = 0.25
-color = [0.135, 0.180, 0.085]
-old_color = [0.160, 0.185, 0.085]
-foot_color = [0.24, 0.27, 0.14]
-foot_to = 0.10
-tip_color = [0.17, 0.10, 0.055]
-tip_from = 0.70
-edge_color = [0.21, 0.13, 0.07]
-edge = 0.05
-mottle = 0.35
-grows = [{ part = "fray", arrange = "tip", count = [[3, 5]], turn = 24, rise = [-34, -4], roll = [0, 40], size = [0.6, 1.2], sink = 0.6, jitter = 0.9 }]
+[nodes.crown.rough]
+op = "displace"
+what = "@turned"
+by = "0.1 * lump * min(half, 2 * r)"
 
-# The dead ends: brown to grey strips that lie on the ground and curl up.
-[[assembly.part]]
-name = "fray"
-shape = "blade"
-variants = 12
-length = 0.42
-width = 0.045
-uneven = 1.0
-outline = [[0.0, 0.9], [0.3, 1.0], [0.7, 0.7], [1.0, 0.12]]
-thickness = [[0.0, 0.05], [1.0, 0.03]]
-hollow = [60, 170]
-curl = [-24, 26]
-wave = [4, 0.12]
+[nodes.crown.flattened]
+op = "displace"
+what = "@rough"
+by = "0 - z * 0.22"
+along = "rgb(0, 0, 1)"
+
+[nodes.crown.painted]
+op = "paint"
+what = "@flattened"
+colour = "topped * (1 + 0.8 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.crown.ribbon_at]
+op = "points"
+on = "@flattened"
+count = "ribbon_n"
+at = { t = "ribbon_up", a = "ribbon_first - i * 0.5236 + rand(-0.03342, 0.03342)" }
+face = "rgb(x, 0, z)"
+
+[nodes.crown.ribbons]
+op = "copy"
+what = "@ribbon"
+at = "@ribbon_at"
+size = "mix(0.8, 1.08, ribbon_old) * rand(0.874, 1.126)"
+with = { old = "ribbon_old" }
+lean = "90 - rand(14, 56)"
+frame = "sky"
+spin = "rand(0, 16) * (1 - 2 * (rand(0, 1) < 0.5))"
+sink = "0.22 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.crown.conestalk_at]
+op = "points"
+on = "@flattened"
+count = "conestalk_n"
+at = { t = "conestalk_even", a = "i * 0.381966 + rand(-0.216, 0.216) / sqrt(n)" }
+
+[nodes.crown.conestalks]
+op = "copy"
+what = "@conestalk"
+at = "@conestalk_at"
+size = "mix(0.7, 1.05, conestalk_old) * rand(0.838, 1.162)"
+with = { old = "(floor(min(conestalk_old, 0.999) * 6) + 0.5) / 6" }
+lean = "90 - rand(48, 84)"
+frame = "sky"
+sink = "0.06 * half"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.crown.out]
+op = "merge"
+of = ["@painted", "@ribbons", "@conestalks"]
+
+[nodes.fray]
+long = "0.42 * draw(0.84, 1.16)"
+half = "0.0225 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.9], [0.3, 1], [0.7, 0.7], [1, 0.12]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.05], [1, 0.03]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(mix(60, 170, old), 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.15, 0.095, 0.055)", b = "rgb(0.27, 0.23, 0.18)", by = "old" }
+
+[nodes.fray.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-24, 26, old) * draw(0.7, 1.3)) * t"
+thick = "half * shape * 0.5"
+
+[nodes.fray.body]
+op = "sweep"
+line = "@axis"
 sides = 8
 rings = 16
-color = [0.15, 0.095, 0.055]
-old_color = [0.27, 0.23, 0.18]
-mottle = 0.4
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi) + 0.12 * broad * abs(across) ^ 3 * wave(4 * t + draw(0, 1) + 0.22 * (across > 0))"]
 
-# Female cones, on short branched stalks.
-[[assembly.part]]
-name = "conestalk"
-shape = "stem"
-material = "flesh"
-variants = 6
-length = 0.13
-width = 0.006
-outline = [[0.0, 1.2], [1.0, 0.8]]
-curl = [0, -14]
+[nodes.fray.out]
+op = "paint"
+what = "@body"
+colour = "aged * (leaf / rgb(0.135, 0.175, 0.085)) * (1 + 0.64 * grain)"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]
+
+[nodes.ribbon]
+long = "ribbon_length * draw(0.856, 1.144)"
+half = "ribbon_width / 2 * draw(0.91, 1.09)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.62], [0.08, 0.8], [0.3, 1], [0.6, 0.98], [0.8, 0.72], [0.93, 0.46], [1, 0.24]] }
+thick = { op = "ramp", join = "curve", keys = [[0, 0.05], [0.6, 0.03], [1, 0.018]] }
+across = "cos(6.2832 * a)"
+broad = "max(2 * half * shape, 0.0001)"
+deep_ = "min(2 * half * thick, 1.1 * broad)"
+closed = "max(mix(14, 60, old), 1.2) * 0.01745"
+phi = "0.5 * across * closed"
+turn_ = "broad / closed"
+up_ = "sin(6.2832 * a)"
+off = "mix(0 - 0.66 * deep_ * abs(up_) ^ 0.85, min(0.34 * deep_ * abs(up_) ^ 0.85, 0.8 * turn_), up_ > 0)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.135, 0.18, 0.085)", b = "rgb(0.16, 0.185, 0.085)", by = "old" }
+edged = { op = "mix", a = "aged", b = "rgb(0.21, 0.13, 0.07)", by = "smooth((abs(across) - 0.95) / 0.05)" }
+footed = { op = "mix", a = "edged", b = "rgb(0.24, 0.27, 0.14)", by = "1 - smooth(t / 0.1)" }
+tipped = { op = "mix", a = "footed", b = "rgb(0.17, 0.1, 0.055)", by = "smooth((t - 0.7) * 4.667)" }
+fray_n = "(round(draw(2.51, 5.49)))"
+fray_old = "rand(0, 1)"
+fray_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.ribbon.axis]
+op = "line"
+length = "long"
+steps = 20
+rise = "90 + (mix(-86, -120, old) * draw(0.73, 1.27)) * (clamp((t - 0.02) / 0.84))"
+thick = "half * shape * 0.5"
+
+[nodes.ribbon.body]
+op = "sweep"
+line = "@axis"
+sides = 14
+rings = 40
+pace = "1 - (1 - t) ^ 1.5"
+section = ["turn_ * sin(phi) - off * sin(phi)", "turn_ * (1 - cos(phi)) + off * cos(phi) + 0.06 * broad * abs(across) ^ 3 * wave(5 * t + draw(0, 1) + 0.22 * (across > 0))"]
+
+[nodes.ribbon.painted]
+op = "paint"
+what = "@body"
+colour = "tipped * (leaf / rgb(0.135, 0.175, 0.085)) * (1 + 0.56 * grain)"
+to = "leaf"
+uv = ["0.5 + 0.5 * across", "t"]
+
+[nodes.ribbon.fray_at]
+op = "points"
+on = "@axis"
+count = "fray_n"
+at = { t = 1 }
+face = "rgb(0, 1, 0) - sky * sky.y + 0.001 * rgb(1, 0, 0)"
+
+[nodes.ribbon.frays]
+op = "copy"
+what = "@fray"
+at = "@fray_at"
+size = "mix(0.6, 1.2, fray_old) * rand(0.838, 1.162)"
+with = { old = "(floor(min(fray_old, 0.999) * 12) + 0.5) / 12" }
+lean = "90 - rand(-34, -4)"
+frame = "sky"
+turn = "(i - 0.5 * (n - 1)) * 24 + rand(-15.3, 15.3)"
+spin = "rand(0, 40) * (1 - 2 * (rand(0, 1) < 0.5))"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.ribbon.out]
+op = "merge"
+of = ["@painted", "@frays"]
+
+[nodes.conestalk]
+long = "0.13 * draw(0.952, 1.048)"
+half = "0.003 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.2], [1, 0.8]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+cone_old = "rand(0, 1)"
+cone_first = { op = "random", low = 0, high = 1, per = "group" }
+cone2_old = 1
+cone2_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.conestalk.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(0, -14, old) * draw(0.91, 1.09)) * t"
+thick = "girth"
+
+[nodes.conestalk.body]
+op = "sweep"
+line = "@axis"
 sides = 6
 rings = 6
-color = [0.22, 0.24, 0.13]
-grows = [
-  { part = "cone", arrange = "tip", count = [[3, 3]], turn = 60, lean = [4, 34], sink = 0.3, jitter = 0.4, bake = true },
-  { part = "cone", arrange = "whorl", count = [[2, 2]], from = 0.6, to = 0.6, lean = [36, 46], size = [0.7, 0.85], sink = 0.2, jitter = 0.4, bake = true },
-]
 
-[[assembly.part]]
-name = "cone"
-shape = "stem"
-material = "flesh"
-length = 0.052
-width = 0.021
-outline = [[0.0, 0.35], [0.12, 0.85], [0.4, 1.0], [0.75, 0.86], [0.93, 0.5], [1.0, 0.12]]
-joints = { every = [0.0055, 0.0055], depth = -0.12, wide = 0.6 }
+[nodes.conestalk.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.22, 0.24, 0.13) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.conestalk.cone_at]
+op = "points"
+on = "@axis"
+count = 3
+at = { t = 1, a = "cone_first - i * 0.1667 + rand(-0.0191, 0.0191)" }
+
+[nodes.conestalk.cones]
+op = "copy"
+what = "@cone"
+at = "@cone_at"
+size = "rand(0.928, 1.072)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(4, 34, cone_old) + rand(-5.04, 5.04) - 90"
+sink = "r"
+variants = 4
+fuse = true
+
+[nodes.conestalk.cone2_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = 0.6, a = "cone2_first + i / n + rand(-0.1, 0.1) / 2" }
+
+[nodes.conestalk.cone2s]
+op = "copy"
+what = "@cone"
+at = "@cone2_at"
+size = "mix(0.7, 0.85, cone2_old) * rand(0.928, 1.072)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(36, 46, cone2_old) + rand(-5.04, 5.04) - 90"
+sink = "0.2 * r"
+variants = 4
+fuse = true
+
+[nodes.conestalk.out]
+op = "merge"
+of = ["@painted", "@cones", "@cone2s"]
+
+[nodes.cone]
+long = "0.052 * draw(0.952, 1.048)"
+half = "0.0105 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.35], [0.12, 0.85], [0.4, 1], [0.75, 0.86], [0.93, 0.5], [1, 0.12]] }
+joint = "v / 0.0055 + 0 * (noise(v / 0.00935) - 0.5)"
+pinch = "(joint > 0.5) * (1 - smooth(min(fract(joint), 1 - fract(joint)) / 0.3))"
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.36, 0.14, 0.075)", b = "rgb(0.27, 0.25, 0.14)", by = "1 - smooth(t / 0.35)" }
+
+[nodes.cone.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.cone.body]
+op = "sweep"
+radius = "girth * (1 + 0.12 * pinch)"
+line = "@axis"
 sides = 10
-rings = 26
-color = [0.36, 0.14, 0.075]
-foot_color = [0.27, 0.25, 0.14]
-foot_to = 0.35
-mottle = 0.2
+rings = 47
+
+[nodes.cone.out]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.32 * grain)"
+to = "flesh"
+uv = ["a", "t"]

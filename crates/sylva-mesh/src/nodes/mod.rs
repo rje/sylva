@@ -3,6 +3,7 @@
 //! No operation here may know what it is making. A graph that needs that has found a missing operation.
 
 mod arrange;
+mod limbs;
 mod picture;
 mod probe;
 mod shape;
@@ -10,7 +11,7 @@ mod solid;
 
 use crate::parts::Plant;
 use glam::{Quat, Vec2, Vec3};
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex};
 use sylva_core::form_nodes::{is_value, like, op_of, read};
 use sylva_core::formula::{Field, Formula, Names, Place, num};
@@ -85,10 +86,35 @@ struct Copied {
 
 type Res<T> = Result<T, String>;
 
+/// A piece that copies share: the thing, the values handed to it that it uses, and which of its variants.
+type Kind = (String, Vec<(String, [u32; 3])>, usize);
+
 /// What every block can see.
 struct World<'a> {
     recipe: &'a SpeciesRecipe,
     draft: bool,
+    /// The names that each block or group uses, however indirectly; by its address.
+    needs: Mutex<HashMap<usize, Arc<BTreeSet<String>>>>,
+}
+
+/// How a group stands in the whole: where its middle is, how it is turned, and how large one of its metres is.
+#[derive(Clone, Copy)]
+struct Stand {
+    at: Vec3,
+    turn: Quat,
+    size: f32,
+}
+
+impl Stand {
+    const HOME: Self = Self { at: Vec3::ZERO, turn: Quat::IDENTITY, size: 1.0 };
+
+    fn point(&self, p: Vec3) -> Vec3 {
+        self.at + self.turn * (p * self.size)
+    }
+
+    fn then(&self, at: Vec3, turn: Quat, size: f32) -> Self {
+        Self { at: self.point(at), turn: (self.turn * turn).normalize(), size: self.size * size }
+    }
 }
 
 /// One run of a group: its blocks, the values handed to it, and what it made so far.
@@ -98,8 +124,14 @@ struct Scope<'a> {
     given: HashMap<String, Vec3>,
     outline: Option<Arc<Vec<Vec2>>>,
     seed: u64,
+    /// How many copies of groups lie round it.
+    deep: u32,
+    /// Where it stands in the plant.
+    stand: Stand,
     above: Option<&'a Scope<'a>>,
     made: Mutex<HashMap<String, Arc<Thing>>>,
+    /// Pieces that several copies share.
+    pieces: Mutex<HashMap<Kind, Arc<Thing>>>,
     /// Its named values, once each.
     known: Mutex<HashMap<String, Formula>>,
 }
@@ -184,13 +216,45 @@ impl<'a> Scope<'a> {
         if let Some(hit) = home.made.lock().unwrap().get(name) {
             return Ok(hit.clone());
         }
-        let out = Arc::new(home.run(name, splitmix64(home.seed ^ hash_str(name)), HashMap::new(), None)?);
+        let out = Arc::new(home.run(name, splitmix64(home.seed ^ hash_str(name)), HashMap::new(), None, self.deep, self.stand)?);
         home.made.lock().unwrap().insert(name.into(), out.clone());
         Ok(out)
     }
 
+    /// Every name that the thing `name` of this scope uses, itself or through others.
+    fn needs(&self, name: &str) -> Arc<BTreeSet<String>> {
+        fn all(node: &NodeInput, out: &mut Vec<String>) {
+            match node {
+                NodeInput::Table(t) if op_of(node).is_none() => t.values().for_each(|n| all(n, out)),
+                _ => out.extend(sylva_core::form_nodes::uses(node)),
+            }
+        }
+        let key = std::ptr::from_ref(&self.group[name]) as usize;
+        if let Some(hit) = self.world.needs.lock().unwrap().get(&key) {
+            return hit.clone();
+        }
+        let mut out = BTreeSet::new();
+        let mut todo = Vec::new();
+        all(&self.group[name], &mut todo);
+        while let Some(n) = todo.pop() {
+            if out.insert(n.clone()) {
+                let mut at = Some(self);
+                while let Some(s) = at {
+                    if let Some(node) = s.group.get(&n) {
+                        all(node, &mut todo);
+                        break;
+                    }
+                    at = s.above;
+                }
+            }
+        }
+        let out = Arc::new(out);
+        self.world.needs.lock().unwrap().insert(key, out.clone());
+        out
+    }
+
     /// Runs a block or group of this scope with values of its own.
-    fn run(&self, name: &str, seed: u64, given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>) -> Res<Thing> {
+    fn run(&self, name: &str, seed: u64, given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>, deep: u32, stand: Stand) -> Res<Thing> {
         let node = self.group.get(name).ok_or("gone")?;
         let NodeInput::Table(table) = node else { return Err(format!("`{name}` is a number, not a thing")) };
         if let Some((op, inputs)) = op_of(node) {
@@ -198,10 +262,10 @@ impl<'a> Scope<'a> {
                 return Block { scope: self, inputs, seed }.run(op).map_err(|e| format!("{name}: {e}"));
             }
             let given = self.given.clone().into_iter().chain(given).collect();
-            let own = Scope { world: self.world, group: self.group, given, outline, seed, above: self.above, made: Mutex::default(), known: Mutex::default() };
+            let own = Scope { world: self.world, group: self.group, given, outline, seed, deep, stand, above: self.above, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
             return Block { scope: &own, inputs, seed }.run(op).map_err(|e| format!("{name}: {e}"));
         }
-        let inner = Scope { world: self.world, group: table, given, outline, seed, above: Some(self), made: Mutex::default(), known: Mutex::default() };
+        let inner = Scope { world: self.world, group: table, given, outline, seed, deep, stand, above: Some(self), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
         let out = inner.thing("out").map_err(|e| format!("{name}.{e}"))?;
         Ok(Arc::unwrap_or_clone(out))
     }
@@ -216,6 +280,7 @@ impl Block<'_> {
             "sweep" => shape::sweep,
             "revolve" => shape::revolve,
             "sheet" => shape::sheet,
+            "bend" => shape::bend,
             "displace" => shape::displace,
             "paint" => shape::paint,
             "solid" => solid::solid,
@@ -334,15 +399,20 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
     given.extend([("spring", Season::Spring), ("summer", Season::Summer), ("autumn", Season::Autumn), ("winter", Season::Winter)].map(|(k, s)| (k.to_string(), is(s))));
     let colours = [("base", Vec3::from_array(recipe.bark.base_color)), ("crevice", Vec3::from_array(recipe.bark.crevice_color)), ("leaf", recipe.foliage.color_for_season(season)), ("accent", Vec3::from_array(recipe.accent_color.unwrap_or([0.5; 3])))];
     given.extend(colours.map(|(k, v)| (k.to_string(), v)));
+    given.extend([("sky".to_string(), Vec3::Y), ("north".to_string(), Vec3::NEG_Z)]);
     given
 }
 
 fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Built> {
     let group = recipe.nodes.as_ref().ok_or("there is no graph")?;
-    let world = World { recipe, draft };
-    let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), above: None, made: Mutex::default(), known: Mutex::default() };
+    let world = World { recipe, draft, needs: Mutex::default() };
+    let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let out = scope.thing("out")?;
     let mut plant = Plant::new(recipe, seed, age);
+    if limbs::has(&out) {
+        limbs::put(&mut plant, &out, age);
+        return Ok(plant.finish(recipe.growth.trunk_radius));
+    }
     plant.body = out.skin.m.clone();
     if let Some(s) = &out.solid && plant.body.is_empty() {
         plant.body = s.skin(0.0).m;

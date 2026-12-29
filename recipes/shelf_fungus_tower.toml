@@ -29,6 +29,7 @@ upper_color = [0.2, 0.15, 0.085]
 roughness = 0.85
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.2
@@ -45,67 +46,190 @@ roughness = 0.5
 height = [2.8, 4.6]
 shelf_width = [1.35, 1.95]
 
-[assembly]
-veins = "plain"
-seedling = 0.25
-[[assembly.part]]
-name = "plant"
-shape = "stem"
-material = "bark"
-variants = 0
-stretch = true
-length = 3.4
-width = 0.42
-uneven = 0.0
-outline = [[0.0, 1.35], [0.1, 1.1], [0.7, 0.72], [0.93, 0.5], [0.98, 0.36], [1.0, 0.18]]
-lumps = [0.06, 6]
-joints = { every = [0.035, 0.06], depth = 0.035, wide = 0.8 }
-wiggle = 2
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+long = "1.001 * height"
+half = 0.21
+shape = { op = "ramp", join = "curve", keys = [[0, 1.35], [0.1, 1.1], [0.7, 0.72], [0.93, 0.5], [0.98, 0.36], [1, 0.18]] }
+joint = "v / 0.0475 + 0.2632 * (noise(v / 0.08075) - 0.5)"
+pinch = "(joint > 0.5) * (1 - smooth(min(fract(joint), 1 - fract(joint)) / 0.4))"
+lump = "2 * noise(cos(6.2832 * a) * 1.528 * shape, sin(6.2832 * a) * 1.528 * shape, v / half * 1.528) - 1"
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+shelf_n = "round(long * 0.93 / 0.185 + 1)"
+shelf_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+shelf_first = { op = "random", low = 0, high = 1, per = "group" }
+side_n = "((age > -0.001 + 0.8)) * ((draw(0, 1) < 0.25))"
+side_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+side_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.plant.axis]
+op = "line"
+length = "long"
+steps = 45
+rise = "90 + 1.22 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.002555 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.plant.body]
+op = "sweep"
+radius = "girth * (1 - 0.035 * pinch) * (1 + 0.12 * lump)"
+line = "@axis"
 sides = 32
 rings = 90
-color = [0.075, 0.043, 0.027]
-mottle = 0.5
-grows = [
-  { part = "shelf", spacing = 0.185, from = 0.025, to = 0.955, turn = 45, lean = [84, 90], upright = 0.93, size = [0.50, 1.0], sink = 1.0, jitter = 0.16 },
-  { part = "side", arrange = "along", from = 0.17, to = 0.17, lean = [50, 50], sink = 0.2, chance = 0.25, age = 0.8 },
-]
 
-[[assembly.part]]
-name = "side"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 1.0
-width = 0.34
-seek = 2.5
-outline = [[0.0, 1.2], [0.7, 0.8], [1.0, 0.3]]
-lumps = [0.06, 6]
+[nodes.plant.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.075, 0.043, 0.027) * (1 + 0.8 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+
+[nodes.plant.shelf_at]
+op = "points"
+on = "@axis"
+count = "shelf_n"
+at = { t = "mix(0.025, 0.955, 1 - shelf_old) + rand(-0.064, 0.064) * 0.93 / max(1, n - 1)", a = "shelf_first - i * 0.125 + rand(-0.007639, 0.007639)" }
+
+[nodes.plant.shelfs]
+op = "copy"
+what = "@shelf"
+at = "@shelf_at"
+size = "mix(0.5, 1, shelf_old) * rand(0.9712, 1.029)"
+with = { old = "shelf_old" }
+turn = 180
+lean = "mix(84, 90, shelf_old) + rand(-2.016, 2.016) - 90"
+upright = 0.93
+sink = "1 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.side_at]
+op = "points"
+on = "@axis"
+count = "side_n"
+at = { t = "mix(0.17, 0.17, 1 - side_old) + rand(-0.12, 0.12) * 0 / max(1, n - 1)", a = "side_first - i * 0.382 + rand(-0.01432, 0.01432)" }
+
+[nodes.plant.sides]
+op = "copy"
+what = "@side_"
+at = "@side_at"
+size = "rand(0.946, 1.054)"
+with = { old = "side_old" }
+turn = 180
+lean = "50 + rand(-3.78, 3.78) - 90"
+sink = "0.2 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@shelfs", "@sides"]
+
+[nodes.shelf]
+long = "0.175 * draw(0.944, 1.056)"
+half = "shelf_width / 2 * draw(0.965, 1.035)"
+lump = "2 * noise(cos(6.2832 * a) * 3.565 * min(r / half, 1), sin(6.2832 * a) * 3.565 * min(r / half, 1), y / half * 3.565) - 1"
+lobes = 1
+lobe = "a - 0.25"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+high = { op = "ramp", join = "curve", keys = [[0, 0], [0.2444, 0.05], [0.4401, 0.16], [0.4776, 0.24], [0.4978, 0.4], [0.5155, 0.56], [0.5442, 0.66], [0.7553, 0.86], [1, 1]] }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.42, 0.22, 0.055)", b = "rgb(0.22, 0.205, 0.185)", by = "old" }
+stripe = "fract(high * 27 + 0.35 * (noise(x / half * 1.15, y / half * 0.45, z / half * 1.15) - 0.5) * 1.6)"
+banded = { op = "mix", a = "aged", b = "rgb(0.27, 0.085, 0.026)", by = "(smooth((0.23 - abs(stripe - 0.5)) / 0.1 + 0.5)) * (1 - 0.95 * smooth(2 * old - 0.6)) * (clamp(1 - 0.35 * (0.35 + grain)))" }
+below = { op = "mix", a = "banded", b = "rgb(0.6, 0.5, 0.33)", by = "t < 0.4978" }
+edged = { op = "mix", a = "below", b = "rgb(0.8, 0.74, 0.58)", by = "smooth((r / half - 0.95) / 0.05)" }
+to_sky = "nx * sky.x + ny * sky.y + nz * sky.z"
+patch = "noise(x / half * 0.85, y / half * 0.85, z / half * 0.85)"
+topped = { op = "mix", a = "edged", b = "rgb(0.075, 0.115, 0.032) * (0.7 + 0.6 * patch)", by = "smooth((to_sky * 0.6 + patch - 1.25 + 1.1 * mix(-0.6, 0.45, old)) / 0.22) * smooth((to_sky + 0.1) / 0.4)" }
+
+[nodes.shelf.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.05 * long", "0.5 * half"], [0, "0.16 * long", "0.9 * half"], [0, "0.24 * long", "0.975 * half"], [0, "0.4 * long", "1 * half"], [0, "0.56 * long", "0.985 * half"], [0, "0.66 * long", "0.93 * half"], [0, "0.86 * long", "0.5 * half"], [0, "1 * long", 0]]
+steps = 60
+
+[nodes.shelf.turned]
+op = "revolve"
+line = "@outline"
+sides = 88
+radius = "(max(1 - 0.95 * own * (1 - smooth(off / 0.5)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.shelf.rough]
+op = "displace"
+what = "@turned"
+by = "0.012 * lump * min(half, 2 * r)"
+lift = "0.012 * r ^ 2 / half * (wave(7 * a + draw(0, 1)) + 0.5 * wave(11 * a + draw(0, 1)))"
+
+[nodes.shelf.out]
+op = "paint"
+what = "@rough"
+colour = "topped * (1 + 0.48 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.side_]
+long = "1 * draw(0.952, 1.048)"
+half = "0.17 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.2], [0.7, 0.8], [1, 0.3]] }
+lump = "2 * noise(cos(6.2832 * a) * 1.528 * shape, sin(6.2832 * a) * 1.528 * shape, v / half * 1.528) - 1"
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+shelf_n = "round(long * 0.51 / 0.17 + 1)"
+shelf_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+shelf_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.side_.axis]
+op = "line"
+length = "long"
+steps = 12
+rise = 90
+thick = "girth"
+toward = "sky"
+pull = 7.5
+
+[nodes.side_.body]
+op = "sweep"
+radius = "girth * (1 + 0.12 * lump)"
+line = "@axis"
 sides = 24
 rings = 24
-color = [0.075, 0.043, 0.027]
-grows = [{ part = "shelf", spacing = 0.17, from = 0.45, to = 0.96, turn = 45, lean = [84, 90], upright = 0.93, size = [0.30, 0.45], sink = 1.0, jitter = 0.16 }]
 
-# A thick half-round step, its open side toward the column.
-[[assembly.part]]
-name = "shelf"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.175
-width = 1.70
-uneven = 0.35
-profile = [[0.0, 0.0], [0.5, 0.05], [0.90, 0.16], [0.975, 0.24], [1.0, 0.40], [0.985, 0.56], [0.93, 0.66], [0.5, 0.86], [0.0, 1.0]]
-lobes = { count = [1, 1], depth = 0.95, gap = 0.50 }
-wave = [7, 0.006]
-lumps = [0.006, 14]
-sides = 88
-rings = 60
-color = [0.42, 0.22, 0.055]
-old_color = [0.22, 0.205, 0.185]
-bands = { count = 27, color = [0.27, 0.085, 0.026], wide = 0.46, uneven = 0.35, fade = 0.95 }
-under_color = [0.60, 0.50, 0.33]
-edge_color = [0.80, 0.74, 0.58]
-edge = 0.05
-top_color = [0.075, 0.115, 0.032]
-top = [-0.6, 0.45]
-mottle = 0.3
+[nodes.side_.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.075, 0.043, 0.027) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+
+[nodes.side_.shelf_at]
+op = "points"
+on = "@axis"
+count = "shelf_n"
+at = { t = "mix(0.45, 0.96, 1 - shelf_old) + rand(-0.064, 0.064) * 0.51 / max(1, n - 1)", a = "shelf_first - i * 0.125 + rand(-0.007639, 0.007639)" }
+
+[nodes.side_.shelfs]
+op = "copy"
+what = "@shelf"
+at = "@shelf_at"
+size = "mix(0.3, 0.45, shelf_old) * rand(0.9712, 1.029)"
+with = { old = "shelf_old" }
+turn = 180
+lean = "mix(84, 90, shelf_old) + rand(-2.016, 2.016) - 90"
+upright = 0.93
+sink = "1 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.side_.out]
+op = "merge"
+of = ["@painted", "@shelfs"]

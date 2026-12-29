@@ -28,6 +28,7 @@ upper_color = [0.27, 0.27, 0.17]
 roughness = 0.85
 
 [foliage]
+veins = "along"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.46
@@ -47,135 +48,392 @@ frond_length = [1.62, 1.78]
 leaf_length = [0.38, 0.55]
 leaf_width = [0.021, 0.025]
 
-[assembly]
-veins = "along"
-seedling = 0.2
-[[assembly.part]]
-name = "plant"
-grows = [{ part = "cane", arrange = "ground", count = [[12, 15]], reach = [0.0, 0.31], raise = [-0.03, -0.03], lean = [0, 6], size = [1.0, 0.22], jitter = 0.7, clear = 0.1 }]
+[nodes]
+grown = "0.2 + 0.8 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "cane"
-shape = "stem"
-material = "bark"
-variants = 0
-stretch = true
-length = 4.6
-width = 0.086
-uneven = 0.2
-outline = [[0.0, 1.35], [0.02, 1.1], [0.1, 1.0], [1.0, 0.82]]
-joints = { every = [0.10, 0.15], depth = 0.045, wide = 0.3 }
-curl = [6, -6]
-wiggle = 1.5
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0, scale = 1 }
+fuse = true
+
+[nodes.plant]
+cane_n = "(round(draw(11.51, 15.49) * (0.35 + 0.65 * min(age, 1.3))))"
+cane_old = "sqrt((i + 0.5) / n)"
+cane_way = "draw(0, 360) + i * 137.508 + rand(-23.8, 23.8)"
+cane_far = "mix(0, 0.31, clamp(cane_old + rand(-0.175, 0.175) / sqrt(n)))"
+cane_size = "mix(1, 0.22, cane_old) * rand(0.874, 1.126)"
+
+[nodes.plant.cane_at]
+op = "points"
+count = "cane_n"
+at = { x = "cane_far * sin(0.0174533 * cane_way)", z = "cane_far * cos(0.0174533 * cane_way)", y = -0.03 }
+
+[nodes.plant.out]
+op = "copy"
+what = "@cane"
+at = "@cane_at"
+size = "cane_size"
+with = { scale = "cane_size", old = "cane_old" }
+turn = "cane_way"
+lean = "mix(0, 6, cane_old) + rand(-8.82, 8.82)"
+tint = "rand(-0.4, 0.4)"
+apart = [4.6, 0.1]
+
+[nodes.cane]
+long = "1.355 * height - 3.337"
+half = "cane_width / 2 * draw(0.98, 1.02)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.35], [0.02, 1.1], [0.1, 1], [1, 0.82]] }
+joint = "v / 0.125 + 0.2 * (noise(v / 0.2125) - 0.5)"
+pinch = "(joint > 0.5) * (1 - smooth(min(fract(joint), 1 - fract(joint)) / 0.15))"
+deep = "clamp(0.6 * pinch)"
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.17, 0.21, 0.07)", b = "rgb(0.21, 0.19, 0.11)", by = "1 - smooth(t / 0.45)" }
+tipped = { op = "mix", a = "footed", b = "rgb(0.33, 0.38, 0.1)", by = "smooth((t - 0.6) * 3.5)" }
+hollows = { op = "mix", a = "tipped", b = "rgb(0.1, 0.08, 0.045)", by = "smooth(1.3 * deep)" }
+shaft_old = "old"
+spray_n = "(round(draw(0.51, 2.49))) * ((age > -0.001 + 0.8)) * ((draw(0, 1) < 0.4))"
+spray_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+spray_first = { op = "random", low = 0, high = 1, per = "group" }
+spray_size = "rand(0.892, 1.108)"
+
+[nodes.cane.axis]
+op = "line"
+length = "long"
+steps = 48
+rise = "90 + (mix(6, -6, old) * draw(0.94, 1.06)) * t + 0.915 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.001916 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.cane.body]
+op = "sweep"
+radius = "girth * (1 - 0.045 * pinch)"
+line = "@axis"
 sides = 11
 rings = 230
-color = [0.17, 0.21, 0.07]
-foot_color = [0.21, 0.19, 0.11]
-foot_to = 0.45
-tip_color = [0.33, 0.38, 0.10]
-tip_from = 0.6
-valley_color = [0.10, 0.08, 0.045]
-mottle = 0.2
-tile = 0.6
-grows = [
-  { part = "shaft", arrange = "tip", sink = 0.2, jitter = 0.0, inherit = false },
-  { part = "spray", count = [[1, 2]], from = 0.965, to = 0.985, lean = [55, 75], sink = 0.3, jitter = 0.6, chance = 0.4, age = 0.8, inherit = false },
-]
 
-# The rolled feet of all leaves, waxy and pale.
-[[assembly.part]]
-name = "shaft"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 0.55
-width = 0.092
-uneven = 0.2
-outline = [[0.0, 0.92], [0.06, 1.05], [0.3, 1.0], [0.75, 0.7], [1.0, 0.36]]
+[nodes.cane.painted]
+op = "paint"
+what = "@body"
+colour = "hollows * (1 + 0.32 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.6))", "v / 0.6"]
+
+[nodes.cane.shaft_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.cane.shafts]
+op = "copy"
+what = "@shaft"
+at = "@shaft_at"
+size = "1 / scale"
+with = { scale = 1, old = "shaft_old" }
+turn = 180
+lean = -90
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.cane.spray_at]
+op = "points"
+on = "@axis"
+count = "spray_n"
+at = { t = "mix(0.965, 0.985, 1 - spray_old) + rand(-0.24, 0.24) * 0.02 / max(1, n - 1)", a = "spray_first - i * 0.382 + rand(-0.02865, 0.02865)" }
+
+[nodes.cane.sprays]
+op = "copy"
+what = "@spray"
+at = "@spray_at"
+size = "spray_size / scale"
+with = { scale = 1, old = "(floor(min(spray_old, 0.999) * 3) + 0.5) / 3" }
+turn = 180
+lean = "mix(55, 75, spray_old) + rand(-7.56, 7.56) - 90"
+sink = "0.3 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.cane.out]
+op = "merge"
+of = ["@painted", "@shafts", "@sprays"]
+
+[nodes.shaft]
+long = "0.55 * draw(0.968, 1.032)"
+half = "0.046 * draw(0.98, 1.02)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.92], [0.06, 1.05], [0.3, 1], [0.75, 0.7], [1, 0.36]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.3, 0.38, 0.1)", b = "rgb(0.42, 0.47, 0.24)", by = "1 - smooth(t / 0.5)" }
+frond_n = "(round(draw(5.51, 8.49) * (0.35 + 0.65 * min(age, 1.3))))"
+frond_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+frond_first = { op = "random", low = 0, high = 1, per = "group" }
+frond_size = "mix(0.95, 1, frond_old) * rand(0.937, 1.063)"
+
+[nodes.shaft.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.shaft.body]
+op = "sweep"
+line = "@axis"
 sides = 14
 rings = 12
-color = [0.30, 0.38, 0.10]
-foot_color = [0.42, 0.47, 0.24]
-foot_to = 0.5
-mottle = 0.1
-grows = [
-  { part = "frond", count = [[6, 8]], from = 0.72, to = 1.0, turn = 137.5, lean = [6, 43], size = [0.95, 1.0], sink = 0.6, jitter = 0.35 },
-]
 
-[[assembly.part]]
-name = "frond"
-shape = "stem"
-material = "leaf"
-variants = 8
-length = 1.68
-width = 0.023
-uneven = 0.35
-outline = [[0.0, 1.7], [0.08, 1.05], [0.3, 0.75], [0.7, 0.45], [1.0, 0.1]]
-flat = 0.8
-curl = [-48, -78]
-curl_at = [0.15, 1.0]
-sides = 6
-rings = 14
-color = [0.42, 0.33, 0.045]
-foot_color = [0.40, 0.34, 0.08]
-grows = [{ part = "leaf", count = [[84, 92]], turn = 180, flat = true, upright = 0.2, from = 0.2, to = 0.995, lean = [26, 62], size = [0.5, 1.0], ease = 0.45, sink = 0.2, jitter = 0.15, bake = true }]
+[nodes.shaft.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.16 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 
-[[assembly.part]]
-name = "leaf"
-shape = "paddle"
-variants = 5
-length = 0.46
-width = 0.024
-uneven = 0.4
-outline = [[0.0, 0.45], [0.08, 0.9], [0.35, 1.0], [0.7, 0.75], [1.0, 0.03]]
-thickness = [[0.0, 0.0]]
-hollow = [50, 40]
-curl = [-18, -48]
-curl_at = [0.3, 1.0]
-sides = 2
-rings = 5
-color = [0.05, 0.135, 0.025]
-foot_color = [0.26, 0.28, 0.05]
-foot_to = 0.08
-mottle = 0.12
+[nodes.shaft.frond_at]
+op = "points"
+on = "@axis"
+count = "frond_n"
+at = { t = "mix(0.72, 1, 1 - frond_old) + rand(-0.14, 0.14) * 0.28 / max(1, n - 1)", a = "frond_first - i * 0.3819 + rand(-0.01671, 0.01671)" }
 
-[[assembly.part]]
-name = "spray"
-shape = "stem"
-material = "flesh"
-variants = 3
-length = 0.5
-width = 0.018
-curl = [-40, -60]
-outline = [[0.0, 1.3], [0.3, 0.8], [1.0, 0.2]]
+[nodes.shaft.fronds]
+op = "copy"
+what = "@frond"
+at = "@frond_at"
+size = "frond_size"
+with = { scale = 1, old = "(floor(min(frond_old, 0.999) * 8) + 0.5) / 8" }
+turn = 180
+lean = "mix(6, 43, frond_old) + rand(-4.41, 4.41) - 90"
+sink = "0.6 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.shaft.out]
+op = "merge"
+of = ["@painted", "@fronds"]
+
+[nodes.spray]
+long = "0.5 * draw(0.952, 1.048)"
+half = "0.009 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.3], [0.3, 0.8], [1, 0.2]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+strand_n = "(round(draw(23.51, 28.49) * (0.35 + 0.65 * min(age, 1.3))))"
+strand_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+strand_first = { op = "random", low = 0, high = 1, per = "group" }
+strand_size = "rand(0.874, 1.126)"
+
+[nodes.spray.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-40, -60, old) * draw(0.91, 1.09)) * t"
+thick = "girth"
+
+[nodes.spray.body]
+op = "sweep"
+line = "@axis"
 sides = 6
 rings = 8
-color = [0.42, 0.36, 0.08]
-grows = [{ part = "strand", count = [[24, 28]], from = 0.3, to = 1.0, lean = [30, 70], sink = 0.3, jitter = 0.7, bake = true }]
 
-[[assembly.part]]
-name = "strand"
-shape = "stem"
-material = "flesh"
-variants = 4
-length = 0.2
-width = 0.005
-uneven = 0.6
-curl = [-30, -80]
-outline = [[0.0, 1.0], [1.0, 0.6]]
+[nodes.spray.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.42, 0.36, 0.08) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.spray.strand_at]
+op = "points"
+on = "@axis"
+count = "strand_n"
+at = { t = "mix(0.3, 1, 1 - strand_old) + rand(-0.28, 0.28) * 0.7 / max(1, n - 1)", a = "strand_first - i * 0.382 + rand(-0.03342, 0.03342)" }
+
+[nodes.spray.strands]
+op = "copy"
+what = "@strand"
+at = "@strand_at"
+size = "strand_size"
+with = { scale = 1, old = "(floor(min(strand_old, 0.999) * 4) + 0.5) / 4" }
+turn = 180
+lean = "mix(30, 70, strand_old) + rand(-8.82, 8.82) - 90"
+sink = "0.3 * r"
+variants = 2
+fuse = true
+
+[nodes.spray.out]
+op = "merge"
+of = ["@painted", "@strands"]
+
+[nodes.frond]
+long = "frond_length * draw(0.944, 1.056)"
+half = "0.0115 * draw(0.965, 1.035)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.7], [0.08, 1.05], [0.3, 0.75], [0.7, 0.45], [1, 0.1]] }
+girth = "half * shape"
+wide_at = "girth"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.42, 0.33, 0.045)", b = "rgb(0.4, 0.34, 0.08)", by = "1 - smooth(t / 0.3)" }
+leaf_n = "(round(draw(83.51, 92.49) * (0.35 + 0.65 * min(age, 1.3))))"
+leaf_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+leaf_size = "mix(0.5, 1, leaf_old) * rand(0.973, 1.027)"
+
+[nodes.frond.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-48, -78, old) * draw(0.895, 1.105)) * (clamp((t - 0.15) / 0.85))"
+thick = "girth"
+
+[nodes.frond.body]
+op = "sweep"
+section = ["wide_at * cos(6.2832 * a)", "wide_at * 0.8 * sin(6.2832 * a)"]
+line = "@axis"
+sides = 6
+rings = 14
+
+[nodes.frond.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (leaf / rgb(0.05, 0.135, 0.025)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.frond.leaf_at]
+op = "points"
+on = "@axis"
+count = "leaf_n"
+at = { t = "mix(0.2, 0.995, 1 - leaf_old) + rand(-0.06, 0.06) * 0.795 / max(1, n - 1)", a = "0.25 - i * 0.5" }
+
+[nodes.frond.leafs]
+op = "copy"
+what = "@leaf_"
+at = "@leaf_at"
+size = "leaf_size"
+with = { scale = 1, old = "(floor(min(leaf_old, 0.999) * 5) + 0.5) / 5" }
+turn = 180
+lean = "mix(26, 62, leaf_old ^ 0.45) + rand(-1.89, 1.89) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+upright = 0.2
+sink = "0.2 * r"
+variants = 2
+fuse = true
+
+[nodes.frond.out]
+op = "merge"
+of = ["@painted", "@leafs"]
+
+[nodes.strand]
+long = "0.2 * draw(0.904, 1.096)"
+half = "0.0025 * draw(0.94, 1.06)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [1, 0.6]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+fruit_n = "(round(draw(6.51, 9.49) * (0.35 + 0.65 * min(age, 1.3))))"
+fruit_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+fruit_first = { op = "random", low = 0, high = 1, per = "group" }
+fruit_size = "rand(0.91, 1.09)"
+
+[nodes.strand.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-30, -80, old) * draw(0.82, 1.18)) * t"
+thick = "girth"
+
+[nodes.strand.body]
+op = "sweep"
+line = "@axis"
 sides = 4
 rings = 5
-color = [0.46, 0.40, 0.09]
-grows = [{ part = "fruit", count = [[7, 9]], from = 0.25, to = 1.0, lean = [50, 80], sink = 0.2, jitter = 0.5, bake = true }]
 
-[[assembly.part]]
-name = "fruit"
-shape = "stem"
-material = "flesh"
-length = 0.016
-width = 0.0095
-outline = [[0.0, 0.5], [0.3, 1.0], [0.65, 0.95], [1.0, 0.3]]
+[nodes.strand.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.46, 0.4, 0.09) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.strand.fruit_at]
+op = "points"
+on = "@axis"
+count = "fruit_n"
+at = { t = "mix(0.25, 1, 1 - fruit_old) + rand(-0.2, 0.2) * 0.75 / max(1, n - 1)", a = "fruit_first - i * 0.382 + rand(-0.02387, 0.02387)" }
+
+[nodes.strand.fruits]
+op = "copy"
+what = "@fruit"
+at = "@fruit_at"
+size = "fruit_size"
+with = { scale = 1, old = "(floor(min(fruit_old, 0.999) * 4) + 0.5) / 4" }
+turn = 180
+lean = "mix(50, 80, fruit_old) + rand(-6.3, 6.3) - 90"
+sink = "0.2 * r"
+variants = 2
+fuse = true
+
+[nodes.strand.out]
+op = "merge"
+of = ["@painted", "@fruits"]
+
+[nodes.leaf_]
+long = "leaf_length * draw(0.936, 1.064)"
+half = "leaf_width / 2 * draw(0.96, 1.04)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.45], [0.08, 0.9], [0.35, 1], [0.7, 0.75], [1, 0.03]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.05, 0.135, 0.025)", b = "rgb(0.26, 0.28, 0.05)", by = "1 - smooth(t / 0.08)" }
+
+[nodes.leaf_.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-18, -48, old) * draw(0.88, 1.12)) * (clamp((t - 0.3) / 0.7))"
+thick = "max(0 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.leaf_.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 3
+rings = 5
+fold = "mix(25, 20, old) * (1 - 0.18 * off)"
+ahead = "min(half * shape * (0.466 + 0.373 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+
+[nodes.leaf_.out]
+op = "paint"
+what = "@blade"
+colour = "footed * (leaf / rgb(0.05, 0.135, 0.025)) * (1 + 0.192 * grain)"
+to = "leaf"
+
+[nodes.fruit]
+long = "0.016 * draw(0.952, 1.048)"
+half = "0.00475 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.5], [0.3, 1], [0.65, 0.95], [1, 0.3]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.62, 0.36, 0.03)", b = "rgb(0.55, 0.22, 0.02)", by = "old" }
+
+[nodes.fruit.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.fruit.body]
+op = "sweep"
+line = "@axis"
 sides = 5
 rings = 3
-color = [0.62, 0.36, 0.03]
-old_color = [0.55, 0.22, 0.02]
+
+[nodes.fruit.out]
+op = "paint"
+what = "@body"
+colour = "aged * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]

@@ -34,6 +34,7 @@ upper_color = [0.2, 0.17, 0.14]
 roughness = 0.85
 
 [foliage]                         # not used: a fungus has no leaves
+veins = "plain"
 leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.1
@@ -46,94 +47,253 @@ sss_color = [0.6, 0.42, 0.24]
 roughness = 0.5
 
 # A small ring in short turf. The caps are bells that open flat and keep a blunt boss; the gills are few and wide apart, the stems thin and tough.
-[assembly]
-veins = "plain"
-seedling = 0.5
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "tuft", arrange = "ground", count = [[17, 20]], reach = [0.31, 0.36], lean = [0, 0], size = [0.85, 1.05], jitter = 0.35 },
-]
-[[assembly.part]]
-name = "tuft"
-grows = [
-  { part = "stem", arrange = "ground", count = [[1, 3]], reach = [0.004, 0.034], raise = [-0.0035, -0.0035], lean = [2, 12], size = [1.05, 0.8], jitter = 0.8, clear = 0.75 },
-  { part = "young_stem", arrange = "ground", count = [[0, 2]], reach = [0.014, 0.042], raise = [-0.0035, -0.0035], lean = [2, 14], size = [1.0, 0.75], jitter = 0.9, clear = 0.8 },
-]
+[nodes]
+grown = "0.5 + 0.5 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "stem"
-shape = "stem"
-material = "flesh"
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+tuft_n = "(round(draw(16.51, 20.49) * (0.35 + 0.65 * min(age, 1.3))))"
+tuft_old = "sqrt((i + 0.5) / n)"
+tuft_way = "draw(0, 360) + i * 137.508 + rand(-11.9, 11.9)"
+tuft_far = "mix(0.31, 0.36, clamp(tuft_old + rand(-0.0875, 0.0875) / sqrt(n)))"
+
+[nodes.plant.tuft_at]
+op = "points"
+count = "tuft_n"
+at = { x = "tuft_far * sin(0.0174533 * tuft_way)", z = "tuft_far * cos(0.0174533 * tuft_way)" }
+
+[nodes.plant.out]
+op = "copy"
+what = "@tuft"
+at = "@tuft_at"
+size = "mix(0.85, 1.05, tuft_old) * rand(0.937, 1.063)"
+with = { old = 0.5 }
+turn = "tuft_way"
+lean = "rand(-4.41, 4.41)"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tuft]
+stem_n = "(round(draw(0.51, 3.49) * (0.35 + 0.65 * min(age, 1.3))))"
+stem_old = "sqrt((i + 0.5) / n)"
+stem_way = "draw(0, 360) + i * 137.508 + rand(-27.2, 27.2)"
+stem_far = "mix(0.004, 0.034, clamp(stem_old + rand(-0.2, 0.2) / sqrt(n)))"
+young_stem_n = "(round(draw(-0.49, 2.49)))"
+young_stem_old = "sqrt((i + 0.5) / n)"
+young_stem_way = "draw(0, 360) + i * 137.508 + rand(-30.6, 30.6)"
+young_stem_far = "mix(0.014, 0.042, clamp(young_stem_old + rand(-0.225, 0.225) / sqrt(n)))"
+
+[nodes.tuft.stem_at]
+op = "points"
+count = "stem_n"
+at = { x = "stem_far * sin(0.0174533 * stem_way)", z = "stem_far * cos(0.0174533 * stem_way)", y = -0.0035 }
+
+[nodes.tuft.stems]
+op = "copy"
+what = "@stem"
+at = "@stem_at"
+size = "mix(1.05, 0.8, stem_old) * rand(0.856, 1.144)"
+with = { old = 0.5 }
+turn = "stem_way"
+lean = "mix(2, 12, stem_old) + rand(-10.08, 10.08)"
 variants = 5
-length = 0.050
-width = 0.0036
-uneven = 0.7
-outline = [[0.0, 1.05], [0.2, 0.95], [1.0, 0.95]]
-curl = [6, 6]
-wiggle = 3
+tint = "rand(-0.4, 0.4)"
+apart = [0.05, 0.75]
+
+[nodes.tuft.young_stem_at]
+op = "points"
+count = "young_stem_n"
+at = { x = "young_stem_far * sin(0.0174533 * young_stem_way)", z = "young_stem_far * cos(0.0174533 * young_stem_way)", y = -0.0035 }
+
+[nodes.tuft.young_stems]
+op = "copy"
+what = "@young_stem"
+at = "@young_stem_at"
+size = "mix(1, 0.75, young_stem_old) * rand(0.838, 1.162)"
+with = { old = 0.5 }
+turn = "young_stem_way"
+lean = "mix(2, 14, young_stem_old) + rand(-11.34, 11.34)"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+apart = [0.034, 0.8]
+
+[nodes.tuft.out]
+op = "merge"
+of = ["@stems", "@young_stems"]
+
+[nodes.stem]
+long = "stem_length * draw(0.888, 1.112)"
+half = "0.0018 * draw(0.93, 1.07)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.05], [0.2, 0.95], [1, 0.95]] }
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.34, 0.225, 0.125)", b = "rgb(0.2, 0.115, 0.055)", by = "1 - smooth(t / 0.4)" }
+cap_old = "old"
+
+[nodes.stem.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (6 * draw(0.79, 1.21)) * t + 1.83 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.003833 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.stem.body]
+op = "sweep"
+line = "@axis"
 sides = 12
 rings = 12
-color = [0.34, 0.225, 0.125]
-foot_color = [0.20, 0.115, 0.055]
-foot_to = 0.4
-mottle = 0.2
-grows = [{ part = "cap", arrange = "tip", sink = 0.4, upright = 0.5, lean = [0, 9], jitter = 0.4 }]
 
-[[assembly.part]]
-name = "cap"
-shape = "turned"
-material = "flesh"
-variants = 6
-length = 0.0105
-width = 0.036
-uneven = 0.8
-profile = [[0.0, 0.0], [0.07, -0.02], [0.15, 0.30], [0.30, 0.20], [0.60, -0.02], [0.84, -0.22], [0.94, -0.28], [0.985, -0.22], [1.0, -0.10], [0.97, 0.08], [0.87, 0.30], [0.68, 0.50], [0.48, 0.63], [0.34, 0.74], [0.22, 0.90], [0.12, 0.975], [0.05, 0.998], [0.0, 1.0]]
-ribs = { count = [22, 26], depth = 0.10, sharp = 0.75, from = 0.12, to = 0.45 }
-wave = [3, 0.03]
-sides = 112
-rings = 26
-color = [0.300, 0.180, 0.092]
-old_color = [0.350, 0.230, 0.130]
-under_color = [0.46, 0.355, 0.23]
-valley_color = [0.34, 0.235, 0.135]
-edge_color = [0.36, 0.24, 0.135]
-edge = 0.12
-tip_color = [0.200, 0.098, 0.042]
-tip_from = 0.62
-mottle = 0.2
+[nodes.stem.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.32 * grain)"
+to = "flesh"
+uv = ["a", "t"]
 
-[[assembly.part]]
-name = "young_stem"
-shape = "stem"
-material = "flesh"
-variants = 3
-length = 0.034
-width = 0.0033
-uneven = 0.6
-curl = [5, 5]
+[nodes.stem.cap_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.stem.caps]
+op = "copy"
+what = "@cap"
+at = "@cap_at"
+size = "rand(0.928, 1.072)"
+with = { old = "(floor(min(cap_old, 0.999) * 6) + 0.5) / 6" }
+turn = 180
+lean = "mix(0, 9, cap_old) + rand(-5.04, 5.04) - 90"
+upright = 0.5
+sink = "r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.stem.out]
+op = "merge"
+of = ["@painted", "@caps"]
+
+[nodes.young_stem]
+long = "0.034 * draw(0.904, 1.096)"
+half = "0.00165 * draw(0.94, 1.06)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.34, 0.225, 0.125)", b = "rgb(0.2, 0.115, 0.055)", by = "1 - smooth(t / 0.4)" }
+young_cap_old = "old"
+
+[nodes.young_stem.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (5 * draw(0.82, 1.18)) * t"
+thick = "girth"
+
+[nodes.young_stem.body]
+op = "sweep"
+line = "@axis"
 sides = 10
 rings = 8
-color = [0.34, 0.225, 0.125]
-foot_color = [0.20, 0.115, 0.055]
-foot_to = 0.4
-grows = [{ part = "young_cap", arrange = "tip", sink = 0.4, upright = 0.4, lean = [0, 8], jitter = 0.4 }]
-[[assembly.part]]
-name = "young_cap"
-shape = "turned"
-material = "flesh"
+
+[nodes.young_stem.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.young_stem.young_cap_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.young_stem.young_caps]
+op = "copy"
+what = "@young_cap"
+at = "@young_cap_at"
+size = "rand(0.928, 1.072)"
+with = { old = 0.5 }
+turn = 180
+lean = "mix(0, 8, young_cap_old) + rand(-5.04, 5.04) - 90"
+upright = 0.4
+sink = "r"
 variants = 4
-length = 0.0130
-width = 0.0185
-uneven = 0.6
-profile = [[0.0, 0.02], [0.24, 0.02], [0.34, 0.10], [0.80, -0.12], [0.94, -0.12], [1.0, 0.0], [0.97, 0.22], [0.86, 0.48], [0.64, 0.74], [0.38, 0.92], [0.18, 0.99], [0.0, 1.0]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.young_stem.out]
+op = "merge"
+of = ["@painted", "@young_caps"]
+
+[nodes.cap]
+long = "0.0105 * draw(0.872, 1.128)"
+half = "cap_width / 2 * draw(0.92, 1.08)"
+ribs = "round(draw(21.51, 26.49))"
+valley = "(smooth((t - 0.12) / 0.05)) * (smooth((0.45 - t) / 0.05)) * (1 - (1 - abs(2 * fract(a * ribs) - 1)) ^ 0.75)"
+deep = "clamp(valley)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.3, 0.18, 0.092)", b = "rgb(0.35, 0.23, 0.13)", by = "old" }
+below = { op = "mix", a = "aged", b = "rgb(0.46, 0.355, 0.23)", by = "t < 0.5035" }
+edged = { op = "mix", a = "below", b = "rgb(0.36, 0.24, 0.135)", by = "smooth((r / half - 0.88) / 0.12)" }
+tipped = { op = "mix", a = "edged", b = "rgb(0.2, 0.098, 0.042)", by = "smooth((y / long - 0.62) * 3.684)" }
+hollows = { op = "mix", a = "tipped", b = "rgb(0.34, 0.235, 0.135)", by = "smooth(1.3 * deep)" }
+
+[nodes.cap.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "-0.02 * long", "0.07 * half"], [0, "0.3 * long", "0.15 * half"], [0, "0.2 * long", "0.3 * half"], [0, "-0.02 * long", "0.6 * half"], [0, "-0.22 * long", "0.84 * half"], [0, "-0.28 * long", "0.94 * half"], [0, "-0.22 * long", "0.985 * half"], [0, "-0.1 * long", "1 * half"], [0, "0.08 * long", "0.97 * half"], [0, "0.3 * long", "0.87 * half"], [0, "0.5 * long", "0.68 * half"], [0, "0.63 * long", "0.48 * half"], [0, "0.74 * long", "0.34 * half"], [0, "0.9 * long", "0.22 * half"], [0, "0.975 * long", "0.12 * half"], [0, "0.998 * long", "0.05 * half"], [0, "1 * long", 0]]
+steps = 26
+
+[nodes.cap.turned]
+op = "revolve"
+line = "@outline"
+sides = 112
+
+[nodes.cap.rough]
+op = "displace"
+what = "@turned"
+by = "0 - 0.1 * valley * min(half * min(2 * r / half, 1), 0.9 * r)"
+lift = "0.06 * r ^ 2 / half * (wave(3 * a + draw(0, 1)) + 0.5 * wave(5 * a + draw(0, 1)))"
+
+[nodes.cap.out]
+op = "paint"
+what = "@rough"
+colour = "hollows * (1 + 0.32 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.young_cap]
+long = "0.013 * draw(0.904, 1.096)"
+half = "0.00925 * draw(0.94, 1.06)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.26, 0.145, 0.066)", b = "rgb(0.36, 0.25, 0.145)", by = "t < 0.4014" }
+tipped = { op = "mix", a = "below", b = "rgb(0.185, 0.09, 0.038)", by = "smooth((y / long - 0.6) * 3.5)" }
+
+[nodes.young_cap.outline]
+op = "curve"
+through = [[0, "0.02 * long", 0], [0, "0.02 * long", "0.24 * half"], [0, "0.1 * long", "0.34 * half"], [0, "-0.12 * long", "0.8 * half"], [0, "-0.12 * long", "0.94 * half"], [0, 0, "1 * half"], [0, "0.22 * long", "0.97 * half"], [0, "0.48 * long", "0.86 * half"], [0, "0.74 * long", "0.64 * half"], [0, "0.92 * long", "0.38 * half"], [0, "0.99 * long", "0.18 * half"], [0, "1 * long", 0]]
+steps = 22
+
+[nodes.young_cap.turned]
+op = "revolve"
+line = "@outline"
 sides = 32
-rings = 22
-color = [0.26, 0.145, 0.066]
-under_color = [0.36, 0.25, 0.145]
-tip_color = [0.185, 0.090, 0.038]
-tip_from = 0.6
-mottle = 0.2
+
+[nodes.young_cap.out]
+op = "paint"
+what = "@turned"
+colour = "tipped * (1 + 0.32 * grain)"
+to = "flesh"
+uv = ["a", "t"]
 
 # Each seed draws its own ring from these ranges, inside those of quality/species.
 [individuals]

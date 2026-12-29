@@ -227,7 +227,7 @@ left = "half * tooth"
 right = "half * tooth"
 ear = "0.0045 * auricle_length / 0.0031 * min(1, size_ ^ 1.4)"
 mirror = "flank_ < 0"
-fold = "mix(0.10, 0.8, dry > 0.9)"
+fold = "mix(5.7106, 38.6598, dry > 0.9)"
 back = "0.0005 * (kind > 0.5) * (kind < 2.5) * (f_ > 0.35) * (size_ > 0.12)"
 
 [nodes.frond.leaflet.out]

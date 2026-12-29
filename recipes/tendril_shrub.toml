@@ -28,6 +28,7 @@ upper_color = [0.12, 0.075, 0.05]
 roughness = 0.4
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.2
@@ -43,86 +44,248 @@ roughness = 0.35
 [individuals]
 height = [1.2, 1.8]
 
-[assembly]
-veins = "plain"
-seedling = 0.3
-[[assembly.part]]
-name = "plant"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.23
-width = 0.36
-profile = [[0.0, -0.15], [0.92, -0.15], [1.0, 0.15], [0.92, 0.6], [0.6, 0.93], [0.0, 1.0]]
-lumps = [0.14, 5]
+[nodes]
+grown = "0.3 + 0.7 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0, scale = 1 }
+fuse = true
+
+[nodes.plant]
+long = "0.23 * draw(0.952, 1.048)"
+half = "0.18 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.273 * min(r / half, 1), sin(6.2832 * a) * 1.273 * min(r / half, 1), y / half * 1.273) - 1"
+deep = "clamp(0 - 0.8 * lump)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(0.14, 0.09, 0.055)", b = "rgb(0.07, 0.045, 0.028)", by = "smooth(1.3 * deep)" }
+knob_n = "(round(draw(25.51, 32.49) * (0.35 + 0.65 * min(age, 1.3))))"
+knob_old = "rand(0, 1)"
+knob_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.25], [0.08333, 0.3389], [0.1667, 0.3798], [0.25, 0.4154], [0.3333, 0.4588], [0.4167, 0.5033], [0.5, 0.5483], [0.5833, 0.5959], [0.6667, 0.6474], [0.75, 0.6951], [0.8333, 0.7479], [0.9167, 0.8286], [1, 0.97]] }
+knob_size = "mix(0.6, 1.2, knob_old) * rand(0.82, 1.18)"
+tendril_n = "(round(draw(21.51, 32.49) * (0.35 + 0.65 * min(age, 1.3))))"
+tendril_old = "rand(0, 1)"
+tendril_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.55], [0.08333, 0.5733], [0.1667, 0.5976], [0.25, 0.6235], [0.3333, 0.6489], [0.4167, 0.6727], [0.5, 0.6964], [0.5833, 0.7213], [0.6667, 0.7494], [0.75, 0.7844], [0.8333, 0.8306], [0.9167, 0.8822], [1, 0.98]] }
+tendril_size = "mix(0.72, 1, tendril_old) * rand(0.892, 1.108)"
+
+[nodes.plant.outline]
+op = "curve"
+through = [[0, "-0.15 * long", 0], [0, "-0.15 * long", "0.92 * half"], [0, "0.15 * long", "1 * half"], [0, "0.6 * long", "0.92 * half"], [0, "0.93 * long", "0.6 * half"], [0, "1 * long", 0]]
+steps = 28
+
+[nodes.plant.turned]
+op = "revolve"
+line = "@outline"
 sides = 48
-rings = 28
-color = [0.14, 0.09, 0.055]
-valley_color = [0.07, 0.045, 0.028]
-mottle = 0.6
-grows = [
-  { part = "knob", arrange = "surface", count = [[26, 32]], from = 0.25, to = 0.97, sink = 0.05, jitter = 1.0, size = [0.6, 1.2] },
-  { part = "tendril", arrange = "surface", count = [[22, 32]], from = 0.55, to = 0.98, sink = 0.05, lean = [0, 0], upright = 0.42, jitter = 0.6, size = [0.72, 1.0], clear = 0.10 },
-]
 
-[[assembly.part]]
-name = "knob"
-shape = "turned"
-material = "bark"
+[nodes.plant.rough]
+op = "displace"
+what = "@turned"
+by = "0.28 * lump * min(half, 2 * r)"
+
+[nodes.plant.painted]
+op = "paint"
+what = "@rough"
+colour = "hollows * (1 + 0.96 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.plant.knob_at]
+op = "points"
+on = "@rough"
+count = "knob_n"
+at = { t = "knob_even", a = "i * 0.381966 + rand(-0.24, 0.24) / sqrt(n)" }
+
+[nodes.plant.knobs]
+op = "copy"
+what = "@knob"
+at = "@knob_at"
+size = "knob_size"
+with = { scale = 1, old = 0.5 }
+turn = "180 + rand(-180, 180)"
+lean = "rand(-12.6, 12.6)"
+sink = "0.05 * half"
 variants = 4
-length = 0.030
-width = 0.045
-uneven = 1.0
-profile = [[0.0, -0.5], [1.0, -0.5], [1.0, 0.3], [0.7, 0.8], [0.0, 1.0]]
-lumps = [0.05, 5]
-sides = 14
-rings = 8
-color = [0.15, 0.10, 0.06]
+tint = "rand(-0.4, 0.4)"
 
-# A spring, dark maroon outside and lime green inside.
-[[assembly.part]]
-name = "tendril"
-shape = "stem"
-material = "bark"
-variants = 0
-stretch = true
-length = 1.25
-width = 0.018
-uneven = 0.9
-outline = [[0.0, 1.1], [0.5, 0.8], [0.9, 0.42], [1.0, 0.28]]
-coil = { turns = [4.2, 6.8], width = [0.07, 0.25], free = 0.09 }
+[nodes.plant.tendril_at]
+op = "points"
+on = "@rough"
+count = "tendril_n"
+at = { t = "tendril_even", a = "i * 0.381966 + rand(-0.144, 0.144) / sqrt(n)" }
+
+[nodes.plant.tendrils]
+op = "copy"
+what = "@tendril"
+at = "@tendril_at"
+size = "tendril_size"
+with = { scale = "tendril_size", old = "tendril_old" }
+turn = "180 + rand(-108, 108)"
+lean = "rand(-7.56, 7.56)"
+upright = 0.42
+sink = "0.05 * half"
+tint = "rand(-0.4, 0.4)"
+apart = [1.25, 0.1]
+
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@knobs", "@tendrils"]
+
+[nodes.knob]
+long = "0.03 * draw(0.84, 1.16)"
+half = "0.0225 * draw(0.9, 1.1)"
+lump = "2 * noise(cos(6.2832 * a) * 1.273 * min(r / half, 1), sin(6.2832 * a) * 1.273 * min(r / half, 1), y / half * 1.273) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.knob.outline]
+op = "curve"
+through = [[0, "-0.5 * long", 0], [0, "-0.5 * long", "1 * half"], [0, "0.3 * long", "1 * half"], [0, "0.8 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 8
+
+[nodes.knob.turned]
+op = "revolve"
+line = "@outline"
+sides = 14
+
+[nodes.knob.rough]
+op = "displace"
+what = "@turned"
+by = "0.1 * lump * min(half, 2 * r)"
+
+[nodes.knob.out]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.15, 0.1, 0.06) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.tendril]
+long = "0.8222 * height + 0.04978"
+half = "0.009 * draw(0.91, 1.09)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.1], [0.5, 0.8], [0.9, 0.42], [1, 0.28]] }
+girth = "half * shape"
+turns = "draw(4.2, 6.8)"
+spun = { op = "random", low = 0, high = 360, per = "group" }
+way = "min(t / 0.91, 1)"
+wide_ = "(0.5 * mix(0.07, 0.25, way)) * smooth(way * 12)"
+past = "max(t - 0.91, 0) / 0.09"
+round = "6.2832 * way * turns + 0.01745 * spun"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.095, 0.013, 0.027)", b = "rgb(0.22, 0.36, 0.04)", by = "smooth(0.5 - 5 * sin(6.2832 * a))" }
+bead_old = "old"
+bead_size = "rand(0.946, 1.054)"
+star_n = "round(long * 0.32 / 0.055 + 1) * ((summer)) * ((draw(0, 1) < 0.5))"
+star_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+star_size = "rand(0.964, 1.036)"
+
+[nodes.tendril.axis]
+op = "line"
+length = 0.0001
+steps = 136
+rise = 90
+thick = "girth"
+shift = ["wide_ * cos(round) + 0.125 * past * (0.8 * past * cos(round) - 0.9 * sin(round))", "long * way - 0.03125 * past ^ 2", "0 - wide_ * sin(round) - 0.125 * past * (0.8 * past * sin(round) + 0.9 * cos(round))"]
+
+[nodes.tendril.body]
+op = "sweep"
+line = "@axis"
 sides = 10
-color = [0.095, 0.013, 0.027]
-under_color = [0.22, 0.36, 0.04]
-mottle = 0.12
-grows = [
-  { part = "bead", arrange = "tip", sink = 0.6, inherit = false },
-  { part = "star", spacing = 0.055, from = 0.40, to = 0.72, turn = 0, lean = [-90, -90], sink = 1.0, inherit = false, seasons = ["summer"], jitter = 0.2, chance = 0.5 },
-]
+rings = 137
 
-[[assembly.part]]
-name = "bead"
-shape = "turned"
-material = "flesh"
+[nodes.tendril.painted]
+op = "paint"
+what = "@body"
+colour = "below * (1 + 0.192 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+
+[nodes.tendril.bead_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.tendril.beads]
+op = "copy"
+what = "@bead"
+at = "@bead_at"
+size = "bead_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "rand(-3.78, 3.78) - 90"
+sink = "r"
 variants = 2
-length = 0.018
-width = 0.016
-uneven = 0.6
-profile = [[0.0, 0.0], [0.45, 0.06], [0.95, 0.38], [1.0, 0.6], [0.7, 0.9], [0.0, 1.0]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tendril.star_at]
+op = "points"
+on = "@axis"
+count = "star_n"
+at = { t = "mix(0.4, 0.72, 1 - star_old) + rand(-0.08, 0.08) * 0.32 / max(1, n - 1)", a = "i * 0 + rand(-0.009549, 0.009549)" }
+
+[nodes.tendril.stars]
+op = "copy"
+what = "@star"
+at = "@star_at"
+size = "star_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "-90 + rand(-2.52, 2.52) - 90"
+sink = "1 * r"
+variants = 2
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tendril.out]
+op = "merge"
+of = ["@painted", "@beads", "@stars"]
+
+[nodes.bead]
+long = "0.018 * draw(0.904, 1.096)"
+half = "0.008 * draw(0.94, 1.06)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.bead.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.06 * long", "0.45 * half"], [0, "0.38 * long", "0.95 * half"], [0, "0.6 * long", "1 * half"], [0, "0.9 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 12
+
+[nodes.bead.turned]
+op = "revolve"
+line = "@outline"
 sides = 14
-rings = 12
-color = [0.22, 0.72, 0.60]
-mottle = 0.0
 
-[[assembly.part]]
-name = "star"
-shape = "turned"
-material = "flesh"
-variants = 2
-length = 0.010
-width = 0.0085
-profile = [[0.0, 0.0], [0.2, 0.0], [0.2, 0.85], [1.0, 0.9], [0.9, 1.0], [0.0, 1.0]]
-lobes = { count = [5, 5], depth = 0.6, gap = 0.9 }
+[nodes.bead.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.22, 0.72, 0.6)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.star]
+long = "0.01 * draw(0.952, 1.048)"
+half = "0.00425 * draw(0.97, 1.03)"
+lobes = 5
+lobe = "a * lobes + draw(0, 1)"
+off = "2 * abs(lobe - round(lobe))"
+own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.star.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.2 * half"], [0, "0.85 * long", "0.2 * half"], [0, "0.9 * long", "1 * half"], [0, "1 * long", "0.9 * half"], [0, "1 * long", 0]]
+steps = 9
+
+[nodes.star.turned]
+op = "revolve"
+line = "@outline"
 sides = 20
-rings = 9
-color = [0.72, 0.56, 0.05]
+radius = "(max(1 - 0.6 * own * (1 - smooth(off / 0.9)) * smooth((r / half - 0.25) / 0.75), 0.12))"
+
+[nodes.star.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.72, 0.56, 0.05) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]

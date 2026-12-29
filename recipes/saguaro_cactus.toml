@@ -339,7 +339,7 @@ op = "sheet"
 line = "@line"
 left = "0.0075 * broad"
 right = "0.0075 * broad"
-fold = 0.18
+fold = 10.204
 
 [nodes.flower.petal.out]
 op = "paint"

@@ -273,9 +273,6 @@ pub struct SpeciesRecipe {
     pub vine: crate::VineForm,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rosette: Option<crate::RosetteParams>,
-    /// A plant put together from described parts.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub assembly: Option<crate::AssemblyForm>,
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
@@ -375,6 +372,10 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
+        if text.lines().any(|l| l.trim_start().starts_with("[assembly]") || l.trim_start().starts_with("[[assembly.part]]")) {
+            let why = "[assembly] is gone: such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
+            return Err(serde::de::Error::custom(why));
+        }
         let mut r: Self = crate::version::upgraded(text)?.map_or_else(|| toml::from_str(text), Table::try_into)?;
         if let Some(wrong) = r.forb.as_ref().and_then(crate::ForbForm::unknown_name) {
             return Err(serde::de::Error::custom(wrong));
@@ -403,7 +404,7 @@ impl SpeciesRecipe {
             }
         }
         let named = |names: &[&str]| self.variant.as_deref().is_some_and(|v| names.contains(&v));
-        if self.nodes.is_some() || self.forb.is_some() || self.assembly.is_some() || self.herb.is_some() {
+        if self.nodes.is_some() || self.forb.is_some() || self.herb.is_some() {
             return None;
         }
         let (solver, ways, ok) = match self.solver {
@@ -415,7 +416,7 @@ impl SpeciesRecipe {
             GrowthSolver::Deadwood => ("deadwood", "", false),
             _ => return None,
         };
-        (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [nodes], [forb], [assembly]{ways}"))
+        (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [nodes], [forb]{ways}"))
     }
 
     /// The tables this plant's builder reads, the most telling one first. None for a builder that knows sizes and colours only.
@@ -430,7 +431,6 @@ impl SpeciesRecipe {
             PalubickiSelfOrg => &["collar"],
             _ if self.nodes.is_some() => &["nodes"],
             _ if self.forb.is_some() => &["forb"],
-            _ if self.assembly.is_some() => &["assembly"],
             _ if self.herb.is_some() => &["herb"],
             Vine => &["vine", "shrub"],
             Shrub => &["shrub"],
@@ -450,7 +450,6 @@ impl SpeciesRecipe {
         let read = self.read_tables();
         let written = [
             ("forb", self.forb.is_some()),
-            ("assembly", self.assembly.is_some()),
             ("herb", self.herb.is_some()),
             ("rosette", self.rosette.is_some()),
             ("shrub", self.shrub.is_some()),
@@ -1032,6 +1031,20 @@ impl CollarParams {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(rename_all = "snake_case")]
+pub enum VeinStyle {
+    /// Smooth skin with a little wax; hardly lets light through.
+    #[default]
+    Plain,
+    /// Parallel lines from foot to tip; on a round leaf, spokes from the middle.
+    Along,
+    /// Many fine parallel side veins from the midrib to the margin.
+    Across,
+    /// A midrib with side veins and a net between them.
+    Net,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
@@ -1039,6 +1052,9 @@ pub struct FoliageParams {
     /// Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scan: Option<String>,
+    /// How the picture of a leaf shows its veins, for leaves that a node graph makes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub veins: Option<VeinStyle>,
     /// Whether this species sheds leaves in winter (false for evergreen conifers).
     #[serde(default = "default_deciduous")]
     pub deciduous: bool,
@@ -1086,6 +1102,7 @@ impl Default for FoliageParams {
         Self {
             leaf_shape: LeafShape::OakLobed,
             scan: None,
+            veins: None,
             deciduous: false,
             prototype_count: 0,
             leaves_per_prototype: 0,
@@ -1253,8 +1270,14 @@ mod tests {
             assert!(with(ok).is_ok(), "{ok}");
         }
         for wrong in ["solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
-            assert!(with(wrong).unwrap_err().to_string().contains("[assembly]"), "{wrong}");
+            assert!(with(wrong).unwrap_err().to_string().contains("[nodes]"), "{wrong}");
         }
+    }
+
+    #[test]
+    fn an_old_assembly_is_told_what_became_of_it() {
+        let e = SpeciesRecipe::from_toml(&format!("{TOML}\n[[assembly.part]]\nname = \"plant\"\n")).unwrap_err();
+        assert!(e.to_string().contains("[nodes]"), "{e}");
     }
 
     #[test]

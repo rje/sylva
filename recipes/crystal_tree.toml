@@ -29,6 +29,7 @@ upper_color = [0.09, 0.11, 0.14]
 roughness = 0.6
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.3
@@ -45,157 +46,704 @@ roughness = 0.5
 height = [5.4, 7.6]
 trunk_width = [0.28, 0.42]
 
-[assembly]
-veins = "plain"
-seedling = 0.25
-[[assembly.part]]
-name = "plant"
-grows = [
-  { part = "trunk", arrange = "ground", count = [[1, 1]], jitter = 0.0 },
-  { part = "plate", arrange = "ground", count = [[22, 34]], reach = [1.6, 3.2], lean = [0, 7], sink = 0.0, jitter = 1.0, inherit = false },
-]
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "trunk"
-shape = "stem"
-material = "bark"
-variants = 0
-stretch = true
-length = 1.5
-width = 0.36
-uneven = 0.0
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0, scale = 1 }
+fuse = true
+
+[nodes.plant]
+trunk_old = "sqrt((i + 0.5) / n)"
+trunk_way = "draw(0, 360) + i * 137.508"
+plate_n = "(round(draw(21.51, 34.49) * (0.35 + 0.65 * min(age, 1.3))))"
+plate_old = "sqrt((i + 0.5) / n)"
+plate_way = "draw(0, 360) + i * 137.508 + rand(-34, 34)"
+plate_far = "mix(1.6, 3.2, clamp(plate_old + rand(-0.25, 0.25) / sqrt(n)))"
+plate_size = "rand(0.82, 1.18)"
+
+[nodes.plant.trunk_at]
+op = "points"
+
+[nodes.plant.trunks]
+op = "copy"
+what = "@trunk"
+at = "@trunk_at"
+with = { scale = 1, old = "trunk_old" }
+turn = "trunk_way"
+lean = 0
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.plate_at]
+op = "points"
+count = "plate_n"
+at = { x = "plate_far * sin(0.0174533 * plate_way)", z = "plate_far * cos(0.0174533 * plate_way)" }
+
+[nodes.plant.plates]
+op = "copy"
+what = "@plate"
+at = "@plate_at"
+size = "plate_size"
+with = { scale = 1, old = 0.5 }
+turn = "plate_way"
+lean = "mix(0, 7, plate_old) + rand(-12.6, 12.6)"
+variants = 8
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@trunks", "@plates"]
+
+[nodes.trunk]
+long = "0.3843 * height - 0.3189"
+half = "trunk_width / 2"
+shape = 1
+joint = "v / 0.13 + 0.2308 * (noise(v / 0.221) - 0.5)"
+pinch = "(joint > 0.5) * (1 - smooth(min(fract(joint), 1 - fract(joint)) / 0.15))"
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+slope_old = "rand(0, 1)"
+slope_first = { op = "random", low = 0, high = 1, per = "group" }
+level_n = "(round(draw(1.51, 3.49) * (0.35 + 0.65 * min(age, 1.3))))"
+level_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+level_first = { op = "random", low = 0, high = 1, per = "group" }
+leader_old = "old"
+crust_old = "old"
+crust_size = 1.25
+
+[nodes.trunk.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.trunk.body]
+op = "sweep"
+radius = "girth * (1 - 0.012 * pinch)"
+line = "@axis"
 sides = 6
 rings = 26
-facets = true
-joints = { every = [0.10, 0.16], depth = 0.012, wide = 0.3 }
-color = [0.092, 0.112, 0.142]
-mottle = 0.3
-grows = [
-  { part = "slope", arrange = "tip", count = [[3, 3]], turn = 120, rise = [60, 60], compass = 6, sink = 0.4, jitter = 0.0 },
-  { part = "level", count = [[2, 3]], from = 0.55, to = 0.85, turn = 180, rise = [0, 0], compass = 6, sink = 0.6, jitter = 0.0, clear = 0.2 },
-  { part = "leader", arrange = "tip", rise = [90, 90], sink = 0.4, jitter = 0.0 },
-  { part = "crust", arrange = "tip", sink = 0.0, size = [1.25, 1.25], jitter = 0.0 },
-]
 
-[[assembly.part]]
-name = "leader"
-shape = "stem"
-material = "bark"
-variants = 0
-stretch = true
-length = 1.0
-width = 0.23
-uneven = 0.6
-sides = 6
-rings = 2
-facets = true
-color = [0.092, 0.112, 0.142]
-grows = [
-  { part = "leader", arrange = "tip", count = [[1, 1]], rise = [90, 90], shrink = 0.80, sink = 0.4, jitter = 0.0, generations = [0, 1] },
-  { part = "slope", arrange = "tip", count = [[2, 3]], turn = 120, rise = [60, 60], compass = 6, size = [0.72, 0.72], sink = 0.4, jitter = 0.0 },
-  { part = "level", arrange = "tip", count = [[2, 3]], turn = 120, rise = [0, 0], compass = 6, size = [0.75, 0.75], sink = 0.4, jitter = 0.0 },
-  { part = "crust", arrange = "tip", sink = 0.0, size = [0.8, 0.8], jitter = 0.0 },
-]
+[nodes.trunk.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.092, 0.112, 0.142) * (1 + 0.48 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+flat = true
 
-# Steep and level pieces follow each other like stairs.
-[[assembly.part]]
-name = "slope"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 0.88
-width = 0.19
-uneven = 0.9
-sides = 6
-rings = 2
-facets = true
-color = [0.092, 0.112, 0.142]
-grows = [
-  { part = "level", arrange = "tip", count = [[2, 2], [1, 2]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
-  { part = "slope", arrange = "tip", count = [[0, 1]], turn = 60, rise = [60, 60], compass = 6, shrink = 0.75, sink = 0.4, jitter = 0.2, generations = [0, 1] },
-  { part = "crust", arrange = "tip", sink = 0.0, size = [0.66, 0.66], jitter = 0.0 },
-  { part = "plate", arrange = "tip", upright = 1.0, compass = 6, sink = -0.1, jitter = 0.7, inherit = false, ends = true },
-]
+[nodes.trunk.slope_at]
+op = "points"
+on = "@axis"
+count = 3
+at = { t = 1, a = "slope_first - i * 0.3333" }
+face = "north"
 
-[[assembly.part]]
-name = "level"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 0.86
-width = 0.15
-uneven = 0.9
-sides = 6
-rings = 2
-facets = true
-color = [0.092, 0.112, 0.142]
-grows = [
-  { part = "slope", arrange = "tip", count = [[1, 2], [1, 2], [0, 1]], turn = 60, rise = [60, 60], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
-  { part = "level", arrange = "tip", count = [[1, 1], [1, 1], [0, 1]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.8, sink = 0.4, jitter = 0.2, generations = [0, 2] },
-  { part = "crust", arrange = "tip", sink = 0.0, size = [0.55, 0.55], jitter = 0.0 },
-  { part = "twig", arrange = "tip", count = [[2, 3]], turn = 60, rise = [0, 0], compass = 6, sink = 0.4, jitter = 0.4, inherit = false },
-  { part = "twig", count = [[0, 1]], from = 0.5, to = 0.9, turn = 180, flat = true, rise = [0, 0], compass = 6, sink = 0.6, jitter = 0.4, inherit = false },
-]
+[nodes.trunk.slopes]
+op = "copy"
+what = "@slope"
+at = "@slope_at"
+with = { scale = "scale", old = "slope_old", level_deep = -1, slope_deep = 0 }
+lean = 30
+frame = "sky"
+turn = "round(slope_first * 6 + i * 2) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "twig"
-shape = "stem"
-material = "bark"
-variants = 4
-length = 0.32
-width = 0.030
-uneven = 1.0
-sides = 6
-rings = 3
-facets = true
-color = [0.082, 0.102, 0.132]
-grows = [{ part = "plate", arrange = "tip", upright = 1.0, sink = -0.2, jitter = 0.9, inherit = false }]
+[nodes.trunk.level_at]
+op = "points"
+on = "@axis"
+count = "level_n"
+at = { t = "mix(0.55, 0.85, 1 - level_old)", a = "i * 0.5" }
+face = "north"
 
-# White mineral on the corners.
-[[assembly.part]]
-name = "crust"
-shape = "turned"
-material = "flesh"
+[nodes.trunk.levels]
+op = "copy"
+what = "@level_"
+at = "@level_at"
+with = { scale = "scale", old = "level_old", level_deep = 0, slope_deep = -1 }
+lean = 90
+frame = "sky"
+turn = "round(level_first * 6 + i * 3) * 60"
+sink = "0.6 * r"
+tint = "rand(-0.4, 0.4)"
+apart = [0.86, 0.2]
+
+[nodes.trunk.leader_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.trunk.leaders]
+op = "copy"
+what = "@leader"
+at = "@leader_at"
+with = { scale = "scale", old = "leader_old", leader_deep = 0 }
+lean = 0
+frame = "sky"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.trunk.crust_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.trunk.crusts]
+op = "copy"
+what = "@crust"
+at = "@crust_at"
+size = "crust_size"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = -90
+sink = "r"
 variants = 3
-length = 0.10
-width = 0.36
-profile = [[0.0, -0.9], [0.7, -0.9], [1.0, -0.3], [1.0, 0.3], [0.7, 0.8], [0.0, 0.9]]
-lumps = [0.05, 6]
-sides = 7
-rings = 6
-facets = true
-color = [0.72, 0.71, 0.67]
-mottle = 0.3
+tint = "rand(-0.4, 0.4)"
 
-# Clear in the brief; Sylva has no see-through material, so it is a pale, glossy tea colour with the green film below.
-[[assembly.part]]
-name = "plate"
-shape = "turned"
-material = "flesh"
-variants = 8
-length = 0.016
-width = 0.31
-uneven = 1.6
-profile = [[0.0, 0.0], [0.88, 0.0], [1.0, 0.45], [0.94, 1.0], [0.0, 1.0]]
+[nodes.trunk.out]
+op = "merge"
+of = ["@painted", "@slopes", "@levels", "@leaders", "@crusts"]
+
+[nodes.plate]
+long = "0.016 * draw(0.744, 1.256)"
+half = "0.155 * draw(0.84, 1.16)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.66, 0.6, 0.47)", b = "rgb(0.2, 0.24, 0.085)", by = "t < 0.4966" }
+edged = { op = "mix", a = "below", b = "rgb(0.82, 0.8, 0.72)", by = "smooth((r / half - 0.9) / 0.1)" }
+needle_n = "((summer)) * ((draw(0, 1) < 0.35))"
+needle_old = "old"
+needle_size = "rand(0.946, 1.054)"
+
+[nodes.plate.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.88 * half"], [0, "0.45 * long", "1 * half"], [0, "1 * long", "0.94 * half"], [0, "1 * long", 0]]
+steps = 9
+
+[nodes.plate.turned]
+op = "revolve"
+line = "@outline"
 sides = 6
-rings = 9
-facets = true
-color = [0.66, 0.60, 0.47]
-under_color = [0.20, 0.24, 0.085]
-edge_color = [0.82, 0.80, 0.72]
-edge = 0.10
-mottle = 0.10
-grows = [{ part = "needle", arrange = "tip", sink = 0.0, seasons = ["summer"], chance = 0.35 }]
 
-[[assembly.part]]
-name = "needle"
-shape = "stem"
-material = "flesh"
+[nodes.plate.painted]
+op = "paint"
+what = "@turned"
+colour = "edged * (1 + 0.16 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+flat = true
+
+[nodes.plate.needle_at]
+op = "points"
+on = "@turned"
+count = "needle_n"
+at = { t = 0.54, a = 0.5 }
+face = "rgb(x, 0, z)"
+
+[nodes.plate.needles]
+op = "copy"
+what = "@needle"
+at = "@needle_at"
+size = "needle_size"
+with = { scale = 1, old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = "rand(-3.78, 3.78)"
 variants = 2
-length = 0.05
-width = 0.008
-outline = [[0.0, 1.0], [0.7, 0.9], [1.0, 0.05]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plate.out]
+op = "merge"
+of = ["@painted", "@needles"]
+
+[nodes.slope]
+long = "0.88 * draw(0.856, 1.144)"
+half = "0.095 * draw(0.91, 1.09)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+level_n = "(round(mix(2, draw(0.51, 2.49), slope_deep > 0.5))) * ((slope_deep < max(1, round(3 * (0.25 + 0.75 * age))) - 0.5))"
+level_old = "rand(0, 1)"
+level_first = { op = "random", low = 0, high = 1, per = "group" }
+level_size = "0.78 * rand(0.964, 1.036)"
+slope_n = "(round(draw(-0.49, 1.49))) * ((slope_deep < max(1, round(2 * (0.25 + 0.75 * age))) - 0.5))"
+slope_old = "old"
+slope_first = { op = "random", low = 0, high = 1, per = "group" }
+slope_size = "0.75 * rand(0.964, 1.036)"
+crust_old = "old"
+crust_size = 0.66
+plate_n = "((level_n + slope_n + 1 < 0.5))"
+plate_old = "old"
+plate_size = "rand(0.874, 1.126)"
+
+[nodes.slope.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.slope.body]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 2
+
+[nodes.slope.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.092, 0.112, 0.142) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+flat = true
+
+[nodes.slope.level_at]
+op = "points"
+on = "@axis"
+count = "level_n"
+at = { t = 1, a = "level_first - i * 0.1667 + rand(-0.009549, 0.009549)" }
+face = "north"
+
+[nodes.slope.levels]
+op = "copy"
+what = "@level_"
+at = "@level_at"
+size = "level_size"
+with = { scale = "scale * level_size", old = "level_old", level_deep = "level_deep + 1" }
+lean = 90
+frame = "sky"
+turn = "round(level_first * 6 + i * 1) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.slope.slope_at]
+op = "points"
+on = "@axis"
+count = "slope_n"
+at = { t = 1, a = 0.5 }
+face = "north"
+
+[nodes.slope.slopes]
+op = "copy"
+what = "@slope"
+at = "@slope_at"
+size = "slope_size"
+with = { scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
+lean = 30
+frame = "sky"
+turn = "round(slope_first * 6 + i * 1) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.slope.crust_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.slope.crusts]
+op = "copy"
+what = "@crust"
+at = "@crust_at"
+size = "crust_size"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = -90
+sink = "r"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+
+[nodes.slope.plate_at]
+op = "points"
+on = "@axis"
+count = "plate_n"
+at = { t = 1, a = 0.5 }
+
+[nodes.slope.plates]
+op = "copy"
+what = "@plate"
+at = "@plate_at"
+size = "plate_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "rand(-8.82, 8.82) - 90"
+upright = 1
+sink = "r"
+variants = 8
+tint = "rand(-0.4, 0.4)"
+
+[nodes.slope.out]
+op = "merge"
+of = ["@painted", "@levels", "@slopes", "@crusts", "@plates"]
+
+[nodes.level_]
+long = "0.86 * draw(0.856, 1.144)"
+half = "0.075 * draw(0.91, 1.09)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+slope_n = "(round(mix(mix(draw(0.51, 2.49), draw(0.51, 2.49), level_deep > 0.5), draw(-0.49, 1.49), level_deep > 1.5))) * ((level_deep < max(1, round(3 * (0.25 + 0.75 * age))) - 0.5))"
+slope_old = "rand(0, 1)"
+slope_first = { op = "random", low = 0, high = 1, per = "group" }
+slope_size = "0.78 * rand(0.964, 1.036)"
+level_n = "(round(mix(mix(1, 1, level_deep > 0.5), draw(-0.49, 1.49), level_deep > 1.5))) * ((level_deep < max(1, round(3 * (0.25 + 0.75 * age))) - 0.5))"
+level_old = "rand(0, 1)"
+level_first = { op = "random", low = 0, high = 1, per = "group" }
+level_size = "0.8 * rand(0.964, 1.036)"
+crust_old = "old"
+crust_size = 0.55
+twig_n = "(round(draw(1.51, 3.49)))"
+twig_old = "rand(0, 1)"
+twig_first = { op = "random", low = 0, high = 1, per = "group" }
+twig_size = "rand(0.928, 1.072)"
+twig2_n = "(round(draw(-0.49, 1.49)))"
+twig2_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+twig2_first = { op = "random", low = 0, high = 1, per = "group" }
+twig2_size = "rand(0.928, 1.072)"
+
+[nodes.level_.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.level_.body]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 2
+
+[nodes.level_.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.092, 0.112, 0.142) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+flat = true
+
+[nodes.level_.slope_at]
+op = "points"
+on = "@axis"
+count = "slope_n"
+at = { t = 1, a = "slope_first - i * 0.1667 + rand(-0.009549, 0.009549)" }
+face = "north"
+
+[nodes.level_.slopes]
+op = "copy"
+what = "@slope"
+at = "@slope_at"
+size = "slope_size"
+with = { scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
+lean = 30
+frame = "sky"
+turn = "round(slope_first * 6 + i * 1) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.level_.level_at]
+op = "points"
+on = "@axis"
+count = "level_n"
+at = { t = 1, a = "level_first - i * 0.1667 + rand(-0.009549, 0.009549)" }
+face = "north"
+
+[nodes.level_.levels]
+op = "copy"
+what = "@level_"
+at = "@level_at"
+size = "level_size"
+with = { scale = "scale * level_size", old = "level_old", level_deep = "level_deep + 1" }
+lean = 90
+frame = "sky"
+turn = "round(level_first * 6 + i * 1) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.level_.crust_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.level_.crusts]
+op = "copy"
+what = "@crust"
+at = "@crust_at"
+size = "crust_size"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = -90
+sink = "r"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+
+[nodes.level_.twig_at]
+op = "points"
+on = "@axis"
+count = "twig_n"
+at = { t = 1, a = "twig_first - i * 0.1667 + rand(-0.0191, 0.0191)" }
+face = "north"
+
+[nodes.level_.twigs]
+op = "copy"
+what = "@twig"
+at = "@twig_at"
+size = "twig_size / scale"
+with = { scale = 1, old = 0.5 }
+lean = 90
+frame = "sky"
+turn = "round(twig_first * 6 + i * 1) * 60"
+sink = "r"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.level_.twig2_at]
+op = "points"
+on = "@axis"
+count = "twig2_n"
+at = { t = "mix(0.5, 0.9, 1 - twig2_old) + rand(-0.16, 0.16) * 0.4 / max(1, n - 1)", a = "0.25 - i * 0.5" }
+face = "north"
+
+[nodes.level_.twig2s]
+op = "copy"
+what = "@twig"
+at = "@twig2_at"
+size = "twig2_size / scale"
+with = { scale = 1, old = 0.5 }
+lean = 90
+frame = "sky"
+turn = "round(twig2_first * 6 + i * 3) * 60"
+sink = "0.6 * r"
+variants = 4
+tint = "rand(-0.4, 0.4)"
+
+[nodes.level_.out]
+op = "merge"
+of = ["@painted", "@slopes", "@levels", "@crusts", "@twigs", "@twig2s"]
+
+[nodes.leader]
+long = "0.2562 * height - 0.2126"
+half = "0.115 * draw(0.94, 1.06)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+leader_n = "((leader_deep < max(1, round(2 * (0.25 + 0.75 * age))) - 0.5))"
+leader_old = "old"
+leader_size = 0.8
+slope_n = "(round(draw(1.51, 3.49))) * ((leader_deep < 11.5))"
+slope_old = "rand(0, 1)"
+slope_first = { op = "random", low = 0, high = 1, per = "group" }
+slope_size = 0.72
+level_n = "(round(draw(1.51, 3.49))) * ((leader_deep < 11.5))"
+level_old = "rand(0, 1)"
+level_first = { op = "random", low = 0, high = 1, per = "group" }
+level_size = 0.75
+crust_old = "old"
+crust_size = 0.8
+
+[nodes.leader.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.leader.body]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 2
+
+[nodes.leader.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.092, 0.112, 0.142) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+flat = true
+
+[nodes.leader.leader_at]
+op = "points"
+on = "@axis"
+count = "leader_n"
+at = { t = 1, a = 0.5 }
+
+[nodes.leader.leaders]
+op = "copy"
+what = "@leader"
+at = "@leader_at"
+size = "leader_size"
+with = { scale = "scale * leader_size", old = "leader_old", leader_deep = "leader_deep + 1" }
+lean = 0
+frame = "sky"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.leader.slope_at]
+op = "points"
+on = "@axis"
+count = "slope_n"
+at = { t = 1, a = "slope_first - i * 0.3333" }
+face = "north"
+
+[nodes.leader.slopes]
+op = "copy"
+what = "@slope"
+at = "@slope_at"
+size = "slope_size"
+with = { scale = "scale * slope_size", old = "slope_old", level_deep = -1, slope_deep = 0 }
+lean = 30
+frame = "sky"
+turn = "round(slope_first * 6 + i * 2) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.leader.level_at]
+op = "points"
+on = "@axis"
+count = "level_n"
+at = { t = 1, a = "level_first - i * 0.3333" }
+face = "north"
+
+[nodes.leader.levels]
+op = "copy"
+what = "@level_"
+at = "@level_at"
+size = "level_size"
+with = { scale = "scale * level_size", old = "level_old", level_deep = 0, slope_deep = -1 }
+lean = 90
+frame = "sky"
+turn = "round(level_first * 6 + i * 2) * 60"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.leader.crust_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.leader.crusts]
+op = "copy"
+what = "@crust"
+at = "@crust_at"
+size = "crust_size"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = -90
+sink = "r"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+
+[nodes.leader.out]
+op = "merge"
+of = ["@painted", "@leaders", "@slopes", "@levels", "@crusts"]
+
+[nodes.crust]
+long = "0.1 * draw(0.952, 1.048)"
+half = "0.18 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.528 * min(r / half, 1), sin(6.2832 * a) * 1.528 * min(r / half, 1), y / half * 1.528) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.crust.outline]
+op = "curve"
+through = [[0, "-0.9 * long", 0], [0, "-0.9 * long", "0.7 * half"], [0, "-0.3 * long", "1 * half"], [0, "0.3 * long", "1 * half"], [0, "0.8 * long", "0.7 * half"], [0, "0.9 * long", 0]]
+steps = 6
+
+[nodes.crust.turned]
+op = "revolve"
+line = "@outline"
+sides = 7
+
+[nodes.crust.rough]
+op = "displace"
+what = "@turned"
+by = "0.1 * lump * min(half, 2 * r)"
+
+[nodes.crust.out]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.72, 0.71, 0.67) * (1 + 0.48 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+flat = true
+
+[nodes.needle]
+long = "0.05 * draw(0.952, 1.048)"
+half = "0.004 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.7, 0.9], [1, 0.05]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.needle.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.needle.body]
+op = "sweep"
+line = "@axis"
 sides = 6
 rings = 4
-facets = true
-color = [0.80, 0.80, 0.78]
+
+[nodes.needle.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.8, 0.8, 0.78) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+flat = true
+
+[nodes.twig]
+long = "0.32 * draw(0.84, 1.16)"
+half = "0.015 * draw(0.9, 1.1)"
+shape = 1
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+plate_old = "old"
+plate_size = "rand(0.838, 1.162)"
+
+[nodes.twig.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.twig.body]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 3
+
+[nodes.twig.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.082, 0.102, 0.132) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+flat = true
+
+[nodes.twig.plate_at]
+op = "points"
+on = "@axis"
+at = { t = 1, a = 0.5 }
+
+[nodes.twig.plates]
+op = "copy"
+what = "@plate"
+at = "@plate_at"
+size = "plate_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "rand(-11.34, 11.34) - 90"
+upright = 1
+sink = "r"
+variants = 8
+tint = "rand(-0.4, 0.4)"
+
+[nodes.twig.out]
+op = "merge"
+of = ["@painted", "@plates"]

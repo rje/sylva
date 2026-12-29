@@ -29,6 +29,7 @@ roughness = 0.95
 displacement_freq = 9.0
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 1.1
@@ -46,147 +47,502 @@ height = [5.5, 7.7]
 plant_width = [1.9, 2.45]
 plume_length = [0.95, 1.25]
 
-[assembly]
-veins = "plain"
-seedling = 0.2
-[[assembly.part]]
-name = "plant"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 2.45
-width = 2.15
-uneven = 0.0
-profile = [[0.0, -0.05], [0.86, -0.05], [0.80, 0.06], [0.88, 0.2], [1.0, 0.45], [0.96, 0.68], [0.76, 0.88], [0.42, 0.98], [0.0, 1.0]]
-lumps = [0.05, 3]
-furrows = [0.022, 0]
+[nodes]
+grown = "0.2 + 0.8 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+long = 2.45
+half = "plant_width / 2"
+lump = "2 * noise(cos(6.2832 * a) * 0.7639 * min(r / half, 1), sin(6.2832 * a) * 0.7639 * min(r / half, 1), y / half * 0.7639) - 1"
+bark_ = "0.6 * (noise(cos(6.2832 * a) * 3.15 * 0.4, y * 0.7392, sin(6.2832 * a) * 3.15 * 0.4) - 0.5)"
+deep = "clamp(max(0 - 0.8 * lump, 0 - 0.6 * bark_))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(0.02, 0.018, 0.017)", b = "rgb(0.13, 0.125, 0.118)", by = "smooth(1.3 * deep)" }
+tall_n = "(round(draw(0.51, 2.49)))"
+tall_old = "sqrt((i + 0.5) / n)"
+tall_way = "draw(0, 360) + i * 137.508 + rand(-20.4, 20.4)"
+tall_far = "mix(0.15, 0.24, clamp(tall_old + rand(-0.15, 0.15) / sqrt(n)))"
+chimney_n = "(round(draw(5.51, 8.49) * (0.35 + 0.65 * min(age, 1.3))))"
+chimney_old = "sqrt((i + 0.5) / n)"
+chimney_way = "draw(0, 360) + i * 137.508 + rand(-17, 17)"
+chimney_far = "mix(0.66, 0.72, clamp(chimney_old + rand(-0.125, 0.125) / sqrt(n)))"
+vent_n = "(round(draw(5.51, 9.49) * (0.35 + 0.65 * min(age, 1.3))))"
+vent_old = "rand(0, 1)"
+vent_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.42], [0.08333, 0.4312], [0.1667, 0.4423], [0.25, 0.4533], [0.3333, 0.4642], [0.4167, 0.475], [0.5, 0.4858], [0.5833, 0.4966], [0.6667, 0.5073], [0.75, 0.5181], [0.8333, 0.5288], [0.9167, 0.5394], [1, 0.55]] }
+
+[nodes.plant.outline]
+op = "curve"
+through = [[0, "-0.05 * long", 0], [0, "-0.05 * long", "0.86 * half"], [0, "0.06 * long", "0.8 * half"], [0, "0.2 * long", "0.88 * half"], [0, "0.45 * long", "1 * half"], [0, "0.68 * long", "0.96 * half"], [0, "0.88 * long", "0.76 * half"], [0, "0.98 * long", "0.42 * half"], [0, "1 * long", 0]]
+steps = 120
+
+[nodes.plant.turned]
+op = "revolve"
+line = "@outline"
 sides = 200
-rings = 120
-color = [0.020, 0.018, 0.017]
-valley_color = [0.13, 0.125, 0.118]
-mottle = 0.5
-grows = [
-  { part = "tall", arrange = "ground", count = [[1, 2]], reach = [0.15, 0.24], raise = [1.95, 2.0], lean = [3, 8], sink = 0.0, jitter = 0.6 },
-  { part = "chimney", arrange = "ground", count = [[6, 8]], reach = [0.66, 0.72], raise = [1.55, 1.75], lean = [30, 38], jitter = 0.5, size = [1.0, 0.86] },
-  { part = "vent", arrange = "surface", count = [[6, 9]], from = 0.42, to = 0.55, sink = 0.0, lean = [0, 0], jitter = 0.0 },
-]
 
-[[assembly.part]]
-name = "tall"
-shape = "turned"
-material = "bark"
-variants = 0
-stretch = true
-length = 3.7
-width = 0.50
-uneven = 0.5
-profile = [[0.0, 0.0], [1.0, 0.0], [0.92, 0.2], [0.90, 0.6], [0.88, 0.93], [0.97, 0.975], [1.0, 0.99], [0.92, 1.0], [0.62, 0.995], [0.56, 0.98], [0.54, 0.905], [0.0, 0.90]]
-curl = [-5, 5]
-lumps = [0.05, 4]
-furrows = [0.016, 0]
-sides = 72
-rings = 130
-color = [0.020, 0.018, 0.017]
-valley_color = [0.13, 0.125, 0.118]
-tip_color = [0.055, 0.050, 0.047]
-tip_from = 0.92
-mottle = 0.5
-grows = [
-  { part = "coals", from = 0.90, to = 0.90, sink = 1.0, jitter = 0.0 },
-  { part = "plume", arrange = "whorl", count = [[11, 12]], from = 0.955, to = 0.955, lean = [20, 34], sink = 0.02, jitter = 0.9 },
-  { part = "plume", arrange = "whorl", count = [[9, 11]], from = 0.965, to = 0.965, rise = [38, 74], compass = 1, sink = 0.02, jitter = 0.9 },
-]
+[nodes.plant.rough]
+op = "displace"
+what = "@turned"
+by = "0.1 * lump * min(half, 2 * r) + 0.022 * bark_ * min(1, 2 * r / half)"
 
-[[assembly.part]]
-name = "chimney"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 2.6
-width = 0.44
-uneven = 1.0
-stretch = true
-profile = [[0.0, 0.0], [1.0, 0.0], [0.92, 0.2], [0.90, 0.6], [0.88, 0.93], [0.97, 0.975], [1.0, 0.99], [0.92, 1.0], [0.62, 0.995], [0.56, 0.98], [0.54, 0.905], [0.0, 0.90]]
-seek = 1.5
-curl_at = [0.0, 0.4]
-lumps = [0.05, 4]
-furrows = [0.016, 0]
-sides = 72
-rings = 100
-color = [0.020, 0.018, 0.017]
-valley_color = [0.13, 0.125, 0.118]
-tip_color = [0.055, 0.050, 0.047]
-tip_from = 0.92
-mottle = 0.5
-grows = [
-  { part = "coals", from = 0.90, to = 0.90, sink = 1.0, jitter = 0.0, size = [0.95, 0.95] },
-  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.945, to = 0.945, lean = [20, 34], sink = 0.02, jitter = 0.9 },
-  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.96, to = 0.96, rise = [38, 74], compass = 1, sink = 0.02, jitter = 0.9 },
-]
+[nodes.plant.painted]
+op = "paint"
+what = "@rough"
+colour = "hollows * (1 + 0.8 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
 
-# The glow deep in a mouth, painted: Sylva has no light of its own.
-[[assembly.part]]
-name = "coals"
-shape = "turned"
-material = "flesh"
+[nodes.plant.tall_at]
+op = "points"
+count = "tall_n"
+at = { x = "tall_far * sin(0.0174533 * tall_way)", z = "tall_far * cos(0.0174533 * tall_way)", y = "rand(1.95, 2)" }
+
+[nodes.plant.talls]
+op = "copy"
+what = "@tall"
+at = "@tall_at"
+size = "rand(0.892, 1.108)"
+with = { old = "tall_old" }
+turn = "tall_way"
+lean = "mix(3, 8, tall_old) + rand(-7.56, 7.56)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.chimney_at]
+op = "points"
+count = "chimney_n"
+at = { x = "chimney_far * sin(0.0174533 * chimney_way)", z = "chimney_far * cos(0.0174533 * chimney_way)", y = "rand(1.55, 1.75)" }
+
+[nodes.plant.chimneys]
+op = "copy"
+what = "@chimney"
+at = "@chimney_at"
+size = "mix(1, 0.86, chimney_old) * rand(0.91, 1.09)"
+with = { old = "chimney_old" }
+turn = "chimney_way"
+lean = "mix(30, 38, chimney_old) + rand(-6.3, 6.3)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.vent_at]
+op = "points"
+on = "@rough"
+count = "vent_n"
+at = { t = "vent_even", a = "i * 0.381966" }
+
+[nodes.plant.vents]
+op = "copy"
+what = "@vent"
+at = "@vent_at"
+with = { old = 0.5 }
+turn = 180
+lean = 0
+sink = 0
 variants = 3
-length = 0.06
-width = 0.27
-profile = [[0.0, -0.3], [1.0, -0.3], [1.0, 0.3], [0.7, 0.8], [0.0, 1.0]]
-lumps = [0.10, 6]
-sides = 24
-rings = 12
-color = [1.0, 0.22, 0.03]
-valley_color = [0.20, 0.025, 0.008]
-mottle = 0.6
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "vent"
-shape = "turned"
-material = "bark"
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@talls", "@chimneys", "@vents"]
+
+[nodes.tall]
+long = "1.018 * height - 2.517"
+half = "0.25 * draw(0.95, 1.05)"
+lump = "2 * noise(cos(6.2832 * a) * 1.019 * min(r / half, 1), sin(6.2832 * a) * 1.019 * min(r / half, 1), y / half * 1.019) - 1"
+bark_ = "0.6 * (noise(cos(6.2832 * a) * 3.15 * 0.4, y * 0.7392, sin(6.2832 * a) * 3.15 * 0.4) - 0.5)"
+deep = "clamp(max(0 - 0.8 * lump, 0 - 0.6 * bark_))"
+high = { op = "ramp", join = "curve", keys = [[0, 0], [0.05548, 0], [0.2198, 0.2], [0.5482, 0.6], [0.8192, 0.93], [0.8565, 0.975], [0.8689, 0.99], [0.8783, 1], [0.8954, 0.995], [0.9082, 0.98], [0.9698, 0.905], [1, 0.9]] }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.02, 0.018, 0.017)", b = "rgb(0.055, 0.05, 0.047)", by = "smooth((high - 0.92) * 17.5)" }
+hollows = { op = "mix", a = "tipped", b = "rgb(0.13, 0.125, 0.118)", by = "smooth(1.3 * deep)" }
+coals_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+coals_first = { op = "random", low = 0, high = 1, per = "group" }
+plume_n = "(round(draw(10.51, 12.49)))"
+plume_old = 1
+plume_first = { op = "random", low = 0, high = 1, per = "group" }
+plume2_n = "(round(draw(8.51, 11.49)))"
+plume2_old = 1
+plume2_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.tall.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "1 * half"], [0, "0.2 * long", "0.92 * half"], [0, "0.6 * long", "0.9 * half"], [0, "0.93 * long", "0.88 * half"], [0, "0.975 * long", "0.97 * half"], [0, "0.99 * long", "1 * half"], [0, "1 * long", "0.92 * half"], [0, "0.995 * long", "0.62 * half"], [0, "0.98 * long", "0.56 * half"], [0, "0.905 * long", "0.54 * half"], [0, "0.9 * long", 0]]
+steps = 130
+
+[nodes.tall.turned]
+op = "revolve"
+line = "@outline"
+sides = 72
+
+[nodes.tall.rough]
+op = "displace"
+what = "@turned"
+by = "0.1 * lump * min(half, 2 * r) + 0.016 * bark_ * min(1, 2 * r / half)"
+
+[nodes.tall.axis]
+op = "line"
+length = "long"
+steps = 16
+rise = "90 + (mix(-5, 5, old) * draw(0.85, 1.15)) * t"
+thick = "half"
+
+[nodes.tall.bent]
+op = "bend"
+what = "@rough"
+along = "@axis"
+
+[nodes.tall.painted]
+op = "paint"
+what = "@bent"
+colour = "hollows * (1 + 0.8 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.tall.coals_at]
+op = "points"
+on = "@bent"
+at = { t = 1, a = "coals_first - i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.tall.coalss]
+op = "copy"
+what = "@coals"
+at = "@coals_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
 variants = 3
-length = 0.055
-width = 0.115
-uneven = 0.8
-flat = 3.3
-profile = [[0.0, -1.0], [1.0, -1.0], [1.0, 0.1], [0.85, 0.75], [0.68, 1.0], [0.50, 0.8], [0.42, 0.1], [0.0, 0.0]]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tall.plume_at]
+op = "points"
+on = "@bent"
+count = "plume_n"
+at = { t = 0.84, a = "plume_first + i / n + rand(-0.225, 0.225) / plume_n" }
+face = "rgb(x, 0, z)"
+
+[nodes.tall.plumes]
+op = "copy"
+what = "@plume"
+at = "@plume_at"
+size = "rand(0.838, 1.162)"
+with = { old = "(floor(min(plume_old, 0.999) * 8) + 0.5) / 8" }
+frame = "rgb(0, 1, 0)"
+lean = "mix(20, 34, plume_old) + rand(-11.34, 11.34)"
+sink = "0.02 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tall.plume2_at]
+op = "points"
+on = "@bent"
+count = "plume2_n"
+at = { t = 0.92, a = "plume2_first + i / n + rand(-0.225, 0.225) / plume2_n" }
+face = "north"
+
+[nodes.tall.plume2s]
+op = "copy"
+what = "@plume"
+at = "@plume2_at"
+size = "rand(0.838, 1.162)"
+with = { old = "(floor(min(plume2_old, 0.999) * 8) + 0.5) / 8" }
+lean = "90 - rand(38, 74)"
+frame = "sky"
+sink = "0.02 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.tall.out]
+op = "merge"
+of = ["@painted", "@coalss", "@plumes", "@plume2s"]
+
+[nodes.chimney]
+long = "0.7155 * height - 1.769"
+half = "0.22 * draw(0.9, 1.1)"
+lump = "2 * noise(cos(6.2832 * a) * 1.019 * min(r / half, 1), sin(6.2832 * a) * 1.019 * min(r / half, 1), y / half * 1.019) - 1"
+bark_ = "0.6 * (noise(cos(6.2832 * a) * 3.15 * 0.4, y * 0.7392, sin(6.2832 * a) * 3.15 * 0.4) - 0.5)"
+deep = "clamp(max(0 - 0.8 * lump, 0 - 0.6 * bark_))"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+tipped = { op = "mix", a = "rgb(0.02, 0.018, 0.017)", b = "rgb(0.055, 0.05, 0.047)", by = "smooth((y / long - 0.92) * 17.5)" }
+hollows = { op = "mix", a = "tipped", b = "rgb(0.13, 0.125, 0.118)", by = "smooth(1.3 * deep)" }
+coals_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+coals_first = { op = "random", low = 0, high = 1, per = "group" }
+plume_n = "(round(draw(7.51, 10.49)))"
+plume_old = 1
+plume_first = { op = "random", low = 0, high = 1, per = "group" }
+plume2_n = "(round(draw(7.51, 10.49)))"
+plume2_old = 1
+plume2_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.chimney.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "1 * half"], [0, "0.2 * long", "0.92 * half"], [0, "0.6 * long", "0.9 * half"], [0, "0.93 * long", "0.88 * half"], [0, "0.975 * long", "0.97 * half"], [0, "0.99 * long", "1 * half"], [0, "1 * long", "0.92 * half"], [0, "0.995 * long", "0.62 * half"], [0, "0.98 * long", "0.56 * half"], [0, "0.905 * long", "0.54 * half"], [0, "0.9 * long", 0]]
+steps = 100
+
+[nodes.chimney.turned]
+op = "revolve"
+line = "@outline"
+sides = 72
+
+[nodes.chimney.rough]
+op = "displace"
+what = "@turned"
+by = "0.1 * lump * min(half, 2 * r) + 0.016 * bark_ * min(1, 2 * r / half)"
+
+[nodes.chimney.axis]
+op = "line"
+length = "long"
+steps = 16
+rise = 90
+thick = "half"
+toward = "sky"
+pull = 4.5
+
+[nodes.chimney.bent]
+op = "bend"
+what = "@rough"
+along = "@axis"
+
+[nodes.chimney.painted]
+op = "paint"
+what = "@bent"
+colour = "hollows * (1 + 0.8 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.chimney.coals_at]
+op = "points"
+on = "@bent"
+at = { t = 1, a = "coals_first - i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.chimney.coalss]
+op = "copy"
+what = "@coals"
+at = "@coals_at"
+size = 0.95
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
+variants = 3
+tint = "rand(-0.4, 0.4)"
+
+[nodes.chimney.plume_at]
+op = "points"
+on = "@bent"
+count = "plume_n"
+at = { t = 0.825, a = "plume_first + i / n + rand(-0.225, 0.225) / plume_n" }
+face = "rgb(x, 0, z)"
+
+[nodes.chimney.plumes]
+op = "copy"
+what = "@plume"
+at = "@plume_at"
+size = "rand(0.838, 1.162)"
+with = { old = "(floor(min(plume_old, 0.999) * 8) + 0.5) / 8" }
+frame = "rgb(0, 1, 0)"
+lean = "mix(20, 34, plume_old) + rand(-11.34, 11.34)"
+sink = "0.02 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.chimney.plume2_at]
+op = "points"
+on = "@bent"
+count = "plume2_n"
+at = { t = 0.835, a = "plume2_first + i / n + rand(-0.225, 0.225) / plume2_n" }
+face = "north"
+
+[nodes.chimney.plume2s]
+op = "copy"
+what = "@plume"
+at = "@plume2_at"
+size = "rand(0.838, 1.162)"
+with = { old = "(floor(min(plume2_old, 0.999) * 8) + 0.5) / 8" }
+lean = "90 - rand(38, 74)"
+frame = "sky"
+sink = "0.02 * r"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.chimney.out]
+op = "merge"
+of = ["@painted", "@coalss", "@plumes", "@plume2s"]
+
+[nodes.vent]
+long = "0.055 * draw(0.872, 1.128)"
+half = "0.0575 * draw(0.92, 1.08)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+slit_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+
+[nodes.vent.outline]
+op = "curve"
+through = [[0, "-1 * long", 0], [0, "-1 * long", "1 * half"], [0, "0.1 * long", "1 * half"], [0, "0.75 * long", "0.85 * half"], [0, "1 * long", "0.68 * half"], [0, "0.8 * long", "0.5 * half"], [0, "0.1 * long", "0.42 * half"], [0, 0, 0]]
+steps = 24
+
+[nodes.vent.turned]
+op = "revolve"
+line = "@outline"
 sides = 40
-rings = 24
-color = [0.045, 0.040, 0.037]
-grows = [{ part = "slit", from = 0.2, to = 0.2, flat = true, sink = 1.0, jitter = 0.0, bake = true }]
 
-[[assembly.part]]
-name = "slit"
-shape = "turned"
-material = "flesh"
-length = 0.014
-width = 0.052
-uneven = 0.0
-flat = 3.6
-profile = [[0.0, -0.5], [1.0, -0.5], [0.8, 0.6], [0.0, 1.0]]
-lumps = [0.06, 6]
+[nodes.vent.flattened]
+op = "displace"
+what = "@turned"
+by = "0 - z * -2.3"
+along = "rgb(0, 0, 1)"
+
+[nodes.vent.painted]
+op = "paint"
+what = "@flattened"
+colour = "rgb(0.045, 0.04, 0.037) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.vent.slit_at]
+op = "points"
+on = "@flattened"
+at = { t = 0.495, a = "i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.vent.slits]
+op = "copy"
+what = "@slit"
+at = "@slit_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
+variants = 4
+fuse = true
+
+[nodes.vent.out]
+op = "merge"
+of = ["@painted", "@slits"]
+
+[nodes.coals]
+long = "0.06 * draw(0.952, 1.048)"
+half = "0.135 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.528 * min(r / half, 1), sin(6.2832 * a) * 1.528 * min(r / half, 1), y / half * 1.528) - 1"
+deep = "clamp(0 - 0.8 * lump)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(1, 0.22, 0.03)", b = "rgb(0.2, 0.025, 0.008)", by = "smooth(1.3 * deep)" }
+
+[nodes.coals.outline]
+op = "curve"
+through = [[0, "-0.3 * long", 0], [0, "-0.3 * long", "1 * half"], [0, "0.3 * long", "1 * half"], [0, "0.8 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 12
+
+[nodes.coals.turned]
+op = "revolve"
+line = "@outline"
 sides = 24
-rings = 8
-color = [1.0, 0.20, 0.025]
-valley_color = [0.30, 0.03, 0.008]
-mottle = 0.6
 
-[[assembly.part]]
-name = "plume"
-shape = "paddle"
-material = "flesh"
-variants = 8
-length = 1.10
-width = 0.15
-uneven = 0.8
-outline = [[0.0, 0.10], [0.12, 0.45], [0.35, 0.95], [0.6, 1.0], [0.85, 0.75], [1.0, 0.25]]
-thickness = [[0.0, 0.05]]
-curl = [-28, -75]
-hollow = [30, 50]
-cuts = { count = [44, 50], depth = [0.93, 0.95], gap = 0.42, droop = 35, slant = [42, 28] }
-sides = 6
+[nodes.coals.rough]
+op = "displace"
+what = "@turned"
+by = "0.2 * lump * min(half, 2 * r)"
+
+[nodes.coals.out]
+op = "paint"
+what = "@rough"
+colour = "hollows * (1 + 0.96 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.plume]
+long = "plume_length * draw(0.872, 1.128)"
+half = "0.075 * draw(0.92, 1.08)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.1], [0.12, 0.45], [0.35, 0.95], [0.6, 1], [0.85, 0.75], [1, 0.25]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.34, 0.325, 0.31)", b = "rgb(0.15, 0.1, 0.08)", by = "1 - smooth(t / 0.22)" }
+thick_ = "0.05 * half"
+r_ = "thick_ * (1 - 0.85 * t)"
+
+[nodes.plume.axis]
+op = "line"
+length = "long"
+steps = 48
+rise = "90 + (mix(-28, -75, old) * draw(0.76, 1.24)) * t"
+thick = "max(0.05 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.plume.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 5
 rings = 100
-color = [0.34, 0.325, 0.31]
-foot_color = [0.15, 0.10, 0.08]
-foot_to = 0.22
-mottle = 0.12
+fold = "mix(15, 25, old) * (1 - 0.18 * off)"
+ahead = "min(half * shape * (1.111 + 0.7701 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+cuts = "draw(43.51, 50.49)"
+cut = "mix(0.93, 0.95, old) * rand(0.52, 1.12)"
+gap = 0.42
+droop = "35 * old"
+
+[nodes.plume.painted]
+op = "paint"
+what = "@blade"
+colour = "footed * (1 + 0.192 * grain)"
+to = "flesh"
+
+[nodes.plume.rib_]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 10
+section = ["r_ * cos(6.2832 * a)", "r_ * sin(6.2832 * a) - 0.4 * thick_"]
+
+[nodes.plume.rib]
+op = "paint"
+what = "@rib_"
+to = "flesh"
+colour = "rgb(0.15, 0.1, 0.08)"
+uv = [0.5, "t"]
+
+[nodes.plume.out]
+op = "merge"
+of = ["@painted", "@rib"]
+
+[nodes.slit]
+long = 0.014
+half = 0.026
+lump = "2 * noise(cos(6.2832 * a) * 1.528 * min(r / half, 1), sin(6.2832 * a) * 1.528 * min(r / half, 1), y / half * 1.528) - 1"
+deep = "clamp(0 - 0.8 * lump)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+hollows = { op = "mix", a = "rgb(1, 0.2, 0.025)", b = "rgb(0.3, 0.03, 0.008)", by = "smooth(1.3 * deep)" }
+
+[nodes.slit.outline]
+op = "curve"
+through = [[0, "-0.5 * long", 0], [0, "-0.5 * long", "1 * half"], [0, "0.6 * long", "0.8 * half"], [0, "1 * long", 0]]
+steps = 8
+
+[nodes.slit.turned]
+op = "revolve"
+line = "@outline"
+sides = 24
+
+[nodes.slit.rough]
+op = "displace"
+what = "@turned"
+by = "0.12 * lump * min(half, 2 * r)"
+
+[nodes.slit.flattened]
+op = "displace"
+what = "@rough"
+by = "0 - z * -2.6"
+along = "rgb(0, 0, 1)"
+
+[nodes.slit.out]
+op = "paint"
+what = "@flattened"
+colour = "hollows * (1 + 0.96 * grain)"
+to = "flesh"
+uv = ["a", "t"]

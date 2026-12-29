@@ -4,7 +4,7 @@ use super::shape::run_of;
 use super::*;
 use glam::Mat3;
 use rayon::prelude::*;
-use sylva_core::formula::{A, I, K, N, SIDE, T, V};
+use sylva_core::formula::{A, I, K, N, R, SIDE, T, V};
 
 pub(super) fn points(b: &Block) -> Res<Thing> {
     let on = b.has("on").then(|| b.thing("on")).transpose()?;
@@ -38,11 +38,12 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let t = if spacing.is_some() { ts[i] } else { t.num(&p) }.clamp(0.0, 1.0);
                     let p = p.with(T, t).with(V, t * total);
                     let (at, way, up, thick) = l.at(&run, t);
+                    let p = p.with(R, thick);
                     if b.inputs.get("at").is_some_and(|n| matches!(n, NodeInput::Table(t) if t.contains_key("a"))) {
                         // Round the line, on its skin.
                         let round = a.num(&p);
                         let out_ = Quat::from_axis_angle(way, round * std::f32::consts::TAU) * up;
-                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at), outline: None });
+                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at).facing(out_), outline: None });
                     } else {
                         out.push(Point { at, out: up, up: way, place: p.at(at), outline: None });
                     }
@@ -145,44 +146,132 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
     let what = b.names("what")?;
     let keep = b.formula("where", 1.0)?;
     let (size, turn, lean, roll, sink, pick, tint) = (b.formula("size", 1.0)?, b.formula("turn", 0.0)?, b.formula("lean", 0.0)?, b.formula("roll", 0.0)?, b.formula("sink", 0.0)?, b.formula("pick", 0.0)?, b.formula("tint", 0.0)?);
+    let (spin, upright) = (b.formula("spin", 0.0)?, b.formula("upright", 0.0)?);
+    let sky = b.scope.value("sky").map_or(Vec3::Y, |f| Field::new(&f).at(&Place::default()));
+    let north = b.scope.value("north").map_or(Vec3::NEG_Z, |f| Field::new(&f).at(&Place::default()));
+    let along = b.has("frame").then(|| b.formula("frame", 0.0)).transpose()?;
     let with: Vec<(&String, Field)> = match b.inputs.get("with") {
         Some(NodeInput::Table(t)) => t.iter().map(|(k, n)| Ok((k, b.bind(&format!("with.{k}"), n)?))).collect::<Res<_>>()?,
         _ => vec![],
     };
-    let points: Vec<&Point> = at.points.iter().filter(|p| keep.num(&p.place) > 0.0).collect();
-    let picked = |p: &Place| (pick.num(p).max(0.0) as usize).min(what.len() - 1);
-    let make = |name: &str, seed: u64, place: &Place, outline: Option<Arc<Vec<Vec2>>>| -> Res<Arc<Thing>> {
-        let given = with.iter().map(|(k, f)| ((*k).clone(), f.at(place))).collect();
-        b.scope.holder(name)?.run_from(b.scope, name, seed, given, outline).map(Arc::new)
+    let mut points: Vec<std::borrow::Cow<Point>> = at.points.iter().filter(|p| keep.num(&p.place) > 0.0).map(std::borrow::Cow::Borrowed).collect();
+    // Where each stands: its place, foot, turn and size.
+    let stand = |p: &Point, place: &Place| {
+        let (out, up) = match &along {
+            Some(f) => {
+                let out = f.at(place).normalize_or(Vec3::Y);
+                (out, if out.dot(p.out).abs() < 0.99 { p.out } else { p.up })
+            }
+            None => (p.out, p.up),
+        };
+        let up = (up - out * up.dot(out)).try_normalize().unwrap_or_else(|| out.any_orthonormal_vector());
+        let frame = Quat::from_mat3(&Mat3::from_cols(out.cross(up), out, up));
+        let a = |f: &Field| f.num(place).to_radians();
+        let mut q = frame * Quat::from_rotation_y(a(&turn)) * Quat::from_rotation_x(a(&lean)) * Quat::from_rotation_z(a(&roll));
+        let share = upright.num(place);
+        if share > 0.0 {
+            let way = q * Vec3::Y;
+            q = Quat::from_rotation_arc(way, way.lerp(sky, share.min(1.0)).normalize_or(sky)) * q;
+        }
+        ((p.at - p.out * sink.num(place)), (q * Quat::from_rotation_y(a(&spin))).normalize(), size.at(place))
     };
-    // Places that are handed the same values share `variants` pieces; without that word, each has its own if anything could differ.
+    if b.has("apart") {
+        // Each keeps clear of those before it, as balls round their middles. It draws again up to ten times, then stays away.
+        let (reach, share) = (b.item("apart", 0, 0.1)?, b.item("apart", 1, 1.0)?);
+        let mut taken: Vec<(Vec3, f32)> = Vec::new();
+        points = points
+            .into_iter()
+            .filter_map(|p| {
+                (0..10u64).find_map(|again| {
+                    let place = if again == 0 { p.place } else { Place { element: splitmix64(p.place.element ^ again << 40), ..p.place } };
+                    let (foot, q, size) = stand(&p, &place);
+                    let r = reach.num(&place) * size.y;
+                    let middle = foot + q * Vec3::Y * (0.55 * r);
+                    let free = taken.iter().all(|(o, s)| o.distance(middle) >= share.num(&place) * 0.5 * (r + s));
+                    free.then(|| {
+                        taken.push((middle, r));
+                        std::borrow::Cow::Owned(Point { place, ..p.clone().into_owned() })
+                    })
+                })
+            })
+            .collect();
+    }
+    let picked = |p: &Place| (pick.num(p).max(0.0) as usize).min(what.len() - 1);
+    let given = |name: &str, place: &Place, turn: Quat| -> Res<HashMap<String, Vec3>> {
+        let mut given: HashMap<String, Vec3> = with.iter().map(|(k, f)| ((*k).clone(), f.at(place))).collect();
+        let home = b.scope.holder(name)?;
+        if sylva_core::form_nodes::op_of(&home.group[name]).is_none() {
+            given.insert("sky".into(), turn.inverse() * sky);
+            given.insert("north".into(), turn.inverse() * north);
+        }
+        if !std::ptr::eq(home, std::ptr::from_ref(b.scope).cast()) {
+            // What the caller was given is handed on.
+            b.scope.given.iter().for_each(|(k, v)| { given.entry(k.clone()).or_insert(*v); });
+        }
+        Ok(given)
+    };
+    // Without `variants`, each copy has a piece of its own if anything could differ. With it, all copies of that thing in the plant
+    // that are handed the same values share so many pieces, whichever block makes them.
     let own = !b.has("variants") && (b.has("with") || points.iter().any(|p| p.outline.is_some()));
     let few = if b.scope.world.draft { 2 } else { 64 }.min(b.number("variants", 1.0)?.max(1.0) as usize);
-    let mut kinds: HashMap<(usize, Vec<u32>, usize), usize> = HashMap::new();
-    let mut jobs: Vec<&Point> = Vec::new();
+    let needs: Vec<Arc<std::collections::BTreeSet<String>>> = what.iter().map(|n| Ok(b.scope.holder(n)?.needs(n))).collect::<Res<_>>()?;
+    let mut kinds: HashMap<Kind, usize> = HashMap::new();
+    let mut jobs: Vec<(&Point, HashMap<String, Vec3>, Option<Kind>)> = Vec::new();
     let which: Vec<usize> = points
         .iter()
-        .enumerate()
-        .map(|(i, p)| {
-            let values = if own { vec![i as u32] } else { with.iter().flat_map(|(_, f)| f.at(&p.place).to_array().map(f32::to_bits)).collect() };
-            let one = (splitmix64(p.place.element ^ 0xF3) >> 9) as usize % few;
-            *kinds.entry((picked(&p.place), values, one)).or_insert_with(|| { jobs.push(p); jobs.len() - 1 })
+        .map(|p| {
+            let k = picked(&p.place);
+            let given = given(what[k], &p.place, stand(p, &p.place).1)?;
+            if own {
+                jobs.push((&**p, given, None));
+                return Ok(jobs.len() - 1);
+            }
+            let values = given.iter().filter(|(k, _)| *k != "sky" && *k != "north" && (needs[picked(&p.place)].contains(*k))).map(|(k, v)| (k.clone(), v.to_array().map(f32::to_bits)));
+            let mut values: Vec<_> = values.collect();
+            values.sort_unstable();
+            let kind = (what[k].to_string(), values, (splitmix64(p.place.element ^ b.seed) >> 9) as usize % few);
+            Ok(*kinds.entry(kind.clone()).or_insert_with(|| {
+                jobs.push((&**p, given, Some(kind)));
+                jobs.len() - 1
+            }))
         })
-        .collect();
-    let pieces: Vec<Arc<Thing>> = jobs.par_iter().map(|p| make(what[picked(&p.place)], splitmix64(b.seed ^ p.place.element), &p.place, p.outline.clone())).collect::<Res<_>>()?;
+        .collect::<Res<_>>()?;
+    let pieces: Vec<Arc<Thing>> = jobs
+        .into_par_iter()
+        .map(|(p, given, kind)| {
+            let name = what[picked(&p.place)];
+            let (at, turn, size) = stand(p, &p.place);
+            let here = b.scope.stand.then(at, turn, size.x);
+            let home = b.scope.holder(name)?;
+            if b.scope.deep > 12 {
+                return Err(format!("`{name}` copies itself for ever; let `count` or `when` end it"));
+            }
+            let Some(kind) = kind else {
+                return home.run(name, splitmix64(b.seed ^ p.place.element), given, p.outline.clone(), b.scope.deep + 1, here).map(Arc::new);
+            };
+            if let Some(hit) = home.pieces.lock().unwrap().get(&kind) {
+                return Ok(hit.clone());
+            }
+            let mut seed = splitmix64(home.seed ^ hash_str(name) ^ kind.2 as u64);
+            for (k, v) in &kind.1 {
+                seed = v.iter().fold(splitmix64(seed ^ hash_str(k)), |s, x| splitmix64(s ^ u64::from(*x)));
+            }
+            let made = Arc::new(home.run(name, seed, given, None, b.scope.deep + 1, here)?);
+            // Another thread may have made the same one meanwhile.
+            Ok(home.pieces.lock().unwrap().entry(kind).or_insert(made).clone())
+        })
+        .collect::<Res<_>>()?;
     let copies: Vec<Copied> = points
         .iter()
         .zip(which)
         .map(|(p, k)| {
-            let up = (p.up - p.out * p.up.dot(p.out)).try_normalize().unwrap_or_else(|| p.out.any_orthonormal_vector());
-            let frame = Quat::from_mat3(&Mat3::from_cols(p.out.cross(up), p.out, up));
-            let a = |f: &Field| f.num(&p.place).to_radians();
+            let (at, turn, size) = stand(p, &p.place);
             Copied {
                 name: pieces[k].called.clone().unwrap_or_else(|| title(what[picked(&p.place)])),
                 piece: pieces[k].clone(),
-                at: p.at - p.out * sink.num(&p.place),
-                turn: (frame * Quat::from_rotation_y(a(&turn)) * Quat::from_rotation_x(a(&lean)) * Quat::from_rotation_z(a(&roll))).normalize(),
-                size: size.at(&p.place),
+                at,
+                turn,
+                size,
                 tint: tint.num(&p.place),
                 still: false,
             }
@@ -195,6 +284,16 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             out.skin.join(&c.moved());
             out.copies.extend(c.piece.copies.iter().map(|d| c.carry(d)));
         }
+        if let [c] = copies.as_slice() {
+            // One thing that was only put somewhere is still the same thing.
+            let go = |p: Vec3| c.at + c.turn * (p * c.size);
+            out.sways = c.piece.sways.clone().map(|mut s| {
+                s.line.iter_mut().for_each(|p| *p = go(*p));
+                s.radius.iter_mut().for_each(|r| *r *= c.size.x);
+                s
+            });
+            out.still = c.piece.still;
+        }
     } else {
         out.copies = copies;
     }
@@ -203,18 +302,6 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
 
 fn title(name: &str) -> String {
     name.split('_').map(|w| w.chars().next().map_or(String::new(), |c| c.to_uppercase().collect::<String>() + &w[c.len_utf8()..])).collect()
-}
-
-impl Scope<'_> {
-    /// As `run`, with what the caller was given handed on.
-    fn run_from(&self, caller: &Scope, name: &str, seed: u64, mut given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>) -> Res<Thing> {
-        if !std::ptr::eq(self, std::ptr::from_ref(caller).cast()) {
-            for (k, v) in &caller.given {
-                given.entry(k.clone()).or_insert(*v);
-            }
-        }
-        self.run(name, seed, given, outline)
-    }
 }
 
 /// Says what a thing is in an export, and whether its copies keep still in the wind.

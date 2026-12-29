@@ -13,6 +13,8 @@ use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
 /// Depth of the layer that is baked, as a share of the plant's radius.
 pub(crate) const LAYER: f32 = 0.04;
 const PAD: usize = 4;
+/// Triangles in one run.
+const RUN: usize = 64;
 
 /// A patch of surface that one straight-on picture can hold.
 struct Chart {
@@ -53,6 +55,13 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
         albedo: None, normal: None, orm: None, sss: None, tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut: 0.0,
         is_foliage: false, through: 0.0, two_sided: false, default_rough: 0.5,
     };
+    // The body in runs of triangles, each with the box round it, so that a patch need not draw what lies elsewhere.
+    let body = &asset.skeleton_mesh;
+    let runs: Vec<(Vec3, Vec3)> = body
+        .indices
+        .chunks(3 * RUN)
+        .map(|c| c.iter().map(|i| body.positions[*i as usize]).fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(lo, hi), p| (lo.min(p), hi.max(p))))
+        .collect();
     let tiles: Vec<_> = charts
         .par_iter()
         .map(|c| {
@@ -76,8 +85,15 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
             let mut gb = GBuffer::new(c.px.0, c.px.1, SS, c.view);
             gb.layer = Some((base.px.iter().map(|p| p.z).collect(), layer));
             gb.sky = Some(Vec4::W);
-            gb.draw_body(&asset.skeleton_mesh, None, [mats[0], mats[2]]);
             let half = c.view.half + Vec2::splat(layer);
+            let near: Vec<u32> = (0..runs.len())
+                .filter(|&k| {
+                    let (mid, ext) = ((runs[k].0 + runs[k].1) * 0.5 - c.view.center, (runs[k].1 - runs[k].0) * 0.5);
+                    mid.dot(c.view.right).abs() <= half.x + ext.dot(c.view.right.abs()) && mid.dot(c.view.up).abs() <= half.y + ext.dot(c.view.up.abs())
+                })
+                .flat_map(|k| (k * RUN) as u32..((k + 1) * RUN).min(body.triangle_count()) as u32)
+                .collect();
+            gb.draw_body(body, Some(&near), [mats[0], mats[2]]);
             let mut pieces = Vec::new();
             for i in 0..org.len() {
                 let Some(p) = asset.prototypes.get(org.proto_id[i].0 as usize) else { continue };

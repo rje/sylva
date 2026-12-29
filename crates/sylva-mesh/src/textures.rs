@@ -36,6 +36,10 @@ fn tex_cache() -> &'static Mutex<HashMap<u64, TextureSet>> {
     CACHE.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+fn vein_style(recipe: &SpeciesRecipe) -> Option<VeinStyle> {
+    recipe.foliage.veins
+}
+
 /// Pairs, lean and strength of the side veins.
 fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
     if let Some(f) = &recipe.forb {
@@ -75,7 +79,7 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
         c.to_bits().hash(&mut h);
     }
     recipe.vine.pale_veins.to_bits().hash(&mut h);
-    recipe.assembly.as_ref().map(|a| a.veins as u8).hash(&mut h);
+    vein_style(recipe).map(|v| v as u8).hash(&mut h);
     h.finish()
 }
 
@@ -993,7 +997,7 @@ fn bake_leaf_set(
             | sylva_core::LeafShape::SpruceNeedleSpray
             | sylva_core::LeafShape::CypressScale
     );
-    let style = recipe.assembly.as_ref().map(|a| a.veins);
+    let style = vein_style(recipe);
     let is_fleshy = style.map_or(matches!(recipe.solver, GrowthSolver::Succulent | GrowthSolver::Fungi), |s| s == VeinStyle::Plain);
     let is_monocot = style.map_or(matches!(recipe.solver, GrowthSolver::Grass | GrowthSolver::Palm), |s| s == VeinStyle::Along);
     let ivy = recipe.foliage.leaf_shape == sylva_core::LeafShape::IvyLobed;

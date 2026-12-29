@@ -56,15 +56,7 @@ pub fn draw(renderer: &SylvaRenderer, asset: &GeneratedAsset, shot: &Shot) -> Re
 
 /// The recipe in `text`, or what is wrong with it, with the line.
 pub fn parse(text: &str) -> Result<SpeciesRecipe> {
-    let r = SpeciesRecipe::from_toml(text).map_err(|e| anyhow::anyhow!("{}", e.to_string().trim_end()))?;
-    // The builder leaves such parts out without a word.
-    let parts = r.assembly.iter().flat_map(|a| &a.part);
-    if let Some(g) = parts.clone().flat_map(|p| &p.grows).find(|g| !parts.clone().any(|p| p.name == g.part)) {
-        let line = text.lines().position(|l| l.contains(&format!("{:?}", g.part))).map_or(0, |i| i + 1);
-        let names: Vec<_> = parts.map(|p| p.name.as_str()).collect();
-        bail!("line {line}: no [[assembly.part]] is called '{}'; there are {}", g.part, names.join(", "));
-    }
-    Ok(r)
+    SpeciesRecipe::from_toml(text).map_err(|e| anyhow::anyhow!("{}", e.to_string().trim_end()))
 }
 
 pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {

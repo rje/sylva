@@ -195,7 +195,7 @@ Values are handed inwards only. A group cannot see who called it, except by what
 
 ## 7. Living beside the old recipes
 
-A recipe with `[nodes]` is built by the graph; all others as today. A species moves when its pictures are as good or better, and only then its old builder goes. For 1.x both exist.
+A recipe with `[nodes]` is built by the graph; all others as today. A species moves when its pictures are as good or better, and only then its old builder goes. For 1.x both exist. (Changed on 29 December: the builder for `[assembly]` went at once, since a program turned all its 116 recipes into graphs.)
 
 ## 8. How it is tested
 
@@ -261,9 +261,24 @@ The other builders were not touched: a sample of 16 other species, and the three
 
 The Graph tab shows the recipe's graph and changes it: wires are drawn from a dot to an input, a chosen block's inputs are typed on the left, groups open with a double click. A change that cannot be built is refused with the reason, and the plant stays as it was. The file stays the graph; Studio works out where the cards stand each time. Species with builders of their own still show their steps there.
 
+### 116 plants by a program
+
+Everything that was written part by part (`[assembly]`: cacti, mushrooms, palms, vines, water plants, deadwood, fantasy) was turned into graphs by a program, and compared old beside new, all 116 from afar and 9 from close by. They look alike in kind;
+numbers drawn at random differ, so every seed gives another plant. What was missing for them, and is there now:
+
+- **Bend**, and on Copy `spin`, `upright`, `frame` (the way a copy stands), `apart` (keep clear of each other). Copy has 17 inputs now, which is too many.
+- **Branch is not needed as an operation:** a group that copies itself does it.
+- **Sheet** can be split from its edges (`cuts`), and hang and wave across (`columns`).
+- **Line** can bend toward something (`toward`, `pull`) and end at a height (`until`).
+- **Wind for stems on stems** follows from the graph: what sways and carries something becomes a limb.
+- **Shared pieces are shared by the whole plant**, not only within one block. Without that a cashew tree had thousands of pieces and never finished.
+
+Triangles and times are about those of the old builder: of 26 plants measured beside it, most have between two thirds and one and a half times as many triangles. The graphs that the program wrote are correct but wordy; one written by hand, such as the fly agaric's, reads better.
+
 ### Still open
 
-- Copy has 13 inputs.
+
+- Copy has 17 inputs.
 - One picture per graph.
-- Not built: Blend, Bend, Split, Coat, Branch, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
+- Not built: Blend, Fracture, Coat, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

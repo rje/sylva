@@ -1,0 +1,118 @@
+//! Stems that carry other things: the wind moves them, and what sits on them goes along.
+
+use super::*;
+use std::collections::BTreeMap;
+use crate::parts::along_line;
+use sylva_core::{BranchId, BranchRole, Hold, Limbs};
+
+/// The most copies that bend each in its own way, the longest kinds first. More of them, such as the leaves of a tree, go with their limb.
+const BENDING: usize = 500;
+
+/// A copy where it stands, and the one that carries it.
+struct Item {
+    copy: Copied,
+    on: Option<usize>,
+}
+
+fn list(copies: &[Copied], by: Option<(usize, Copied)>, out: &mut Vec<Item>) {
+    for c in copies {
+        let copy = by.as_ref().map_or_else(|| c.clone(), |(_, b)| b.carry(c));
+        out.push(Item { copy: copy.clone(), on: by.as_ref().map(|b| b.0) });
+        let me = out.len() - 1;
+        list(&copy.piece.copies, Some((me, copy.clone())), out);
+    }
+}
+
+fn bears(t: &Thing) -> bool {
+    t.sways.is_some() && !t.still && !t.copies.is_empty() && !t.skin.m.indices.is_empty()
+}
+
+/// Whether anything that sways carries something.
+pub(super) fn has(out: &Thing) -> bool {
+    bears(out) || out.copies.iter().any(|c| !c.still && has(&c.piece))
+}
+
+/// The kinds whose copies bend each along its own line: long enough for it to show, and not too many.
+fn bending(items: &[Item], carries: &[bool]) -> std::collections::HashSet<String> {
+    let tip = |c: &Copied, s: &Stem| c.at + c.turn * (s.line[s.line.len() - 1] * c.size);
+    let tall = items.iter().filter_map(|i| i.copy.piece.sways.as_ref().map(|s| tip(&i.copy, s).y.max(i.copy.at.y))).fold(0.0, f32::max);
+    let mut kinds: BTreeMap<&str, (f32, usize, bool)> = BTreeMap::new();
+    for (i, item) in items.iter().enumerate() {
+        let c = &item.copy;
+        let kind = kinds.entry(&c.name).or_insert((0.0, 0, true));
+        kind.1 += 1;
+        match c.piece.sways.as_ref().filter(|_| !c.still && !c.piece.still && !carries[i]) {
+            Some(s) => kind.0 = kind.0.max(tip(c, s).distance(c.at)),
+            None => kind.2 = false,
+        }
+    }
+    let mut kinds: Vec<_> = kinds.into_iter().filter(|(_, (reach, _, all))| *all && *reach > 0.05 * tall).collect();
+    kinds.sort_by(|a, b| b.1.0.total_cmp(&a.1.0).then(a.0.cmp(b.0)));
+    let mut room = BENDING;
+    kinds.retain(|(_, (_, n, _))| *n <= room && { room -= n; true });
+    kinds.into_iter().map(|(k, _)| k.to_string()).collect()
+}
+
+/// Puts the whole thing into the plant, limb by limb.
+pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
+    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false };
+    let mut items = Vec::new();
+    list(std::slice::from_ref(&whole), None, &mut items);
+    let mut used: HashMap<*const Thing, usize> = HashMap::new();
+    items.iter().for_each(|i| *used.entry(Arc::as_ptr(&i.copy.piece)).or_default() += 1);
+    let mut carries = vec![false; items.len()];
+    items.iter().filter_map(|i| i.on).for_each(|j| carries[j] = true);
+
+    let bending = bending(&items, &carries);
+    let mut held = Limbs::default();
+    let (mut limb, mut seat): (Vec<Option<BranchId>>, Vec<Option<(BranchId, f32)>>) = (vec![None; items.len()], vec![None; items.len()]);
+    let mut parts: HashMap<*const Thing, (sylva_core::ProtoId, bool)> = HashMap::new();
+    for (i, item) in items.iter().enumerate() {
+        let c = &item.copy;
+        seat[i] = item.on.and_then(|j| limb[j].map_or(seat[j], |l| Some((l, along_line(held.branches.points(l), c.at).0))));
+        let key = Arc::as_ptr(&c.piece);
+        let skin = c.piece.meshed();
+        // Bare wood that is there only once is a limb as well.
+        let bare = !skin.m.indices.is_empty() && !c.piece.still && skin.m.mat_ids.iter().all(|k| *k == 0);
+        if let Some(s) = c.piece.sways.as_ref().filter(|_| used[&key] == 1 && (bare || bears(&c.piece)) && !c.still) {
+            let last = s.line.len() - 1;
+            let count = last.min(24);
+            let pick = |k: usize| (k * last + count / 2) / count;
+            let pts: Vec<Vec3> = (0..=count).map(|k| c.at + c.turn * (s.line[pick(k)] * c.size)).collect();
+            let radii: Vec<f32> = (0..=count).map(|k| s.radius[pick(k)] * c.size.x).collect();
+            // What reaches down to the ground is held at both ends.
+            let (foot, tip) = (pts[0], pts[count]);
+            let role = if tip.y < 0.02 && foot.y - tip.y > 0.2 * foot.distance(tip) { BranchRole::Root } else { BranchRole::Bough };
+            let order = seat[i].map_or(0, |(l, _)| held.branches.order[l.0 as usize].saturating_add(1));
+            let lineage = plant.lineage.child(i as u32, 0x11B);
+            let on = seat[i];
+            limb[i] = Some(held.branches.push_branch(lineage, on.map(|s| s.0), on.map_or(0.0, |s| s.1), order, role, age, 1.0, 1.0, &pts, &radii, &vec![Vec3::Z; count + 1]));
+        }
+        if skin.m.indices.is_empty() {
+            continue;
+        }
+        let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&skin.m, k));
+        if limb[i].is_some() || item.on.is_none() {
+            // Its wood is the plant's own skin; the rest is a part that moves exactly as the limb does.
+            let mut wood = wood;
+            wood.positions.iter_mut().for_each(|p| *p = c.at + c.turn * (*p * c.size));
+            wood.normals.iter_mut().for_each(|n| *n = c.turn * *n);
+            held.body.extend(wood.positions.iter().map(|p| limb[i].map(|l| (l, along_line(held.branches.points(l), *p).0))));
+            plant.body.append(&wood);
+            if !leaf.indices.is_empty() || !flesh.indices.is_empty() {
+                let id = plant.part(&c.name, MeshData::default(), leaf, flesh);
+                plant.place(id, c.at, c.turn, c.size.x, 0.0, 0.0);
+                held.organs.push((limb[i], 0.0, if limb[i].is_some() { Hold::Limb } else { Hold::Firm }));
+            }
+            continue;
+        }
+        let (id, bends) = *parts.entry(key).or_insert_with(|| match &c.piece.sways {
+            Some(s) if bending.contains(&c.name) => (plant.stem(&c.name, s.clone(), wood, leaf, flesh), true),
+            _ => (plant.part(&c.name, wood, leaf, flesh), false),
+        });
+        plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
+        let hold = if !bends && (carries[i] || c.still || c.piece.still) { Hold::Firm } else { Hold::Twig };
+        held.organs.push((seat[i].map(|s| s.0), seat[i].map_or(0.0, |s| s.1), hold));
+    }
+    plant.graph.limbs = Some(held);
+}

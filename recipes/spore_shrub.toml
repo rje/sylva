@@ -28,6 +28,7 @@ upper_color = [0.2, 0.22, 0.17]
 roughness = 0.85
 
 [foliage]
+veins = "plain"
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.1
@@ -44,104 +45,340 @@ roughness = 0.5
 height = [1.0, 1.42]
 cup_width = [0.155, 0.195]
 
-[assembly]
-veins = "plain"
-seedling = 0.3
-[[assembly.part]]
-name = "plant"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.08
-width = 0.62
-profile = [[0.0, -0.2], [0.98, -0.2], [1.0, 0.1], [0.7, 0.6], [0.0, 1.0]]
-lumps = [0.10, 5]
-sides = 40
-rings = 16
-color = [0.095, 0.08, 0.06]
-top_color = [0.20, 0.075, 0.022]
-top = [0.35, 0.35]
-grows = [{ part = "stalk", arrange = "ground", count = [[14, 22]], reach = [0.02, 0.30], lean = [2, 21], raise = [-0.01, 0.004], jitter = 0.7, size = [1.05, 0.9] }]
+[nodes]
+grown = "0.3 + 0.7 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "stalk"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 0.225
-width = 0.031
-uneven = 1.0
-stretch = true
-outline = [[0.0, 1.25], [0.15, 1.0], [0.75, 0.85], [1.0, 1.25]]
-lumps = [0.04, 7]
-wiggle = 4
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0 }
+fuse = true
+
+[nodes.plant]
+long = "0.08 * draw(0.952, 1.048)"
+half = "0.31 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.273 * min(r / half, 1), sin(6.2832 * a) * 1.273 * min(r / half, 1), y / half * 1.273) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+to_sky = "nx * sky.x + ny * sky.y + nz * sky.z"
+patch = "noise(x / half * 0.85, y / half * 0.85, z / half * 0.85)"
+topped = { op = "mix", a = "rgb(0.095, 0.08, 0.06)", b = "rgb(0.2, 0.075, 0.022) * (0.7 + 0.6 * patch)", by = "smooth((to_sky * 0.6 + patch - 1.25 + 1.1 * 0.35) / 0.22) * smooth((to_sky + 0.1) / 0.4)" }
+stalk_n = "(round(draw(13.51, 22.49) * (0.35 + 0.65 * min(age, 1.3))))"
+stalk_old = "sqrt((i + 0.5) / n)"
+stalk_way = "draw(0, 360) + i * 137.508 + rand(-23.8, 23.8)"
+stalk_far = "mix(0.02, 0.3, clamp(stalk_old + rand(-0.175, 0.175) / sqrt(n)))"
+
+[nodes.plant.outline]
+op = "curve"
+through = [[0, "-0.2 * long", 0], [0, "-0.2 * long", "0.98 * half"], [0, "0.1 * long", "1 * half"], [0, "0.6 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 16
+
+[nodes.plant.turned]
+op = "revolve"
+line = "@outline"
+sides = 40
+
+[nodes.plant.rough]
+op = "displace"
+what = "@turned"
+by = "0.2 * lump * min(half, 2 * r)"
+
+[nodes.plant.painted]
+op = "paint"
+what = "@rough"
+colour = "topped * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.plant.stalk_at]
+op = "points"
+count = "stalk_n"
+at = { x = "stalk_far * sin(0.0174533 * stalk_way)", z = "stalk_far * cos(0.0174533 * stalk_way)", y = "rand(-0.01, 0.004)" }
+
+[nodes.plant.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalk_at"
+size = "mix(1.05, 0.9, stalk_old) * rand(0.874, 1.126)"
+with = { old = "stalk_old", cup_deep = -1, stalk_deep = 0 }
+turn = "stalk_way"
+lean = "mix(2, 21, stalk_old) + rand(-8.82, 8.82)"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@stalks"]
+
+[nodes.stalk]
+long = "0.4115 * height - 0.1926"
+half = "0.0155 * draw(0.9, 1.1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.25], [0.15, 1], [0.75, 0.85], [1, 1.25]] }
+lump = "2 * noise(cos(6.2832 * a) * 1.783 * shape, sin(6.2832 * a) * 1.783 * shape, v / half * 1.783) - 1"
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+footed = { op = "mix", a = "rgb(0.33, 0.42, 0.35)", b = "rgb(0.23, 0.24, 0.18)", by = "1 - smooth(t / 0.25)" }
+cup_n = "((stalk_deep < 11.5))"
+cup_old = "old"
+
+[nodes.stalk.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + 2.44 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.00511 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.stalk.body]
+op = "sweep"
+radius = "girth * (1 + 0.08 * lump)"
+line = "@axis"
 sides = 12
 rings = 14
-color = [0.33, 0.42, 0.35]
-foot_color = [0.23, 0.24, 0.18]
-foot_to = 0.25
-mottle = 0.45
-grows = [{ part = "cup", arrange = "tip", upright = 1.0, sink = 0.6, jitter = 0.35 }]
 
-# The next stalk rises from the middle of the cup, or two or three from its rim.
-[[assembly.part]]
-name = "cup"
-shape = "turned"
-material = "flesh"
+[nodes.stalk.painted]
+op = "paint"
+what = "@body"
+colour = "footed * (1 + 0.72 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+
+[nodes.stalk.cup_at]
+op = "points"
+on = "@axis"
+count = "cup_n"
+at = { t = 1, a = 0.5 }
+
+[nodes.stalk.cups]
+op = "copy"
+what = "@cup"
+at = "@cup_at"
+size = "rand(0.937, 1.063)"
+with = { old = 0.5, cup_deep = "cup_deep + 1" }
+turn = 180
+lean = "rand(-4.41, 4.41) - 90"
+upright = 1
+sink = "r"
 variants = 6
-length = 0.092
-width = 0.185
-uneven = 0.6
-profile = [[0.0, 0.0], [0.17, 0.0], [0.26, 0.10], [0.55, 0.32], [0.78, 0.62], [0.92, 0.92], [1.0, 1.0], [0.97, 1.05], [0.88, 1.02], [0.72, 0.70], [0.50, 0.46], [0.0, 0.42]]
-lumps = [0.012, 9]
-wave = [3, 0.012]
-sides = 48
-rings = 34
-color = [0.50, 0.56, 0.46]
-under_color = [0.31, 0.40, 0.33]
-foot_color = [0.26, 0.115, 0.045]
-foot_to = 0.75
-mottle = 0.4
-grows = [
-  { part = "tooth", arrange = "whorl", count = [[28, 28]], from = 1.0, to = 1.0, lean = [28, 28], sink = 0.01, jitter = 0.4, bake = true },
-  { part = "dust", arrange = "along", from = 0.45, to = 0.45, sink = 1.0, jitter = 0.0, bake = true },
-  { part = "stalk", arrange = "whorl", count = [[2, 3]], from = 1.0, to = 1.0, lean = [3, 8], size = [0.62, 0.62], sink = 0.06, chance = 0.16, generations = [1, 2], jitter = 0.5 },
-  { part = "stalk", count = [[1, 1], [1, 1], [0, 1], [0, 1]], from = 0.40, to = 0.40, lean = [2, 9], shrink = 0.81, sink = 1.0, generations = [0, 3], ends = true, jitter = 0.4 },
-  { part = "bead", arrange = "whorl", count = [[18, 18]], from = 1.0, to = 1.0, lean = [25, 25], sink = 0.0, jitter = 0.3, ends = true },
-]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "tooth"
-shape = "stem"
-material = "flesh"
-length = 0.008
-width = 0.007
-outline = [[0.0, 1.0], [0.6, 0.7], [1.0, 0.2]]
+[nodes.stalk.out]
+op = "merge"
+of = ["@painted", "@cups"]
+
+[nodes.cup]
+long = "0.092 * draw(0.904, 1.096)"
+half = "cup_width / 2 * draw(0.94, 1.06)"
+lump = "2 * noise(cos(6.2832 * a) * 2.292 * min(r / half, 1), sin(6.2832 * a) * 2.292 * min(r / half, 1), y / half * 2.292) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+below = { op = "mix", a = "rgb(0.5, 0.56, 0.46)", b = "rgb(0.31, 0.4, 0.33)", by = "t < 0.5268" }
+footed = { op = "mix", a = "below", b = "rgb(0.26, 0.115, 0.045)", by = "1 - smooth(y / long / 0.75)" }
+tooth_old = 1
+tooth_first = { op = "random", low = 0, high = 1, per = "group" }
+dust_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+dust_first = { op = "random", low = 0, high = 1, per = "group" }
+stalk_n = "(round(draw(1.51, 3.49))) * ((draw(0, 1) < 0.16)) * ((cup_deep > 0.5)) * ((cup_deep < max(1, round(3 * (0.25 + 0.75 * age))) - 0.5))"
+stalk_old = 1
+stalk_first = { op = "random", low = 0, high = 1, per = "group" }
+stalk2_n = "(round(mix(mix(mix(1, 1, cup_deep > 0.5), draw(-0.49, 1.49), cup_deep > 1.5), draw(-0.49, 1.49), cup_deep > 2.5))) * ((cup_deep < max(1, round(4 * (0.25 + 0.75 * age))) - 0.5)) * ((stalk_n < 0.5))"
+stalk2_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
+stalk2_first = { op = "random", low = 0, high = 1, per = "group" }
+bead_n = "18 * ((stalk_n + stalk2_n < 0.5))"
+bead_old = 1
+bead_first = { op = "random", low = 0, high = 1, per = "group" }
+
+[nodes.cup.outline]
+op = "curve"
+through = [[0, 0, 0], [0, 0, "0.17 * half"], [0, "0.1 * long", "0.26 * half"], [0, "0.32 * long", "0.55 * half"], [0, "0.62 * long", "0.78 * half"], [0, "0.92 * long", "0.92 * half"], [0, "1 * long", "1 * half"], [0, "1.05 * long", "0.97 * half"], [0, "1.02 * long", "0.88 * half"], [0, "0.7 * long", "0.72 * half"], [0, "0.46 * long", "0.5 * half"], [0, "0.42 * long", 0]]
+steps = 34
+
+[nodes.cup.turned]
+op = "revolve"
+line = "@outline"
+sides = 48
+
+[nodes.cup.rough]
+op = "displace"
+what = "@turned"
+by = "0.024 * lump * min(half, 2 * r)"
+lift = "0.024 * r ^ 2 / half * (wave(3 * a + draw(0, 1)) + 0.5 * wave(5 * a + draw(0, 1)))"
+
+[nodes.cup.painted]
+op = "paint"
+what = "@rough"
+colour = "footed * (1 + 0.64 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.cup.tooth_at]
+op = "points"
+on = "@rough"
+count = 28
+at = { t = 0.595, a = "tooth_first + i / n + rand(-0.1, 0.1) / 28" }
+face = "rgb(x, 0, z)"
+
+[nodes.cup.tooths]
+op = "copy"
+what = "@tooth_"
+at = "@tooth_at"
+size = "rand(0.928, 1.072)"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = "28 + rand(-5.04, 5.04)"
+sink = "0.01 * r"
+variants = 4
+fuse = true
+
+[nodes.cup.dust_at]
+op = "points"
+on = "@rough"
+at = { t = 0.85, a = "dust_first - i * 0.382" }
+face = "rgb(x, 0, z)"
+
+[nodes.cup.dusts]
+op = "copy"
+what = "@dust"
+at = "@dust_at"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = 0
+sink = "1 * r"
+variants = 4
+fuse = true
+
+[nodes.cup.stalk_at]
+op = "points"
+on = "@rough"
+count = "stalk_n"
+at = { t = 0.595, a = "stalk_first + i / n + rand(-0.125, 0.125) / stalk_n" }
+face = "rgb(x, 0, z)"
+
+[nodes.cup.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalk_at"
+size = "0.62 * rand(0.91, 1.09)"
+with = { old = "stalk_old", stalk_deep = "stalk_deep + 1" }
+frame = "rgb(0, 1, 0)"
+lean = "mix(3, 8, stalk_old) + rand(-6.3, 6.3)"
+sink = "0.06 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.cup.stalk2_at]
+op = "points"
+on = "@rough"
+count = "stalk2_n"
+at = { t = 0.275, a = "stalk2_first - i * 0.382 + rand(-0.0191, 0.0191)" }
+face = "rgb(x, 0, z)"
+
+[nodes.cup.stalk2s]
+op = "copy"
+what = "@stalk"
+at = "@stalk2_at"
+size = "0.81 * rand(0.928, 1.072)"
+with = { old = "stalk2_old", stalk_deep = "stalk_deep + 1" }
+frame = "rgb(0, 1, 0)"
+lean = "mix(2, 9, stalk2_old) + rand(-5.04, 5.04)"
+sink = "1 * r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.cup.bead_at]
+op = "points"
+on = "@rough"
+count = "bead_n"
+at = { t = 0.595, a = "bead_first + i / n + rand(-0.075, 0.075) / bead_n" }
+face = "rgb(x, 0, z)"
+
+[nodes.cup.beads]
+op = "copy"
+what = "@bead"
+at = "@bead_at"
+size = "rand(0.946, 1.054)"
+with = { old = 0.5 }
+frame = "rgb(0, 1, 0)"
+lean = "25 + rand(-3.78, 3.78)"
+variants = 1
+tint = "rand(-0.4, 0.4)"
+
+[nodes.cup.out]
+op = "merge"
+of = ["@painted", "@tooths", "@dusts", "@stalks", "@stalk2s", "@beads"]
+
+[nodes.tooth_]
+long = "0.008 * draw(0.952, 1.048)"
+half = "0.0035 * draw(0.97, 1.03)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1], [0.6, 0.7], [1, 0.2]] }
+girth = "half * shape"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.tooth_.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+thick = "girth"
+
+[nodes.tooth_.body]
+op = "sweep"
+line = "@axis"
 sides = 5
 rings = 3
-color = [0.42, 0.50, 0.41]
 
-[[assembly.part]]
-name = "dust"
-shape = "turned"
-material = "flesh"
-length = 0.016
-width = 0.094
-profile = [[0.0, -0.4], [0.98, -0.4], [1.0, 0.2], [0.6, 0.75], [0.0, 1.0]]
-lumps = [0.03, 6]
+[nodes.tooth_.out]
+op = "paint"
+what = "@body"
+colour = "rgb(0.42, 0.5, 0.41) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.dust]
+long = "0.016 * draw(0.952, 1.048)"
+half = "0.047 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.528 * min(r / half, 1), sin(6.2832 * a) * 1.528 * min(r / half, 1), y / half * 1.528) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.dust.outline]
+op = "curve"
+through = [[0, "-0.4 * long", 0], [0, "-0.4 * long", "0.98 * half"], [0, "0.2 * long", "1 * half"], [0, "0.75 * long", "0.6 * half"], [0, "1 * long", 0]]
+steps = 9
+
+[nodes.dust.turned]
+op = "revolve"
+line = "@outline"
 sides = 28
-rings = 9
-color = [0.28, 0.090, 0.020]
-mottle = 0.35
 
-[[assembly.part]]
-name = "bead"
-shape = "turned"
-material = "flesh"
-variants = 1
-length = 0.008
-width = 0.008
-profile = [[0.0, 0.0], [0.7, 0.15], [1.0, 0.5], [0.7, 0.85], [0.0, 1.0]]
+[nodes.dust.rough]
+op = "displace"
+what = "@turned"
+by = "0.06 * lump * min(half, 2 * r)"
+
+[nodes.dust.out]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.28, 0.09, 0.02) * (1 + 0.56 * grain)"
+to = "flesh"
+uv = ["a", "t"]
+
+[nodes.bead]
+long = "0.008 * draw(0.952, 1.048)"
+half = "0.004 * draw(0.97, 1.03)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.bead.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.15 * long", "0.7 * half"], [0, "0.5 * long", "1 * half"], [0, "0.85 * long", "0.7 * half"], [0, "1 * long", 0]]
+steps = 6
+
+[nodes.bead.turned]
+op = "revolve"
+line = "@outline"
 sides = 8
-rings = 6
-color = [0.18, 0.012, 0.012]
+
+[nodes.bead.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.18, 0.012, 0.012) * (1 + 0.24 * grain)"
+to = "flesh"
+uv = ["a", "t"]

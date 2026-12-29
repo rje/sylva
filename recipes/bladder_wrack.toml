@@ -31,6 +31,7 @@ upper_color = [0.1, 0.075, 0.02]
 roughness = 0.6
 
 [foliage]
+veins = "plain"
 leaf_shape = "willow_lanceolate"  # only names the texture
 deciduous = false
 leaf_length = 0.08
@@ -44,89 +45,301 @@ roughness = 0.35
 
 # Flat straps with a midrib that fork in two again and again, pairs of round bladders beside the midrib, swollen warty bags at the ends.
 # It is drawn as under water at high tide, standing up on its bladders.
-[assembly]
-veins = "plain"
-seedling = 0.3
-[[assembly.part]]
-name = "plant"
-shape = "turned"
-material = "bark"
-variants = 0
-length = 0.016
-width = 0.042
-profile = [[0.0, -0.2], [1.0, -0.2], [0.95, 0.15], [0.55, 0.75], [0.25, 1.0], [0.0, 1.0]]
-lumps = [0.10, 7]
-sides = 28
-rings = 12
-color = [0.060, 0.042, 0.018]
-grows = [{ part = "stipe", arrange = "ground", count = [[8, 11]], reach = [0.0, 0.012], rise = [52, 86], size = [0.85, 1.05], jitter = 1.0, sink = 0.0 }]
+[nodes]
+grown = "0.3 + 0.7 * min(age, 1) + 0.12 * max(age - 1, 0)"
 
-[[assembly.part]]
-name = "stipe"                       # old part, worn down to the midrib
-shape = "stem"
-variants = 0
-length = 0.10
-width = 0.0062
-uneven = 0.8
-flat = 0.55
-outline = [[0.0, 1.2], [0.5, 0.85], [1.0, 0.9]]
-curl = [10, 30]
-wiggle = 8
+[nodes.ground]
+op = "points"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@ground"
+size = "grown"
+with = { old = 0, scale = 1 }
+fuse = true
+
+[nodes.plant]
+long = "0.016 * draw(0.952, 1.048)"
+half = "0.021 * draw(0.97, 1.03)"
+lump = "2 * noise(cos(6.2832 * a) * 1.783 * min(r / half, 1), sin(6.2832 * a) * 1.783 * min(r / half, 1), y / half * 1.783) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+stipe_n = "(round(draw(7.51, 11.49) * (0.35 + 0.65 * min(age, 1.3))))"
+stipe_old = "sqrt((i + 0.5) / n)"
+stipe_way = "draw(0, 360) + i * 137.508 + rand(-34, 34)"
+stipe_far = "mix(0, 0.012, clamp(stipe_old + rand(-0.25, 0.25) / sqrt(n)))"
+stipe_size = "mix(0.85, 1.05, stipe_old) * rand(0.82, 1.18)"
+
+[nodes.plant.outline]
+op = "curve"
+through = [[0, "-0.2 * long", 0], [0, "-0.2 * long", "1 * half"], [0, "0.15 * long", "0.95 * half"], [0, "0.75 * long", "0.55 * half"], [0, "1 * long", "0.25 * half"], [0, "1 * long", 0]]
+steps = 12
+
+[nodes.plant.turned]
+op = "revolve"
+line = "@outline"
+sides = 28
+
+[nodes.plant.rough]
+op = "displace"
+what = "@turned"
+by = "0.2 * lump * min(half, 2 * r)"
+
+[nodes.plant.painted]
+op = "paint"
+what = "@rough"
+colour = "rgb(0.06, 0.042, 0.018) * (1 + 0.24 * grain)"
+uv = ["a * max(1, round(6.2832 * half / 0.5))", "t * long / 0.5"]
+
+[nodes.plant.stipe_at]
+op = "points"
+count = "stipe_n"
+at = { x = "stipe_far * sin(0.0174533 * stipe_way)", z = "stipe_far * cos(0.0174533 * stipe_way)" }
+
+[nodes.plant.stipes]
+op = "copy"
+what = "@stipe"
+at = "@stipe_at"
+size = "stipe_size"
+with = { scale = "stipe_size", old = "stipe_old" }
+turn = "stipe_way"
+lean = "90 - rand(52, 86)"
+frame = "sky"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@painted", "@stipes"]
+
+[nodes.stipe]
+long = "0.1 * draw(0.872, 1.128)"
+half = "0.0031 * draw(0.92, 1.08)"
+shape = { op = "ramp", join = "curve", keys = [[0, 1.2], [0.5, 0.85], [1, 0.9]] }
+girth = "half * shape"
+bow = { op = "random", low = 0, high = 1, per = "group" }
+wide_at = "girth"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+strap_old = "rand(0, 1)"
+strap_size = "rand(0.91, 1.09)"
+
+[nodes.stipe.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(10, 30, old) * draw(0.76, 1.24)) * t + 4.88 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
+thick = "girth"
+shift = ["long * 0.01022 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
+
+[nodes.stipe.body]
+op = "sweep"
+section = ["wide_at * cos(6.2832 * a)", "wide_at * 0.55 * sin(6.2832 * a)"]
+line = "@axis"
 sides = 8
 rings = 12
-color = [0.062, 0.043, 0.015]
-grows = [{ part = "strap", arrange = "tip", count = [[2, 2]], turn = 180, flat = true, lean = [12, 24], sink = 0.6, jitter = 0.5 }]
 
-[[assembly.part]]
-name = "strap"
-shape = "paddle"
-variants = 0
-length = 0.085
-width = 0.0150
-uneven = 0.7
-outline = [[0.0, 0.62], [0.12, 0.84], [0.5, 0.95], [0.85, 1.06], [1.0, 0.92]]
-thickness = [[0.0, 0.17], [1.0, 0.13]]
-hollow = [6, 6]
-curl = [-16, 22]
-wave = [2, 0.09]
-sides = 6
+[nodes.stipe.painted]
+op = "paint"
+what = "@body"
+colour = "rgb(0.062, 0.043, 0.015) * (leaf / rgb(0.135, 0.1, 0.022)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.stipe.strap_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = 1, a = "0.25 - i * 0.5" }
+
+[nodes.stipe.straps]
+op = "copy"
+what = "@strap"
+at = "@strap_at"
+size = "strap_size"
+with = { scale = "scale * strap_size", old = "strap_old", strap_deep = 0 }
+turn = 180
+lean = "mix(12, 24, strap_old) + rand(-6.3, 6.3) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.stipe.out]
+op = "merge"
+of = ["@painted", "@straps"]
+
+[nodes.strap]
+long = "strap_length * draw(0.888, 1.112)"
+half = "strap_width / 2 * draw(0.93, 1.07)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.62], [0.12, 0.84], [0.5, 0.95], [0.85, 1.06], [1, 0.92]] }
+off = "abs(2 * q - 1)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+aged = { op = "mix", a = "rgb(0.112, 0.088, 0.021)", b = "rgb(0.062, 0.045, 0.015)", by = "old" }
+edged = { op = "mix", a = "aged", b = "rgb(0.135, 0.108, 0.026)", by = "smooth((off - 0.9) / 0.1)" }
+thick_ = "0.17 * half"
+r_ = "thick_ * (1 - 0.85 * t)"
+strap_n = "(round(mix(mix(mix(2, 2, strap_deep > 0.5), 2, strap_deep > 1.5), draw(0.51, 2.49), strap_deep > 2.5))) * ((strap_deep < max(1, round(4 * (0.25 + 0.75 * age))) - 0.5))"
+strap_old = "rand(0, 1)"
+strap_size = "0.94 * rand(0.874, 1.126)"
+bladder_n = "2 * ((draw(0, 1) < 0.6)) * ((strap_deep > 0.5)) * ((strap_deep < max(1, round(4 * (0.25 + 0.75 * age))) - 0.5))"
+bladder_old = 1
+bladder_first = { op = "random", low = 0, high = 1, per = "group" }
+bladder_size = "mix(0.75, 1.1, bladder_old) * rand(0.91, 1.09)"
+bag_n = "(round(draw(0.51, 2.49))) * ((strap_n + bladder_n < 0.5))"
+bag_old = "rand(0, 1)"
+bag_size = "mix(0.75, 1.1, bag_old) * rand(0.856, 1.144)"
+
+[nodes.strap.axis]
+op = "line"
+length = "long"
+steps = 8
+rise = "90 + (mix(-16, 22, old) * draw(0.79, 1.21)) * t"
+thick = "max(0.17 * half, 0.0005) * (1 - 0.85 * t)"
+
+[nodes.strap.blade]
+op = "sheet"
+line = "@axis"
+left = "half * shape"
+right = "half * shape"
+columns = 5
 rings = 14
-color = [0.112, 0.088, 0.021]
-old_color = [0.062, 0.045, 0.015]
-edge_color = [0.135, 0.108, 0.026]
-edge = 0.10
-mottle = 0.3
-grows = [
-  { part = "strap", arrange = "tip", count = [[2, 2], [2, 2], [2, 2], [1, 2]], turn = 180, flat = true, lean = [14, 27], shrink = 0.94, sink = 0.9, jitter = 0.7, generations = [0, 3] },
-  { part = "bladder", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.55, to = 0.62, turn = 0, flat = true, lean = [90, 90], size = [0.75, 1.1], sink = 0.0, jitter = 0.5, chance = 0.6, generations = [1, 3], inherit = false },
-  { part = "bag", arrange = "tip", count = [[1, 2]], turn = 180, flat = true, lean = [10, 26], size = [0.75, 1.1], sink = 0.4, jitter = 0.8, ends = true, inherit = false },
-]
+fold = "3 * (1 - 0.18 * off)"
+ahead = "min(half * shape * (0.466 + 0.373 * t) * off ^ 1.25, long * (0.98 - 0.98 * t))"
+lift = "0.18 * half * shape * off ^ 2 * wave(2 * t + draw(0, 1) + 0.16 * (q > 0.5))"
 
-[[assembly.part]]
-name = "bladder"
-shape = "turned"
+[nodes.strap.painted]
+op = "paint"
+what = "@blade"
+colour = "edged * (leaf / rgb(0.135, 0.1, 0.022)) * (1 + 0.48 * grain)"
+to = "leaf"
+
+[nodes.strap.rib_]
+op = "sweep"
+line = "@axis"
+sides = 6
+rings = 10
+section = ["r_ * cos(6.2832 * a)", "r_ * sin(6.2832 * a) - 0.4 * thick_"]
+
+[nodes.strap.rib]
+op = "paint"
+what = "@rib_"
+to = "leaf"
+colour = "rgb(0.135, 0.108, 0.026) * (leaf / rgb(0.135, 0.1, 0.022))"
+uv = [0.5, "t"]
+
+[nodes.strap.strap_at]
+op = "points"
+on = "@axis"
+count = "strap_n"
+at = { t = 1, a = "0.25 - i * 0.5" }
+
+[nodes.strap.straps]
+op = "copy"
+what = "@strap"
+at = "@strap_at"
+size = "strap_size"
+with = { scale = "scale * strap_size", old = "strap_old", strap_deep = "strap_deep + 1" }
+turn = 180
+lean = "mix(14, 27, strap_old) + rand(-8.82, 8.82) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+sink = "r"
+tint = "rand(-0.4, 0.4)"
+
+[nodes.strap.bladder_at]
+op = "points"
+on = "@axis"
+count = "bladder_n"
+at = { t = 0.55, a = "bladder_first + i / n + rand(-0.125, 0.125) / bladder_n" }
+
+[nodes.strap.bladders]
+op = "copy"
+what = "@bladder"
+at = "@bladder_at"
+size = "bladder_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "90 + rand(-6.3, 6.3) - 90"
+spin = 90
+sink = "r"
 variants = 4
-length = 0.0122
-width = 0.0115
-profile = [[0.0, -0.05], [0.55, 0.05], [0.95, 0.32], [1.0, 0.52], [0.75, 0.84], [0.35, 0.98], [0.0, 1.0]]
-sides = 12
-rings = 9
-color = [0.135, 0.108, 0.026]
+tint = "rand(-0.4, 0.4)"
 
-[[assembly.part]]
-name = "bag"
-shape = "turned"
+[nodes.strap.bag_at]
+op = "points"
+on = "@axis"
+count = "bag_n"
+at = { t = 1, a = "0.25 - i * 0.5" }
+
+[nodes.strap.bags]
+op = "copy"
+what = "@bag"
+at = "@bag_at"
+size = "bag_size / scale"
+with = { scale = 1, old = 0.5 }
+turn = 180
+lean = "mix(10, 26, bag_old) + rand(-10.08, 10.08) - 90"
+spin = "180 * (abs(a - 0.25) < 0.25) - 90"
+sink = "r"
 variants = 6
-length = 0.026
-width = 0.0155
-uneven = 0.7
-flat = 0.52
-profile = [[0.0, 0.0], [0.38, 0.02], [0.78, 0.25], [1.0, 0.55], [0.85, 0.82], [0.45, 0.97], [0.0, 1.0]]
-lumps = [0.07, 11]
+tint = "rand(-0.4, 0.4)"
+
+[nodes.strap.out]
+op = "merge"
+of = ["@painted", "@rib", "@straps", "@bladders", "@bags"]
+
+[nodes.bladder]
+long = "0.0122 * draw(0.952, 1.048)"
+half = "0.00575 * draw(0.97, 1.03)"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.bladder.outline]
+op = "curve"
+through = [[0, "-0.05 * long", 0], [0, "0.05 * long", "0.55 * half"], [0, "0.32 * long", "0.95 * half"], [0, "0.52 * long", "1 * half"], [0, "0.84 * long", "0.75 * half"], [0, "0.98 * long", "0.35 * half"], [0, "1 * long", 0]]
+steps = 9
+
+[nodes.bladder.turned]
+op = "revolve"
+line = "@outline"
+sides = 12
+
+[nodes.bladder.out]
+op = "paint"
+what = "@turned"
+colour = "rgb(0.135, 0.108, 0.026) * (leaf / rgb(0.135, 0.1, 0.022)) * (1 + 0.24 * grain)"
+to = "leaf"
+uv = ["a", "t"]
+
+[nodes.bag]
+long = "0.026 * draw(0.888, 1.112)"
+half = "0.00775 * draw(0.93, 1.07)"
+lump = "2 * noise(cos(6.2832 * a) * 2.801 * min(r / half, 1), sin(6.2832 * a) * 2.801 * min(r / half, 1), y / half * 2.801) - 1"
+grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
+
+[nodes.bag.outline]
+op = "curve"
+through = [[0, 0, 0], [0, "0.02 * long", "0.38 * half"], [0, "0.25 * long", "0.78 * half"], [0, "0.55 * long", "1 * half"], [0, "0.82 * long", "0.85 * half"], [0, "0.97 * long", "0.45 * half"], [0, "1 * long", 0]]
+steps = 16
+
+[nodes.bag.turned]
+op = "revolve"
+line = "@outline"
 sides = 22
-rings = 16
-color = [0.185, 0.150, 0.030]
-mottle = 0.35
+
+[nodes.bag.rough]
+op = "displace"
+what = "@turned"
+by = "0.14 * lump * min(half, 2 * r)"
+
+[nodes.bag.flattened]
+op = "displace"
+what = "@rough"
+by = "0 - z * 0.48"
+along = "rgb(0, 0, 1)"
+
+[nodes.bag.out]
+op = "paint"
+what = "@flattened"
+colour = "rgb(0.185, 0.15, 0.03) * (leaf / rgb(0.135, 0.1, 0.022)) * (1 + 0.56 * grain)"
+to = "leaf"
+uv = ["a", "t"]
 
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]

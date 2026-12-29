@@ -25,29 +25,30 @@ pub enum NodeInput {
 
 /// The operations that make and change things, and their inputs. `@` marks an input that takes a thing, `=` one that takes a word;
 /// all others take values. Every block also takes `when`.
-pub const OPS: [(&str, &[&str]); 15] = [
-    ("line", &["length", "steps", "rise", "veer", "start", "shift", "thick", "count", "wide", "low", "twist"]),
-    ("curve", &["through", "thick"]),
+pub const OPS: [(&str, &[&str]); 16] = [
+    ("line", &["length", "steps", "rise", "veer", "start", "shift", "thick", "count", "wide", "low", "twist", "toward", "pull", "until"]),
+    ("curve", &["through", "thick", "steps"]),
     ("project", &["@on", "along", "round", "side", "steps", "count", "thick"]),
     ("points", &["@on", "at", "count", "spacing", "apart", "where", "from", "face"]),
-    ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace"]),
+    ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section"]),
     ("revolve", &["@line", "radius", "angle", "sides", "panels", "thick", "open"]),
-    ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror"]),
+    ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror", "columns", "ahead", "lift", "rings", "cuts", "cut", "gap", "tips", "droop"]),
+    ("bend", &["@what", "@along"]),
     ("solid", &["inside", "low", "high", "cell"]),
     ("displace", &["@what", "by", "along", "lift"]),
     ("wear", &["@what", "steps", "soft", "hollows"]),
     ("voronoi", &["size", "piece", "gap", "depth"]),
-    ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse"]),
+    ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart"]),
     ("merge", &["@of"]),
     ("part", &["@what", "=called", "pick", "still"]),
-    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "tint"]),
+    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "tint", "flat"]),
 ];
 
 /// The operations whose result is a value: a number or colour that may differ from place to place.
 pub const VALUES: [(&str, &[&str]); 5] = [
     ("pattern", &["=kind", "at", "frequency", "offset", "faces", "=give", "fit"]),
     ("measure", &["=what", "@to", "within", "fit"]),
-    ("ramp", &["by", "keys"]),
+    ("ramp", &["by", "keys", "=join"]),
     ("random", &["low", "high", "=per"]),
     ("mix", &["a", "b", "by"]),
 ];
@@ -68,7 +69,7 @@ pub fn is_value(node: &NodeInput) -> bool {
 
 /// The formula of a block that makes a value. `of` reads and binds one input; `ask` answers what needs a thing, by its word.
 pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<Formula>, ask: &dyn Fn(&str) -> Res<Formula>) -> Res<Formula> {
-    use crate::formula::{A, I, NX, Op, Pattern, R, T, V, X};
+    use crate::formula::{A, I, Join, NX, Op, Pattern, R, T, V, X};
     let get = |input: &str, usual: f32| inputs.get(input).map_or(Ok(num(usual)), |n| of(input, n));
     let word = |input: &str, usual: &'static str| match inputs.get(input) {
         Some(NodeInput::Text(t)) => Ok(t.as_str()),
@@ -143,10 +144,16 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
                 _ => Err(format!("keys.{k}: this must be a number and a value")),
             });
             let keys = keys.collect::<Res<Vec<_>>>()?;
+            let join = match word("join", "eased")? {
+                "eased" => Join::Eased,
+                "curve" => Join::Curve,
+                "straight" => Join::Straight,
+                other => return Err(one_of("join", other, &["eased", "curve", "straight"])),
+            };
             if keys.is_empty() {
                 return Err("keys: there are none".into());
             }
-            Ok(Formula::Keys(Box::new(inputs.get("by").map_or(Ok(Formula::Var(T)), |n| of("by", n))?), Arc::new(keys)))
+            Ok(Formula::Keys(Box::new(inputs.get("by").map_or(Ok(Formula::Var(T)), |n| of("by", n))?), Arc::new(keys), join))
         }
         "random" => {
             let ends = Box::new([get("low", 0.0)?, get("high", 1.0)?]);
@@ -161,8 +168,9 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
     }
 }
 
-/// What every graph is given, besides the names in `[individuals]`.
-pub const GIVEN: [&str; 12] = ["height", "trunk_radius", "crown_radius", "age", "spring", "summer", "autumn", "winter", "base", "crevice", "leaf", "accent"];
+/// What every graph is given, besides the names in `[individuals]`. `sky` is the way up and `north` a level direction, seen
+/// from inside the group that asks.
+pub const GIVEN: [&str; 14] = ["sky", "north", "height", "trunk_radius", "crown_radius", "age", "spring", "summer", "autumn", "winter", "base", "crevice", "leaf", "accent"];
 
 /// A formula from however it is written.
 pub fn read(input: &NodeInput) -> Res<Formula> {
@@ -179,7 +187,7 @@ pub fn read(input: &NodeInput) -> Res<Formula> {
                 },
                 _ => unreachable!(),
             });
-            Formula::Keys(Box::new(Formula::Var(crate::formula::T)), Arc::new(keys.collect::<Res<_>>()?))
+            Formula::Keys(Box::new(Formula::Var(crate::formula::T)), Arc::new(keys.collect::<Res<_>>()?), crate::formula::Join::Eased)
         }
         NodeInput::List(l) if l.len() == 2 => Formula::Draw(0, Box::new(<[Formula; 2]>::try_from(list(l)?).unwrap())),
         NodeInput::List(l) if l.len() == 3 => Formula::Op(crate::formula::Op::Rgb, list(l)?),
@@ -362,6 +370,11 @@ fn loops(group: &NodeGraph, above: &[(&str, &NodeGraph)], path: &mut Vec<*const 
     } else {
         for name in uses(node) {
             if let Some(at) = inside.iter().rposition(|g| g.1.contains_key(&name)) {
+                // A group may copy itself, as long as some copy has no more copies; that shows when it runs.
+                let next = &inside[at].1[&name];
+                if op_of(node).is_some_and(|(op, _)| op == "copy") && op_of(next).is_none() && path.contains(&std::ptr::from_ref(next)) {
+                    continue;
+                }
                 loops(inside[at].1, &inside[..at], path, &inside[at].1[&name])?;
             }
         }

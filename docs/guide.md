@@ -101,7 +101,7 @@ as it reads them, so yours go on working. A recipe from a newer Sylva than yours
 ### Which plant to start from
 
 **First look whether it is there already**, perhaps under another name: `sylva list-species` prints name, group, table and full name with the Latin one. The table is the one that shapes the plant, so
-the same list shows every example for a table: `sylva list-species | grep assembly`. A near relative of your plant is the best start, better than the general advice below.
+the same list shows every example for a table: `sylva list-species | grep nodes`. A near relative of your plant is the best start, better than the general advice below.
 
 Look at a candidate with `sylva render <name>`, and read its recipe: `recipes/<name>.toml`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
 lists every field with its type, its default and what it does; Sylva Studio shows them all too. The last column below names the source file.
@@ -124,21 +124,21 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Mat with flowers on short stems | `white_clover`, `wood_anemone` | `[forb]` | the same |
 | Low grass; big tussock; bamboo | `meadow_grass`; `pampas_grass`; `giant_bamboo` | none; `[tussock]`; `[cane]` | `form_tussock.rs`, `form_cane.rs` |
 | Fern with divided fronds | `bracken_fern` (single fronds), `tree_fern` (on a trunk) | `[fern]` | `form_fern.rs` |
-| Fern with simple leaflets, in a funnel | `sword_fern` | none: sizes and colours only | |
-| Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) | `[forb]`; `[assembly]` | `form_forb.rs`; `form_assembly.rs` |
+| Fern with simple leaflets, in a funnel | `sword_fern` | `[nodes]` | `form_nodes.rs` |
+| Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) | `[forb]`; `[nodes]` | `form_forb.rs`; `form_nodes.rs` |
 | Palm with one trunk | `coconut_palm`, `date_palm` (feathers), `fan_palm` | `[palm]` | `form_palm.rs` |
-| ... in a clump, or with leaves divided twice | `areca_palm` | `[assembly]` | `form_assembly.rs` |
-| Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` | `[assembly]` | the same |
+| ... in a clump, or with leaves divided twice | `areca_palm` | `[nodes]` | `form_nodes.rs` |
+| Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` | `[nodes]` | the same |
 | Grass with a dense spike, millet, timothy | `pearl_millet` | `[forb]` | `form_forb.rs` |
-| Rosette of thick leaves | `agave`, `echeveria_rosette`; `aloe_vera` as an assembly | `[rosette]`; `[assembly]` | `form_rosette.rs`; `form_assembly.rs` |
-| Cactus, pads on pads, forked limbs with tufts | `golden_barrel_cactus`, `prickly_pear`, `joshua_tree` | `[assembly]` | `form_assembly.rs` |
-| Clump of cactus columns | `tree_euphorbia`, with the spines of `golden_barrel_cactus` | `[assembly]` | the same |
-| Bromeliad: a funnel of stiff leaves round a flower or fruit | `tank_bromeliad` | `[assembly]` | the same |
-| Log, dead trunk | `fallen_log`, `weathered_snag` | `[assembly]` | the same |
-| Mushroom with stem and cap | `porcini`, `common_morel` | `[assembly]` | the same |
-| Shelf fungus, fantasy | `giant_glowcap`, `shelf_fungus_tower`, `twisted_hollow_tree` | `[assembly]`, or the tree's | the same |
+| Rosette of thick leaves | `agave`, `echeveria_rosette`; `aloe_vera` as a graph | `[rosette]`; `[nodes]` | `form_rosette.rs`; `form_nodes.rs` |
+| Cactus, pads on pads, forked limbs with tufts | `golden_barrel_cactus`, `prickly_pear`, `joshua_tree` | `[nodes]` | `form_nodes.rs` |
+| Clump of cactus columns | `tree_euphorbia`, with the spines of `golden_barrel_cactus` | `[nodes]` | the same |
+| Bromeliad: a funnel of stiff leaves round a flower or fruit | `tank_bromeliad` | `[nodes]` | the same |
+| Log, dead trunk | `fallen_log`, `weathered_snag` | `[nodes]` | the same |
+| Mushroom with stem and cap | `porcini`, `common_morel` | `[nodes]` | the same |
+| Shelf fungus, fantasy | `giant_glowcap`, `shelf_fungus_tower`, `twisted_hollow_tree` | `[nodes]`, or the tree's | the same |
 
-If nothing fits, `[assembly]` is the freest: it describes the plant part by part.
+If nothing fits, `[nodes]` is the freest: a graph of general operations.
 
 #### Broadleaf trees: `solver = "decurrent"`
 
@@ -202,28 +202,49 @@ Mistakes: a name that does not exist is refused, and the message lists the names
 `foliage.leaf_shape` do not shape the plant: `foot`, `lean` and the leaves make its width. Petals are in metres, not in shares: a daisy's is 0.0175 long. `cut` makes
 pointed teeth only: for a deep round notch, as on stitchwort, draw two half petals side by side with `at`. Fruit keeps its colour in a `dead` season: give that season a bloom of its own for dry pods.
 
-#### Parts on parts: `[assembly]`
+#### Anything else, as a graph: `[nodes]`
 
-The first `[[assembly.part]]` is the plant itself, mostly an empty point. Every part has a `shape` and says in `grows` which others grow on it.
+Cacti, mushrooms, palms in a clump, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
+A graph is a set of named blocks. `@name` in an input is a wire from that block, and the block called `out` is the plant. This is a whole plant, a tuft of leaves on a short stem:
 
-- `shape`: `point` (nothing to see), `stem`, `turned` (a `profile` turned about the axis: caps, pads, fruit, crystals), `blade` (thick leaf), `paddle` (thin leaf), `scan`.
-- `length` and `width` in metres; `outline` narrows a stem or leaf along its length; `curl`, `hollow`, `ribs`, `lumps`, `joints`, `lobes`, `cuts`, `coil` change the form.
-- `material`: `bark`, `leaf` or `flesh` (flowers, spines, fungi). Colours are the part's own: `color`, `old_color`, `foot_color`, `tip_color`, `top_color` (moss, bleaching).
-- `grows = [{ part = "pad", arrange = "rim", count = [[2, 3]], from = 0.72, lean = [0, 0] }]`. `arrange`: `along`, `tip`, `whorl`, `rim`, `faces`, `crests`, `margins`, `surface`,
-  `ground`. A part may grow on its own kind; then `count` holds a range for each generation.
-- `variants`: how many models are made and shared. 0 makes every one its own, which is for trunks and limbs. `bake = true` puts tiny things (spines, stamens) into their bearer's model.
+```toml
+[nodes]
+stem_line = { op = "line", length = "height * 0.5", rise = 90 }
+stem = { op = "sweep", line = "@stem_line", radius = "0.006 * (1 - 0.6 * t)" }
+places = { op = "points", on = "@stem_line", count = 9, at = { t = "0.2 + 0.8 * i / n", a = "i * 0.382" } }
+leaves = { op = "copy", what = "@frond", at = "@places", turn = 180, lean = "mix(-20, -65, i / n)", size = "rand(0.8, 1.1)", variants = 4 }
+painted = { op = "paint", what = "@stem", colour = "leaf * 1.3", to = "leaf" }
+out = { op = "merge", of = ["@painted", "@leaves"] }
 
-Mistakes: `growth.height` counts only if a part has `stretch = true` (or `level`); without one the parts' own lengths make the height. A part that is called
-`leaf` takes its size from `[foliage] leaf_length` and `leaf_width` for the recipe's own seed, if `[individuals]` has ranges of those names: keep part and foliage alike, or name it
-otherwise. Parts of `leaf` material change with the season as `spring_color` and `autumn_color` differ from `summer_color`. A name in `grows` that no part has is refused by `watch`, but left out
-without a word by `render` and `build`. Many small parts without `bake`, or `variants = 0` on leaves, make the plant slow and large. `curl` and `hollow` hold two values, for the youngest
-and the oldest. A positive `curl` turns up, while a positive `bend` in `[forb]` turns down. A flower or pod on a stalk of its own needs `bake = true` on that stalk's `grows`, or it is placed by itself.
-`bake` does nothing in a part with `variants = 0`.
+[nodes.frond]
+long = "draw(0.08, 0.10)"
+rib = { op = "line", length = "long", rise = "90 - 40 * t", steps = 10 }
+blade = { op = "sheet", line = "@rib", left = "0.25 * long * sin(3.14 * t) ^ 0.7", right = "0.25 * long * sin(3.14 * t) ^ 0.7", fold = 20 }
+out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
+```
+
+- **Blocks that make or change a shape.** `line`, `curve`, `project` (a line drawn on a surface), `points`; `sweep` (a cross-section carried along a line), `revolve`, `sheet`, `solid`; `displace`, `bend`,
+  `wear`, `voronoi`; `copy`, `merge`, `part` (its name in the export), `paint`. Names and meaning are close to Houdini's.
+- **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`. Any formula uses them by name, without `@`.
+- **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it every copy may differ. `with = { stage = "rand(0, 1)" }`
+  hands values in. A group may copy itself, for limbs on limbs, as long as something ends it: hand in `deep = "deep + 1"` and let the `count` become 0.
+- **Any number may be a formula.** It can use the place (`t` along, `a` round in turns, `x y z`, `r`, `nx ny nz`), which one (`i` of `n`, `rand(lo, hi)` for each, `draw(lo, hi)` once per group or plant), and what
+  every group knows: `height`, `trunk_radius`, `crown_radius`, `age`, `spring summer autumn winter` (1 or 0), the recipe's colours `base crevice leaf accent`, `sky` (the way up, seen from inside the group), and every
+  name in `[individuals]`.
+- **Directions.** A thing grows along its own Y, and its upper side looks to −Z. `rise = 90` is straight up. A copy on a line stands out from it; `turn = 180, lean = L - 90` leans it by `L` degrees from the way along.
+- **Material.** `to` in `paint` is `bark`, `leaf` or `accent`. `[foliage] veins` says how the picture of a leaf looks: `plain`, `along`, `across` or `net`.
+- **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending.
+
+The inputs of every block stand in `OPS` and `VALUES` in `crates/sylva-core/src/form_nodes.rs`. An unknown operation, input or name is refused, with the closest known one. Good ones to read: `amanita_mushroom` (written by hand,
+with comments), `papaya`, `golden_barrel_cactus`, `joshua_tree` (limbs that copy themselves).
+
+Mistakes: a group called `leaf` hides the colour `leaf` and is refused as a circle: choose another name. Many small things without `variants` make the plant slow and large; `fuse = true` puts tiny ones (stamens, spines) into the model that carries them. `growth.height` only counts where a formula says `height`.
+Up to version 1.1 such plants were written in `[assembly]`. That table is gone; a recipe of your own that has it still builds with 1.1.
 
 #### Ferns, grasses, palms
 
 - `[fern]`: `stand` = `colony` or `crown`, `fronds`, `rise`, `droop`, `pinna` (side branches), `widest`, `spacing`, `leaflet`. The frond's length follows from `growth.height`.
-- `meadow_grass` and `sword_fern` have no table of their own; sizes, colours and `[individuals]` are all there is. A sword fern does not follow `height` exactly and lies flatter the larger
+- `meadow_grass` has no table of its own; sizes, colours and `[individuals]` are all there is. A sword fern does not follow `height` exactly and lies flatter the larger
   it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal take a `[forb]`.
 - `[palm]`: `blade` = `feather` or `fan`, `leaves`, `blade_length`, `petiole_length`, `droop`, `dead_leaves`, `boot_share` (old leaf feet on the trunk), and `[palm.fruit]`.
 
@@ -244,7 +265,7 @@ beside the stalk, for a heart-shaped foot. In `[forb.leaf]` the points stand dir
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
 - **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `watch`, `render` and `verify` warn about it. Take names from recipes with the same table.
-- **A table of another builder** is accepted and ignored: `[shrub]` in a tree, for instance. In all but trees, `[forb]` goes before every other table, then `[assembly]`. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
+- **A table of another builder** is accepted and ignored: `[shrub]` in a tree, for instance. In all but trees, `[nodes]` goes before every other table, then `[forb]`. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
 - **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.
 - **Colours too bright.** They are linear, not what a colour picker shows. A leaf in summer is about `[0.07, 0.15, 0.035]`; hardly anything in nature is above 0.8.
@@ -498,7 +519,7 @@ Every command works without a window and reports mistakes as text. [Sylva for AI
 
 ## 15. Known limits
 
-- A recipe combines the forms in [the map](#which-plant-to-start-from). Within them most plants can be made without Rust; `[assembly]` covers many odd ones. Rust is needed for a new way of growing,
+- A recipe combines the forms in [the map](#which-plant-to-start-from). Within them most plants can be made without Rust; `[nodes]` covers many odd ones. Rust is needed for a new way of growing,
   such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the `ridged` one can be shaped, with
   `ridges`, and all of them made larger or smaller with `tile`.
 - A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: `oak_leaves`, `grass_blades`, `fern_leaflets` for `[foliage]`, `oak_bark`, `spruce_bark`,
