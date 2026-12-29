@@ -230,6 +230,16 @@
     "lod": {
       "$ref": "#/definitions/LodParams"
     },
+    "nodes": {
+      "description": "A plant or thing built by a graph of general operations.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "$ref": "#/definitions/NodeInput"
+      }
+    },
     "palm": {
       "anyOf": [
         {
@@ -6333,6 +6343,34 @@
         }
       },
       "additionalProperties": false
+    },
+    "NodeInput": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "description": "A formula, or another block by `@name`.",
+          "type": "string"
+        },
+        {
+          "description": "Two numbers: every plant draws one between them. Three: a colour or a place. Pairs: values along `t`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/NodeInput"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/NodeInput"
+          }
+        }
+      ]
     },
     "OffsetParams": {
       "type": "object",

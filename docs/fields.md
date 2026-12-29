@@ -38,6 +38,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
 | `rosette` | [RosetteParams](#rosetteparams) |  | `foliage.leaf_length` and `leaf_width` are those of the longest leaf of a grown plant, `growth.height` is its height without flowers, and `growth.crown_radius` how far its offsets reach |
 | `assembly` | [AssemblyForm](#assemblyform) |  | A plant put together from described parts. |
+| `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
 | `palm` | [PalmForm](#palmform) |  |  |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
 | `conifer` | [ConiferParams](#coniferparams) |  |  |
