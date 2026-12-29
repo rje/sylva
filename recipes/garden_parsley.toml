@@ -33,7 +33,8 @@ upper_color = [0.14, 0.26, 0.05]
 roughness = 0.6
 
 [foliage]
-leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+side_veins = [4, 1.4, 0.9]
+leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.125
 leaf_width = 0.118
@@ -45,40 +46,196 @@ sss_color = [0.42, 0.6, 0.16]
 roughness = 0.42
 
 # A dense bright green mound of glossy leaves on long slim stalks, each cut into wedge-shaped, three-lobed, toothed leaflets.
-[forb]
-seasons = ["leafy", "leafy", "leafy", "leafy"]
-dry_color = [0.20, 0.22, 0.06]
-foot = 0.035
-veins = [4.0, 1.4, 0.9]
+[nodes]
+grown = "0.35 + 0.65 * min(age, 1)"
+gone = "dead"
+fruiting = "gone"
+budding = "(1 - gone) * (0)"
+bare = "(1 - gone) * (spring + summer + autumn + winter)"
+dried = "gone"
+faded = "0.6 * gone"
+straw = "rgb(0.2, 0.22, 0.06)"
+foot = "0.035 * grown"
+shoot_far = "sqrt((i + 0.5) / n) * 1 * (n > 1.5)"
+shoot_way = "i * 137.508 + rand(-20, 20)"
+shoot_out = "foot * shoot_far * rand(0.88, 1.1)"
 
-[forb.leaf.wedge]                 # broad wedge-shaped leaflets with deep pointed lobes
-outline = [[0.0, 0.0, 0.05], [0.16, 0.16, 0.14], [0.36, 0.36, 0.66], [0.56, 0.56, 1.0], [0.74, 0.74, 0.96], [0.90, 0.90, 0.60], [1.0, 1.0, 0.10]]
-teeth = { count = 3, depth = 0.62, lean = 0.60, double = true }
-leaflets = [[0.02, 88, 0.30], [0.0, -88, 0.30], [0.05, 54, 0.38], [0.03, -54, 0.38], [0.08, 24, 0.27], [0.06, -24, 0.27], [0.38, 70, 0.27], [0.365, -70, 0.27], [0.40, 36, 0.31], [0.385, -36, 0.31], [0.66, 58, 0.25], [0.65, -58, 0.25], [0.69, 24, 0.24], [0.68, -24, 0.24], [0.71, 0.0, 0.29]]
-stalk = 0.145
-stalk_radius = 0.0013
-stalk_color = [0.17, 0.32, 0.06]
-stalk_bend = 16.0
-bend = 40.0
-late = 1.0
-fold = 10.0
-cup = -12.0
-wave = [2.0, 0.12]
-twist = 20.0
-dry_tips = 0.0
-rib_color = [0.12, 0.25, 0.05]
-rib = [0.5, 0.2]
-grid = [18, 3]
+[nodes.stub_line]
+op = "line"
+start = [0, -0.03, 0]
+length = 0.024
+steps = 2
+rise = 90
 
-[[forb.tuft]]
-leaf = "wedge"
-count = 6.0
-leaves = 9.0
-rise = [46.0, 87.0]
-scale = [0.95, 0.85]
-radius = 0.008
-lean = [0.0, 10.0]
+[nodes.stub_]
+op = "sweep"
+line = "@stub_line"
+radius = "0.0033 * (0.7 + 0.6 * t - 0.5 * t ^ 2)"
+sides = 8
+
+[nodes.stub]
+op = "paint"
+what = "@stub_"
+colour = "straw * 0.4"
+
+[nodes.shoot_at]
+op = "points"
+count = "max(1, 6 * min(age, 1.3) ^ 1.4)"
+at = { x = "shoot_out * sin(shoot_way / 57.2958)", y = -0.003, z = "shoot_out * cos(shoot_way / 57.2958)" }
+
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@shoot_at"
+turn = "shoot_way"
+lean = "mix(0, 10, shoot_far) * rand(0.7, 1.25)"
+size = "mix(1, rand(0.8, 1.08), n > 1.5)"
+tint = "rand(-0.6, 0.6)"
 variants = 3
+
+[nodes.out]
+op = "merge"
+of = ["@stub", "@shoots"]
+
+[nodes.shoot]
+inner = "mix(i / max(1, n - 1), rand(0, 1), n < 1.5)"
+round_ = "i * 137.508 + rand(-12.6, 12.6) + draw(0, 360)"
+
+[nodes.shoot.leaves_at]
+op = "points"
+count = "max(1, 9 * sqrt(grown) + draw(-0.4, 0.4))"
+at = { x = "0.008 * (1 - inner) * sin(round_ / 57.2958)", y = "0.0005 * i / n", z = "0.008 * (1 - inner) * cos(round_ / 57.2958)" }
+
+[nodes.shoot.out]
+op = "copy"
+what = "@wedge_leaf"
+at = "@leaves_at"
+turn = "round_"
+with = { rise_ = "mix(46, 87, inner) + rand(-7, 7)", big = "mix(0.95, 0.85, inner) * rand(0.85, 1.08)" }
+fuse = true
+
+[nodes.wedge_leaf]
+green = "mix(leaf * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
+long = "leaf_length * big * grown"
+wide = "leaf_width * big * grown"
+sag = "16 * draw(0.75, 1.2) + 20 * dried"
+
+[nodes.wedge_leaf.stalk_line]
+op = "line"
+length = "petiole_length * big * grown"
+steps = 9
+rise = "rise_ - sag * t ^ 1.4"
+low = 0.004
+thick = "0.0013 * sqrt(big) * grown * (1.3 - 0.5 * t)"
+
+[nodes.wedge_leaf.stalk_]
+op = "sweep"
+line = "@stalk_line"
+sides = 5
+
+[nodes.wedge_leaf.stalk]
+op = "paint"
+what = "@stalk_"
+colour = "mix(rgb(0.17, 0.32, 0.06), straw, dried)"
+
+[nodes.wedge_leaf.tip]
+op = "points"
+on = "@stalk_line"
+at = { t = 1 }
+face = "rgb(0, 0, 1)"
+
+[nodes.wedge_leaf.blades]
+op = "copy"
+what = "@blade"
+at = "@tip"
+frame = "rgb(0, 1, 0)"
+fuse = true
+with = { rise_ = "rise_ - sag", floor_ = "0.004 - y" }
+
+[nodes.wedge_leaf.out]
+op = "merge"
+of = ["@stalk", "@blades"]
+
+[nodes.wedge_leaf.blade]
+hang = "40 * draw(0.75, 1.2) + 20 * dried"
+seat = { op = "ramp", by = "i", join = "straight", keys = [[0, 0.02817], [1, 0], [2, 0.07042], [3, 0.04225], [4, 0.1127], [5, 0.08451], [6, 0.5352], [7, 0.5141], [8, 0.5634], [9, 0.5423], [10, 0.9296], [11, 0.9155], [12, 0.9718], [13, 0.9577], [14, 1]] }
+splay = { op = "ramp", by = "i", join = "straight", keys = [[0, 88], [1, -88], [2, 54], [3, -54], [4, 24], [5, -24], [6, 70], [7, -70], [8, 36], [9, -36], [10, 58], [11, -58], [12, 24], [13, -24], [14, 0]] }
+share_ = { op = "ramp", by = "i", join = "straight", keys = [[0, 0.3], [1, 0.3], [2, 0.38], [3, 0.38], [4, 0.27], [5, 0.27], [6, 0.27], [7, 0.27], [8, 0.31], [9, 0.31], [10, 0.25], [11, 0.25], [12, 0.24], [13, 0.24], [14, 0.29]] }
+
+[nodes.wedge_leaf.blade.rachis_line]
+op = "line"
+length = "long * 0.71"
+steps = 8
+rise = "rise_ - hang * (0.71 * t)"
+low = "floor_"
+thick = "0.0013 * sqrt(big) * grown * (0.8 - 0.4 * t)"
+
+[nodes.wedge_leaf.blade.rachis_]
+op = "sweep"
+line = "@rachis_line"
+sides = 5
+
+[nodes.wedge_leaf.blade.rachis]
+op = "paint"
+what = "@rachis_"
+colour = "mix(rgb(0.17, 0.32, 0.06), straw, dried)"
+
+[nodes.wedge_leaf.blade.leaflets_at]
+op = "points"
+on = "@rachis_line"
+count = 15
+at = { t = "seat" }
+
+[nodes.wedge_leaf.blade.leaflets]
+op = "copy"
+what = "@leaflet"
+at = "@leaflets_at"
+turn = "splay + rand(-7, 7)"
+size = "share_ * rand(0.88, 1.08)"
+variants = 3
+fuse = true
+
+[nodes.wedge_leaf.blade.out]
+op = "merge"
+of = ["@rachis", "@leaflets"]
+
+[nodes.wedge_leaf.blade.leaflet]
+droop_ = "28 * draw(0.75, 1.2) + 20 * dried"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.05], [0.16, 0.14], [0.36, 0.66], [0.56, 1], [0.74, 0.96], [0.9, 0.6], [1, 0.1]] }
+off = "abs(2 * q - 1)"
+tooth = "3 * t"
+stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", keys = [[0, 0], [0.2, 0.364], [0.4, 0.495], [0.6, 0.728], [0.8, 0.864], [1, 1]] }
+notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.364, 0.25], [0.495, 0.55], [0.728, 0.125], [0.864, 0.62], [1, 1]] }
+cut_ = "min(0.62 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
+share_ = "shape * (1 - cut_)"
+x_ = "off * share_"
+
+[nodes.wedge_leaf.blade.leaflet.mid]
+op = "line"
+shift = "rgb(1, 0, 0) * draw(-0.05, 0.05) * long * t ^ 2"
+twist = "draw(-20, 20) * (1 + dried) * t"
+length = "long"
+steps = 18
+rise = "draw(-3, 11) - droop_ * t"
+thick = "0.004 * long"
+
+[nodes.wedge_leaf.blade.leaflet.blade_]
+op = "sheet"
+line = "@mid"
+left = "0.5 * wide * share_"
+right = "0.5 * wide * share_"
+columns = [0, 0.07, 0.3333, 0.6667, 1]
+rings = 15
+pace = "(floor(tooth + 0.001) + stop) / 3"
+fold = "10 * draw(0.8, 1.2) + 28.6 * dried - 6 * x_"
+ahead = "long * 0.06 * off * min(fract(tooth) / 0.728, (1 - fract(tooth)) / 0.272)"
+lift = "0.5 * wide * (0.12 * x_ ^ 2 * wave(2 * t + draw(0, 1) + draw(0, 1) * (q > 0.5)))"
+
+[nodes.wedge_leaf.blade.leaflet.out]
+op = "paint"
+what = "@blade_"
+uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "t"]
+colour = "mix(green * draw(0.93, 1.07) * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(0.12, 0.25, 0.05), straw, 0.8 * dried), mix(0.5, 0.2, t) * (off < 0.1))"
 
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]

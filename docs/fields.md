@@ -26,7 +26,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `bark` | [BarkParams](#barkparams) |  |  |
 | `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
 | `herb` | [HerbForm](#herbform) |  | Herbs with upright stems, each ending in a head, a spike or an ear. |
-| `forb` | [ForbForm](#forbform) |  | Soft plants put together from named leaves and flowers. |
 | `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
 | `cushion` | [CushionParams](#cushionparams) |  | Domes of moss shoots. |
 | `funnel` | [FunnelParams](#funnelparams) |  | Funnel-shaped mushrooms. |
@@ -197,22 +196,6 @@ Herbs with upright stems, each ending in a head, a spike or an ear.
 | `head` | [HerbHead](#herbhead) |  | A head: a disc of tiny florets with rays around it and green bracts behind |
 | `spike` | [HerbSpike](#herbspike) |  | A spike of flowers in whorls |
 | `ear` | [HerbEar](#herbear) |  | An ear: spikelets in two ranks |
-
-### ForbForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `seasons` | [[HerbStage](#herbstage); 4] | `["leafy", "bloom", "ripe", "dead"]` | Spring, summer, autumn and winter. |
-| `dry_color` | 3 numbers | `[0.36, 0.26, 0.12]` | Colour of dry leaves and stems, and how dry they are when the fruit is ripe. |
-| `ripe_dry` | number | `0.4` | After `dry_color`. |
-| `foot` | number | `0.05` | `foot_radius`: radius of the ground that the shoots and stems stand on. |
-| `lee` | number | `0.0` | How far all stems and shoots lean the same way, 0 to 1. |
-| `runners` | 2 numbers | `[0.0, 0.001]` | Creeping stems on the ground: how many, and their radius. |
-| `veins` | 3 numbers | `[5.2, 1.0, 1.0]` | Side veins drawn on the leaves: pairs, how much they lean forward, and their strength. |
-| `leaf` | named tables of [ForbLeaf](#forbleaf) |  | A leaf |
-| `bloom` | named tables of [ForbBloom](#forbbloom) |  | A flower, bud or fruit, with its foot at the origin. |
-| `tuft` | list of [ForbTuft](#forbtuft) |  | Shoots whose leaves all come from the ground. |
-| `stem` | list of [ForbStem](#forbstem) |  | Stems of one kind. |
 
 ### CrownParams
 
@@ -465,6 +448,7 @@ What sets one vine apart from another. Leaf and flower sizes in metres can also 
 | `leaf_shape` | [LeafShape](#leafshape) | `"oak_lobed"` |  |
 | `scan` | text |  | Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`. |
 | `veins` | [VeinStyle](#veinstyle) |  | How the picture of a leaf shows its veins, for leaves that a node graph makes. |
+| `side_veins` | 3 numbers |  | Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. |
 | `deciduous` | true or false | `false` | Whether this species sheds leaves in winter (false for evergreen conifers). |
 | `prototype_count` | whole number | `0` | Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended). |
 | `leaves_per_prototype` | whole number | `0` | Leaves or needle clusters per twig prototype; for `excurrent` trees, needles per metre of shoot. |
@@ -688,97 +672,6 @@ An ear: spikelets in two ranks. It takes `accent_color` when ripe.
 | `scale` | 2 numbers | `[0.011, 0.0044]` | Length and width of a spikelet's scale in metres. |
 | `awn` | number | `0.04` | `awn_length` in metres; 0 for none. |
 | `nod` | number | `1.6` | How far a ripe ear may nod, in radians. |
-
-### ForbLeaf
-
-A leaf. Shapes are shares of the blade's length and of its half width.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `size` | 2 numbers | `[1.0, 1.0]` | Length and width relative to `foliage.leaf_length` and `foliage.leaf_width`. |
-| `outline` | list of 3 numbers | `see the source` | The edge from foot to tip: [along the midrib, along the edge, half width]. The edge may start behind the stalk. |
-| `teeth` | [LeafTeeth](#leafteeth) |  | Teeth or lobes. A negative `lean` points them back to the foot. |
-| `leaflets` | list of 3 numbers |  | Leaflets: [place on the common stalk, angle from it, size as a share of the leaf]. None for a single blade. |
-| `again` | list of 3 numbers |  | Divides every leaflet once more in the same way: [place on its stalk, angle, size as a share of the leaflet]. |
-| `stalk` | number | `0.0` | `petiole_length`: the stalk below the blade, and its radius. |
-| `stalk_radius` | number | `0.001` | After `stalk`. |
-| `stalk_color` | 3 numbers |  | After `stalk`. |
-| `stalk_bend` | number | `0.0` | How far the stalk, and then the blade, turn down along their length, and how late along it. |
-| `bend` | number | `40.0` | After `stalk_bend`. |
-| `late` | number | `1.0` | After `stalk_bend`. |
-| `hinge` | number | `0.0` | How far the blade turns down where it meets the stalk. |
-| `fold` | number | `12.0` | How far the halves rise from the midrib, and how far they curl up (or, if negative, down) toward the edge. |
-| `cup` | number | `0.0` | After `fold`. |
-| `wave` | 2 numbers | `[0.0, 0.0]` | Ripples along the edge: how many, and their height as a share of the half width. |
-| `pucker` | 3 numbers | `[0.0, 0.5, 0.0]` | Pads between the side veins: pairs of veins, how far they lean forward, and height as a share of the half width. |
-| `strands` | 2 numbers | `[0.0, 0.0]` | Strong veins that run from foot to tip: how many on each half, and their depth as a share of the half width. |
-| `twist` | number | `10.0` | Turn about the midrib by the tip, to either side. |
-| `dry_tips` | number | `0.3` | Share of the leaves whose tips have dried. 0 for fleshy ones. |
-| `torn` | whole number | `0` | Tears from the edge to near the midrib. |
-| `rolled` | true or false | `false` | Rolled up into a wire as thick as the leaf is wide. |
-| `color` | 3 numbers |  | After `rolled`. |
-| `rib_color` | 3 numbers | `[0.35, 0.42, 0.22]` | Colour of the midrib, and its strength along the leaf's foot and tip. |
-| `rib` | 2 numbers | `[0.4, 0.1]` | After `rib_color`. |
-| `mark` | 3 numbers | `[0.0; 3]` | A pale mark across the blade: place along it, width, and strength. It bends to a V. |
-| `grid` | 2 whole numbers | `[12, 3]` | Points along the blade, and across each half. |
-
-### ForbBloom
-
-A flower, bud or fruit, with its foot at the origin.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `petals` | list of [ForbPetals](#forbpetals) |  | Petals, sepals, rays or bracts of one kind |
-| `solid` | list of [ForbSolid](#forbsolid) |  | A round body: a cup, a pod, a fruit or a spike. |
-| `florets` | list of [ForbFlorets](#forbflorets) |  | Many slender parts on a dome: florets, stamens, bristles or hairs. |
-| `bell` | list of [ForbBell](#forbbell) |  | A hollow tube with an open, lobed mouth. |
-
-### ForbTuft
-
-Shoots whose leaves all come from the ground.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `leaf` | text |  | Name in `[forb.leaf]`. |
-| `count` | number | `1.0` | `shoot_count` for the first kind. |
-| `stages` | list of [HerbStage](#herbstage) |  | The stages in which they are there, such as `["leafy"]` for a bulb that flowers without leaves. Empty: all. |
-| `leaves` | number | `8.0` | `leaves_per_shoot` for the first kind. |
-| `order` | [ForbOrder](#forborder) | `"spiral"` | After `leaves`. |
-| `rise` | 2 numbers | `[15.0, 60.0]` | Angle above the horizon of the outermost and the innermost leaf. |
-| `scale` | 2 numbers | `[1.0, 0.6]` | Relative size of the outermost and the innermost leaf. |
-| `radius` | number | `0.004` | Distance of the outermost leaves from the middle of the shoot. |
-| `ring` | 2 numbers | `[0.0, 1.0]` | Ring of the ground that the shoots stand in, as shares of `foot`. |
-| `lean` | 2 numbers | `[0.0, 0.0]` | Lean of shoots in the middle and at the rim. |
-| `dry` | number | `0.0` | Dead already, 0 to 1. |
-| `variants` | whole number | `5` | After `dry`. |
-
-### ForbStem
-
-Stems of one kind.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number | `5.0` | `stem_count` for the first kind. |
-| `stages` | list of [HerbStage](#herbstage) |  | The stages in which they stand. Empty: all but `leafy`, and that too with `always`. |
-| `height` | 2 numbers | `[0.75, 1.0]` | Height as a share of `growth.height`: least and most. |
-| `radius` | 2 numbers | `[1.0, 0.5]` | Radius of the foot relative to `growth.trunk_radius`, and of the tip relative to the foot. |
-| `color` | 3 numbers |  | After `radius`. |
-| `tip_color` | 3 numbers |  | Colour of the part that bows over, toward its tip. |
-| `file` | number | `0.0` | They stand in single file along a line that winds inward through this angle, the first of `height` at its outer end and the second in the middle. 0 for a scattered stand. |
-| `old_color` | 3 numbers |  | Colours at the two ends of the file: the oldest, in the middle, and the youngest. |
-| `young_color` | 3 numbers |  | After `old_color`. |
-| `ring` | 2 numbers | `[0.0, 1.0]` | Ring of the ground that they stand in, as shares of `foot`. |
-| `lean` | 2 numbers | `[2.0, 12.0]` | Lean of those in the middle and at the rim. |
-| `bow` | number | `10.0` | How far a stem bows over, and the part of it that does so. |
-| `bow_span` | 2 numbers | `[0.0, 1.0]` | After `bow`. |
-| `crooked` | number | `0.02` | How far they stray sideways, as a share of the height. |
-| `joint` | number | `0.0` | Swelling at the leaf joints as a share of the radius, and its colour. |
-| `joint_color` | 3 numbers |  | After `joint`. |
-| `leaves` | list of [ForbLeaves](#forbleaves) |  | Leaves on a stem |
-| `branches` | [ForbBranches](#forbbranches) |  | Side branches of a stem |
-| `head` | list of [ForbHead](#forbhead) |  | Flowers on a stem |
-| `always` | true or false | `false` | They stay when the plant has no flowers. |
-| `variants` | whole number | `5` | How many different ones are built. |
 
 ### CrownHabit
 
@@ -1160,168 +1053,6 @@ The branched clusters that bear flowers and then fruit.
 - `"narrow"`: Narrow, blunt and rolled at the edges, in crossed pairs on leafy shoots: a low cushion on a woody base that lives for years, with bare flower stalks fanning out of it.
 - `"grass"`: Grass blades, each on a sheath that starts at a joint of the stem.
 
-### LeafTeeth
-
-Saw teeth along the edge.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | whole number |  | Large teeth on each side of the leaf, or of each lobe. |
-| `depth` | number |  | Depth as a share of the half width. |
-| `lean` | number |  | How far a tooth points forward: 0 = straight out, 1 = its tip lies over the next notch. |
-| `double` | true or false |  | A small tooth sits on the back of each large one. |
-
-### ForbPetals
-
-Petals, sepals, rays or bracts of one kind. Pairs of numbers go from the outermost to the innermost.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number | `5.0` |  |
-| `at` | list of number |  | Directions, if they are not spread evenly: 0 is the upper side of a flower that faces sideways. |
-| `spiral` | true or false | `false` | They wind inward in a spiral rather than stand in one ring. |
-| `size` | 2 numbers | `[0.02, 0.012]` | After `spiral`. |
-| `scale` | 2 numbers | `[1.0, 1.0]` | Relative sizes of the outermost and the innermost, and how much each strays. |
-| `vary` | number | `0.06` | After `scale`. |
-| `shape` | list of 2 numbers | `[[0.0, 0.25], [0.3, 0.75], [0.65, 1.0], [0.9, 0.7], [1.0, 0.0]]` | Half width from foot to tip: [along, share]. |
-| `radius` | 2 numbers | `[0.001, 0.001]` | Distance from the axis and height along it, of the feet. |
-| `height` | 2 numbers | `[0.0, 0.0]` | After `radius`. |
-| `rise` | 2 numbers | `[25.0, 25.0]` | Angle above the flower's plane at the foot, and how far they turn down toward the tip (up if negative). |
-| `bend` | 2 numbers | `[20.0, 20.0]` | After `rise`. |
-| `late` | number | `1.0` | After `rise`. |
-| `cup` | number | `15.0` | How far they curl up toward the edges: angle at the edge. |
-| `ruffle` | number | `0.0` | Ripples near the tip as a share of the half width. |
-| `twist` | number | `6.0` | After `ruffle`. |
-| `cut` | 2 numbers | `[1.0, 0.0]` | Points that the end is cut into, and how deep, as a share of the length. |
-| `color` | 3 numbers | `[0.8, 0.8, 0.8]` | After `cut`. |
-| `foot_color` | 3 numbers |  | Colour of the foot, and how far up it reaches. |
-| `foot` | number | `0.25` | After `foot_color`. |
-| `edge_color` | 3 numbers |  | Colour of the edge and the tip. |
-| `spots` | [ForbSpots](#forbspots) |  | Dark dots on both faces, as on many lilies. |
-| `leafy` | true or false | `false` | Drawn as a leaf, with its veins and its colour in autumn, instead of as a petal. |
-| `grid` | 2 whole numbers | `[7, 5]` | After `leafy`. |
-
-### ForbSolid
-
-A round body: a cup, a pod, a fruit or a spike.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `profile` | list of 2 numbers | `[[0.001, 0.0], [0.002, 0.002], [0.001, 0.004]]` | [Radius, height along the axis] from foot to top. |
-| `sides` | whole number | `8` | After `profile`. |
-| `ribs` | 2 numbers | `[0.0, 0.0]` | Ribs around it, and their height as a share of the radius. |
-| `rough` | number | `0.0` | Roughness of its surface as a share of the radius. |
-| `color` | 3 numbers | `[0.12, 0.2, 0.05]` | After `rough`. |
-| `top_color` | 3 numbers |  | After `rough`. |
-| `ring` | 2 numbers | `[1.0, 0.0]` | This many in a ring of this radius; 1 stands on the axis. |
-
-### ForbFlorets
-
-Many slender parts on a dome: florets, stamens, bristles or hairs.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number | `30.0` |  |
-| `core` | 2 numbers | `[0.004, 0.001]` | Radius and height of the dome that they stand on, and the height of its foot. |
-| `height` | number | `0.0` | After `core`. |
-| `from` | number | `0.0` | Part of the dome that carries them: angles from its top. 90 is the rim, and 180 all round a ball. |
-| `to` | number | `90.0` | After `from`. |
-| `fan` | number | `0.3` | How far they fan out: 0 all along the axis, 1 straight off the dome. |
-| `droop` | number | `0.0` | How far they hang under their own weight, as a share of their length. |
-| `length` | 2 numbers | `[0.003, 0.003]` | Length of the innermost and the outermost, and thickness. |
-| `width` | number | `0.0008` | After `length`. |
-| `shape` | 3 numbers | `[0.8, 0.8, 1.0]` | Width at foot, middle and tip as shares of `width`. The tip may be a knob. |
-| `color` | 3 numbers | `[0.7, 0.45, 0.02]` | After `shape`. |
-| `tip_color` | 3 numbers |  | After `shape`. |
-| `eye_color` | 3 numbers |  | Colour of the innermost. |
-| `plume` | 2 numbers | `[0.0, 0.0]` | Hairs that spread from each tip, and their length. |
-| `sides` | whole number | `4` | After `plume`. |
-
-### ForbBell
-
-A hollow tube with an open, lobed mouth.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `length` | number | `0.02` |  |
-| `profile` | list of 2 numbers | `[[0.002, 0.0], [0.004, 0.2], [0.005, 0.7], [0.006, 1.0]]` | [Radius, share of the length] from foot to mouth. |
-| `lobes` | whole number | `5` | Lobes at the mouth, their share of the length, and how far their tips curl back. |
-| `cut` | number | `0.2` | After `lobes`. |
-| `curl` | number | `40.0` | After `lobes`. |
-| `slant` | number | `0.0` | The mouth is cut off at this angle. |
-| `color` | 3 numbers | `[0.3, 0.2, 0.7]` | After `slant`. |
-| `foot_color` | 3 numbers |  | After `slant`. |
-| `inner_color` | 3 numbers |  | After `slant`. |
-| `grid` | 2 whole numbers | `[10, 20]` | After `slant`. |
-
-### ForbOrder
-
-How leaves or flowers stand around a stem.
-
-- `"spiral"`
-- `"opposite"`: Pairs, each at right angles to the last.
-- `"ranks"`: Two rows on opposite sides.
-- `"ring"`: All at one height.
-
-### ForbLeaves
-
-Leaves on a stem. Pairs of numbers go from the lowest to the highest.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `leaf` | text |  | Name in `[forb.leaf]`, or "none" for bare joints. |
-| `count` | number | `8.0` | `leaf_count`: how many on a stem. |
-| `order` | [ForbOrder](#forborder) | `"spiral"` | After `count`. |
-| `span` | 2 numbers | `[0.05, 0.9]` | The part of the stem that carries them, as shares of its length. |
-| `rise` | 2 numbers | `[20.0, 45.0]` | Angle above the horizon. |
-| `scale` | 3 numbers | `[0.8, 1.0, 0.4]` | Size at the lowest, the middle and the highest. |
-| `sheath` | number | `0.0` | How far up to the next leaf its sheath wraps the stem. |
-| `kept` | number | `1.0` | Share of them still on a dead stem. Their sheaths stay. |
-| `one_sided` | number | `0.0` | How far they all turn to the side that the stem leans to, 0 to 1. |
-| `on_branches` | number | `0.0` | Side branches carry them too: this many each. |
-
-### ForbBranches
-
-Side branches of a stem. Pairs of numbers go from the lowest to the highest.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number | `4.0` |  |
-| `span` | 2 numbers | `[0.4, 0.85]` |  |
-| `angle` | number | `40.0` | Angle from the stem at the foot, and how far they turn upright again. |
-| `lift` | number | `25.0` | After `angle`. |
-| `length` | 2 numbers | `[0.4, 0.2]` | Length as a share of the stem's. |
-| `again` | number | `0.0` | Branches on every branch. |
-
-### ForbHead
-
-Flowers on a stem. Pairs of numbers go from the lowest to the highest.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `kind` | [ForbHeadKind](#forbheadkind) | `"single"` |  |
-| `count` | number | `12.0` | `flower_count`: flowers, or side branches of a panicle. |
-| `length` | number | `0.1` | `spike_length`: the part of the stem that carries them. |
-| `below` | number | `0.0` | Bare stem above them. |
-| `order` | [ForbOrder](#forborder) | `"spiral"` | After `below`. |
-| `one_sided` | number | `0.0` | How far they all turn to one side, 0 to 1: the side that the stem leans to. |
-| `stalk` | 2 numbers | `[0.01, 0.01]` | Stalks of the flowers or side branches: length, radius, angle from the stem, and how far they bend down. |
-| `stalk_radius` | number | `0.0006` | After `stalk`. |
-| `stalk_color` | 3 numbers |  | After `stalk`. |
-| `angle` | 2 numbers | `[50.0, 40.0]` | After `stalk`. |
-| `droop` | number | `0.0` | After `stalk`. |
-| `nod` | true or false | `false` | A single flower hangs by `droop` when it is open too, not only as a bud. |
-| `face` | number | `0.0` | How far the flowers turn to face the side that the stem leans to, 0 to 1. |
-| `stray` | number | `8.0` | How far each strays from the way it should face. |
-| `grains` | number | `300.0` | Flowers per metre of a panicle's branch. |
-| `open` | text |  | Names in `[forb.bloom]`: open flowers, those above and those below them. |
-| `bud` | text |  | After `open`. |
-| `fruit` | text |  | After `open`. |
-| `shown` | 2 numbers | `[0.0, 1.0]` | Up to the first share of the way all are in fruit, from the second one on all are in bud. For a single flower: shares of the stems. |
-| `scale` | 2 numbers | `[1.0, 1.0]` | Relative size of the lowest and the highest. |
-| `fit` | number | `0.0` | Radius of the stem that a single flower is drawn for; it grows and shrinks with the stem. 0 if it does not. |
-| `on_branches` | true or false | `true` | Side branches carry this too. |
-
 ### ConeForm
 
 - `"hanging"`: Long cones of thin scales that hang (spruce).
@@ -1396,6 +1127,17 @@ Leaflets of a compound leaf. `foliage.leaf_length` is then the whole leaf withou
 | `droop` | number | `0.15` | How far leaflets hang: 0 = level, 1 = steeply down. |
 | `taper` | number | `0.2` | How much smaller the leaflets nearest the foot are. |
 
+### LeafTeeth
+
+Saw teeth along the edge.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `count` | whole number |  | Large teeth on each side of the leaf, or of each lobe. |
+| `depth` | number |  | Depth as a share of the half width. |
+| `lean` | number |  | How far a tooth points forward: 0 = straight out, 1 = its tip lies over the next notch. |
+| `double` | true or false |  | A small tooth sits on the back of each large one. |
+
 ### FruitKind
 
 - `"catkin"`: Tassels of tiny flowers or seeds.
@@ -1459,27 +1201,6 @@ How the flowers or fruits of one head stand.
 - `"ball"`
 - `"cone"`: Wide below, narrowing to its tip.
 - `"spike"`: Close along one stalk.
-
-### ForbSpots
-
-Dots on a petal.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number |  | How many on each petal. |
-| `size` | number |  | Radius (m). |
-| `from` | number |  | Where they begin and end along the petal, and how far they reach to the side: 1 = to the edge. |
-| `to` | number |  | After `from`. |
-| `reach` | number |  | After `from`. |
-| `long` | number | `1.0` | How much longer than wide they are; streaks above about 4. |
-| `color` | 3 numbers |  | After `long`. |
-
-### ForbHeadKind
-
-- `"single"`: One at the end.
-- `"raceme"`: Along the stem, each on a stalk of its own.
-- `"umbel"`: On stalks from one point.
-- `"panicle"`: Along side branches that leave the stem.
 
 ### LeafCurve
 

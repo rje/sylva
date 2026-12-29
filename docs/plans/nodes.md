@@ -275,6 +275,18 @@ numbers drawn at random differ, so every seed gives another plant. What was miss
 
 Triangles and times are about those of the old builder: of 26 plants measured beside it, most have between two thirds and one and a half times as many triangles. The graphs that the program wrote are correct but wordy; one written by hand, such as the fly agaric's, reads better.
 
+### 156 herbs, flowers, reeds and cereals
+
+The second program turned everything written as `[forb]` into graphs, compared old beside new, all 156 from afar, and ten in winter, spring and autumn and at two younger ages. No new operation was needed. What the engine got for them:
+
+- **`way`** in formulas: the direction of a line at a place, so that a flower can look along its stalk or away from it.
+- **`dead`** in formulas: 1 for a plant that died.
+- **Sheet:** `pace` (where its rows stand, for teeth) and `columns` as a list of places. Points can stand on a broad sheet, for spots on petals.
+- **`[foliage] side_veins`** says how the picture of a leaf shows its side veins, in place of a field of the old builder.
+- **Leaves from one foot bend together** in the wind when they rise steeply; what lies on the ground stays there.
+
+Triangles and times are again about those of the old builder (32 plants measured). A name handed to a group also reaches the groups inside it: a branch handed its `long` to its leaves until it was renamed. That is easy to get wrong by hand, and still open.
+
 ### Still open
 
 

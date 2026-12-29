@@ -32,6 +32,7 @@ upper_color = [0.1, 0.07, 0.035]
 roughness = 0.9
 
 [foliage]
+side_veins = [46, 0.5, 0.35]
 leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 1.12
@@ -47,54 +48,227 @@ roughness = 0.3
 leaf_length = [0.95, 1.32]
 leaf_width = [0.12, 0.18]
 
-[forb]
-seasons = ["leafy", "leafy", "leafy", "leafy"]
-foot = 0.02
-veins = [46.0, 0.5, 0.35]
+[nodes]
+grown = "0.35 + 0.65 * min(age, 1)"
+gone = "dead"
+fruiting = "gone"
+budding = "(1 - gone) * (0)"
+bare = "(1 - gone) * (spring + summer + autumn + winter)"
+dried = "gone"
+faded = "0.6 * gone"
+straw = "rgb(0.36, 0.26, 0.12)"
+foot = "0.02 * grown"
+stem_far = 0
+stem_way = "i * 137.508 + rand(-20, 20)"
+stem_out = "foot * stem_far * rand(0.88, 1.1)"
 
-[forb.leaf.strap]
-outline = [[0.0, 0.0, 0.16], [0.08, 0.08, 0.30], [0.22, 0.22, 0.62], [0.42, 0.42, 0.92], [0.62, 0.62, 1.0], [0.8, 0.8, 0.82], [0.92, 0.92, 0.46], [0.98, 0.98, 0.14], [1.0, 1.0, 0.0]]
-bend = 34.0
-late = 1.4
-fold = 24.0
-cup = -10.0
-wave = [6.0, 0.10]
-twist = 12.0
-rib_color = [0.018, 0.012, 0.008]
-rib = [1.0, 0.4]
-grid = [56, 5]
+[nodes.stub_line]
+op = "line"
+start = [0, -0.03, 0]
+length = 0.024
+steps = 2
+rise = 90
+
+[nodes.stub_]
+op = "sweep"
+line = "@stub_line"
+radius = "0.008 * (0.7 + 0.6 * t - 0.5 * t ^ 2)"
+sides = 8
+
+[nodes.stub]
+op = "paint"
+what = "@stub_"
+colour = "straw * 0.4"
+
+[nodes.stem_at]
+op = "points"
+count = 1
+at = { x = "stem_out * sin(stem_way / 57.2958)", y = -0.003, z = "stem_out * cos(stem_way / 57.2958)" }
+
+[nodes.stems]
+op = "copy"
+what = "@stem"
+at = "@stem_at"
+turn = "stem_way"
+lean = "mix(0, 3, stem_far) * rand(0.7, 1.25)"
+tint = "rand(-0.5, 0.5)"
+variants = 1
+
+[nodes.out]
+op = "merge"
+of = ["@stub", "@stems"]
+
+[nodes.stem]
+long = "(height * 0.13 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.3 * bare)"
+girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
+sway = { op = "random", low = 0, high = 6.2832, per = "group" }
+leaf1_up = "i / 31"
+leaf1_size = { op = "ramp", by = "leaf1_up", join = "straight", keys = [[0, 1], [0.5, 1], [1, 0.75]] }
+leaf2_up = "i / 4"
+leaf2_size = { op = "ramp", by = "leaf2_up", join = "straight", keys = [[0, 1], [0.5, 0.9], [1, 0.7]] }
+leaf3_up = "i / 219"
+
+[nodes.stem.axis]
+op = "line"
+length = "long"
+steps = 28
+rise = 90
+thick = "girth * mix(1, 0.72, t)"
+
+[nodes.stem.skin_]
+op = "sweep"
+line = "@axis"
+sides = 12
+
+[nodes.stem.skin]
+op = "paint"
+what = "@skin_"
+colour = "mix(rgb(0.05, 0.032, 0.018), straw, dried) * (0.88 + 0.2 * t)"
+
+[nodes.stem.leaf1_at]
+op = "points"
+on = "@axis"
+count = 32
+at = { t = "0.55 + 0.45 * (i + 0.3 * hash(i, 1) - 0.15) / 31", a = "i * 0.381966 + rand(-0.032, 0.032) + draw(0, 1)" }
+
+[nodes.stem.leaf1_leaves]
+op = "copy"
+what = "@strap_leaf"
+at = "@leaf1_at"
+frame = "way"
+sink = "0.4 * r"
+with = { rise_ = "mix(46, 83, leaf1_up) + rand(-7, 7)", big = "leaf1_size * rand(0.88, 1.1)" }
+fuse = true
+
+[nodes.stem.leaf2_at]
+op = "points"
+on = "@axis"
+count = 5
+at = { t = "0.96 + 0.04 * (i + 0.3 * hash(i, 2) - 0.15) / 4", a = "i * 0.381966 + rand(-0.032, 0.032) + draw(0, 1)" }
+
+[nodes.stem.leaf2_leaves]
+op = "copy"
+what = "@young_leaf"
+at = "@leaf2_at"
+frame = "way"
+sink = "0.4 * r"
+with = { rise_ = "mix(76, 88, leaf2_up) + rand(-7, 7)", big = "leaf2_size * rand(0.88, 1.1)" }
+fuse = true
+
+[nodes.stem.leaf3_at]
+op = "points"
+on = "@axis"
+count = 220
+at = { t = "0.02 + 0.78 * (i + 0.3 * hash(i, 3) - 0.15) / 219", a = "i * 0.381966 + rand(-0.032, 0.032) + draw(0, 1)" }
+
+[nodes.stem.leaf3_leaves]
+op = "copy"
+what = "@fibre_leaf"
+at = "@leaf3_at"
+frame = "way"
+sink = "0.4 * r"
+with = { rise_ = "mix(-50, 20, leaf3_up) + rand(-7, 7)", big = "rand(0.88, 1.1)" }
+fuse = true
+
+[nodes.stem.out]
+op = "merge"
+of = ["@skin", "@leaf1_leaves", "@leaf2_leaves", "@leaf3_leaves"]
+
+[nodes.strap_leaf]
+green = "mix(leaf * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
+long = "leaf_length * big * grown"
+wide = "leaf_width * big * grown"
+droop_ = "34 * draw(0.75, 1.2) + 20 * dried"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.16], [0.08, 0.3], [0.22, 0.62], [0.42, 0.92], [0.62, 1], [0.8, 0.82], [0.92, 0.46], [0.98, 0.14], [1, 0]] }
+off = "abs(2 * q - 1)"
+share_ = "shape"
+x_ = "off * share_"
+
+[nodes.strap_leaf.mid]
+op = "line"
+shift = "rgb(1, 0, 0) * draw(-0.05, 0.05) * long * t ^ 2"
+twist = "draw(-12, 12) * (1 + dried) * t"
+length = "long"
+steps = 56
+rise = "rise_ - droop_ * t ^ 1.4"
+thick = "0.004 * long"
+
+[nodes.strap_leaf.blade_]
+op = "sheet"
+line = "@mid"
+left = "0.5 * wide * share_"
+right = "0.5 * wide * share_"
+columns = [0, 0.07, 0.2, 0.4, 0.6, 0.8, 1]
+rings = 56
+fold = "24 * draw(0.8, 1.2) + 28.6 * dried - 5 * x_"
+lift = "0.5 * wide * (0.1 * x_ ^ 2 * wave(6 * t + draw(0, 1) + draw(0, 1) * (q > 0.5)))"
+
+[nodes.strap_leaf.out]
+op = "paint"
+what = "@blade_"
+uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "t"]
+colour = "mix(mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(0.018, 0.012, 0.008), straw, 0.8 * dried), mix(1, 0.4, t) * (off < 0.1)), straw, 0.5 * (draw(0, 1) < 0.3) * smooth((t - 0.8) / 0.2))"
+
+[nodes.young_leaf]
+green = "mix(leaf * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
+long = "leaf_length * 0.36 * big * grown"
+wide = "leaf_width * 0.06 * big * grown"
+droop_ = "70 * draw(0.75, 1.2) + 20 * dried"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.3], [0.4, 0.8], [0.7, 1], [0.9, 0.6], [1, 0]] }
+off = "abs(2 * q - 1)"
+share_ = "shape"
+x_ = "off * share_"
+
+[nodes.young_leaf.mid]
+op = "line"
+shift = "rgb(1, 0, 0) * draw(-0.05, 0.05) * long * t ^ 2"
+twist = "draw(-10, 10) * (1 + dried) * t"
+length = "long"
+steps = 20
+rise = "rise_ - droop_ * t ^ 2.2"
+thick = "0.004 * long"
+
+[nodes.young_leaf.blade_]
+op = "sheet"
+line = "@mid"
+left = "0.5 * wide * share_"
+right = "0.5 * wide * share_"
+columns = [0, 0.07, 0.3333, 0.6667, 1]
+rings = 20
+fold = "50 * draw(0.8, 1.2) + 28.6 * dried"
+
+[nodes.young_leaf.out]
+op = "paint"
+what = "@blade_"
+uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "t"]
+colour = "mix(mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(0.018, 0.012, 0.008), straw, 0.8 * dried), mix(1, 0.4, t) * (off < 0.1)), straw, 0.5 * (draw(0, 1) < 0.3) * smooth((t - 0.8) / 0.2))"
+
+[nodes.fibre_leaf]
+green = "mix(rgb(0.075, 0.045, 0.022) * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
+long = "leaf_length * 0.1 * big * grown"
+wide = "leaf_width * 0.011 * big * grown"
+droop_ = "40 * draw(0.75, 1.2) + 20 * dried"
+
+[nodes.fibre_leaf.mid]
+op = "line"
+shift = "rgb(1, 0, 0) * draw(-0.08, 0.08) * long * t ^ 2"
+length = "long"
+steps = 12
+rise = "rise_ - droop_ * t"
+thick = "0.004 * long"
+
+[nodes.fibre_leaf.wire]
+op = "sweep"
+line = "@mid"
+sides = 4
+radius = "0.5 * wide * max(1 - t ^ 3, 0.06)"
+
+[nodes.fibre_leaf.out]
+op = "paint"
+what = "@wire"
+to = "leaf"
+uv = ["a", "t"]
+colour = "green * (0.8 + 0.3 * t)"
 
 # Young fronds, still rolled in, and the brown fibres of the nest.
-[forb.leaf.young]
-outline = [[0.0, 0.0, 0.3], [0.4, 0.4, 0.8], [0.7, 0.7, 1.0], [0.9, 0.9, 0.6], [1.0, 1.0, 0.0]]
-size = [0.36, 0.06]
-bend = 70.0
-late = 2.2
-fold = 50.0
-rib_color = [0.018, 0.012, 0.008]
-rib = [1.0, 0.4]
-grid = [20, 3]
-
-[forb.leaf.fibre]
-size = [0.10, 0.011]
-rolled = true
-bend = 40.0
-color = [0.075, 0.045, 0.022]
-
 # The nest: a low stump of matted roots that carries all fronds.
-[[forb.stem]]
-count = 1.0
-height = [0.13, 0.13]
-radius = [1.0, 0.72]
-color = [0.05, 0.032, 0.018]
-ring = [0.0, 0.0]
-lean = [0.0, 3.0]
-bow = 0.0
-crooked = 0.0
-always = true
-variants = 1
-leaves = [
-  { leaf = "strap", count = 32.0, span = [0.55, 1.0], rise = [46.0, 83.0], scale = [1.0, 1.0, 0.75] },
-  { leaf = "young", count = 5.0, span = [0.96, 1.0], rise = [76.0, 88.0], scale = [1.0, 0.9, 0.7] },
-  { leaf = "fibre", count = 220.0, span = [0.02, 0.8], rise = [-50.0, 20.0], scale = [1.0, 1.0, 1.0] },
-]

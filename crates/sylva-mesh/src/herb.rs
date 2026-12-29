@@ -636,7 +636,7 @@ fn grass_shoot(look: &Look, rng: &mut LineageRng) -> Meshes {
         let size = Vec2::new(f.leaf_width * rng.range(0.5, 0.75), long * rng.range(0.6, 1.0));
         blade(&mut out.foliage, look, Vec3::Y * (h * (0.42 + 0.55 * u)), yaw, rise, bend, size, look.leaf * rng.range(0.85, 1.15), rng);
     }
-    out.stem = Some(crate::forb::fan(&out.wood, &out.foliage));
+    out.stem = Some(crate::parts::fan(&out.wood, &out.foliage));
     out
 }
 

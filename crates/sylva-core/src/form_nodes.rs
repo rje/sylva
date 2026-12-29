@@ -32,7 +32,7 @@ pub const OPS: [(&str, &[&str]); 16] = [
     ("points", &["@on", "at", "count", "spacing", "apart", "where", "from", "face"]),
     ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section"]),
     ("revolve", &["@line", "radius", "angle", "sides", "panels", "thick", "open"]),
-    ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror", "columns", "ahead", "lift", "rings", "cuts", "cut", "gap", "tips", "droop"]),
+    ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror", "columns", "pace", "ahead", "lift", "rings", "cuts", "cut", "gap", "tips", "droop"]),
     ("bend", &["@what", "@along"]),
     ("solid", &["inside", "low", "high", "cell"]),
     ("displace", &["@what", "by", "along", "lift"]),
@@ -169,8 +169,8 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
 }
 
 /// What every graph is given, besides the names in `[individuals]`. `sky` is the way up and `north` a level direction, seen
-/// from inside the group that asks.
-pub const GIVEN: [&str; 14] = ["sky", "north", "height", "trunk_radius", "crown_radius", "age", "spring", "summer", "autumn", "winter", "base", "crevice", "leaf", "accent"];
+/// from inside the group that asks. `dead` is 1 for a plant that died.
+pub const GIVEN: [&str; 15] = ["sky", "north", "height", "trunk_radius", "crown_radius", "age", "dead", "spring", "summer", "autumn", "winter", "base", "crevice", "leaf", "accent"];
 
 /// A formula from however it is written.
 pub fn read(input: &NodeInput) -> Res<Formula> {
@@ -251,7 +251,7 @@ fn look<'a>(group: &'a NodeGraph, above: &mut Vec<&'a NodeGraph>, given: &[&str]
     above.push(group);
     for (name, node) in group {
         let path = format!("{path}.{name}");
-        if is_value(node) && (crate::formula::VARS.contains(&name.as_str()) || GIVEN.contains(&name.as_str())) {
+        if is_value(node) && (name == "way" || crate::formula::VARS.contains(&name.as_str()) || GIVEN.contains(&name.as_str())) {
             return Err(format!("{path}: `{name}` already has a meaning in formulas; choose another name"));
         }
         if let Some((op, inputs)) = op_of(node) {

@@ -328,7 +328,7 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
 
 /// Rows of a cross-section carried along a line, where the bands of its chart begin and end among them.
 fn along(b: &Block, l: &Line, run: &[f32], long: f32) -> Res<Vec<Row>> {
-    let total = run[run.len() - 1];
+    let total = run[run.len() - 1].max(1e-9);
     let dome = b.number("dome", 0.0)?.min(total * 0.9);
     let body = total - dome;
     let slow = if b.scope.world.draft { 2.5 } else { 1.0 };
@@ -374,7 +374,7 @@ fn along(b: &Block, l: &Line, run: &[f32], long: f32) -> Res<Vec<Row>> {
         .iter()
         .zip(&at)
         .map(|(v, at)| {
-            if own[k] != *at {
+            if k + 1 < own.len() && own[k] != *at {
                 k += 1;
             }
             Row { at: *at, frame: [frames[k].1, frames[k].2], out: None, share: v.1, v: v.0, t: v.0 / total, band: (v.2, v.3), side: 0.0 }
@@ -410,10 +410,20 @@ fn left_right(b: &Block, p: &Place) -> Res<f32> {
 fn broad(b: &Block, source: &Thing) -> Res<Thing> {
     let (left, right, fold, ahead, lift) = (b.formula("left", 0.0)?, b.formula("right", 0.0)?, b.formula("fold", 0.0)?, b.formula("ahead", 0.0)?, b.formula("lift", 0.0)?);
     let few = if b.scope.world.draft { 0.5 } else { 1.0 };
-    let side = (b.number("columns", 4.0)? * few).round().clamp(2.0, 64.0) as usize;
-    if b.has("cuts") {
-        return split(b, source, side);
-    }
+    let pace = b.has("pace").then(|| b.formula("pace", 0.0)).transpose()?;
+    // Where the columns stand between the line (0) and the edge (1).
+    let across: Vec<f32> = match b.inputs.get("columns") {
+        Some(NodeInput::List(l)) if b.scope.world.draft => (0..2).map(|k| b.item("columns", k * (l.len() - 1), 0.0).map(|f| f.num(&Place::default()))).collect::<Res<_>>()?,
+        Some(NodeInput::List(l)) => (0..l.len()).map(|k| b.item("columns", k, 0.0).map(|f| f.num(&Place::default()))).collect::<Res<_>>()?,
+        _ => {
+            let side = (b.number("columns", 4.0)? * few).round().clamp(1.0, 64.0) as usize;
+            if b.has("cuts") {
+                return split(b, source, side.max(2));
+            }
+            (0..=side).map(|j| (j as f32 / side as f32).powf(0.85)).collect()
+        }
+    };
+    let side = across.len().max(2) - 1;
     let mut skin = Skin::default();
     for l in &source.lines {
         let run = run_of(&l.at);
@@ -421,14 +431,16 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
         let rings = if b.has("rings") { (b.number("rings", 12.0)? * few).round().clamp(2.0, 2000.0) as usize } else { l.at.len() - 1 };
         let (first, weld) = (skin.m.positions.len() as u32, skin.weld.last().map_or(0, |w| w + 1));
         let all = 2 * side + 1;
+        let mut grid = Grid { rows: vec![], across: all - 1, panels: 1 };
         for i in 0..=rings {
             let t = i as f32 / rings as f32;
+            let t = pace.as_ref().map_or(t, |f| f.num(&l.place.with(T, t)).clamp(0.0, 1.0));
+            grid.rows.push((0.0, t, skin.m.positions.len() as u32));
             let mut p = l.place.with(T, t).with(V, t * total);
             p.element = splitmix64(l.place.element ^ (i as u64) << 20);
             let wide = [left.num(&p).max(0.0), right.num(&p).max(0.0)];
             for j in 0..all {
-                let s = (j as f32 - side as f32) / side as f32;
-                let s = s.signum() * s.abs().powf(0.85);
+                let s = across[j.abs_diff(side)] * if j < side { -1.0 } else { 1.0 };
                 let x = s * wide[usize::from(s > 0.0)];
                 let q = p.with(U, x).with(Q, 0.5 + 0.5 * s);
                 // Beyond an end the line goes on straight.
@@ -447,6 +459,7 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
                 skin.face([a, d + 1, d]);
             }
         }
+        skin.grid.push(grid);
     }
     skin.smooth();
     let l = &source.lines;

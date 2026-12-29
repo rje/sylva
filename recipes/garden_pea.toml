@@ -526,10 +526,10 @@ shape = { op = "ramp", join = "curve", keys = [[0, 1.2], [1, 0.6]] }
 girth = "half * shape"
 turns = "draw(2.5, 3.5)"
 spun = { op = "random", low = 0, high = 360, per = "group" }
-way = "min(t / 0.95, 1)"
-wide_ = "(0.5 * mix(0.001, 0.01, way)) * smooth(way * 12)"
+climb = "min(t / 0.95, 1)"
+wide_ = "(0.5 * mix(0.001, 0.01, climb)) * smooth(climb * 12)"
 past = "max(t - 0.95, 0) / 0.05"
-round = "6.2832 * way * turns + 0.01745 * spun"
+round = "6.2832 * climb * turns + 0.01745 * spun"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 
 [nodes.tendril.axis]
@@ -538,7 +538,7 @@ length = 0.0001
 steps = 70
 rise = 90
 thick = "girth"
-shift = ["wide_ * cos(round) + 0.005 * past * (0.8 * past * cos(round) - 0.9 * sin(round))", "long * way - 0.00125 * past ^ 2", "0 - wide_ * sin(round) - 0.005 * past * (0.8 * past * sin(round) + 0.9 * cos(round))"]
+shift = ["wide_ * cos(round) + 0.005 * past * (0.8 * past * cos(round) - 0.9 * sin(round))", "long * climb - 0.00125 * past ^ 2", "0 - wide_ * sin(round) - 0.005 * past * (0.8 * past * sin(round) + 0.9 * cos(round))"]
 
 [nodes.tendril.body]
 op = "sweep"

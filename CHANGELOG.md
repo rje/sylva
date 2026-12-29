@@ -10,8 +10,8 @@ The same version, recipe and seed give the same files (since 0.9.2 detail levels
   Design and results: [docs/plans/nodes.md](docs/plans/nodes.md).
   Noise, masks, curves and random values are blocks of the graph as well, and a block can measure another: how far it is, or how hollow.
 - **Studio shows and edits graphs.** The Graph tab draws the blocks and wires of a recipe that has one; wires are drawn by hand, inputs typed, groups opened. What cannot be built is refused with the reason.
-- **119 of the 533 plants are graphs now**, all that were written part by part (`[assembly]`) and saguaro, fly agaric and sword fern: cacti, mushrooms, palms in clumps, vines on poles, water plants, logs,
-  fantasy. The `[assembly]` table is gone. A recipe of your own that has one is refused with a hint; it still builds with 1.1. The [guide](docs/guide.md) has a section on writing graphs.
+- **275 of the 533 plants are graphs now**: all that were written part by part (`[assembly]`: cacti, mushrooms, palms in clumps, vines on poles, water plants, logs, fantasy), all herbs, flowers, reeds and cereals
+  (`[forb]`), and saguaro, fly agaric and sword fern. The tables `[assembly]` and `[forb]` are gone. A recipe of your own that has one is refused with a hint; it still builds with 1.1. The [guide](docs/guide.md) has a section on writing graphs.
 - **New in graphs:** *bend* (a thing follows a line), groups that copy themselves (limbs on limbs), copies that keep apart or turn to the sky, sheets that are split at the edge, lines that reach a given height.
   What sways carries what sits on it, without a word in the graph.
 - **Plants with a very large body are made up to six times faster**, such as the tree euphorbia: 20 s instead of two minutes. The others come out the same, by comparison of nine species.

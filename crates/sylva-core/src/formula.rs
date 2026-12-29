@@ -8,8 +8,8 @@ use std::collections::HashMap;
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
-/// What a formula can ask about the place it is worked out for. `VARS` holds their names.
-pub const VARS: [&str; 20] = ["t", "a", "u", "v", "x", "y", "z", "nx", "ny", "nz", "i", "n", "k", "panel", "q", "band", "p", "side", "level", "r"];
+/// What a formula can ask about the place it is worked out for. `VARS` holds their names. The last three are the parts of `way`.
+pub const VARS: [&str; 23] = ["t", "a", "u", "v", "x", "y", "z", "nx", "ny", "nz", "i", "n", "k", "panel", "q", "band", "p", "side", "level", "r", "wayx", "wayy", "wayz"];
 pub const T: usize = 0;
 pub const A: usize = 1;
 pub const U: usize = 2;
@@ -26,6 +26,7 @@ pub const P: usize = 16;
 pub const SIDE: usize = 17;
 pub const LEVEL: usize = 18;
 pub const R: usize = 19;
+pub const WAY: usize = 20;
 
 /// A place, or a thing at it.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -54,6 +55,12 @@ impl Place {
 
     pub fn facing(mut self, n: Vec3) -> Self {
         self.of[NX..NX + 3].copy_from_slice(&n.to_array());
+        self
+    }
+
+    /// On a line or surface that runs on in this direction.
+    pub fn going(mut self, way: Vec3) -> Self {
+        self.of[WAY..WAY + 3].copy_from_slice(&way.to_array());
         self
     }
 
@@ -658,6 +665,8 @@ impl Parser<'_> {
             self.call(word, a)?
         } else if let Some(i) = VARS.iter().position(|v| *v == word).filter(|_| !named) {
             Var(i)
+        } else if word == "way" && !named {
+            Op(Op::Rgb, (WAY..WAY + 3).map(Var).collect())
         } else {
             Name(word.into())
         };

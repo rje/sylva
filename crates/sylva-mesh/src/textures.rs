@@ -42,8 +42,8 @@ fn vein_style(recipe: &SpeciesRecipe) -> Option<VeinStyle> {
 
 /// Pairs, lean and strength of the side veins.
 fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
-    if let Some(f) = &recipe.forb {
-        return f.veins;
+    if let Some(v) = recipe.foliage.side_veins {
+        return v;
     }
     recipe.shrub.as_ref().map_or(recipe.broadleaf.leaf.veins, |s| s.leaf.veins)
 }

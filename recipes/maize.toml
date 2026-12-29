@@ -32,7 +32,8 @@ upper_color = [0.16, 0.25, 0.07]
 roughness = 0.6
 
 [foliage]
-leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+side_veins = [5.2, 1, 1]
+leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.82
 leaf_width = 0.108
@@ -44,146 +45,648 @@ sss_color = [0.45, 0.66, 0.13]
 roughness = 0.55
 
 # One jointed stem with strap leaves in two rows, husked ears at mid height and a branched tassel on top.
-[forb]
-seasons = ["leafy", "bloom", "ripe", "dead"]
-dry_color = [0.34, 0.24, 0.105]
-ripe_dry = 0.55
-foot = 0.01
+[nodes]
+grown = "0.35 + 0.65 * min(age, 1)"
+gone = "max(dead, winter)"
+fruiting = "max(gone, (autumn) * (age > 0.65))"
+budding = "(1 - gone) * ((summer) * (age < 0.65))"
+bare = "(1 - gone) * (spring + (summer + autumn) * (age < 0.45))"
+dried = "max(gone, 0.55 * ((autumn)) * ((age > 0.65)))"
+faded = "0.6 * gone"
+straw = "rgb(0.34, 0.24, 0.105)"
+foot = "0.01 * grown"
+stem_far = 0
+stem_way = "i * 137.508 + rand(-20, 20)"
+stem_out = "foot * stem_far * rand(0.88, 1.1)"
 
-[forb.leaf.strap]
-outline = [[0.0, 0.0, 0.70], [0.1, 0.1, 0.92], [0.35, 0.35, 1.0], [0.65, 0.65, 0.80], [0.88, 0.88, 0.36], [1.0, 1.0, 0.0]]
-bend = 112.0
-late = 1.15
-fold = 15.0
-cup = -12.0
-wave = [5.0, 0.22]
-twist = 30.0
-rib_color = [0.50, 0.56, 0.32]
-rib = [0.95, 0.35]
-grid = [30, 3]
+[nodes.stub_line]
+op = "line"
+start = [0, -0.03, 0]
+length = 0.024
+steps = 2
+rise = 90
 
-[forb.leaf.root]
-size = [0.10, 0.075]
-rolled = true
-bend = 25.0
-color = [0.20, 0.17, 0.07]
+[nodes.stub_]
+op = "sweep"
+line = "@stub_line"
+radius = "0.004 * (0.7 + 0.6 * t - 0.5 * t ^ 2)"
+sides = 8
 
-[[forb.stem]]
-count = 1.0
-height = [1.0, 1.0]
-radius = [1.0, 0.28]
-bow = 3.0
-crooked = 0.004
-joint = 0.12
-always = true
-leaves = [
-    { leaf = "strap", count = 16.0, order = "ranks", span = [0.07, 0.76], rise = [48.0, 66.0], scale = [0.72, 1.08, 0.66], sheath = 0.85 },
-    { leaf = "root", count = 9.0, order = "ring", span = [0.022, 0.022], rise = [-38.0, -38.0], scale = [1.0, 1.0, 1.0] },
-]
-[[forb.stem.head]]                   # side spikes of the tassel
-kind = "panicle"
-count = 11.0
-length = 0.10
-below = 0.20
-stalk = [0.21, 0.17]
-stalk_radius = 0.0011
-stalk_color = [0.36, 0.36, 0.13]
-angle = [48.0, 28.0]
-droop = 28.0
-grains = 210.0
-open = "tassel"
-fruit = "dry"
-[[forb.stem.head]]                   # its middle spike
-kind = "raceme"
-count = 90.0
-length = 0.24
-stalk = [0.0, 0.0]
-angle = [30.0, 18.0]
-open = "tassel"
-fruit = "dry"
-[[forb.stem.head]]
-kind = "raceme"
-count = 2.0
-length = 0.26
-below = 1.02
-order = "ranks"
-stalk = [0.030, 0.030]
-stalk_radius = 0.009
-stalk_color = [0.18, 0.28, 0.08]
-angle = [36.0, 32.0]
-open = "ear"
-fruit = "ripe_ear"
-stray = 3.0
-scale = [1.05, 1.22]
+[nodes.stub]
+op = "paint"
+what = "@stub_"
+colour = "straw * 0.4"
 
-[forb.bloom.tassel]
-solid = [{ profile = [[0.0006, -0.0005], [0.0019, 0.003], [0.0016, 0.007], [0.0004, 0.010]], sides = 5, color = [0.40, 0.40, 0.14], top_color = [0.52, 0.44, 0.19] }]
-[forb.bloom.dry]
-solid = [{ profile = [[0.0006, -0.0005], [0.0018, 0.003], [0.0015, 0.007], [0.0004, 0.010]], sides = 5, color = [0.44, 0.31, 0.14] }]
+[nodes.stem_at]
+op = "points"
+count = 1
+at = { x = "stem_out * sin(stem_way / 57.2958)", y = -0.003, z = "stem_out * cos(stem_way / 57.2958)" }
 
-[[forb.bloom.ear.solid]]
-profile = [[0.009, -0.004], [0.020, 0.018], [0.0265, 0.060], [0.0265, 0.105], [0.0200, 0.160], [0.0105, 0.195], [0.0045, 0.212]]
+[nodes.stems]
+op = "copy"
+what = "@stem"
+at = "@stem_at"
+turn = "stem_way"
+lean = "mix(2, 12, stem_far) * rand(0.7, 1.25)"
+tint = "rand(-0.5, 0.5)"
+variants = 1
+
+[nodes.out]
+op = "merge"
+of = ["@stub", "@stems"]
+
+[nodes.stem]
+long = "(height * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare)"
+girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
+sway = { op = "random", low = 0, high = 6.2832, per = "group" }
+stray = "0.004 * draw(0.6, 1.2) * long"
+leaf1_joint = "0.07 + 0.69 * (i + 0.3 * hash(i, 1) - 0.15) / max(1, n - 1)"
+leaf1_up = "i / max(1, n - 1)"
+leaf1_seat = "0.07 + 0.69 * (i + 0.3 * hash(i, 1) - 0.15) / max(1, n - 1)"
+leaf1_top = "min(leaf1_seat + 0.85 * 0.69 / max(1, n - 1), 0.985)"
+leaf1_wide = "girth * mix(1, 0.28, leaf1_seat)"
+leaf1_size = { op = "ramp", by = "leaf1_up", join = "straight", keys = [[0, 0.72], [0.5, 1.08], [1, 0.66]] }
+leaf2_joint = 0.022
+leaf2_up = 0
+head_u = "mix(i / max(1, n - 1), 0.5, n < 1.5)"
+head_long = "0.1 * grown"
+head2_u = "mix(i / max(1, n - 1), 0.5, n < 1.5)"
+head2_long = "0.24 * grown"
+head2_open = "mix(0.5236, 0.3142, head2_u)"
+phase = "mix(mix(1, 2, budding), 0, fruiting)"
+head3_u = "mix(i / max(1, n - 1), 0.5, n < 1.5)"
+head3_long = "0.26 * grown"
+
+[nodes.stem.axis]
+op = "line"
+length = "long"
+steps = 28
+rise = "90 - 3 * draw(0.85, 1.15) * smooth(t)"
+shift = ["0.4 * stray * (sin(5 * t + sway) - sin(sway))", 0, "-0.25 * stray * (cos(4 * t + 2 * sway) - cos(2 * sway))"]
+thick = "girth * mix(1, 0.28, t)"
+
+[nodes.stem.skin_]
+op = "sweep"
+line = "@axis"
+sides = 12
+
+[nodes.stem.skin]
+op = "paint"
+what = "@skin_"
+colour = "mix(rgb(0.16, 0.25, 0.07), straw, dried) * (0.88 + 0.2 * t)"
+
+[nodes.stem.leaf1_knots_at]
+op = "points"
+count = "leaf_count"
+at = { y = "long * leaf1_joint" }
+
+[nodes.stem.leaf1_knots_]
+op = "copy"
+what = "@knot"
+at = "@leaf1_knots_at"
+size = "girth * mix(1, 0.28, leaf1_joint)"
+variants = 1
+fuse = true
+
+[nodes.stem.leaf1_knots]
+op = "bend"
+what = "@leaf1_knots_"
+along = "@axis"
+
+[nodes.stem.leaf1_sheaths_at]
+op = "points"
+count = "leaf_count"
+at = { y = "long * leaf1_seat" }
+
+[nodes.stem.leaf1_sheaths_]
+op = "copy"
+what = "@sheath"
+at = "@leaf1_sheaths_at"
+size = "rgb(leaf1_wide, long * (leaf1_top - leaf1_seat), leaf1_wide)"
+variants = 1
+fuse = true
+
+[nodes.stem.leaf1_sheaths]
+op = "bend"
+what = "@leaf1_sheaths_"
+along = "@axis"
+
+[nodes.stem.leaf1_at]
+op = "points"
+on = "@axis"
+count = "leaf_count"
+at = { t = "leaf1_top", a = "0.5 * i + 0.25 + rand(-0.032, 0.032) + draw(0, 1)" }
+
+[nodes.stem.leaf1_leaves]
+op = "copy"
+what = "@strap_leaf"
+at = "@leaf1_at"
+frame = "way"
+sink = "0.4 * r"
+with = { rise_ = "mix(48, 66, leaf1_up) + rand(-7, 7)", big = "leaf1_size * rand(0.88, 1.1)" }
+fuse = true
+
+[nodes.stem.leaf2_knots_at]
+op = "points"
+count = 1
+at = { y = "long * leaf2_joint" }
+
+[nodes.stem.leaf2_knots_]
+op = "copy"
+what = "@knot"
+at = "@leaf2_knots_at"
+size = "girth * mix(1, 0.28, leaf2_joint)"
+variants = 1
+fuse = true
+
+[nodes.stem.leaf2_knots]
+op = "bend"
+what = "@leaf2_knots_"
+along = "@axis"
+
+[nodes.stem.leaf2_at]
+op = "points"
+on = "@axis"
+count = "leaf_count"
+at = { t = 0.022, a = "i / n + rand(-0.013, 0.013) + draw(0, 1)" }
+
+[nodes.stem.leaf2_leaves]
+op = "copy"
+what = "@root_leaf"
+at = "@leaf2_at"
+frame = "way"
+sink = "0.4 * r"
+with = { rise_ = "-38 + rand(-7, 7)", big = "rand(0.88, 1.1)" }
+fuse = true
+
+[nodes.stem.head_at]
+op = "points"
+on = "@axis"
+count = 11
+at = { t = "max(0.02, 1 - (0.2 * grown + head_long * (1 - head_u)) / long + rand(-0.25, 0.25) * (i < n - 1) * head_long / long / n)", a = "i * 0.381966 + draw(0, 1) + rand(-0.024, 0.024)" }
+when = "bare < 0.5"
+
+[nodes.stem.head]
+op = "copy"
+what = "@stem_head"
+at = "@head_at"
+frame = "way"
+sink = "r"
+with = { open_ = "mix(48, 28, head_u)", far_ = "mix(0.21, 0.17, head_u) * grown * rand(0.85, 1.1)", big = "grown", phase = "mix(mix(1, 2, budding), 0, fruiting)" }
+fuse = true
+
+[nodes.stem.head2_at]
+op = "points"
+on = "@axis"
+count = 90
+at = { t = "max(0.02, 1 - (head2_long * (1 - head2_u)) / long + rand(-0.25, 0.25) * (i < n - 1) * head2_long / long / n)", a = "i * 0.381966 + draw(0, 1) + rand(-0.024, 0.024)" }
+when = "bare < 0.5"
+
+[nodes.stem.head2]
+op = "copy"
+what = ["@dry", "@tassel"]
+at = "@head2_at"
+pick = "phase > 0.5"
+frame = "way * cos(head2_open) + rgb(nx, ny, nz) * sin(head2_open) + rgb(rand(-0.1396, 0.1396), rand(-0.1396, 0.1396), rand(-0.1396, 0.1396))"
+size = "grown"
+variants = 4
+fuse = true
+
+[nodes.stem.head3_at]
+op = "points"
+on = "@axis"
+count = 2
+at = { t = "max(0.02, 1 - (1.02 * grown + head3_long * (1 - head3_u)) / long + rand(-0.25, 0.25) * (i < n - 1) * head3_long / long / n)", a = "0.5 * i + 0.75 + rand(-0.024, 0.024)" }
+when = "bare < 0.5"
+
+[nodes.stem.head3]
+op = "copy"
+what = "@stem_head3"
+at = "@head3_at"
+frame = "way"
+sink = "r"
+with = { open_ = "mix(36, 32, head3_u)", far_ = "0.03 * grown * rand(0.85, 1.1)", big = "mix(1.05, 1.22, head3_u) * grown", phase = "mix(mix(1, 2, budding), 0, fruiting)" }
+fuse = true
+
+[nodes.stem.out]
+op = "merge"
+of = ["@skin", "@leaf1_knots", "@leaf1_sheaths", "@leaf1_leaves", "@leaf2_knots", "@leaf2_leaves", "@head", "@head2", "@head3"]
+
+[nodes.knot]
+
+[nodes.knot.outline]
+op = "curve"
+through = [[0, -1.44, 0.98], [0, -0.45, 1.12], [0, 0.45, 1.12], [0, 1.44, 0.98]]
+
+[nodes.knot.ring_]
+op = "revolve"
+line = "@outline"
+sides = 8
+open = true
+
+[nodes.knot.out]
+op = "paint"
+what = "@ring_"
+to = "wood"
+colour = "mix(rgb(0.16, 0.25, 0.07) * 0.7, straw, 0.8 * dried)"
+
+[nodes.sheath]
+
+[nodes.sheath.up]
+op = "line"
+length = 1
+steps = 2
+rise = 90
+
+[nodes.sheath.tube]
+op = "sweep"
+line = "@up"
+radius = "1.18 + 0.14 * t - 0.2 * t ^ 2"
+sides = 8
+open = true
+
+[nodes.sheath.out]
+op = "paint"
+what = "@tube"
+colour = "mix(mix(leaf, mix(rgb(0.16, 0.25, 0.07), straw, dried), 0.4), straw, 0.8 * dried) * (1 + 0.05 * t)"
+
+[nodes.strap_leaf]
+green = "mix(leaf * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
+long = "leaf_length * big * grown"
+wide = "leaf_width * big * grown"
+droop_ = "112 * draw(0.75, 1.2) + 20 * dried"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.7], [0.1, 0.92], [0.35, 1], [0.65, 0.8], [0.88, 0.36], [1, 0]] }
+off = "abs(2 * q - 1)"
+share_ = "shape"
+x_ = "off * share_"
+
+[nodes.strap_leaf.mid]
+op = "line"
+shift = "rgb(1, 0, 0) * draw(-0.05, 0.05) * long * t ^ 2"
+twist = "draw(-30, 30) * (1 + dried) * t"
+length = "long"
+steps = 30
+rise = "rise_ - droop_ * t ^ 1.15"
+thick = "0.004 * long"
+
+[nodes.strap_leaf.blade_]
+op = "sheet"
+line = "@mid"
+left = "0.5 * wide * share_"
+right = "0.5 * wide * share_"
+columns = [0, 0.07, 0.3333, 0.6667, 1]
+rings = 30
+fold = "15 * draw(0.8, 1.2) + 28.6 * dried - 6 * x_"
+lift = "0.5 * wide * (0.22 * x_ ^ 2 * wave(5 * t + draw(0, 1) + draw(0, 1) * (q > 0.5)))"
+
+[nodes.strap_leaf.out]
+op = "paint"
+what = "@blade_"
+uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "t"]
+colour = "mix(mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(0.5, 0.56, 0.32), straw, 0.8 * dried), mix(0.95, 0.35, t) * (off < 0.1)), straw, 0.5 * (draw(0, 1) < 0.3) * smooth((t - 0.8) / 0.2))"
+
+[nodes.root_leaf]
+green = "mix(rgb(0.2, 0.17, 0.07) * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
+long = "leaf_length * 0.1 * big * grown"
+wide = "leaf_width * 0.075 * big * grown"
+droop_ = "25 * draw(0.75, 1.2) + 20 * dried"
+
+[nodes.root_leaf.mid]
+op = "line"
+shift = "rgb(1, 0, 0) * draw(-0.08, 0.08) * long * t ^ 2"
+length = "long"
+steps = 12
+rise = "rise_ - droop_ * t"
+thick = "0.004 * long"
+
+[nodes.root_leaf.wire]
+op = "sweep"
+line = "@mid"
+sides = 4
+radius = "0.5 * wide * max(1 - t ^ 3, 0.06)"
+
+[nodes.root_leaf.out]
+op = "paint"
+what = "@wire"
+to = "leaf"
+uv = ["a", "t"]
+colour = "green * (0.8 + 0.3 * t)"
+
+[nodes.dry]
+
+[nodes.dry.body_outline]
+op = "curve"
+through = [[0, -0.0005, 0.0006], [0, 0.003, 0.0018], [0, 0.007, 0.0015], [0, 0.01, 0.0004]]
+
+[nodes.dry.body_turned]
+op = "revolve"
+line = "@body_outline"
+sides = 5
+
+[nodes.dry.out]
+op = "paint"
+what = "@body_turned"
+to = "flesh"
+colour = "mix(rgb(0.44, 0.31, 0.14), straw, faded) * draw(0.92, 1.08)"
+
+[nodes.tassel]
+
+[nodes.tassel.body_outline]
+op = "curve"
+through = [[0, -0.0005, 0.0006], [0, 0.003, 0.0019], [0, 0.007, 0.0016], [0, 0.01, 0.0004]]
+
+[nodes.tassel.body_turned]
+op = "revolve"
+line = "@body_outline"
+sides = 5
+
+[nodes.tassel.out]
+op = "paint"
+what = "@body_turned"
+to = "flesh"
+colour = "mix(mix(rgb(0.4, 0.4, 0.14), straw, faded), mix(rgb(0.52, 0.44, 0.19), straw, faded), (y + 0.0005) / 0.0105) * draw(0.92, 1.08)"
+
+[nodes.stem_head]
+
+[nodes.stem_head.axis]
+op = "line"
+length = "far_"
+steps = 6
+rise = "90 - open_"
+thick = "0.0011 * grown * (1.1 - 0.3 * t)"
+toward = "-sky"
+pull = 0.6345
+
+[nodes.stem_head.stalk_]
+op = "sweep"
+line = "@axis"
+sides = 4
+
+[nodes.stem_head.stalk]
+op = "paint"
+what = "@stalk_"
+colour = "mix(rgb(0.36, 0.36, 0.13), straw, dried)"
+
+[nodes.stem_head.ends]
+op = "points"
+on = "@axis"
+count = "max(1, 210 * far_)"
+at = { t = "0.15 + 0.85 * (i + 0.5) / n", a = "i * 0.381966" }
+
+[nodes.stem_head.grains]
+op = "copy"
+what = ["@dry", "@tassel"]
+at = "@ends"
+pick = "phase > 0.5"
+frame = "way + rand(0.3, 0.6) * rgb(nx, ny, nz) + rgb(rand(-0.1396, 0.1396), rand(-0.1396, 0.1396), rand(-0.1396, 0.1396))"
+size = "big * rand(0.85, 1.1)"
+variants = 4
+fuse = true
+
+[nodes.stem_head.out]
+op = "merge"
+of = ["@stalk", "@grains"]
+
+[nodes.ripe_ear]
+dome = "0.9848 * sqrt((i + 0.5) / n)"
+dome_up = "sqrt(1 - dome ^ 2)"
+dome_off = "rgb(dome * sin(i * 2.4), dome_up, dome * cos(i * 2.4))"
+bract_way = "i * 137.508 + draw(0, 360)"
+
+[nodes.ripe_ear.body_outline]
+op = "curve"
+through = [[0, -0.004, 0.009], [0, 0.018, 0.022], [0, 0.06, 0.029], [0, 0.105, 0.029], [0, 0.16, 0.021], [0, 0.195, 0.0105], [0, 0.212, 0.0045]]
+
+[nodes.ripe_ear.body_turned]
+op = "revolve"
+line = "@body_outline"
 sides = 22
-ribs = [11.0, 0.035]
-color = [0.36, 0.46, 0.16]
-top_color = [0.50, 0.56, 0.26]
-[[forb.bloom.ear.petals]]
-count = 5.0
-spiral = true
-leafy = true
-size = [0.200, 0.055]
-shape = [[0.0, 0.55], [0.3, 1.0], [0.7, 0.62], [1.0, 0.0]]
-radius = [0.0185, 0.016]
-height = [0.004, 0.012]
-rise = [82.0, 86.0]
-bend = [-6.0, -8.0]
-cup = 60.0
-color = [0.34, 0.45, 0.16]
-grid = [9, 5]
-[[forb.bloom.ear.florets]]
-count = 90.0
-core = [0.0045, 0.003]
-height = 0.208
-fan = 0.55
-to = 80.0
-droop = 1.1
-length = [0.075, 0.055]
-width = 0.0011
-shape = [0.8, 0.8, 0.5]
-color = [0.50, 0.26, 0.09]
-tip_color = [0.24, 0.07, 0.03]
-sides = 3
+radius = "(1 + 0.035 * cos(69.12 * a))"
 
-[[forb.bloom.ripe_ear.solid]]
-profile = [[0.009, -0.004], [0.022, 0.018], [0.0290, 0.060], [0.0290, 0.105], [0.0210, 0.160], [0.0105, 0.195], [0.0045, 0.212]]
-sides = 22
-ribs = [11.0, 0.035]
-color = [0.46, 0.36, 0.17]
-top_color = [0.52, 0.42, 0.22]
-[[forb.bloom.ripe_ear.petals]]
-count = 5.0
-spiral = true
-leafy = true
-size = [0.200, 0.055]
-shape = [[0.0, 0.55], [0.3, 1.0], [0.7, 0.62], [1.0, 0.0]]
-radius = [0.020, 0.017]
-height = [0.004, 0.012]
-rise = [80.0, 84.0]
-bend = [-4.0, -8.0]
-cup = 60.0
-color = [0.48, 0.38, 0.19]
-grid = [9, 5]
-[[forb.bloom.ripe_ear.florets]]
-count = 70.0
-core = [0.0045, 0.003]
-height = 0.208
-fan = 0.6
-to = 80.0
-droop = 1.3
-length = [0.055, 0.040]
-width = 0.0011
-color = [0.10, 0.045, 0.02]
+[nodes.ripe_ear.body]
+op = "paint"
+what = "@body_turned"
+to = "flesh"
+colour = "mix(mix(rgb(0.46, 0.36, 0.17), straw, faded), mix(rgb(0.52, 0.42, 0.22), straw, faded), (y + 0.004) / 0.216) * draw(0.92, 1.08)"
+
+[nodes.ripe_ear.florets_at]
+op = "points"
+count = 70
+at = { x = "0.0045 * dome_off.x", y = "0.003 * dome_up + 0.208", z = "0.0045 * dome_off.z" }
+
+[nodes.ripe_ear.florets]
+op = "copy"
+what = "@floret"
+at = "@florets_at"
+frame = "mix(rgb(0, 1, 0), dome_off, 0.6) + rgb(rand(-0.07, 0.07), rand(-0.07, 0.07), rand(-0.07, 0.07)) - 1.3 * sky"
+size = "rgb(0.0011, (mix(0.055, 0.04, (i + 0.5) / n)) * rand(0.98, 1.27), 0.0011)"
+variants = 3
+fuse = true
+
+[nodes.ripe_ear.bracts_at]
+op = "points"
+count = 5
+at = { x = "mix(0.02, 0.017, i / max(1, n - 1)) * sin(bract_way / 57.2958)", y = "mix(0.004, 0.012, i / max(1, n - 1))", z = "mix(0.02, 0.017, i / max(1, n - 1)) * cos(bract_way / 57.2958)" }
+
+[nodes.ripe_ear.bracts]
+op = "copy"
+what = "@bract"
+at = "@bracts_at"
+turn = "bract_way"
+size = "rand(0.94, 1.06)"
+with = { rise_ = "mix(80, 84, i / max(1, n - 1)) + rand(-3.6, 3.6)", bend_ = "(mix(-4, -8, i / max(1, n - 1))) * rand(0.88, 1.12)" }
+fuse = true
+
+[nodes.ripe_ear.out]
+op = "merge"
+of = ["@body", "@florets", "@bracts"]
+
+[nodes.ripe_ear.floret]
+hue = "mix(rgb(0.1, 0.045, 0.02), straw, faded) * (0.86 + 0.28 * smooth(y * 2))"
+
+[nodes.ripe_ear.floret.outline]
+op = "curve"
+through = [[0, -0.15, 0.4], [0, 0.5, 0.4], [0, 0.9, 0.5], [0, 1, 0]]
+
+[nodes.ripe_ear.floret.spike]
+op = "revolve"
+line = "@outline"
 sides = 3
+open = true
+
+[nodes.ripe_ear.floret.out]
+op = "paint"
+what = "@spike"
+to = "flesh"
+colour = "hue * draw(0.86, 1.12)"
+uv = ["0.4 * a + draw(0, 1)", "0.4 * t + draw(0, 1)"]
+
+[nodes.ripe_ear.bract]
+shape = { op = "ramp", join = "straight", keys = [[0, 0.55], [0.3, 1], [0.7, 0.62], [1, 0]] }
+x_ = "2 * q - 1"
+
+[nodes.ripe_ear.bract.mid]
+op = "line"
+length = 0.2
+steps = 8
+rise = "rise_ - bend_ * t"
+twist = "draw(-6, 6) * t"
+
+[nodes.ripe_ear.bract.sheet_]
+op = "sheet"
+line = "@mid"
+left = "0.0275 * shape"
+right = "0.0275 * shape"
+columns = [0, 0.5, 1]
+rings = 8
+fold = "30 * abs(x_) * shape"
+
+[nodes.ripe_ear.bract.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+uv = ["0.5 + 0.48 * x_ * shape", "t"]
+colour = "mix(rgb(0.48, 0.38, 0.19), straw, faded) * (0.95 + 0.05 * cos(9.4248 * x_)) * draw(0.93, 1.06)"
+
+[nodes.ear]
+dome = "0.9848 * sqrt((i + 0.5) / n)"
+dome_up = "sqrt(1 - dome ^ 2)"
+dome_off = "rgb(dome * sin(i * 2.4), dome_up, dome * cos(i * 2.4))"
+bract_way = "i * 137.508 + draw(0, 360)"
+
+[nodes.ear.body_outline]
+op = "curve"
+through = [[0, -0.004, 0.009], [0, 0.018, 0.02], [0, 0.06, 0.0265], [0, 0.105, 0.0265], [0, 0.16, 0.02], [0, 0.195, 0.0105], [0, 0.212, 0.0045]]
+
+[nodes.ear.body_turned]
+op = "revolve"
+line = "@body_outline"
+sides = 22
+radius = "(1 + 0.035 * cos(69.12 * a))"
+
+[nodes.ear.body]
+op = "paint"
+what = "@body_turned"
+to = "flesh"
+colour = "mix(mix(rgb(0.36, 0.46, 0.16), straw, faded), mix(rgb(0.5, 0.56, 0.26), straw, faded), (y + 0.004) / 0.216) * draw(0.92, 1.08)"
+
+[nodes.ear.florets_at]
+op = "points"
+count = 90
+at = { x = "0.0045 * dome_off.x", y = "0.003 * dome_up + 0.208", z = "0.0045 * dome_off.z" }
+
+[nodes.ear.florets]
+op = "copy"
+what = "@floret"
+at = "@florets_at"
+frame = "mix(rgb(0, 1, 0), dome_off, 0.55) + rgb(rand(-0.07, 0.07), rand(-0.07, 0.07), rand(-0.07, 0.07)) - 1.1 * sky"
+size = "rgb(0.0011, (mix(0.075, 0.055, (i + 0.5) / n)) * rand(0.98, 1.27), 0.0011)"
+variants = 3
+fuse = true
+
+[nodes.ear.bracts_at]
+op = "points"
+count = 5
+at = { x = "mix(0.0185, 0.016, i / max(1, n - 1)) * sin(bract_way / 57.2958)", y = "mix(0.004, 0.012, i / max(1, n - 1))", z = "mix(0.0185, 0.016, i / max(1, n - 1)) * cos(bract_way / 57.2958)" }
+
+[nodes.ear.bracts]
+op = "copy"
+what = "@bract"
+at = "@bracts_at"
+turn = "bract_way"
+size = "rand(0.94, 1.06)"
+with = { rise_ = "mix(82, 86, i / max(1, n - 1)) + rand(-3.6, 3.6)", bend_ = "(mix(-6, -8, i / max(1, n - 1))) * rand(0.88, 1.12)" }
+fuse = true
+
+[nodes.ear.out]
+op = "merge"
+of = ["@body", "@florets", "@bracts"]
+
+[nodes.ear.floret]
+hue = "mix(mix(rgb(0.5, 0.26, 0.09), straw, faded) * (0.86 + 0.28 * smooth(y * 2)), mix(rgb(0.24, 0.07, 0.03), straw, faded), smooth((y - 0.5) / 0.4))"
+
+[nodes.ear.floret.outline]
+op = "curve"
+through = [[0, -0.15, 0.4], [0, 0.5, 0.4], [0, 0.9, 0.25], [0, 1, 0]]
+
+[nodes.ear.floret.spike]
+op = "revolve"
+line = "@outline"
+sides = 3
+open = true
+
+[nodes.ear.floret.out]
+op = "paint"
+what = "@spike"
+to = "flesh"
+colour = "hue * draw(0.86, 1.12)"
+uv = ["0.4 * a + draw(0, 1)", "0.4 * t + draw(0, 1)"]
+
+[nodes.ear.bract]
+shape = { op = "ramp", join = "straight", keys = [[0, 0.55], [0.3, 1], [0.7, 0.62], [1, 0]] }
+x_ = "2 * q - 1"
+
+[nodes.ear.bract.mid]
+op = "line"
+length = 0.2
+steps = 8
+rise = "rise_ - bend_ * t"
+twist = "draw(-6, 6) * t"
+
+[nodes.ear.bract.sheet_]
+op = "sheet"
+line = "@mid"
+left = "0.0275 * shape"
+right = "0.0275 * shape"
+columns = [0, 0.5, 1]
+rings = 8
+fold = "30 * abs(x_) * shape"
+
+[nodes.ear.bract.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+uv = ["0.5 + 0.48 * x_ * shape", "t"]
+colour = "mix(rgb(0.34, 0.45, 0.16), straw, faded) * (0.95 + 0.05 * cos(9.4248 * x_)) * draw(0.93, 1.06)"
+
+[nodes.stem_head3]
+
+[nodes.stem_head3.axis]
+op = "line"
+length = "far_"
+steps = 6
+rise = "90 - open_"
+thick = "0.009 * grown * (1.1 - 0.3 * t)"
+
+[nodes.stem_head3.stalk_]
+op = "sweep"
+line = "@axis"
+sides = 8
+
+[nodes.stem_head3.stalk]
+op = "paint"
+what = "@stalk_"
+colour = "mix(rgb(0.18, 0.28, 0.08), straw, dried)"
+
+[nodes.stem_head3.ends]
+op = "points"
+on = "@axis"
+at = { t = 1 }
+face = "rgb(0, 0, 1)"
+
+[nodes.stem_head3.flower]
+op = "copy"
+what = ["@ripe_ear", "@ear"]
+at = "@ends"
+pick = "phase > 0.5"
+frame = "way + rgb(rand(-0.05236, 0.05236), rand(-0.05236, 0.05236), rand(-0.05236, 0.05236))"
+size = "big"
+variants = 4
+fuse = true
+
+[nodes.stem_head3.out]
+op = "merge"
+of = ["@stalk", "@flower"]
 
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]

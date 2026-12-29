@@ -17,7 +17,6 @@ pub(crate) fn recipe(r: &SpeciesRecipe) -> Option<SpeciesRecipe> {
     (r.state == PlantState::Dead && !is_woody(r)).then(|| {
         let mut r = r.clone();
         r.herb.iter_mut().for_each(|h| h.seasons = [HerbStage::Dead; 4]);
-        r.forb.iter_mut().for_each(|f| f.seasons = [HerbStage::Dead; 4]);
         // The leaf texture is painted in these colours. A tint alone cannot turn deep green into straw.
         let f = &mut r.foliage;
         let brown = (STRAW * (light(Vec3::from_array(f.summer_color)) / 0.1).clamp(0.6, 1.2)).to_array();

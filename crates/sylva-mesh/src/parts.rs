@@ -307,6 +307,20 @@ pub fn arch(rise: f32, bend: f32, late: f32, len: f32, steps: usize) -> Vec<Vec3
     out
 }
 
+/// How a shoot bends: along a line up its middle, as stiff as one of its leaves.
+pub fn fan(wood: &MeshData, foliage: &MeshData) -> Stem {
+    let all = || foliage.positions.iter().chain(&wood.positions);
+    let middle = all().sum::<Vec3>().normalize_or(Vec3::Y);
+    let reach = all().fold(0.01f32, |r, p| r.max(p.length()));
+    let at = |i: usize| i as f32 / 8.0;
+    Stem {
+        line: (0..=8).map(|i| middle * (reach * at(i))).collect(),
+        radius: (0..=8).map(|i| reach * 0.004 * (1.0 - 0.8 * at(i))).collect(),
+        leaves: Vec::new(),
+        fan: true,
+    }
+}
+
 /// Position and direction at `t` in 0..1 along evenly spaced points.
 pub fn along(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
     let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;

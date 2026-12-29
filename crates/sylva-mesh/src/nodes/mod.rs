@@ -393,7 +393,7 @@ pub(crate) fn textures(recipe: &SpeciesRecipe, seed: u64, season: Season, res: u
 fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec3> {
     let mut given: HashMap<String, Vec3> = recipe.individuals.keys().map(|k| (k.clone(), Vec3::splat(recipe.own(k, 0.0)))).collect();
     let g = &recipe.growth;
-    let numbers = [("height", g.height), ("trunk_radius", g.trunk_radius), ("crown_radius", g.crown_radius), ("age", age)];
+    let numbers = [("height", g.height), ("trunk_radius", g.trunk_radius), ("crown_radius", g.crown_radius), ("age", age), ("dead", f32::from(u8::from(recipe.state == sylva_core::PlantState::Dead)))];
     given.extend(numbers.map(|(k, v)| (k.to_string(), Vec3::splat(v))));
     let is = |s| Vec3::splat(f32::from(u8::from(season == s)));
     given.extend([("spring", Season::Spring), ("summer", Season::Summer), ("autumn", Season::Autumn), ("winter", Season::Winter)].map(|(k, s)| (k.to_string(), is(s))));
@@ -425,7 +425,13 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
             let whole = c.piece.meshed();
             let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&whole.m, k));
             match &c.piece.sways {
-                Some(s) if !c.still && !c.piece.still => plant.stem(&c.name, s.clone(), wood, leaf, flesh),
+                Some(s) if !c.still && !c.piece.still => {
+                    // Of a short stem under long leaves one sees the leaves move, and those reach far past its line.
+                    let long: f32 = s.line.windows(2).map(|w| w[0].distance(w[1])).sum();
+                    let far = leaf.positions.iter().fold(0.0f32, |r, p| r.max(p.length()));
+                    let s = if !s.fan && far > 1.9 * long { crate::parts::fan(&wood, &leaf) } else { s.clone() };
+                    plant.stem(&c.name, s, wood, leaf, flesh)
+                }
                 _ => plant.part(&c.name, wood, leaf, flesh),
             }
         });

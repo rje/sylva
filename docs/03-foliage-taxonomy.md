@@ -1,12 +1,11 @@
 # Families
 
 Which builder makes which plants. `family` in a recipe is a label for people. For trees `solver` chooses the code. For all others a table does, whatever the solver: first `[nodes]`, then
-`[forb]`, then `[herb]`; without them `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
+`[herb]`; without them `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
 
 | `solver` or table | Makes | Built-in examples |
 |---|---|---|
-| `[forb]` | Soft plants from named leaves, stems and flowers: herbs, reeds, cereals | oxeye daisy, foxglove, common reed |
-| `[nodes]` | A graph of general operations: 119 plants, among them cacti, succulents, palms in clumps, climbers, water plants, deadwood, fungi, fantasy | saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
+| `[nodes]` | A graph of general operations: 275 plants, among them herbs, flowers, reeds, cereals, cacti, succulents, palms in clumps, climbers, water plants, deadwood, fungi, fantasy | oxeye daisy, foxglove, common reed, saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
 | `decurrent` | Trees whose trunk dissolves into a crown | oak, birch, willow, olive, maple |
 | `excurrent` | Trees with one leader | spruce, pine, cypress |
 | `palm` | Palms, with feather or fan leaves | coconut, date, fan palm |

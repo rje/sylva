@@ -38,7 +38,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let t = if spacing.is_some() { ts[i] } else { t.num(&p) }.clamp(0.0, 1.0);
                     let p = p.with(T, t).with(V, t * total);
                     let (at, way, up, thick) = l.at(&run, t);
-                    let p = p.with(R, thick);
+                    let p = p.with(R, thick).going(way);
                     if b.inputs.get("at").is_some_and(|n| matches!(n, NodeInput::Table(t) if t.contains_key("a"))) {
                         // Round the line, on its skin.
                         let round = a.num(&p);
@@ -66,7 +66,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let p = p.with(T, t).with(V, t * long);
                     let a = a.num(&p);
                     if let Some((at, way, up, q)) = skin.find(t, a, side.num(&p)) {
-                        let p = Place { element: p.element, ..q }.with(I, i as f32).with(N, count as f32).with(T, t).with(A, a.rem_euclid(1.0)).with(SIDE, q.of[SIDE]);
+                        let p = Place { element: p.element, ..q }.with(I, i as f32).with(N, count as f32).with(T, t).with(A, a.rem_euclid(1.0)).with(SIDE, q.of[SIDE]).going(up);
                         out.push(Point { at, out: way, up, place: p.at(at).facing(way), outline: None });
                     }
                 }
@@ -164,7 +164,8 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             }
             None => (p.out, p.up),
         };
-        let up = (up - out * up.dot(out)).try_normalize().unwrap_or_else(|| out.any_orthonormal_vector());
+        // An upper side along the way itself leaves nothing but rounding.
+        let up = (up - out * up.dot(out)).try_normalize().filter(|u| u.dot(out).abs() < 1e-3).unwrap_or_else(|| out.any_orthonormal_vector());
         let frame = Quat::from_mat3(&Mat3::from_cols(out.cross(up), out, up));
         let a = |f: &Field| f.num(place).to_radians();
         let mut q = frame * Quat::from_rotation_y(a(&turn)) * Quat::from_rotation_x(a(&lean)) * Quat::from_rotation_z(a(&roll));
@@ -283,6 +284,15 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
         for c in &copies {
             out.skin.join(&c.moved());
             out.copies.extend(c.piece.copies.iter().map(|d| c.carry(d)));
+        }
+        // Leaves from one foot that rise steeply bend together. What lies on the ground stays there.
+        let rise = |c: &Copied| c.piece.sways.as_ref().map(|s| (c.turn * (s.line[1] - s.line[0])).normalize_or_zero().y.asin().to_degrees());
+        if copies.len() > 1
+            && let Some(rises) = copies.iter().map(rise).collect::<Option<Vec<f32>>>()
+            && rises.iter().sum::<f32>() > 50.0 * rises.len() as f32
+        {
+            let [wood, leaf] = [0, 1].map(|k| only(&out.skin.m, k));
+            out.sways = Some(crate::parts::fan(&wood, &leaf));
         }
         if let [c] = copies.as_slice() {
             // One thing that was only put somewhere is still the same thing.
