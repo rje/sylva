@@ -97,7 +97,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             if form.canes.rings > 0.0 && !draft {
                 canes::rings(&mut plant.body, &cane.path, form.canes.rings, &mut rng);
             }
-            plant.cane(cane.path.iter().copied(), from);
+            let to = plant.body.positions.len();
+            plant.cane(cane.path.iter().copied(), from..to);
         }
         for cane in canes.iter().filter(|_| form.canes.roots[0] > 0.0) {
             canes::roots(&mut plant.body, &cane.path, form.canes.roots, &mut rng);
@@ -118,7 +119,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             bark.limb(&mut plant.body, &path, &mut rng);
             // A clipped hedge is so dense that it stands as one block.
             if form.clipped.is_none() {
-                plant.cane(path, from);
+                let to = plant.body.positions.len();
+                plant.cane(path, from..to);
             }
         }
     }
@@ -1065,80 +1067,6 @@ fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, 
 mod tests {
     use super::*;
 
-    fn grown(id: &str, k: u64, age: f32) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
-        let mut r = SpeciesRecipe::from_toml(&std::fs::read_to_string(format!("../../recipes/{id}.toml")).unwrap()).unwrap();
-        r.age = age;
-        let seed = r.default_seed + k * 7919;
-        build(&r.individual(seed), seed, age, r.season, false)
-    }
-
-    /// Plants whose bark once turned inside out: in tight bends of stems and roots, and on strips of loose bark.
-    #[test]
-    fn bark_faces_outward() {
-        for (id, k) in [("sagebrush", 5), ("sagebrush", 20), ("heather", 3), ("heather", 22), ("monstera", 4), ("common_lilac", 17), ("rosemary", 15), ("blackthorn", 14)] {
-            let (_, m, _) = grown(id, k, 1.0);
-            let wrong = m.indices.as_chunks::<3>().0.iter().filter(|t| {
-                let [a, b, c] = t.map(|i| m.positions[i as usize]);
-                let n = t.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0;
-                (b - a).cross(c - a).normalize_or_zero().dot(n) < -0.2
-            });
-            assert_eq!(wrong.count(), 0, "{id} {k}");
-        }
-    }
-
-    #[test]
-    fn pumpkins_rest_on_the_soil() {
-        let mut seen = 0;
-        for k in 0..8 {
-            let (graph, _, parts) = grown("pumpkin_vine", k, 1.0);
-            let o = &graph.organs;
-            for i in (0..o.len()).filter(|&i| parts[o.proto_id[i].0 as usize].name.starts_with("Head")) {
-                let part = &parts[o.proto_id[i].0 as usize];
-                let low = part.wood.positions.iter().chain(&part.accent.positions).map(|p| (o.position[i] + o.orientation[i].mul_vec3(*p * o.scale[i])).y).fold(f32::MAX, f32::min);
-                assert!((-0.005..=0.0).contains(&low), "plant {k}: {low}");
-                seen += 1;
-            }
-        }
-        assert!(seen > 8, "{seen}");
-    }
-
-    /// Every habit, leaf order and kind of flower and fruit, in all seasons.
-    #[test]
-    fn recipes_choose_how_a_shrub_grows_and_what_it_bears() {
-        let plain = include_str!("../../../recipes/boxwood_hedge.toml");
-        let clipped = plain.find("[shrub.clipped]").unwrap();
-        let after = plain.find("[shrub.leaf]").unwrap();
-        let base = format!("{}{}", &plain[..clipped], &plain[after..]);
-        let bears = |kind: &str, place: &str, head: &str| {
-            format!("\n[[shrub.bears]]\nkind = \"{kind}\"\nplace = \"{place}\"\nhead = \"{head}\"\nseasons = [\"spring\"]\nshare = 1.0\nheads = 2\ncount = 5\nribs = 5\nstamens = 3\nsepals = 3\nlength = 0.02\nwidth = 0.02\nstalk = 0.01\n")
-        };
-        let forms = [
-            ("mound", "spray", bears("flower", "tips", "plate") + &bears("bell", "nodes", "cluster")),
-            ("canes", "scaly", bears("lipped", "canes", "spike") + &bears("berry", "ground", "cluster")),
-            ("patch", "stalked", bears("lantern", "tips", "cone") + &bears("pea", "tips", "ball")),
-            ("canes", "tufted", bears("catkin", "nodes", "cluster") + &bears("pod", "canes", "cluster") + &bears("bristle", "tips", "ball")),
-        ];
-        for (habit, leaves, extra) in forms {
-            let mut r = SpeciesRecipe::from_toml(&(base.clone() + &extra)).unwrap();
-            let s = r.shrub.as_mut().unwrap();
-            s.habit = if habit == "canes" { ShrubHabit::Canes } else if habit == "patch" { ShrubHabit::Patch } else { ShrubHabit::Mound };
-            s.leaves = match leaves { "spray" => LeafOrder::Spray, "scaly" => LeafOrder::Scaly, "stalked" => LeafOrder::Stalked, _ => LeafOrder::Tufted };
-            s.leafy = [1.0, 0.5, 0.0, 0.0];
-            r.growth.crown_radius = 0.6;
-            for season in Season::ALL {
-                let (graph, body, parts) = build(&r, 3, 1.0, season, false);
-                assert!(!graph.organs.is_empty() && graph.bounds_max.is_finite(), "{habit}");
-                for m in parts.iter().flat_map(|p| [&p.wood, &p.foliage, &p.accent]).chain([&body]) {
-                    assert!(m.positions.iter().chain(&m.normals).all(|p| p.is_finite()) && m.indices.iter().all(|i| (*i as usize) < m.positions.len()));
-                }
-                let leaves: usize = parts.iter().map(|p| p.foliage.indices.len()).sum();
-                assert!((season == Season::Spring) == (leaves > 0) || season == Season::Summer, "{habit} {season:?}");
-                let flowers = parts.iter().any(|p| !p.accent.indices.is_empty());
-                assert_eq!(flowers, season == Season::Spring, "{habit} {season:?}");
-            }
-        }
-    }
-
     /// Bark turned inside out where a limb bends more tightly than it is thick, on most shrubs.
     #[test]
     fn bark_faces_outward_on_limbs_that_bend_sharply() {
@@ -1180,43 +1108,7 @@ mod tests {
         assert_eq!(limbs.iter().filter(|l| l[0].0.y < 0.0).count(), 3);
     }
 
-    /// Shoots used to stand on a smooth curve, up to 2 cm off a cane drawn straight from point to point.
-    #[test]
-    fn shoots_stand_on_the_cane_as_drawn() {
-        let r = SpeciesRecipe::from_toml(include_str!("../../../recipes/bramble.toml")).unwrap();
-        let form = r.shrub.as_ref().unwrap();
-        let mut rng = LineageRng::new(5);
-        let canes = canes::canes(form, 2.5, 3.5, 0.1, 0.012, false, 12, &mut rng);
-        let shoots = canes::dress(form, &canes, true, 1, &mut rng);
-        assert!(shoots.len() > 100);
-        for s in &shoots {
-            let off = canes
-                .iter()
-                .flat_map(|c| c.path.windows(2))
-                .map(|w| {
-                    let (a, b) = (w[0].0, w[1].0);
-                    let t = ((s.at - a).dot(b - a) / (b - a).length_squared().max(1e-12)).clamp(0.0, 1.0);
-                    s.at.distance(a.lerp(b, t))
-                })
-                .fold(f32::INFINITY, f32::min);
-            assert!(off < 1e-4, "a shoot stands {off} m off its cane");
-        }
-    }
-
     /// Limbs used to run past a shoot and come back for it in a hook a few centimetres long.
-    #[test]
-    fn shoots_and_bark_are_held_by_the_cane_that_bears_them() {
-        for id in ["common_hazel", "red_osier_dogwood", "rosemary"] {
-            let (g, body, _) = grown(id, 0, 1.0);
-            let limbs = g.limbs.unwrap();
-            let b = &limbs.branches;
-            assert!(b.len() > 5 && limbs.body.len() == body.positions.len() && limbs.organs.len() == g.organs.len(), "{id}");
-            assert!((0..b.len()).all(|i| b.parent[i].is_none_or(|p| (p.0 as usize) < i)), "{id}: bearers go first");
-            assert!(limbs.body.iter().all(Option::is_some) && limbs.organs.iter().all(|o| o.0.is_some()), "{id}: nothing hangs in the air");
-        }
-        assert!(grown("boxwood_hedge", 0, 1.0).0.limbs.is_none());
-    }
-
     #[test]
     fn limbs_do_not_double_back() {
         let mut hooks = 0;

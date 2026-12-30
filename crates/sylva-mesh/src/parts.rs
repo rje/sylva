@@ -379,10 +379,10 @@ impl Plant {
         id
     }
 
-    /// The body's vertices from number `from` on are wood along `path`, foot first, which sways in the wind.
-    pub fn cane(&mut self, path: impl IntoIterator<Item = (Vec3, f32)>, from: usize) {
+    /// These vertices of the body are wood along `path`, foot first, which sways in the wind.
+    pub fn cane(&mut self, path: impl IntoIterator<Item = (Vec3, f32)>, skin: std::ops::Range<usize>) {
         let (pts, radii) = path.into_iter().unzip();
-        self.canes.push(Cane { pts, radii, skin: from..self.body.positions.len() });
+        self.canes.push(Cane { pts, radii, skin });
     }
 
     /// The part placed last is borne by a cane at this point, or lies on the ground.
@@ -501,10 +501,49 @@ impl Plant {
                 limbs.body[v] = place(i, along_line(&c.pts, self.body.positions[v]).0);
             }
         }
+        // Thorns, rings and loose bark go with the cane that they sit on.
+        let mut taken = vec![false; self.body.positions.len()];
+        canes.iter().for_each(|c| taken[c.skin.clone()].fill(true));
+        for piece in loose(&self.body, &taken) {
+            let at = |v: &u32| self.body.positions[*v as usize];
+            let middle = piece.iter().map(at).sum::<Vec3>() / piece.len() as f32;
+            let Some((i, (t, _))) = nearest(middle, None) else { continue };
+            let off = piece.iter().map(|v| along_line(&canes[i].pts, at(v)).1).fold(f32::INFINITY, f32::min);
+            if off < canes[i].radii[0] + 0.02 {
+                piece.iter().for_each(|v| limbs.body[*v as usize] = place(i, t));
+            }
+        }
         let holds = self.borne.iter().map(|p| p.and_then(|p| nearest(p, None)).and_then(|(i, (t, _))| place(i, t)));
         limbs.organs = holds.map(|h| (h.map(|h| h.0), h.map_or(0.0, |h| h.1), Hold::Twig)).collect();
         Some(limbs)
     }
+}
+
+/// The connected pieces of a surface, without the corners that are `taken`.
+fn loose(m: &MeshData, taken: &[bool]) -> Vec<Vec<u32>> {
+    let free: Vec<bool> = taken.iter().map(|t| !t).collect();
+    if !free.contains(&true) {
+        return Vec::new();
+    }
+    let mut up: Vec<u32> = (0..free.len() as u32).collect();
+    fn top(up: &mut [u32], mut v: u32) -> u32 {
+        while up[v as usize] != v {
+            up[v as usize] = up[up[v as usize] as usize];
+            v = up[v as usize];
+        }
+        v
+    }
+    for t in m.indices.as_chunks::<3>().0.iter().filter(|t| free[t[0] as usize]) {
+        for k in [t[1], t[2]] {
+            let (a, b) = (top(&mut up, t[0]), top(&mut up, k));
+            up[a.max(b) as usize] = a.min(b);
+        }
+    }
+    let mut pieces: std::collections::BTreeMap<u32, Vec<u32>> = std::collections::BTreeMap::new();
+    for v in (0..free.len() as u32).filter(|v| free[*v as usize]) {
+        pieces.entry(top(&mut up, v)).or_default().push(v);
+    }
+    pieces.into_values().collect()
 }
 
 /// Dead plant matter: the living colour drained to straw or brown.

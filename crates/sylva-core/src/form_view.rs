@@ -54,6 +54,8 @@ pub fn about(op: &str) -> &'static str {
         "sheet" => "A thin blade along a line, with its own outline and fold.",
         "solid" => "Fills wherever a value is above zero.",
         "bend" => "Lays an upright thing along a line.",
+        "fit" => "Makes lines or points as wide and as high as asked.",
+        "reach" => "Wood from feet to goals, forking on the way.",
         "displace" => "Moves a surface by a value.",
         "wear" => "Rounds what sticks out of a solid, soft places first.",
         "voronoi" => "Divides a face into pieces that fit together.",

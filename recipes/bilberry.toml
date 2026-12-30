@@ -32,6 +32,7 @@ upper_color = [0.16, 0.26, 0.06]
 roughness = 0.88
 
 [foliage]
+side_veins = [4, 1.2, 0.7]
 leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.021
@@ -45,62 +46,338 @@ roughness = 0.45
 twig_color = [0.15, 0.3, 0.05]   # young shoots
 leaves_per_prototype = 12
 
-[shrub]
-fresh_color = [0.221, 0.416, 0.065]
-flush = [0.6, 0.25, 0.0, 0.0]
-habit = "patch"                   # many small stems from hidden runners
-stems = 6.0
-base = 0.04
-spacing = 0.045
-uneven = 0.8
-upright = 0.55
-shoot_radius = 0.0016
-old_wood = 1.3                    # brown runners, green shoots
-side_shoots = 8
-internode = 0.014
-leaves = "spray"
-leafy = [0.85, 1.0, 0.75, 0.0]
+[nodes]
+grown = "0.35 + 0.65 * age"
+tall = "height * grown"
+wide = "crown_radius * grown"
+stem_thick = "max(trunk_radius * grown ^ 1.3, 0.0024)"
+twig = "rgb(0.15, 0.3, 0.05)"
+hue = "rand(-1, 1)"
+turn_ = "rand(0, 1)"
+turned = "mix(mix(leaf, rgb(0.105, 0.238, 0.049), (turn_ < 0.18) * rand(0.35, 0.75)), rgb(0.24, 0.13, 0.05), (turn_ > 0.18) * (turn_ < 0.34) * rand(0.3, 0.7))"
+tone = "mix(leaf, turned, autumn) * rgb(1.01 + 0.1 * hue, 1.005 + mix(0.03, -0.22, autumn) * hue, 1 - 0.08 * hue) * rand(0.8, 1.2)"
+fresh = "rgb(0.221, 0.416, 0.065)"
+flush = "0.6 * spring + 0.25 * summer"
+leafy = "0.85 * spring + summer + 0.75 * autumn"
+grown_up = "clamp((age - 0.3) / 0.5, 0, 1)"
+flowering = "grown_up * ((0.7 * spring + 0.7 * summer))"
+spot_way = "rand(0, 6.2832)"
+spot = "sqrt(rand(0, 1)) * wide * (0.84 + 0.1 * sin(3 * spot_way + draw(0, 6.2832)) + 0.06 * sin(5 * spot_way + draw(0, 6.2832)))"
+rim = "min(1, length(x, z) / wide)"
+foot_way = "6.2832 * (i + rand(-0.2, 0.2)) / n"
 
-[shrub.leaf]
-outline = { rows = [[0.0, 0.0, 0.12], [0.18, 0.17, 0.72], [0.42, 0.42, 1.0], [0.68, 0.69, 0.84], [0.88, 0.89, 0.42], [1.0, 1.0, 0.0]] }
-petiole = 0.001
-fold = [0.0, 0.22]
-sag = [0.0, 0.15]
-veins = [4.0, 1.2, 0.7]
+[nodes.ends]
+op = "points"
+count = "round(1.3 * (wide / 0.045) ^ 2)"
+apart = 0.0225
+at = { x = "spot * cos(spot_way)", y = 0.0008, z = "spot * sin(spot_way)" }
+face = "sky + 0.2925 * rim * rim * rgb(x, 0, z) / max(0.001, length(x, z)) + 0.108 * rgb(rand(-1, 1), rand(-1, 1), rand(-1, 1))"
 
-[shrub.spray]
-per_node = 1
-open = [45.0, 75.0]
-bare = 0.22
-side_angle = 34.0
-side_length = 0.52
-hang = 0.05
+[nodes.feet]
+op = "points"
+count = "max(1, round(6 * (0.5 + 0.5 * min(age, 1.2)) * draw(0.8, 1.2)))"
+at = { x = "0.032 * cos(foot_way)", y = -0.05, z = "0.032 * sin(foot_way)" }
 
-[[shrub.bears]]                   # nodding urns
-kind = "bell"
-place = "nodes"
-seasons = ["spring"]
-share = 0.7
-heads = 7
-foot_stalk = 0.004
-hang = true
-length = 0.0056
-width = 0.0056
-color = [0.42, 0.38, 0.20]
-other_color = [0.52, 0.12, 0.13]
+[nodes.limbs]
+op = "reach"
+from = "@feet"
+to = "@ends"
+thick = "0.0016 * (stem_thick / 0.0016) ^ p"
+split = 0.6
+crook = 0.5
 
-[[shrub.bears]]                   # blue-black berries with a grey bloom
-kind = "berry"
-place = "nodes"
-seasons = ["summer"]
-share = 0.7
-heads = 7
-foot_stalk = 0.004
-hang = true
-length = 0.0078
-width = 0.0086
-color = [0.045, 0.055, 0.12]
-inner_color = [0.02, 0.02, 0.04]
+[nodes.limbs_skin]
+op = "sweep"
+line = "@limbs"
+sides = "5 + 2 * (r > 0.005) + 5 * (r > 0.012)"
+angle = "a + 0.137 * i"
+
+[nodes.limbs_bark]
+op = "paint"
+what = "@limbs_skin"
+uv = ["a", "3 * v + 0.37 * i"]
+colour = "mix(twig, base, clamp((r / 0.0016 - 1) / 0.3, 0, 1))"
+
+[nodes.stems]
+op = "part"
+what = "@limbs_bark"
+called = "stems"
+still = true
+
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@ends"
+spin = "rand(-180, 180)"
+size = "(tall / 0.33 * (1 - 0.4 * rim ^ 3) * rand(0.64, 1)) * rand(0.86, 1.14)"
+tint = "rand(-0.7, 0.7)"
+with = { bearing = "rand(0, 1) < flowering" }
+variants = 3
+
+[nodes.out]
+op = "merge"
+of = ["@stems", "@shoots"]
+
+[nodes.shoot]
+side_open = "0.5934 * rand(0.8, 1.2)"
+back = "(i / max(1, n - 1))"
+row = "i"
+young = "min(1, 0.45 + 0.3 * row - 0.04 * row * min(row, 3))"
+over = "rgb(0, 0.62, 0.78)"
+open_ = "rand(0.7854, 1.309) * young"
+ring = "rgb(nx, ny, nz)"
+leaf_way = "ring * sin(open_) + way * cos(open_) - 0.05 * (0.4 + 0.6 * young) * rand(0.5, 1.2) * over"
+grown_leaf = "min(1, 0.55 + 0.27 * row - 0.05 * row * min(row, 3)) * rand(0.82, 1.12)"
+side_back = "(i / max(1, n - 1))"
+
+[nodes.shoot.axis]
+op = "line"
+length = 0.33
+steps = 6
+rise = 90
+shift = "0.33 * (1.5 * t * t - 0.5 * t) * rgb(draw(-0.13, 0.13), 0, draw(-0.13, 0.13))"
+thick = "0.0016 * (1 - 0.55 * t)"
+
+[nodes.shoot.sides_at]
+op = "points"
+on = "@axis"
+count = 8
+at = { t = "min(0.9, 0.1 + 0.75 * (i + rand(0.2, 0.8)) / 8)", a = "0.381966 * i + rand(-0.05, 0.05) + draw(0, 1)" }
+
+[nodes.shoot.sides]
+op = "line"
+from = "@sides_at"
+length = "0.1716 * (1 - 0.45 * p) * rand(0.7, 1.2)"
+steps = 4
+way = "rgb(nx, ny, nz) * sin(side_open) + way * (cos(side_open) + 0.35 * t)"
+thick = "mix(0.000992, 0.000544, t)"
+
+[nodes.shoot.twigs]
+op = "merge"
+of = ["@axis", "@sides"]
+
+[nodes.shoot.twigs_skin]
+op = "sweep"
+line = "@twigs"
+sides = 4
+
+[nodes.shoot.bark]
+op = "paint"
+what = "@twigs_skin"
+colour = "twig"
+uv = ["a", "3 * v"]
+
+[nodes.shoot.leaves_at]
+op = "points"
+on = "@axis"
+count = "((1 + max(1, round(v * 55.71))))"
+at = { t = "1 - 0.78 * back", a = "0.382 * i + rand(-0.03, 0.03) + draw(0, 1)" }
+face = "1 * way + 0.35 * over + rgb(rand(-0.15, 0.15), rand(-0.15, 0.15), rand(-0.15, 0.15))"
+
+[nodes.shoot.leaves]
+op = "copy"
+what = "@foil"
+at = "@leaves_at"
+frame = "leaf_way"
+with = { big = "grown_leaf", hue_ = "mix(tone, fresh * rand(0.85, 1.15), flush * max(0, 1 - row / 3))" }
+where = "rand(0, 1) < leafy"
+fuse = true
+
+[nodes.shoot.side_leaves_at]
+op = "points"
+on = "@sides"
+count = "((1 + max(1, round(v * 62))))"
+at = { t = "1 - 0.868 * side_back", a = "0.382 * i + rand(-0.03, 0.03) + 7.3 * p" }
+face = "1 * way + 0.35 * over + rgb(rand(-0.15, 0.15), rand(-0.15, 0.15), rand(-0.15, 0.15))"
+
+[nodes.shoot.side_leaves]
+op = "copy"
+what = "@foil"
+at = "@side_leaves_at"
+frame = "leaf_way"
+with = { big = "grown_leaf", hue_ = "mix(tone, fresh * rand(0.85, 1.15), flush * max(0, 1 - row / 3))" }
+where = "rand(0, 1) < leafy"
+fuse = true
+
+[nodes.shoot.bell_at]
+op = "points"
+on = "@twigs"
+count = "floor(5.457 * v + rand(0, 1))"
+at = { t = "rand(0.15, 0.97)", a = "rand(0, 1)" }
+when = "bearing * ((spring))"
+
+[nodes.shoot.bells]
+op = "copy"
+what = "@bell"
+at = "@bell_at"
+frame = "rgb(0, -1, 0)"
+spin = "rand(-180, 180)"
+size = "rand(0.88, 1.08)"
+variants = 3
+fuse = true
+
+[nodes.shoot.fruit_at]
+op = "points"
+on = "@twigs"
+count = "floor(5.457 * v + rand(0, 1))"
+at = { t = "rand(0.15, 0.97)", a = "rand(0, 1)" }
+when = "bearing * ((summer))"
+
+[nodes.shoot.fruits]
+op = "copy"
+what = "@fruit"
+at = "@fruit_at"
+frame = "rgb(0, -1, 0)"
+spin = "rand(-180, 180)"
+size = "rand(0.88, 1.08)"
+variants = 3
+fuse = true
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@bark", "@leaves", "@side_leaves", "@bells", "@fruits"]
+
+# A leaf: `big` is its size and `hue_` its colour.
+[nodes.foil]
+long = "leaf_length * big"
+half = "leaf_width * big * 0.5"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.1197], [0.18, 0.7179], [0.42, 0.9971], [0.68, 0.8376], [0.88, 0.4188], [1, 0]] }
+rows_ = { op = "ramp", join = "straight", keys = [[0, 0], [0.2, 0.18], [0.4, 0.42], [0.6, 0.68], [0.8, 0.88], [1, 1]] }
+side_ = "abs(2 * q - 1)"
+
+[nodes.foil.mid]
+op = "line"
+length = "long"
+steps = 5
+veer = 180
+rise = "90 - draw(0, 17.19) * t"
+shift = "rgb(draw(-0.06, 0.06) * long * t * t, 0, 0)"
+
+[nodes.foil.sheet_]
+op = "sheet"
+line = "@mid"
+columns = 1
+rings = 5
+pace = "rows_"
+left = "half * shape"
+right = "half * shape"
+fold = "draw(0, 12.41)"
+lift = "draw(0, 0.01) * long * side_ * sin(14 * t)"
+
+[nodes.foil.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "hue_ * (0.92 + 0.12 * t)"
+
+[nodes.bell]
+
+[nodes.bell.foot_]
+op = "line"
+length = 0.004
+steps = 1
+rise = 90
+thick = 0.00035
+
+[nodes.bell.seats]
+op = "points"
+at = { y = 0.004 }
+face = "rgb(0, 0, 1)"
+
+[nodes.bell.stalks_skin]
+op = "sweep"
+line = "@foot_"
+sides = 4
+
+[nodes.bell.stalks_]
+op = "paint"
+what = "@stalks_skin"
+colour = "rgb(0.16, 0.22, 0.06)"
+
+[nodes.bell.all]
+op = "copy"
+what = "@one"
+at = "@seats"
+frame = "rgb(0, 1, 0)"
+with = { ripe = "floor(rand(0, 4)) / 3" }
+variants = 2
+fuse = true
+
+[nodes.bell.out]
+op = "merge"
+of = ["@stalks_", "@all"]
+
+[nodes.bell.one]
+hue_ = "mix(rgb(0.42, 0.38, 0.2), rgb(0.52, 0.12, 0.13), ripe) * draw(0.9, 1.08)"
+
+[nodes.bell.one.urn_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0.00028, 0.00154], [0, 0.00196, 0.0028], [0, 0.00392, 0.002408], [0, 0.00504, 0.001456], [0, 0.0056, 0.002016], [0, 0.005152, 0]]
+
+[nodes.bell.one.urn_skin]
+op = "revolve"
+line = "@urn_line"
+sides = 7
+
+[nodes.bell.one.out]
+op = "paint"
+what = "@urn_skin"
+to = "flesh"
+colour = "hue_"
+
+[nodes.fruit]
+
+[nodes.fruit.foot_]
+op = "line"
+length = 0.004
+steps = 1
+rise = 90
+thick = 0.000387
+
+[nodes.fruit.seats]
+op = "points"
+at = { y = 0.004 }
+face = "rgb(0, 0, 1)"
+
+[nodes.fruit.stalks_skin]
+op = "sweep"
+line = "@foot_"
+sides = 4
+
+[nodes.fruit.stalks_]
+op = "paint"
+what = "@stalks_skin"
+colour = "rgb(0.16, 0.22, 0.06)"
+
+[nodes.fruit.all]
+op = "copy"
+what = "@one"
+at = "@seats"
+frame = "rgb(0, 1, 0)"
+variants = 3
+fuse = true
+
+[nodes.fruit.out]
+op = "merge"
+of = ["@stalks_", "@all"]
+
+[nodes.fruit.one]
+hue_ = "rgb(0.045, 0.055, 0.12) * draw(0.9, 1.08)"
+
+[nodes.fruit.one.body_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0.0001329, 0.001274], [0, 0.001142, 0.003148], [0, 0.002891, 0.004168], [0, 0.004909, 0.004168], [0, 0.006658, 0.003148], [0, 0.007667, 0.001274], [0, 0.0078, 0]]
+
+[nodes.fruit.one.body_skin]
+op = "revolve"
+line = "@body_line"
+sides = 7
+
+[nodes.fruit.one.out]
+op = "paint"
+what = "@body_skin"
+to = "flesh"
+colour = "mix(hue_, rgb(0.02, 0.02, 0.04), clamp((y / 0.0078 - 0.8) * 8, 0, 1))"
 
 # Each seed draws its own plant from these ranges.
 [individuals]

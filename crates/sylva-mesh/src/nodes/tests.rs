@@ -301,3 +301,96 @@ fn a_count_alone_scatters_over_the_skin() {
     assert!((70..130).contains(&low), "{low} of 200 on the lower half");
     assert!(t.points.iter().any(|p| p.out.x > 0.5) && t.points.iter().any(|p| p.out.x < -0.5));
 }
+
+#[test]
+fn wood_reaches_every_goal_from_the_nearest_foot() {
+    let t = thing("feet = { op = \"points\", count = 3, at = { x = \"0.1 * i\", y = -0.05 } }\ngoals = { op = \"points\", count = 60, at = { x = \"rand(-1, 1)\", y = \"rand(1, 2)\", z = \"rand(-1, 1)\" } }\nwood = { op = \"reach\", from = \"@feet\", to = \"@goals\", thick = \"0.002 * 10 ^ p\", low = \"r\" }\nskin = { op = \"sweep\", line = \"@wood\", sides = \"5 + 4 * (r > 0.008)\", angle = \"a + 0.137 * i\" }\nstems = { op = \"part\", what = \"@skin\", limbs = true }\nout = { op = \"merge\", of = [\"@goals\", \"@stems\"] }").unwrap();
+    assert!(closed(&t.skin));
+    for g in &t.points {
+        assert!(t.lines.iter().any(|l| l.at.last().unwrap().distance(g.at) < 1e-4), "nothing ends at {}", g.at);
+    }
+    let thick = t.lines.iter().map(|l| l.thick[0]).fold(0.0, f32::max);
+    assert!((thick - 0.02).abs() < 1e-4, "{thick}");
+    // Every stem holds its own stretch of the skin.
+    assert_eq!(t.limbs.len(), t.lines.len());
+    assert_eq!(t.limbs.iter().map(|l| (l.span.1 - l.span.0) as usize).sum::<usize>(), t.skin.m.positions.len());
+}
+
+#[test]
+fn a_place_knows_how_many_things_lie_round_it() {
+    let t = thing("up = { op = \"line\", length = 2, rise = 90, steps = 1 }\npost = { op = \"sweep\", line = \"@up\", radius = 0.5, sides = 16 }\ntwo = { op = \"points\", count = 2, at = { x = \"0.6 * i\" } }\nposts = { op = \"copy\", what = \"@post\", at = \"@two\" }\nin_ = { op = \"measure\", what = \"inside\", to = \"@posts\" }\nout = { op = \"points\", count = 4, at = { x = \"0.3 + 0.6 * k - 0.6 * (i > 2.5) * 4\", y = \"1\", k = \"i - 0.0\" }, face = \"rgb(in_, 1, 0)\" }").unwrap();
+    let of: Vec<f32> = t.points.iter().map(|p| (p.out.x / p.out.y).round()).collect();
+    assert_eq!(of, [2.0, 1.0, 0.0, 1.0], "{of:?}");
+}
+
+#[test]
+fn what_hangs_plumb_does_not_lean_with_its_bearer() {
+    let t = thing("down = { op = \"line\", length = 1, rise = -90 }\none = { op = \"points\" }\ncord = { op = \"sweep\", line = \"@down\", radius = 0.01 }\nup = { op = \"line\", length = 1, rise = 90 }\npost = { op = \"sweep\", line = \"@up\", radius = 0.01 }\nout = { op = \"copy\", what = \"@twig\", at = \"@one\", lean = 60, turn = 40 }\n[twig]\nout = { op = \"merge\", of = [\"@post\", \"@cords\"] }\ncords = { op = \"copy\", what = \"@cord\", at = \"@one\", plumb = true }").unwrap();
+    let mut all = Vec::new();
+    t.copies.iter().for_each(|c| c.spread(&mut all));
+    let cord = all.iter().find(|c| c.name == "Cord").unwrap();
+    assert!((cord.turn * Vec3::Y).distance(Vec3::Y) < 1e-5, "{}", cord.turn * Vec3::Y);
+}
+
+fn shipped(id: &str, k: u64, age: f32) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    let r = SpeciesRecipe::from_toml(&std::fs::read_to_string(format!("../../recipes/{id}.toml")).unwrap()).unwrap();
+    let seed = r.default_seed + k * 7919;
+    build(&r.individual(seed), seed, age, r.season, false)
+}
+
+/// Shrubs whose bark once turned inside out: in tight bends of stems and roots, and on strips of loose bark.
+#[test]
+fn the_bark_of_shrubs_faces_outward() {
+    for (id, k) in [("sagebrush", 5), ("sagebrush", 20), ("heather", 3), ("heather", 22), ("monstera", 4), ("common_lilac", 17), ("rosemary", 15), ("blackthorn", 14)] {
+        let (_, m, _) = shipped(id, k, 1.0);
+        let wrong = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+            let [a, b, c] = t.map(|i| m.positions[i as usize]);
+            let n = t.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0;
+            (b - a).cross(c - a).normalize_or_zero().dot(n) < -0.2
+        });
+        assert_eq!(wrong.count(), 0, "{id} {k}");
+    }
+}
+
+#[test]
+fn shoots_and_bark_are_held_by_the_cane_that_bears_them() {
+    for id in ["common_hazel", "red_osier_dogwood", "rosemary", "bramble"] {
+        let (g, body, _) = shipped(id, 0, 1.0);
+        let limbs = g.limbs.unwrap();
+        let b = &limbs.branches;
+        assert!(b.len() > 5 && limbs.body.len() == body.positions.len() && limbs.organs.len() == g.organs.len(), "{id}");
+        assert!((0..b.len()).all(|i| b.parent[i].is_none_or(|p| (p.0 as usize) < i)), "{id}: bearers go first");
+        assert!(limbs.body.iter().all(Option::is_some) && limbs.organs.iter().all(|o| o.0.is_some()), "{id}: nothing hangs in the air");
+    }
+    assert!(shipped("boxwood_hedge", 0, 1.0).0.limbs.is_none_or(|l| l.branches.is_empty()), "a clipped hedge stands as one block");
+}
+
+#[test]
+fn pumpkins_rest_on_the_soil() {
+    let mut seen = 0;
+    for k in 0..8 {
+        let (graph, _, parts) = shipped("pumpkin_vine", k, 1.0);
+        let o = &graph.organs;
+        for i in 0..o.len() {
+            let part = &parts[o.proto_id[i].0 as usize];
+            if part.foliage.indices.is_empty() && !part.accent.indices.is_empty() {
+                let low = part.wood.positions.iter().chain(&part.accent.positions).map(|p| (o.position[i] + o.orientation[i].mul_vec3(*p * o.scale[i])).y).fold(f32::MAX, f32::min);
+                assert!(low.abs() < 0.02, "plant {k}: {low}");
+                seen += 1;
+            }
+        }
+    }
+    assert!(seen > 8, "{seen}");
+}
+
+/// Lines are as wide as asked, stay above the ground once they have risen, and end where they come down.
+#[test]
+fn fitted_lines_are_as_wide_as_asked() {
+    let line = "[arc]\nop = \"line\"\ncount = 3\nlength = 2\nsteps = 20\nrise = \"80 - 170 * t\"\nveer = \"120 * i\"\nstart = [0, -0.05, 0]\n";
+    let g = |more: &str| thing(&format!("{line}[out]\nop = \"fit\"\nwhat = \"@arc\"\n{more}")).unwrap();
+    let far = |t: &Thing| t.lines.iter().flat_map(|l| &l.at).map(|p| p.with_y(0.0).length()).fold(0.0, f32::max);
+    assert!((far(&g("wide = 3")) - 3.0).abs() < 1e-3);
+    let held = g("wide = 0.1\nsqueeze = [0.5, 2]\nlow = 0.01\nstop = \"(t > 0.3) * (y < 0.01)\"");
+    assert!(far(&held) <= 0.1 + 1e-3);
+    assert!(held.lines.iter().all(|l| l.at[0].y < 0.0 && l.at[2..].iter().all(|p| p.y >= 0.01 - 1e-5)));
+}

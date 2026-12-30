@@ -67,7 +67,7 @@ fn lines(b: &Block, all: Vec<Line>) -> Res<Thing> {
     let mut lines: Vec<Line> = all.into_iter().filter(|l| l.at.len() > 1).collect();
     for l in &mut lines {
         let n = l.at.len() - 1;
-        l.thick = (0..=n).map(|k| thick.num(&l.place.with(T, k as f32 / n as f32))).collect();
+        l.thick = (0..=n).map(|k| thick.num(&l.place.with(T, k as f32 / n as f32).at(l.at[k]))).collect();
     }
     Ok(Thing { lines, ..Default::default() })
 }
@@ -82,12 +82,22 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
     let (rise, veer, length, start, shift) = (b.formula("rise", 0.0)?, b.formula("veer", 0.0)?, b.formula("length", 1.0)?, b.formula("start", 0.0)?, b.formula("shift", 0.0)?);
     let (low, twist) = (b.has("low").then(|| b.formula("low", 0.0)).transpose()?, b.has("twist").then(|| b.formula("twist", 0.0)).transpose()?);
     let (toward, pull) = (b.formula("toward", 0.0)?, b.has("pull").then(|| b.formula("pull", 0.0)).transpose()?);
+    let ahead = b.has("way").then(|| b.formula("way", 0.0)).transpose()?;
+    let from = b.has("from").then(|| b.thing("from")).transpose()?;
+    // So many from every point, or from the start.
+    let places: Vec<(Place, Vec3)> = match &from {
+        None => (0..count).map(|i| (place_of(i, count).with(K, i as f32), Vec3::ZERO)).collect(),
+        Some(f) => f.points.iter().enumerate().flat_map(|(j, p)| (0..count).map(move |k| {
+            let n = f.points.len() * count;
+            let place = Place { element: splitmix64(p.place.element ^ (k as u64) << 48), ..p.place };
+            (place.with(I, (j * count + k) as f32).with(N, n as f32).with(K, (j * count + k) as f32).with(P, p.place.of[T]), p.at)
+        })).collect(),
+    };
     let mut all = Vec::new();
-    for i in 0..count {
-        let place = place_of(i, count);
+    for (place, foot) in places {
         let t = |k: usize| place.with(T, k as f32 / steps as f32);
         let mut l = Line { place, ..Default::default() };
-        let (mut p, long) = (start.at(&place), length.num(&place));
+        let (mut p, long) = (foot + start.at(&place), length.num(&place));
         // What the pull has turned it by so far.
         let mut pulled = Quat::IDENTITY;
         for k in 0..=steps {
@@ -95,11 +105,17 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
             let half = place.with(T, (k as f32 + 0.5) / steps as f32);
             let (r, v) = (rise.num(&half).to_radians(), veer.num(&half).to_radians());
             let (mut way, mut up) = (Vec3::new(r.cos() * v.sin(), r.sin(), r.cos() * v.cos()), Vec3::new(-r.sin() * v.sin(), r.cos(), -r.sin() * v.cos()));
+            if let Some(ahead) = &ahead {
+                // A longer vector makes a longer step.
+                way = ahead.at(&half);
+                up = (Vec3::Y * way.length_squared() - way * way.y).try_normalize().unwrap_or_else(|| way.normalize_or(Vec3::Y).any_orthonormal_vector());
+            }
             if let Some(pull) = &pull {
-                let now = pulled * way;
+                let pace = way.length();
+                let now = pulled * way.normalize_or(Vec3::Y);
                 let to = (now + toward.at(&half).normalize_or_zero() * (pull.num(&half) / steps as f32)).normalize_or(now);
                 pulled = (Quat::from_rotation_arc(now, to) * pulled).normalize();
-                (way, up) = (pulled * way, pulled * up);
+                (way, up) = (pulled * way.normalize_or(Vec3::Y) * pace, pulled * up);
             }
             // The upper side of a line that has turned over looks down.
             l.up.push(up);
@@ -109,6 +125,12 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
             let widest = l.at.iter().map(|p| p.z).fold(1e-9, f32::max);
             let k = b.number("wide", 1.0)? / widest;
             l.at.iter_mut().for_each(|p| *p *= k);
+        }
+        if b.has("high") {
+            let first = l.at[0];
+            let top = l.at.iter().map(|p| p.y - first.y).fold(0.02 * long, f32::max);
+            let k = b.formula("high", 1.0)?.num(&place) / top.max(1e-6);
+            l.at.iter_mut().for_each(|p| *p = first + (*p - first) * k);
         }
         if b.has("until") {
             // Longer or shorter, so that its end comes to this height. The formula sees the end's place in the plant.
@@ -124,7 +146,15 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
             let foot = l.at[0].y;
             l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&t(k)).min(foot + 0.25 * long * k as f32 / steps as f32)));
         }
+        if b.has("stop") {
+            let stop = b.formula("stop", 0.0)?;
+            if let Some(k) = (2..=steps).find(|&k| stop.num(&t(k).at(l.at[k])) > 0.0) {
+                l.at.truncate(k + 1);
+                l.up.truncate(k + 1);
+            }
+        }
         if let Some(twist) = &twist {
+            let steps = l.at.len() - 1;
             for k in 0..=steps {
                 let way = (l.at[(k + 1).min(steps)] - l.at[k.saturating_sub(1)]).normalize_or(Vec3::Y);
                 l.up[k] = Quat::from_axis_angle(way, twist.num(&t(k)).to_radians()) * l.up[k];
@@ -133,6 +163,57 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
         all.push(l);
     }
     lines(b, all)
+}
+
+/// Lines and points stretched outward and upward from the origin, so that the farthest is `wide` from the upright and the highest `high` up.
+/// `squeeze` is the least and most they are stretched outward: below the least only the far ends come in, and the shape near the middle stays.
+pub(super) fn fit(b: &Block) -> Res<Thing> {
+    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    if !out.skin.m.positions.is_empty() || !out.copies.is_empty() || out.solid.is_some() {
+        return Err("what: only lines and points can be fitted".into());
+    }
+    let all = || out.lines.iter().flat_map(|l| l.at.iter().copied()).chain(out.points.iter().map(|p| p.at));
+    let (far, top) = all().fold((0.0f32, 0.0f32), |(r, h), p| (r.max(p.with_y(0.0).length()), h.max(p.y)));
+    let (least, most) = (b.item("squeeze", 0, 0.0)?.num(&Place::default()), b.item("squeeze", 1, f32::MAX)?.num(&Place::default()));
+    let edge = b.number("wide", far)?;
+    let asked = if far > 1e-6 { edge / far } else { 1.0 };
+    let (k, up) = (asked.clamp(least.min(most), most), if b.has("high") && top > 1e-6 { b.number("high", top)? / top } else { 1.0 });
+    let free = 0.6 * edge;
+    let go = |p: Vec3| {
+        let r = p.with_y(0.0).length() * k;
+        let pull = if asked >= least || r <= free { k } else { k * (free + (edge - free) * (1.0 - (-(r - free) / (edge - free).max(1e-6)).exp())) / r };
+        Vec3::new(p.x * pull, p.y * up, p.z * pull)
+    };
+    let low = b.has("low").then(|| b.formula("low", 0.0)).transpose()?;
+    let stop = b.has("stop").then(|| b.formula("stop", 0.0)).transpose()?;
+    for l in &mut out.lines {
+        let n = l.at.len() - 1;
+        let seen = |k: usize, p: Vec3, thick: f32| l.place.with(T, k as f32 / n as f32).with(R, thick).at(p);
+        l.at.iter_mut().for_each(|p| *p = go(*p));
+        if let Some(stop) = &stop
+            && let Some(k) = (2..=n).find(|&k| stop.num(&seen(k, l.at[k], l.thick[k])) > 0.0)
+        {
+            l.at.truncate(k + 1);
+            l.up.truncate(k + 1);
+            l.thick.truncate(k + 1);
+        }
+        if let Some(low) = &low {
+            // What comes out of the ground is held only once it has risen.
+            let mut risen = l.at[0].y >= 0.0;
+            for k in 0..l.at.len() {
+                let (p, low) = (l.at[k], low.num(&seen(k, l.at[k], l.thick[k])));
+                risen |= p.y > low;
+                if risen && k > 0 {
+                    l.at[k].y = p.y.max(low);
+                }
+            }
+        }
+    }
+    for p in &mut out.points {
+        p.at = go(p.at);
+        p.place = p.place.at(p.at);
+    }
+    Ok(out)
 }
 
 /// A line through given places.
@@ -242,12 +323,16 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
     let given = b.has("radius");
     let panels = b.item("panels", 0, 1.0)?.num(&Place::default()).round().max(1.0) as usize;
     let long = b.item("panels", 1, 0.0)?.num(&Place::default());
-    let sides = b.number("sides", 12.0)?.max(3.0);
-    let sides = if b.scope.world.draft { (sides * 0.45).max(3.0) } else { sides };
-    let across = ((sides / panels as f32).round() as usize).max(if panels > 1 { 2 } else { 3 });
-    let around = across * panels;
+    let sides = b.formula("sides", 12.0)?;
     let mut skin = Skin::default();
-    for (which, l) in source.lines.iter().enumerate() {
+    let (mut spans, mut welds) = (Vec::with_capacity(source.lines.len()), 0u32);
+    for l in &source.lines {
+        spans.push((skin.m.positions.len() as u32, skin.m.positions.len() as u32));
+        // A thin line needs fewer than a thick one.
+        let sides = sides.num(&l.place.with(R, l.thick.first().copied().unwrap_or(0.0))).max(3.0);
+        let sides = if b.scope.world.draft { (sides * 0.45).max(3.0) } else { sides };
+        let across = ((sides / panels as f32).round() as usize).max(if panels > 1 { 2 } else { 3 });
+        let around = across * panels;
         let run = run_of(&l.at);
         let total = run[run.len() - 1].max(1e-6);
         let rows = if turned { profile(b, l, &run)? } else { along(b, l, &run, long)? };
@@ -263,6 +348,7 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
         };
         let size = |row: &Row, s: usize| {
             let p = place(row, s).at(row.at);
+            let p = if turned { p } else { p.with(R, l.at(&run, row.t).3) };
             (match row.out {
                 Some(z) => z * radius.num(&p.with(R, z)),
                 None if given => radius.num(&p),
@@ -275,7 +361,7 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
                 (0..around).map(|s| {
                     if let Some([x, y]) = &section {
                         let (_, way, up, _) = l.at(&run, row.t);
-                        let p = place(row, s).at(row.at);
+                        let p = place(row, s).at(row.at).with(R, l.at(&run, row.t).3);
                         return row.at + up.cross(way) * x.num(&p) + up * y.num(&p);
                     }
                     let a = if b.has("angle") { angle.num(&place(row, s)) } else { s as f32 / around as f32 } * TAU;
@@ -287,7 +373,8 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
             uncross(&mut loops, &rows.iter().map(|r| r.at).collect::<Vec<_>>());
         }
         let girth = rows.iter().enumerate().map(|(i, r)| (0..around).map(|s| loops[i * around + s].distance(r.at)).sum::<f32>() / around as f32).fold(0.0, f32::max) * TAU;
-        let (first, weld) = (skin.m.positions.len(), (which * (rows.len() * around + 2)) as u32);
+        let (first, weld) = (skin.m.positions.len(), welds);
+        welds += (rows.len() * around + 2) as u32;
         let mut grid = Grid { rows: vec![], across, panels };
         // Bands meet in two rows at one place, and a row without a radius is a single one.
         let mut ring = 0;
@@ -338,11 +425,12 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
             skin.face(if volume < 0.0 { [t[0], t[2], t[1]] } else { t });
         }
         skin.grid.push(grid);
+        spans.last_mut().unwrap().1 = skin.m.positions.len() as u32;
     }
     skin.smooth();
     let l = &source.lines[0];
     let sways = (!turned).then(|| Stem { line: l.at.clone(), radius: l.thick.iter().map(|r| r.max(1e-4)).collect(), ..Default::default() });
-    Ok(Thing { skin, lines: source.lines.clone(), sways, ..Default::default() })
+    Ok(Thing { skin, lines: source.lines.clone(), sways, spans, ..Default::default() })
 }
 
 /// Rows of a cross-section carried along a line, where the bands of its chart begin and end among them.
@@ -444,7 +532,9 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
     };
     let side = across.len().max(2) - 1;
     let mut skin = Skin::default();
-    for l in &source.lines {
+    // The lower side meets the upper one at its edges and lies so far below it in the middle.
+    let back = if b.scope.world.draft { 0.0 } else { b.number("back", 0.0)? };
+    for (l, under) in source.lines.iter().flat_map(|l| (0..if back > 0.0 { 2u8 } else { 1 }).map(move |u| (l, f32::from(u)))) {
         let run = run_of(&l.at);
         let total = run[run.len() - 1].max(1e-9);
         let rings = if b.has("rings") { (b.number("rings", 12.0)? * few).round().clamp(2.0, 2000.0) as usize } else { l.at.len() - 1 };
@@ -455,7 +545,7 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
             let t = i as f32 / rings as f32;
             let t = pace.as_ref().map_or(t, |f| f.num(&l.place.with(T, t)).clamp(0.0, 1.0));
             grid.rows.push((0.0, t, skin.m.positions.len() as u32));
-            let mut p = l.place.with(T, t).with(V, t * total);
+            let mut p = l.place.with(T, t).with(V, t * total).with(SIDE, under);
             p.element = splitmix64(l.place.element ^ (i as u64) << 20);
             let wide = [left.num(&p).max(0.0), right.num(&p).max(0.0)];
             for j in 0..all {
@@ -467,15 +557,16 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
                 let (at, way, up, _) = l.at(&run, (far / total).clamp(0.0, 1.0));
                 let at = at + way * (far - far.clamp(0.0, total));
                 let a = fold.num(&q).to_radians();
-                let at = at + up.cross(way) * (x * a.cos()) + up * (x.abs() * a.sin() + lift.num(&q));
+                let at = at + up.cross(way) * (x * a.cos()) + up * (x.abs() * a.sin() + lift.num(&q) - under * back * (1.0 - s.abs()));
                 skin.corner(at, Vec2::new(0.5 + 0.5 * s, t), 1, Place { chart: [2.0 * wide[0].max(wide[1]), total], ..q }.at(at), weld + (i * all + j) as u32);
             }
         }
         for i in 0..rings {
             for j in 0..all - 1 {
                 let (a, d) = (first + (i * all + j) as u32, first + ((i + 1) * all + j) as u32);
-                skin.face([a, a + 1, d + 1]);
-                skin.face([a, d + 1, d]);
+                for t in [[a, a + 1, d + 1], [a, d + 1, d]] {
+                    skin.face(if under > 0.0 { [t[0], t[2], t[1]] } else { t });
+                }
             }
         }
         skin.grid.push(grid);

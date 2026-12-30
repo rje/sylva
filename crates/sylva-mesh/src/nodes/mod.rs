@@ -6,6 +6,7 @@ mod arrange;
 mod limbs;
 mod picture;
 mod probe;
+mod reach;
 mod shape;
 mod solid;
 
@@ -31,6 +32,18 @@ pub(crate) struct Thing {
     /// What its copies are called in an export, if not after its block, and whether they keep still in the wind.
     called: Option<String>,
     still: bool,
+    /// For each of its lines, the corners of the skin that was swept along it.
+    spans: Vec<(u32, u32)>,
+    /// Its stems, if each of them sways on its own.
+    limbs: Vec<Limb>,
+}
+
+/// A stem that is a stretch of the skin.
+#[derive(Clone)]
+struct Limb {
+    line: Vec<Vec3>,
+    thick: Vec<f32>,
+    span: (u32, u32),
 }
 
 #[derive(Clone)]
@@ -82,6 +95,8 @@ struct Copied {
     tint: f32,
     /// Does not bend in the wind, nor does what it carries.
     still: bool,
+    /// Hangs straight, whichever way what carries it is turned.
+    plumb: bool,
 }
 
 type Res<T> = Result<T, String>;
@@ -282,10 +297,12 @@ impl Block<'_> {
             "line" => shape::line,
             "curve" => shape::curve,
             "project" => shape::project,
+            "reach" => reach::reach,
             "sweep" => shape::sweep,
             "revolve" => shape::revolve,
             "sheet" => shape::sheet,
             "bend" => shape::bend,
+            "fit" => shape::fit,
             "displace" => shape::displace,
             "paint" => shape::paint,
             "solid" => solid::solid,
@@ -414,6 +431,10 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
     let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let out = scope.thing("out")?;
     let mut plant = Plant::new(recipe, seed, age);
+    if !out.limbs.is_empty() {
+        limbs::stems(&mut plant, &out);
+        return Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()));
+    }
     if limbs::has(&out) {
         limbs::put(&mut plant, &out, age);
         return Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()));
@@ -448,7 +469,13 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
 impl Copied {
     /// A copy that is carried by this one, seen from outside.
     fn carry(&self, inner: &Copied) -> Copied {
-        Copied { at: self.at + self.turn * (inner.at * self.size), turn: self.turn * inner.turn, size: inner.size * self.size.x, still: self.still || self.piece.still || inner.still, ..inner.clone() }
+        let turn = if inner.plumb {
+            let ahead = self.turn * Vec3::Z;
+            Quat::from_rotation_y(ahead.x.atan2(ahead.z))
+        } else {
+            self.turn
+        };
+        Copied { at: self.at + self.turn * (inner.at * self.size), turn: turn * inner.turn, size: inner.size * self.size.x, still: self.still || self.piece.still || inner.still, ..inner.clone() }
     }
 
     /// Itself and all that it carries, each a copy of its own.

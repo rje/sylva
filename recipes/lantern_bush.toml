@@ -32,6 +32,7 @@ upper_color = [0.03, 0.018, 0.036]
 roughness = 0.45
 
 [foliage]
+side_veins = [8, 1, 0.6]
 leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.32
@@ -45,99 +46,761 @@ roughness = 0.36
 twig_color = [0.028, 0.018, 0.034]   # young shoots
 leaves_per_prototype = 10
 
-[shrub]
-fresh_color = [0.0544, 0.12, 0.0624]
-flush = [0.3, 0.1, 0.0, 0.0]
-habit = "canes"
-stems = 13.0
-base = 0.085
-spacing = 0.0                     # nothing grows on the canes
-shoot_radius = 0.0045
-leaves = "stalked"
-leafy = [1.0, 1.0, 1.0, 0.0]
+[nodes]
+grown = "0.35 + 0.65 * age"
+tall = "height * grown"
+wide = "crown_radius * grown"
+stem_thick = "max(trunk_radius * grown ^ 1.3, 0.00675)"
+twig = "rgb(0.028, 0.018, 0.034)"
+hue = "rand(-1, 1)"
+turn_ = "rand(0, 1)"
+turned = "mix(mix(leaf, rgb(0.0308, 0.0728, 0.0504), (turn_ < 0.18) * rand(0.35, 0.75)), rgb(0.24, 0.13, 0.05), (turn_ > 0.18) * (turn_ < 0.34) * rand(0.3, 0.7))"
+tone = "mix(leaf, turned, autumn) * rgb(1.01 + 0.1 * hue, 1.005 + mix(0.03, -0.22, autumn) * hue, 1 - 0.08 * hue) * rand(0.8, 1.2)"
+fresh = "rgb(0.0544, 0.12, 0.0624)"
+flush = "0.3 * spring + 0.1 * summer"
+leafy = "spring + summer + autumn"
+grown_up = "clamp((age - 0.3) / 0.5, 0, 1)"
+cane_r = "rand(0.65, 1) * stem_thick"
+cane_out = "sqrt((i + 0.5) / n)"
+cane_way = "i * 2.4 + rand(-0.3, 0.3)"
+cane_lean = "mix(0.1047, 0.4189, clamp(cane_out + rand(-0.15, 0.15), 0, 1))"
+cane_bend = "mix(2.182, 2.583, clamp(0.6 * cane_out + rand(0, 0.4), 0, 1))"
+cane_a = "cane_lean + cane_bend * t ^ 2.6 + 0.0336 * sin(t * rand(3, 7) + rand(0, 6.2832))"
+cane_h = "cane_way + 0.054 * sin(t * rand(4, 9) + rand(0, 6.2832))"
+top_ = "tall"
+cane_foot = "0.085 * cane_out * rand(0.6, 1.1)"
+ring_ = "rgb(nx, ny, nz) + 0.72 * (sky - way * way.y)"
+side_open = "0.8727 * rand(0.75, 1.25)"
+off_way = "way * cos(side_open) + ring_ / length(ring_) * sin(side_open)"
+shoot_way = "mix(off_way, rgb(off_way.x, max(abs(off_way.y), 0.25), off_way.z), y < 0.12)"
+skirt_way = "i * 2.4 + rand(-0.2, 0.2)"
+skirt_out = "(i + 0.5) / n"
+skirt_lean = "0.1 + 0.85 * skirt_out"
 
-[shrub.canes]
-lean = [6.0, 24.0]
-bend = [125.0, 148.0]
-late = 2.6                        # straight for half their length
-shortest = 0.62
-taper = 0.26
-wander = 0.12
-rings = 0.15
-skirt = 40
+[nodes.canes]
+op = "line"
+count = "max(1, round(13 * (0.5 + 0.5 * min(age, 1.2)) * draw(0.8, 1.2)))"
+length = 1
+steps = 26
+start = "rgb(cos(cane_way) * cane_foot, -0.05, sin(cane_way) * cane_foot)"
+way = "rgb(sin(cane_a) * cos(cane_h), cos(cane_a), sin(cane_a) * sin(cane_h))"
+high = "0.05 + top_ * mix(rand(0.62, 1), 1, i < 0.5)"
+thick = "cane_r * (1 - 0.74 * t) * (1 + 0.15 * smooth(1 - y / 0.03))"
 
-[shrub.ribbed]
-ribs = 8
-heart = 0.02
-pillow = 0.055                    # puckered like seersucker
+[nodes.wood]
+op = "fit"
+what = "@canes"
+wide = "max(wide - 0, 0.4 * wide)"
+squeeze = [0.45, 2.2]
+low = "r"
+stop = "(t > 0.3) * (y < r)"
 
-[shrub.leaf]
-under = [0.10, 0.04, 0.09]
-fold = [0.05, 0.25]
-sag = [0.05, 0.25]
-veins = [8.0, 1.0, 0.6]
+[nodes.canes_skin]
+op = "sweep"
+line = "@wood"
+sides = "5 + 2 * (r > 0.005) + 5 * (r > 0.012)"
+angle = "a + 0.137 * i"
 
-[shrub.spray]
-hang = 0.30
+[nodes.canes_bark]
+op = "paint"
+what = "@canes_skin"
+uv = ["a", "3 * v + 0.37 * k"]
+colour = "mix(twig, base, clamp((r / 0.0045 - 1) / 4, 0, 1))"
 
-[[shrub.bears]]                   # small hard green lanterns
-kind = "lantern"
-place = "canes"
-seasons = ["spring"]
-share = 1.0
-hang = true
-stalk = 0.03
-length = 0.13
-width = 0.085
-petals = 1
-ribs = 8
-color = [0.15, 0.24, 0.06]
-inner_color = [0.03, 0.04, 0.02]
-stalk_color = [0.03, 0.02, 0.035]
+[nodes.stems]
+op = "part"
+what = "@canes_bark"
+called = "stems"
+limbs = true
 
-[[shrub.bears]]                   # one paper lantern on the end of each cane
-kind = "lantern"
-place = "canes"
-seasons = ["summer"]
-share = 1.0
-hang = true
-stalk = 0.04
-length = 0.26
-width = 0.168
-petals = 1
-ribs = 8
-color = [0.62, 0.50, 0.28]
-inner_color = [0.045, 0.025, 0.03]
-stalk_color = [0.03, 0.02, 0.035]
+[nodes.rings_at]
+op = "points"
+on = "@wood"
+from = 0.02
+spacing = "0.15 * rand(0.85, 1.2)"
+at = { a = 0 }
 
-[[shrub.bears]]
-kind = "lantern"
-place = "canes"
-seasons = ["autumn"]
-share = 1.0
-hang = true
-stalk = 0.04
-length = 0.25
-width = 0.16
-petals = 1
-ribs = 8
-color = [0.33, 0.20, 0.09]
-inner_color = [0.05, 0.03, 0.02]
-stalk_color = [0.05, 0.035, 0.03]
+[nodes.rings]
+op = "copy"
+what = "@ring"
+at = "@rings_at"
+frame = "way"
+sink = "r"
+size = "rgb(1.02 * r, 1, 1.02 * r)"
+variants = 1
+fuse = true
 
-[[shrub.bears]]                   # bare rib cages with the seeds inside
-kind = "lantern"
-place = "canes"
-seasons = ["winter"]
-share = 0.9
-hang = true
-stalk = 0.04
-length = 0.25
-width = 0.16
-petals = 0
-ribs = 8
-inner_color = [0.05, 0.035, 0.03]
-stalk_color = [0.05, 0.035, 0.03]
+[nodes.skirt]
+op = "points"
+count = "round(40 * grown)"
+at = { x = "0.085 * (0.4 + 0.8 * skirt_out) * cos(skirt_way)", y = -0.003, z = "0.085 * (0.4 + 0.8 * skirt_out) * sin(skirt_way)" }
+face = "rgb(cos(skirt_way) * sin(skirt_lean), cos(skirt_lean), sin(skirt_way) * sin(skirt_lean))"
+
+[nodes.ends]
+op = "merge"
+of = ["@skirt"]
+
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@ends"
+spin = "rand(-23, 23)"
+size = "((1 - 0.35 * max(0, t - 0.15) / 0.85) * rand(0.85, 1.05)) * rand(0.86, 1.14)"
+tint = "rand(-0.7, 0.7)"
+with = { stage = "(floor(rand(0, 6)) + 0.5) / 6" }
+variants = 3
+
+[nodes.lantern_at]
+op = "points"
+on = "@wood"
+at = { t = 1 }
+where = "rand(0, 1) < 1 * grown_up"
+when = "spring"
+
+[nodes.lanterns]
+op = "copy"
+what = "@lantern"
+at = "@lantern_at"
+frame = "-sky"
+spin = "rand(-180, 180)"
+size = "rand(0.85, 1.12)"
+variants = 3
+
+[nodes.lantern_2_at]
+op = "points"
+on = "@wood"
+at = { t = 1 }
+where = "rand(0, 1) < 1 * grown_up"
+when = "summer"
+
+[nodes.lantern_2s]
+op = "copy"
+what = "@lantern_2"
+at = "@lantern_2_at"
+frame = "-sky"
+spin = "rand(-180, 180)"
+size = "rand(0.85, 1.12)"
+variants = 3
+
+[nodes.lantern_3_at]
+op = "points"
+on = "@wood"
+at = { t = 1 }
+where = "rand(0, 1) < 1 * grown_up"
+when = "autumn"
+
+[nodes.lantern_3s]
+op = "copy"
+what = "@lantern_3"
+at = "@lantern_3_at"
+frame = "-sky"
+spin = "rand(-180, 180)"
+size = "rand(0.85, 1.12)"
+variants = 3
+
+[nodes.lantern_4_at]
+op = "points"
+on = "@wood"
+at = { t = 1 }
+where = "rand(0, 1) < 0.9 * grown_up"
+when = "winter"
+
+[nodes.lantern_4s]
+op = "copy"
+what = "@lantern_4"
+at = "@lantern_4_at"
+frame = "-sky"
+spin = "rand(-180, 180)"
+size = "rand(0.85, 1.12)"
+variants = 3
+
+[nodes.out]
+op = "merge"
+of = ["@stems", "@rings", "@shoots", "@lanterns", "@lantern_2s", "@lantern_3s", "@lantern_4s"]
+
+[nodes.ring]
+
+[nodes.ring.edge]
+op = "curve"
+through = [[0, -0.0022, 0], [0, -0.0022, 0.98], [0, 0, 1.1], [0, 0.0022, 0.98], [0, 0.0022, 0]]
+
+[nodes.ring.skin]
+op = "revolve"
+line = "@edge"
+sides = 9
+
+[nodes.ring.out]
+op = "paint"
+what = "@skin"
+colour = "rgb(0.34, 0.29, 0.24)"
+uv = ["a", "0.02 * t"]
+
+# One big leaf on a long stalk with a knee below the blade. `stage` runs from 0 for the youngest kind to 1.
+[nodes.shoot]
+long_ = "0.5 * (0.55 + 0.45 * stage) * draw(0.9, 1.1)"
+there = "draw(0, 1) < leafy"
+drop = "0.3 * draw(0.7, 1.3)"
+aside = "draw(-0.25, 0.25)"
+
+[nodes.shoot.axis]
+op = "line"
+length = "1.02 * long_"
+steps = 7
+rise = "96 - 24 * t * t + 0 * i"
+veer = 180
+thick = "0.00675 * (1 - 0.47 * t)"
+when = "there"
+
+[nodes.shoot.stalk_skin]
+op = "sweep"
+line = "@axis"
+sides = 6
+
+[nodes.shoot.bark]
+op = "paint"
+what = "@stalk_skin"
+colour = "twig"
+uv = ["a", "3 * v"]
+
+[nodes.shoot.leaf_at]
+op = "points"
+on = "@axis"
+at = { t = 1 }
+face = "rgb(aside, 1, -0.3)"
+
+[nodes.shoot.leaves]
+op = "copy"
+what = "@foil"
+at = "@leaf_at"
+frame = "rgb(aside, 0.35 - drop, -1)"
+with = { big = "(0.45 + 0.55 * stage) * draw(0.95, 1.05)", hue_ = "mix(tone, fresh, flush * (1 - stage) ^ 2)", grown_ = "stage" }
+fuse = true
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@bark", "@leaves"]
+
+# A leaf with raised strips between its side veins: `big` is its size and `hue_` its colour.
+[nodes.foil]
+long = "leaf_length * big"
+wide = "leaf_width * big"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.03963], [0.05166, 0.1451], [0.1146, 0.2623], [0.1828, 0.3777], [0.2544, 0.4583], [0.3289, 0.4978], [0.4056, 0.4825], [0.4842, 0.4315], [0.5646, 0.3476], [0.6465, 0.2516], [0.7298, 0.1485], [0.8143, 0.06188], [1, 0]] }
+edge = { op = "ramp", join = "curve", keys = [[0, 0.003037], [0.05166, -0.03432], [0.1146, -0.05262], [0.1828, -0.04699], [0.2544, -0.006814], [0.3289, 0.0456], [0.4056, 0.09788], [0.4842, 0.1416], [0.5646, 0.1744], [0.6465, 0.1862], [0.7298, 0.1773], [0.8143, 0.1496], [1, 0]] }
+side_ = "abs(2 * q - 1)"
+strip_ = "8 * (max(t, 0) / 0.9) ^ 0.87"
+bulge = "sin(3.1416 * fract(strip_))"
+
+[nodes.foil.mid]
+op = "line"
+length = "long"
+steps = 8
+veer = 180
+rise = "90 - draw(5.73, 28.65) * t"
+shift = "rgb(draw(-0.05, 0.05) * long * t * t, 0, 0)"
+
+[nodes.foil.sheet_]
+op = "sheet"
+line = "@mid"
+left = "wide * shape"
+right = "wide * shape"
+ahead = "long * edge * side_ - 0.1 * long * side_ * (1 - side_) * (1 - t)"
+fold = "draw(2.862, 14.04)"
+lift = "0.055 * long * bulge * min(1, 4 * side_) * (1 - 0.6 * side_ * side_) + 0.012 * long * side_ * sin(15 * t + draw(0, 6.2832))"
+columns = 6
+rings = 32
+
+[nodes.foil.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+uv = ["0.5 + (q - 0.5) * 1.8 * shape", "t"]
+colour = "hue_ * (0.92 + 0.14 * side_)"
+
+[nodes.lantern]
+stalk_long = "0.03 * draw(0.8, 1.15)"
+
+[nodes.lantern.stalk]
+op = "line"
+length = "stalk_long"
+steps = 3
+rise = 90
+thick = "0.003825 * (1 - 0.15 * t)"
+
+[nodes.lantern.seats]
+op = "points"
+at = { y = "stalk_long" }
+face = "rgb(0, 0, 1)"
+
+[nodes.lantern.stalks_skin]
+op = "sweep"
+line = "@stalk"
+sides = 6
+
+[nodes.lantern.stalks_]
+op = "paint"
+what = "@stalks_skin"
+colour = "rgb(0.03, 0.02, 0.035)"
+
+[nodes.lantern.all]
+op = "copy"
+what = "@one"
+at = "@seats"
+frame = "rgb(0, 1, 0)"
+variants = 3
+fuse = true
+
+[nodes.lantern.out]
+op = "merge"
+of = ["@stalks_", "@all"]
+
+[nodes.lantern.one]
+hue_ = "rgb(0.15, 0.24, 0.06) * draw(0.9, 1.08)"
+
+[nodes.lantern.one.wall]
+op = "curve"
+through = [[0, 0, 0.002125], [0, 0.0052, 0.0085], [0, 0.0182, 0.01445], [0, 0.039, 0.0221], [0, 0.065, 0.03315], [0, 0.0884, 0.04165], [0, 0.1014, 0.0425], [0, 0.1144, 0.03655], [0, 0.1248, 0.0221], [0, 0.13, 0.0153]]
+
+[nodes.lantern.one.paper_skin]
+op = "revolve"
+line = "@wall"
+thick = 0.0012
+open = true
+sides = 24
+radius = "1 + 0.05 * abs(sin(25.13 * a))"
+
+[nodes.lantern.one.paper]
+op = "paint"
+what = "@paper_skin"
+to = "flesh"
+colour = "hue_ * mix(0.72, 1, abs(sin(25.13 * a))) * mix(0.82 + 0.4 * r / 0.085, 0.65, side)"
+
+[nodes.lantern.one.rib_line]
+op = "curve"
+through = [[0, 0, 0.002125], [0, 0.0052, 0.0085], [0, 0.0182, 0.01445], [0, 0.039, 0.0221], [0, 0.065, 0.03315], [0, 0.0884, 0.04165], [0, 0.1014, 0.0425], [0, 0.1144, 0.03655], [0, 0.1248, 0.0221], [0, 0.13, 0.0153]]
+thick = 0.000935
+
+[nodes.lantern.one.rib_skin]
+op = "sweep"
+line = "@rib_line"
+sides = 4
+
+[nodes.lantern.one.rib]
+op = "paint"
+what = "@rib_skin"
+to = "flesh"
+colour = "rgb(0.03, 0.04, 0.02)"
+
+[nodes.lantern.one.ribs_at]
+op = "points"
+count = 8
+
+[nodes.lantern.one.ribs]
+op = "copy"
+what = "@rib"
+at = "@ribs_at"
+turn = "45 * i"
+variants = 1
+fuse = true
+
+[nodes.lantern.one.mouth_line]
+op = "line"
+length = 0.09613
+steps = 16
+rise = 0
+veer = "360 * t"
+start = [-0.0153, 0.13, 0]
+thick = 0.00102
+
+[nodes.lantern.one.mouth_skin]
+op = "sweep"
+line = "@mouth_line"
+sides = 4
+open = true
+
+[nodes.lantern.one.mouth]
+op = "paint"
+what = "@mouth_skin"
+to = "flesh"
+colour = "rgb(0.03, 0.04, 0.02)"
+
+[nodes.lantern.one.spindle_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0, 0.00085], [0, 0.013, 0.00085], [0, 0.01729, 0.003315], [0, 0.03874, 0.009945], [0, 0.06448, 0.01105], [0, 0.09022, 0.00442], [0, 0.0988, 0]]
+
+[nodes.lantern.one.spindle_skin]
+op = "revolve"
+line = "@spindle_line"
+sides = 7
+
+[nodes.lantern.one.spindle]
+op = "paint"
+what = "@spindle_skin"
+to = "flesh"
+colour = "rgb(0.03, 0.04, 0.02) * rand(1, 1.6)"
+
+[nodes.lantern.one.out]
+op = "merge"
+of = ["@paper", "@ribs", "@mouth", "@spindle"]
+
+[nodes.lantern_2]
+stalk_long = "0.04 * draw(0.8, 1.15)"
+
+[nodes.lantern_2.stalk]
+op = "line"
+length = "stalk_long"
+steps = 3
+rise = 90
+thick = "0.004 * (1 - 0.15 * t)"
+
+[nodes.lantern_2.seats]
+op = "points"
+at = { y = "stalk_long" }
+face = "rgb(0, 0, 1)"
+
+[nodes.lantern_2.stalks_skin]
+op = "sweep"
+line = "@stalk"
+sides = 6
+
+[nodes.lantern_2.stalks_]
+op = "paint"
+what = "@stalks_skin"
+colour = "rgb(0.03, 0.02, 0.035)"
+
+[nodes.lantern_2.all]
+op = "copy"
+what = "@one"
+at = "@seats"
+frame = "rgb(0, 1, 0)"
+variants = 3
+fuse = true
+
+[nodes.lantern_2.out]
+op = "merge"
+of = ["@stalks_", "@all"]
+
+[nodes.lantern_2.one]
+hue_ = "rgb(0.62, 0.5, 0.28) * draw(0.9, 1.08)"
+
+[nodes.lantern_2.one.wall]
+op = "curve"
+through = [[0, 0, 0.0042], [0, 0.0104, 0.0168], [0, 0.0364, 0.02856], [0, 0.078, 0.04368], [0, 0.13, 0.06552], [0, 0.1768, 0.08232], [0, 0.2028, 0.084], [0, 0.2288, 0.07224], [0, 0.2496, 0.04368], [0, 0.26, 0.03024]]
+
+[nodes.lantern_2.one.paper_skin]
+op = "revolve"
+line = "@wall"
+thick = 0.0012
+open = true
+sides = 24
+radius = "1 + 0.05 * abs(sin(25.13 * a))"
+
+[nodes.lantern_2.one.paper]
+op = "paint"
+what = "@paper_skin"
+to = "flesh"
+colour = "hue_ * mix(0.72, 1, abs(sin(25.13 * a))) * mix(0.82 + 0.4 * r / 0.168, 0.65, side)"
+
+[nodes.lantern_2.one.rib_line]
+op = "curve"
+through = [[0, 0, 0.0042], [0, 0.0104, 0.0168], [0, 0.0364, 0.02856], [0, 0.078, 0.04368], [0, 0.13, 0.06552], [0, 0.1768, 0.08232], [0, 0.2028, 0.084], [0, 0.2288, 0.07224], [0, 0.2496, 0.04368], [0, 0.26, 0.03024]]
+thick = 0.001848
+
+[nodes.lantern_2.one.rib_skin]
+op = "sweep"
+line = "@rib_line"
+sides = 4
+
+[nodes.lantern_2.one.rib]
+op = "paint"
+what = "@rib_skin"
+to = "flesh"
+colour = "rgb(0.045, 0.025, 0.03)"
+
+[nodes.lantern_2.one.ribs_at]
+op = "points"
+count = 8
+
+[nodes.lantern_2.one.ribs]
+op = "copy"
+what = "@rib"
+at = "@ribs_at"
+turn = "45 * i"
+variants = 1
+fuse = true
+
+[nodes.lantern_2.one.mouth_line]
+op = "line"
+length = 0.19
+steps = 16
+rise = 0
+veer = "360 * t"
+start = [-0.03024, 0.26, 0]
+thick = 0.002016
+
+[nodes.lantern_2.one.mouth_skin]
+op = "sweep"
+line = "@mouth_line"
+sides = 4
+open = true
+
+[nodes.lantern_2.one.mouth]
+op = "paint"
+what = "@mouth_skin"
+to = "flesh"
+colour = "rgb(0.045, 0.025, 0.03)"
+
+[nodes.lantern_2.one.spindle_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0, 0.00168], [0, 0.026, 0.00168], [0, 0.03458, 0.006552], [0, 0.07748, 0.01966], [0, 0.129, 0.02184], [0, 0.1804, 0.008736], [0, 0.1976, 0]]
+
+[nodes.lantern_2.one.spindle_skin]
+op = "revolve"
+line = "@spindle_line"
+sides = 7
+
+[nodes.lantern_2.one.spindle]
+op = "paint"
+what = "@spindle_skin"
+to = "flesh"
+colour = "rgb(0.045, 0.025, 0.03) * rand(1, 1.6)"
+
+[nodes.lantern_2.one.out]
+op = "merge"
+of = ["@paper", "@ribs", "@mouth", "@spindle"]
+
+[nodes.lantern_3]
+stalk_long = "0.04 * draw(0.8, 1.15)"
+
+[nodes.lantern_3.stalk]
+op = "line"
+length = "stalk_long"
+steps = 3
+rise = 90
+thick = "0.004 * (1 - 0.15 * t)"
+
+[nodes.lantern_3.seats]
+op = "points"
+at = { y = "stalk_long" }
+face = "rgb(0, 0, 1)"
+
+[nodes.lantern_3.stalks_skin]
+op = "sweep"
+line = "@stalk"
+sides = 6
+
+[nodes.lantern_3.stalks_]
+op = "paint"
+what = "@stalks_skin"
+colour = "rgb(0.05, 0.035, 0.03)"
+
+[nodes.lantern_3.all]
+op = "copy"
+what = "@one"
+at = "@seats"
+frame = "rgb(0, 1, 0)"
+variants = 3
+fuse = true
+
+[nodes.lantern_3.out]
+op = "merge"
+of = ["@stalks_", "@all"]
+
+[nodes.lantern_3.one]
+hue_ = "rgb(0.33, 0.2, 0.09) * draw(0.9, 1.08)"
+
+[nodes.lantern_3.one.wall]
+op = "curve"
+through = [[0, 0, 0.004], [0, 0.01, 0.016], [0, 0.035, 0.0272], [0, 0.075, 0.0416], [0, 0.125, 0.0624], [0, 0.17, 0.0784], [0, 0.195, 0.08], [0, 0.22, 0.0688], [0, 0.24, 0.0416], [0, 0.25, 0.0288]]
+
+[nodes.lantern_3.one.paper_skin]
+op = "revolve"
+line = "@wall"
+thick = 0.0012
+open = true
+sides = 24
+radius = "1 + 0.05 * abs(sin(25.13 * a))"
+
+[nodes.lantern_3.one.paper]
+op = "paint"
+what = "@paper_skin"
+to = "flesh"
+colour = "hue_ * mix(0.72, 1, abs(sin(25.13 * a))) * mix(0.82 + 0.4 * r / 0.16, 0.65, side)"
+
+[nodes.lantern_3.one.rib_line]
+op = "curve"
+through = [[0, 0, 0.004], [0, 0.01, 0.016], [0, 0.035, 0.0272], [0, 0.075, 0.0416], [0, 0.125, 0.0624], [0, 0.17, 0.0784], [0, 0.195, 0.08], [0, 0.22, 0.0688], [0, 0.24, 0.0416], [0, 0.25, 0.0288]]
+thick = 0.00176
+
+[nodes.lantern_3.one.rib_skin]
+op = "sweep"
+line = "@rib_line"
+sides = 4
+
+[nodes.lantern_3.one.rib]
+op = "paint"
+what = "@rib_skin"
+to = "flesh"
+colour = "rgb(0.05, 0.03, 0.02)"
+
+[nodes.lantern_3.one.ribs_at]
+op = "points"
+count = 8
+
+[nodes.lantern_3.one.ribs]
+op = "copy"
+what = "@rib"
+at = "@ribs_at"
+turn = "45 * i"
+variants = 1
+fuse = true
+
+[nodes.lantern_3.one.mouth_line]
+op = "line"
+length = 0.181
+steps = 16
+rise = 0
+veer = "360 * t"
+start = [-0.0288, 0.25, 0]
+thick = 0.00192
+
+[nodes.lantern_3.one.mouth_skin]
+op = "sweep"
+line = "@mouth_line"
+sides = 4
+open = true
+
+[nodes.lantern_3.one.mouth]
+op = "paint"
+what = "@mouth_skin"
+to = "flesh"
+colour = "rgb(0.05, 0.03, 0.02)"
+
+[nodes.lantern_3.one.spindle_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0, 0.0016], [0, 0.025, 0.0016], [0, 0.03325, 0.00624], [0, 0.0745, 0.01872], [0, 0.124, 0.0208], [0, 0.1735, 0.00832], [0, 0.19, 0]]
+
+[nodes.lantern_3.one.spindle_skin]
+op = "revolve"
+line = "@spindle_line"
+sides = 7
+
+[nodes.lantern_3.one.spindle]
+op = "paint"
+what = "@spindle_skin"
+to = "flesh"
+colour = "rgb(0.05, 0.03, 0.02) * rand(1, 1.6)"
+
+[nodes.lantern_3.one.out]
+op = "merge"
+of = ["@paper", "@ribs", "@mouth", "@spindle"]
+
+[nodes.lantern_4]
+stalk_long = "0.04 * draw(0.8, 1.15)"
+
+[nodes.lantern_4.stalk]
+op = "line"
+length = "stalk_long"
+steps = 3
+rise = 90
+thick = "0.004 * (1 - 0.15 * t)"
+
+[nodes.lantern_4.seats]
+op = "points"
+at = { y = "stalk_long" }
+face = "rgb(0, 0, 1)"
+
+[nodes.lantern_4.stalks_skin]
+op = "sweep"
+line = "@stalk"
+sides = 6
+
+[nodes.lantern_4.stalks_]
+op = "paint"
+what = "@stalks_skin"
+colour = "rgb(0.05, 0.035, 0.03)"
+
+[nodes.lantern_4.all]
+op = "copy"
+what = "@one"
+at = "@seats"
+frame = "rgb(0, 1, 0)"
+variants = 3
+fuse = true
+
+[nodes.lantern_4.out]
+op = "merge"
+of = ["@stalks_", "@all"]
+
+[nodes.lantern_4.one]
+hue_ = "rgb(0.8, 0.78, 0.7) * draw(0.9, 1.08)"
+
+[nodes.lantern_4.one.rib_line]
+op = "curve"
+through = [[0, 0, 0.004], [0, 0.01, 0.016], [0, 0.035, 0.0272], [0, 0.075, 0.0416], [0, 0.125, 0.0624], [0, 0.17, 0.0784], [0, 0.195, 0.08], [0, 0.22, 0.0688], [0, 0.24, 0.0416], [0, 0.25, 0.0288]]
+thick = 0.00176
+
+[nodes.lantern_4.one.rib_skin]
+op = "sweep"
+line = "@rib_line"
+sides = 4
+
+[nodes.lantern_4.one.rib]
+op = "paint"
+what = "@rib_skin"
+to = "flesh"
+colour = "rgb(0.05, 0.035, 0.03)"
+
+[nodes.lantern_4.one.ribs_at]
+op = "points"
+count = 8
+
+[nodes.lantern_4.one.ribs]
+op = "copy"
+what = "@rib"
+at = "@ribs_at"
+turn = "45 * i"
+variants = 1
+fuse = true
+
+[nodes.lantern_4.one.mouth_line]
+op = "line"
+length = 0.181
+steps = 16
+rise = 0
+veer = "360 * t"
+start = [-0.0288, 0.25, 0]
+thick = 0.00192
+
+[nodes.lantern_4.one.mouth_skin]
+op = "sweep"
+line = "@mouth_line"
+sides = 4
+open = true
+
+[nodes.lantern_4.one.mouth]
+op = "paint"
+what = "@mouth_skin"
+to = "flesh"
+colour = "rgb(0.05, 0.035, 0.03)"
+
+[nodes.lantern_4.one.spindle_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0, 0.0016], [0, 0.025, 0.0016], [0, 0.03325, 0.00624], [0, 0.0745, 0.01872], [0, 0.124, 0.0208], [0, 0.1735, 0.00832], [0, 0.19, 0]]
+
+[nodes.lantern_4.one.spindle_skin]
+op = "revolve"
+line = "@spindle_line"
+sides = 7
+
+[nodes.lantern_4.one.spindle]
+op = "paint"
+what = "@spindle_skin"
+to = "flesh"
+colour = "rgb(0.05, 0.035, 0.03) * rand(1, 1.6)"
+
+[nodes.lantern_4.one.out]
+op = "merge"
+of = ["@ribs", "@mouth", "@spindle"]
 
 # Each seed draws its own plant from these ranges.
 [individuals]

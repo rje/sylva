@@ -356,10 +356,34 @@ The last four herbs with a builder of their own. Compared old beside new in all 
 
 One run each.
 
+### Shrubs
+
+All 64 shrubs, compared old beside new in summer; twelve of them also in the other seasons and at a third of their age. Two operations are new, and both serve more than shrubs:
+
+- **Reach** runs wood from feet to goals and forks on the way. A mound is a heap of balls with points spread over it, and one reach. It was planned for ivy, but shrubs needed it first.
+- **Fit** makes lines as wide and high as asked, like Match Size in Houdini. Canes bend as they like, and then the whole plant gets its width.
+- **Lines start at points** (`from`) and head where a formula says (`way`), so side canes need no operation of their own.
+- **`part` with `limbs`** lets every cane sway on its own. Thorns, rings and loose bark go with the cane they sit on.
+
+Runners in the ground and stems that creep over it keep still now; before, pumpkin and pothos slid by up to 285 pixels in a strong wind. Hydrangeas show their florets, which used to hide inside the core of the flower head.
+
+| | Triangles before | after | Geometry before | after |
+|---|---:|---:|---:|---:|
+| Hazel | 87K | 82K | 0.06 s | 0.10 s |
+| Dog rose | 75K | 96K | 0.05 s | 0.27 s |
+| Bramble | 187K | 250K | 0.09 s | 0.46 s |
+| Rhododendron | 111K | 102K | 0.10 s | 0.15 s |
+| Boxwood hedge | 63K | 64K | 0.02 s | 0.09 s |
+| Monstera | 18K | 33K | 0.03 s | 0.03 s |
+
+One run each. Most of the time of a plant goes into its detail levels (3 to 10 s), so the slower geometry hardly shows.
+
 ### Still open
 
 
-- Copy has 17 inputs.
+- Copy has 18 inputs.
 - One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
-- Not built: Blend, Fracture, Coat, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
+- Not built: Blend, Fracture, Coat, Thicken, and the processes Crown, Settle, Flow and Drape.
+- Reach goes straight to its goals; it does not go round obstacles.
+- The old table `[shrub]` stays until the climbers are graphs, because two of them use its shoots.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

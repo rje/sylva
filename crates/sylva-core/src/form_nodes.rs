@@ -25,22 +25,24 @@ pub enum NodeInput {
 
 /// The operations that make and change things, and their inputs. `@` marks an input that takes a thing, `=` one that takes a word;
 /// all others take values. Every block also takes `when`.
-pub const OPS: [(&str, &[&str]); 16] = [
-    ("line", &["length", "steps", "rise", "veer", "start", "shift", "thick", "count", "wide", "low", "twist", "toward", "pull", "until"]),
+pub const OPS: [(&str, &[&str]); 18] = [
+    ("line", &["length", "steps", "rise", "veer", "start", "shift", "thick", "count", "wide", "low", "twist", "toward", "pull", "until", "@from", "way", "high", "stop"]),
     ("curve", &["through", "thick", "steps"]),
     ("project", &["@on", "along", "round", "side", "steps", "count", "thick"]),
+    ("reach", &["@from", "@to", "thick", "split", "crook", "step", "low"]),
     ("points", &["@on", "at", "count", "spacing", "apart", "where", "from", "face"]),
     ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section"]),
     ("revolve", &["@line", "radius", "angle", "sides", "panels", "thick", "open"]),
     ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror", "columns", "pace", "ahead", "lift", "rings", "cuts", "cut", "gap", "tips", "droop"]),
     ("bend", &["@what", "@along"]),
+    ("fit", &["@what", "wide", "high", "squeeze", "low", "stop"]),
     ("solid", &["inside", "low", "high", "cell"]),
     ("displace", &["@what", "by", "along", "lift"]),
     ("wear", &["@what", "steps", "soft", "hollows"]),
     ("voronoi", &["size", "piece", "gap", "depth"]),
-    ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart"]),
+    ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart", "plumb"]),
     ("merge", &["@of"]),
-    ("part", &["@what", "=called", "pick", "still"]),
+    ("part", &["@what", "=called", "pick", "still", "limbs"]),
     ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "tint", "flat"]),
 ];
 
@@ -129,13 +131,13 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
             "round" => Formula::Var(A),
             "radius" => Formula::Var(R),
             "number" => Formula::Var(I),
-            w @ ("distance" | "hollow") => {
+            w @ ("distance" | "hollow" | "inside") => {
                 if !inputs.contains_key("to") {
                     return Err(format!("`{w}` needs a thing: `to` is missing"));
                 }
                 ask(w)?
             }
-            other => return Err(one_of("what", other, &["height", "up", "along", "length", "round", "radius", "number", "distance", "hollow"])),
+            other => return Err(one_of("what", other, &["height", "up", "along", "length", "round", "radius", "number", "distance", "hollow", "inside"])),
         }),
         "ramp" => {
             let Some(NodeInput::List(l)) = inputs.get("keys") else { return Err("keys: this must be a list of pairs, a place and its value".into()) };

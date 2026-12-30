@@ -69,7 +69,7 @@ A good order: sizes, then the way it grows, then leaves, then colours and bark, 
 | `[growth] height`, `crown_radius`, `trunk_radius` | Size of the grown plant. Not every builder reads all three: see the map |
 | `[foliage] leaf_length`, `leaf_width`, `twig_length` | Size of a leaf, and of the leafy shoot that is built once and placed many times |
 | `[foliage] summer_color`, `spring_color`, `autumn_color`, `sss_color` | Colours of leaves; `sss_color` is light through the leaf |
-| `[foliage] deciduous` | `true`: bare in winter. For shrubs `[shrub] leafy` decides |
+| `[foliage] deciduous` | `true`: bare in winter. In a graph a formula decides |
 | `[bark] style`, `base_color`, `crevice_color`, `upper_color` | The bark. On soft plants `upper_color` is the colour of the stems |
 | `[individuals]` | Ranges that each seed draws its own sizes from. **They win over the fields above**: see the first of the typical mistakes |
 
@@ -113,10 +113,11 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | ... on stilt roots or legs, or with pillar roots | `red_mangrove`, `twisted_hollow_tree`, `banyan_fig` | `[broadleaf.crown]` | the same |
 | Conifer with rings of boughs | `silver_fir`, `norway_spruce` (scanned bark) | `[conifer]`, `[crown]` | `form_crown.rs` |
 | Pine with cushions of foliage; slim column | `scots_pine`; `italian_cypress` | `[conifer]`, `[crown]` | the same |
-| Shrub, a mound of foliage | `common_hazel`, `european_holly` (evergreen) | `[shrub]` | `form_shrub.rs` |
-| Arching, prickly or upright canes | `dog_rose`, `forsythia`, `ocotillo` | `[shrub.canes]` | the same |
-| Carpet of low woody stems | `bilberry` | `[shrub]`, `habit = "patch"` | the same |
-| Stems that creep over the ground | `golden_pothos`, `pumpkin_vine` | `[shrub.canes]`, `trail = true` | the same |
+| Shrub, a mound of foliage | `common_hazel`, `european_holly` (evergreen) | `[nodes]` | `form_nodes.rs` |
+| Arching, prickly or upright canes | `dog_rose`, `forsythia`, `ocotillo` | `[nodes]` | the same |
+| Carpet of low woody stems | `bilberry` | `[nodes]` | the same |
+| Stems that creep over the ground | `golden_pothos`, `pumpkin_vine` | `[nodes]` | the same |
+| Clipped hedge | `boxwood_hedge` | `[nodes]` | the same |
 | Climber on a wall | `english_ivy` (clings), `wisteria_vine` (winds, flower chains) | `[vine]` | `form_vine.rs` |
 | Herb or flower | `oxeye_daisy` (one flower on a stem), `foxglove` (a spire) | `[nodes]` | `form_nodes.rs` |
 | Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail`, `wheat_clump` | `[nodes]` | the same |
@@ -168,18 +169,18 @@ Mistakes: `[broadleaf.leaf]` and `[[broadleaf.fruit]]` do nothing without `[broa
 
 Mistakes: `crown_base` is not read, `bare_lower_fraction` is. Fewer rings on a tall tree leave it in tiers with air between.
 
-#### Shrubs: `solver = "shrub"`
+#### Shrubs
 
-- `habit`: `mound` (the default), `canes` or `patch`. `stems` and `base` (radius of the ground they rise from).
-- A mound: `heaps`, `apart` (0 = one mass), `uneven`, `cone`, `spacing` (distance between shoots: smaller = denser and heavier), `side_shoots`, `internode`.
-- `[shrub.canes]`: `lean` and `bend` in degrees, `late` (above 1 it bends near the tip), `bare`, `rods` (side canes), `prickles = [length, distance]`, `trail`.
-- `leaves`: `opposite`, `spray` (along the shoot, as `[shrub.spray]` says), `rosette`, `tufted`, `scaly` or `stalked`. `leafy` = share of leaves in spring, summer, autumn, winter.
-- `[shrub.leaf]` as for trees; `[shrub.compound]` for leaflets; `[shrub.ribbed]` for big leaves with holes, cuts or blotches, in place of the `outline`.
-- `[[shrub.bears]]`: flowers and fruit. `kind` = `flower`, `bell`, `lipped`, `pea`, `berry`, `catkin`, `pod`, `bristle`, `lantern`; `place` = `tips`, `nodes`, `canes`, `ground`; `head`;
-  and `seasons`.
+Shrubs are graphs with `solver = "shrub"`, which only says that they are woody. They share four layouts; start from the one that is closest.
 
-Mistakes: without `seasons` a `[[shrub.bears]]` never shows. With `[shrub.compound]`, `foliage.leaf_length` is that of one *leaflet*; in `[broadleaf.leaf] divided` it is the
-whole leaf. In a `patch` every shoot is stretched from `foliage.twig_length` to `growth.height`, leaves and all: keep the two alike. `variant` names the plant, nothing more.
+- **A mound** (`common_hazel`, `european_holly`, `rhododendron`): `ends` are the places where shoots stand, spread over a heap of balls. `limbs` is a `reach`: wood that runs from the `feet` to all of them and forks on the way.
+  `spacing` in the points decides how dense and how heavy the shrub is.
+- **Canes** (`dog_rose`, `forsythia`, `bramble`): `canes` are lines with a lean and a bend, `rods` grow from them, and `fit` makes all of them together as wide as `crown_radius`. Thorns are copies along the canes.
+- **A carpet** (`bilberry`): shoots side by side, held by runners under the ground. **A clipped hedge** (`boxwood_hedge`): shoots inside the faces of a box, one metre long, to be set in a row.
+- **Creeping stems** (`golden_pothos`, `pumpkin_vine`): lines over the ground.
+
+`[nodes.shoot]` is a shoot with its leaves, `[nodes.foil]` one leaf, and `flower`, `fruit`, `catkin`, `pod` and so on are what it bears. When they show stands in `flowering` and in the `when` of their points; `leafy` is the share
+of leaves in each season. The older table `[shrub]` still builds, but only two climbers use it, and it will go.
 
 #### Climbers: `solver = "vine"`
 
@@ -188,7 +189,7 @@ the leaves lie. They grow on a wall that Sylva makes itself, not on your geometr
 
 #### Herbs, flowers, reeds and everything else, as a graph: `[nodes]`
 
-Herbs, flowers, reeds, cereals, cacti, mushrooms, palms, ferns, grasses, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
+Shrubs, herbs, flowers, reeds, cereals, cacti, mushrooms, palms, ferns, grasses, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
 A graph is a set of named blocks. `@name` in an input is a wire from that block, and the block called `out` is the plant. This is a whole plant, a tuft of leaves on a short stem:
 
 ```toml
@@ -207,11 +208,12 @@ blade = { op = "sheet", line = "@rib", left = "0.25 * long * sin(3.14 * t) ^ 0.7
 out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 ```
 
-- **Blocks that make or change a shape.** `line`, `curve`, `project` (a line drawn on a surface), `points`; `sweep` (a cross-section carried along a line), `revolve`, `sheet`, `solid`; `displace`, `bend`,
-  `wear`, `voronoi`; `copy`, `merge`, `part` (its name in the export), `paint`. Names and meaning are close to Houdini's.
+- **Blocks that make or change a shape.** `line`, `curve`, `project` (a line drawn on a surface), `reach` (wood from feet to goals, forking on the way), `points`; `sweep` (a cross-section carried along a line), `revolve`, `sheet`, `solid`; `displace`, `bend`,
+  `fit` (lines made as wide and high as asked), `wear`, `voronoi`; `copy`, `merge`, `part` (its name in the export), `paint`. Names and meaning are close to Houdini's.
 - **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`. Any formula uses them by name, without `@`.
 - **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it every copy may differ. `with = { stage = "rand(0, 1)" }`
   hands values in. A group may copy itself, for limbs on limbs, as long as something ends it: hand in `deep = "deep + 1"` and let the `count` become 0.
+- **Lines from points.** `line` with `from = "@places"` starts one line at every point, and with `way` it heads where a formula says. `p` is then how far along its bearer it stands, `v` how long that one is, and `r` how thick.
 - **Any number may be a formula.** It can use the place (`t` along, `a` round in turns, `x y z`, `r`, `nx ny nz`, `way` for the direction of a line), which one (`i` of `n`, `rand(lo, hi)` for each, `draw(lo, hi)` once per group or plant), and what
   every group knows: `height`, `trunk_radius`, `crown_radius`, `age`, `spring summer autumn winter` and `dead` (1 or 0), the recipe's colours `base crevice leaf accent`, `sky` (the way up, seen from inside the group), and every
   name in `[individuals]`.
@@ -219,7 +221,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - **Material.** `to` in `paint` is `wood`, `leaf` or `flesh`. `[foliage] veins` says how the picture of a leaf looks: `plain`, `along`, `across` or `net`; `side_veins` gives the pairs, lean and strength of a net.
 - **Pictures of its own.** `paint` with `tile = 1` draws the picture of the bark, or with `to = "leaf"` that of the leaf, from formulas over a square `u v`: `colour`, `rough`, `relief`, and `through` for the light a leaf lets pass.
   What differs from leaf to leaf then goes into `tint`. One picture for each of the two; `agave` paints the marks that its leaves leave on each other in the bud.
-- **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending.
+- **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending, and with `limbs = true` every line of a skin sways on its own, as the canes of a shrub do.
 
 **Herbs and flowers** share one layout; `oxeye_daisy` is a good one to read, and to change by a few numbers.
 
@@ -245,12 +247,12 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 
 ### Leaf outlines
 
-Trees and shrubs draw their leaves from points along the edge, from foot to tip. This is a birch:
+Trees draw their leaves from points along the edge, from foot to tip. This is a birch:
 
     outline = { rows = [[0.0, 0.0, 0.0], [0.12, 0.09, 0.86], [0.24, 0.22, 1.0], [0.58, 0.58, 0.42], [1.0, 1.0, 0.0]] }
 
 Each point is: place along the midrib, place of the edge, half width. The first two are mostly alike. All are shares, 0 to 1, of `leaf_length` and of half `leaf_width`. A negative second value reaches back
-beside the stalk, for a heart-shaped foot. Graphs give the half width as a `ramp` instead. Trees and shrubs also know
+beside the stalk, for a heart-shaped foot. Graphs give the half width as a `ramp` instead. Trees also know
 `{ lobes = [[-40, 0.8, 0.3], [0, 1, 0.3], [40, 0.8, 0.3]], web = 0.3 }`: angle, length and width of lobes that spread from the stalk, as on a maple. `teeth = { count = 8, depth = 0.2, lean = 0.7 }` adds saw teeth.
 
 ### Typical mistakes
@@ -260,11 +262,11 @@ beside the stalk, for a heart-shaped foot. Graphs give the half width as a `ramp
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
 - **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `watch`, `render` and `verify` warn about it. Take names from recipes with the same table.
-- **A table of another builder** is accepted and ignored: `[shrub]` in a tree, for instance. In all but trees, `[nodes]` goes before every other table. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
+- **A table of another builder** is accepted and ignored: `[vine]` in a tree, for instance. In all but trees, `[nodes]` goes before every other table. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
 - **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.
 - **Colours too bright.** They are linear, not what a colour picker shows. A leaf in summer is about `[0.07, 0.15, 0.035]`; hardly anything in nature is above 0.8.
-- **TOML tables.** Every line belongs to the last `[table]` above it, so a field for `[shrub]` cannot stand below `[shrub.leaf]`. `[[...]]` adds one more entry to a list.
+- **TOML tables.** Every line belongs to the last `[table]` above it, so a field for `[broadleaf]` cannot stand below `[broadleaf.leaf]`. `[[...]]` adds one more entry to a list.
 - **The plant is heavy.** `watch` prints the triangles stored and the parts placed. Compare them with those of the plant you started from.
 - **Only one season was looked at.** Flowers, fruit and bare twigs come and go: `sylva render --seasons <file>`.
 

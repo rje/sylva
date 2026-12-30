@@ -53,9 +53,31 @@ fn bending(items: &[Item], carries: &[bool]) -> std::collections::HashSet<String
     kinds.into_iter().map(|(k, _)| k.to_string()).collect()
 }
 
+/// Puts a thing into the plant whose surface holds many stems. Each copy goes with the stem that it stands on.
+pub(super) fn stems(plant: &mut Plant, out: &Thing) {
+    plant.body = out.skin.m.clone();
+    for l in &out.limbs {
+        plant.cane(l.line.iter().copied().zip(l.thick.iter().copied()), l.span.0 as usize..l.span.1 as usize);
+    }
+    let mut all = Vec::new();
+    out.copies.iter().for_each(|c| c.spread(&mut all));
+    let mut parts: HashMap<*const Thing, sylva_core::ProtoId> = HashMap::new();
+    for c in &all {
+        let id = *parts.entry(Arc::as_ptr(&c.piece)).or_insert_with(|| {
+            let skin = c.piece.meshed();
+            let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&skin.m, k));
+            plant.part(&c.name, wood, leaf, flesh)
+        });
+        plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
+        if c.still || c.piece.still {
+            plant.borne(None);
+        }
+    }
+}
+
 /// Puts the whole thing into the plant, limb by limb.
 pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
-    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false };
+    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false, plumb: false };
     let mut items = Vec::new();
     list(std::slice::from_ref(&whole), None, &mut items);
     let mut used: HashMap<*const Thing, usize> = HashMap::new();

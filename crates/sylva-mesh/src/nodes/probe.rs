@@ -5,12 +5,13 @@ use super::*;
 use glam::IVec3;
 use sylva_core::formula::{NX, Probe, X};
 
-/// `distance` in metres to the thing `to`, below 0 inside a solid. `hollow`: from 0 on open ground to 1 in a crack narrower than `within`.
+/// `distance` in metres to the thing `to`, below 0 inside a solid. `inside`: how many of its closed surfaces lie round the place. `hollow`: from 0 on open ground to 1 in a crack narrower than `within`.
 pub(super) fn ask(b: &Block, what: &str) -> Res<Formula> {
     let to = b.thing("to")?;
     let probe: Arc<dyn Probe> = match (what, &to.solid) {
         ("hollow", Some(s)) => Arc::new(Hollow(s.clone(), b.number("within", 0.1)?.max(1e-4))),
         ("hollow", None) => return Err("to: only a solid knows its hollows".into()),
+        ("inside", _) => Arc::new(Inside::new(&to)),
         (_, Some(s)) => Arc::new(Depth(s.clone())),
         _ => Arc::new(Near::new(&to).ok_or("to: there is nothing to be near to")?),
     };
@@ -101,5 +102,64 @@ impl Probe for Near {
             }
         }
         best
+    }
+}
+
+/// Triangles by where they stand on a grid that is seen along a slanting ray.
+#[derive(Debug)]
+struct Inside {
+    /// Corners as places on the grid, and how far along the ray.
+    tris: Vec<[Vec3; 3]>,
+    cells: HashMap<glam::IVec2, Vec<u32>>,
+    wide: f32,
+}
+
+impl Inside {
+    /// No edge of anything built by numbers lies along it.
+    fn seen(p: Vec3) -> Vec3 {
+        Vec3::new(p.x - 0.013_71 * p.y, p.z + 0.031_13 * p.y, p.y)
+    }
+
+    fn new(t: &Thing) -> Self {
+        let mut copies = Vec::new();
+        t.copies.iter().for_each(|c| c.spread(&mut copies));
+        let mut tris: Vec<[Vec3; 3]> = Vec::new();
+        let mut add = |s: &Skin| tris.extend(s.m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| Self::seen(s.m.positions[i as usize]))));
+        add(&t.meshed());
+        copies.iter().for_each(|c| add(&c.moved()));
+        let size = tris.iter().map(|[a, b, c]| (a.max(*b).max(*c) - a.min(*b).min(*c)).truncate().max_element()).sum::<f32>() / tris.len().max(1) as f32;
+        let wide = size.max(1e-5);
+        let mut cells: HashMap<glam::IVec2, Vec<u32>> = HashMap::new();
+        for (i, [a, b, c]) in tris.iter().enumerate() {
+            let [lo, hi] = [a.min(*b).min(*c), a.max(*b).max(*c)].map(|p| (p.truncate() / wide).floor().as_ivec2());
+            for x in lo.x..=hi.x {
+                for y in lo.y..=hi.y {
+                    cells.entry(glam::IVec2::new(x, y)).or_default().push(i as u32);
+                }
+            }
+        }
+        Self { tris, cells, wide }
+    }
+}
+
+impl Probe for Inside {
+    fn at(&self, p: &Place) -> f32 {
+        let p = Self::seen(place(p));
+        let q = p.truncate();
+        let mut sum = 0i32;
+        for &i in self.cells.get(&(q / self.wide).floor().as_ivec2()).map_or(&[][..], |l| l) {
+            let [a, b, c] = self.tris[i as usize];
+            let side = |a: Vec3, b: Vec3| (b.truncate() - a.truncate()).perp_dot(q - a.truncate());
+            let (u, v, w) = (side(b, c), side(c, a), side(a, b));
+            let area = u + v + w;
+            if area == 0.0 || (u < 0.0) != (area < 0.0) || (v < 0.0) != (area < 0.0) || (w < 0.0) != (area < 0.0) {
+                continue;
+            }
+            // Out through a face above it: one more surface lies round it.
+            if (a.z * u + b.z * v + c.z * w) / area > p.z {
+                sum += if area < 0.0 { 1 } else { -1 };
+            }
+        }
+        sum as f32
     }
 }

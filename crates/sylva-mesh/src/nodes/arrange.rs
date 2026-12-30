@@ -10,7 +10,9 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
     let on = b.has("on").then(|| b.thing("on")).transpose()?;
     let keep = b.formula("where", 1.0)?;
     let mut out: Vec<Point> = Vec::new();
-    let count = b.number("count", 1.0)?.round().max(0.0) as usize;
+    let many = b.formula("count", 1.0)?;
+    let count_at = |p: &Place| many.num(p).round().max(0.0) as usize;
+    let count = count_at(&Place::default());
     let place = |i: usize, n: usize| Place { element: splitmix64(i as u64 + 1), ..Default::default() }.with(I, i as f32).with(N, n as f32);
     match &on {
         // A swept skin still knows its line. Without a place to stand at, points spread over what can be seen.
@@ -28,7 +30,8 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                         v += s.num(&l.place.with(T, v / total).with(V, v)).max(total * 1e-4);
                     }
                 }
-                let n = if spacing.is_some() { ts.len() } else { count };
+                // A longer line may carry more.
+                let n = if spacing.is_some() { ts.len() } else { count_at(&l.place.with(V, total)) };
                 for i in 0..n {
                     let mut p = place(i, n);
                     p.element = splitmix64(p.element ^ (w as u64) << 32);
@@ -72,7 +75,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     }
                 }
             } else {
-                spread(b, &skin, &mut out)?;
+                spread(b, &skin, &keep, &mut out)?;
             }
         }
         None => {
@@ -105,7 +108,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
 }
 
 /// Evenly over a surface, no two closer than the spacing; or, with only a count, that many anywhere on it.
-fn spread(b: &Block, skin: &Skin, out: &mut Vec<Point>) -> Res<()> {
+fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()> {
     let spacing = b.formula("spacing", 0.1)?;
     let tris = skin.m.indices.as_chunks::<3>().0;
     let mut sum = 0.0;
@@ -133,6 +136,10 @@ fn spread(b: &Block, skin: &Skin, out: &mut Vec<Point>) -> Res<()> {
         if let Some(n) = wanted {
             let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
             out.push(Point { at, out: way, up, place: p.with(N, n), outline: None });
+            continue;
+        }
+        // What is left out takes no room.
+        if keep.num(&p) <= 0.0 {
             continue;
         }
         let gap = spacing.num(&p).max(least);
@@ -269,6 +276,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             Ok(home.pieces.lock().unwrap().entry(kind).or_insert(made).clone())
         })
         .collect::<Res<_>>()?;
+    let plumb = b.number("plumb", 0.0)? > 0.0;
     let copies: Vec<Copied> = points
         .iter()
         .zip(which)
@@ -282,6 +290,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
                 size,
                 tint: tint.num(&p.place),
                 still: false,
+                plumb,
             }
         })
         .collect();
@@ -337,6 +346,10 @@ pub(super) fn part(b: &Block) -> Res<Thing> {
         out.still = true;
         out.copies.iter_mut().for_each(|c| c.still = true);
     }
+    if b.number("limbs", 0.0)? > 0.0 {
+        out.limbs = out.lines.iter().zip(&out.spans).filter(|(_, s)| s.1 > s.0).map(|(l, s)| Limb { line: l.at.clone(), thick: l.thick.iter().map(|r| r.max(1e-4)).collect(), span: *s }).collect();
+        out.sways = None;
+    }
     Ok(out)
 }
 
@@ -344,6 +357,8 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
     let mut out = Thing::default();
     for name in b.names("of")? {
         let t = b.scope.thing(name)?;
+        let first = out.skin.m.positions.len() as u32;
+        out.limbs.extend(t.limbs.iter().map(|l| Limb { span: (l.span.0 + first, l.span.1 + first), ..l.clone() }));
         out.skin.join(&t.meshed());
         out.copies.extend(t.copies.iter().cloned());
         out.points.extend(t.points.iter().cloned());
