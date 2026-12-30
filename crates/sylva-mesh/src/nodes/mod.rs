@@ -619,7 +619,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
                     // Of a short stem under long leaves one sees the leaves move, and those reach far past its line.
                     let long: f32 = s.line.windows(2).map(|w| w[0].distance(w[1])).sum();
                     let far = leaf.positions.iter().fold(0.0f32, |r, p| r.max(p.length()));
-                    let s = if !s.fan && far > 1.9 * long { crate::parts::fan(&wood, &leaf) } else { s.clone() };
+                    let s = if !s.fan && far > 1.9 * long { crate::parts::fan(&wood, &leaf) } else { limbs::rod(s, &wood) };
                     plant.stem(&c.name, s, wood, leaf, flesh)
                 }
                 _ => plant.part(&c.name, wood, leaf, flesh),

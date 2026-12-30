@@ -4,6 +4,12 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.3.1 (30 December 2026)
+
+- **Green stems and leaves bend more easily than wood again.** That rule of 1.1 had been lost when the plants became graphs, so frond stalks and big leaves were as stiff as branches. Sixteen plants move more now, much of the way back to 1.1: the banana, bird of paradise, tree philodendron, staghorn fern, tank bromeliad, snake plant, welwitschia, aloes and four palms among them.
+
+Shapes and pictures are the same as in 1.3.0.
+
 ## 1.3.0 (30 December 2026)
 
 - **Shared groups.** A recipe can start a part of its graph from one that many plants use, `shared = "netted_leaf"`, and change what it needs to: a number, an input or a block. There are 44, from bark and leaf pictures to twigs, cones, bunches and a stone wall; `sylva shared` lists them, and a folder `shared` next to your recipe holds your own. The built-in recipes are a fifth shorter for it. The recipe in an export has everything filled in and needs no other file.

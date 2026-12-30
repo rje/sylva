@@ -43,6 +43,18 @@ fn reach(t: &Thing) -> f32 {
     t.copies.iter().map(|c| c.at.length() + c.size.max_element() * reach(&c.piece)).fold(own, f32::max)
 }
 
+/// The line a piece bends along, with the radius of a wooden rod as stiff as it is there. Green pieces, those without bark, bend about
+/// ten times as easily as wood, which is what half the radius does.
+pub(super) fn rod(s: &Stem, wood: &MeshData) -> Stem {
+    let mut s = s.clone();
+    if !s.fan && wood.indices.is_empty() {
+        // The skin closes to a point at its ends, but what sits there has more to hold on to.
+        let least = 0.3 * s.radius.iter().copied().fold(0.0, f32::max);
+        s.radius.iter_mut().for_each(|r| *r = r.max(least) * 0.55);
+    }
+    s
+}
+
 /// A tuft that bends as a fan is no rod that others could hang on.
 fn bears(t: &Thing) -> bool {
     t.sways.as_ref().is_some_and(|s| !s.fan) && !t.still && !t.copies.is_empty() && !t.skin.m.indices.is_empty() && !stub(t)
@@ -157,7 +169,7 @@ pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
         let (id, bends) = *parts.entry(key).or_insert_with(|| {
             let [wood, leaf, flesh] = split();
             match &c.piece.sways {
-                Some(s) if bending.contains(&c.name) => (plant.stem(&c.name, s.clone(), wood, leaf, flesh), true),
+                Some(s) if bending.contains(&c.name) => (plant.stem(&c.name, rod(s, &wood), wood, leaf, flesh), true),
                 _ => (plant.part(&c.name, wood, leaf, flesh), false),
             }
         });
