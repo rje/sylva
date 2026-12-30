@@ -91,12 +91,16 @@ pub enum Pattern {
     Ridged,
     /// `noise` that meets itself after a turn: `ring(a, along, lumps a turn)`.
     Ring,
-    /// Cells: distance to the middle of the nearest, to the border, and a number that only this cell has.
+    /// Cells: distance to the middle of the nearest, to the border, and a number that only this cell has. With `x` and `y` alone they are flat. For flat ones a fourth value says how many
+    /// times higher than wide they really are; the border is then as far off as it is on the thing, in widths.
     Cells,
     /// Inside a stone with `n` flat faces, 1 across: 0 on its skin, more within.
     Hull,
     /// One number for each whole number.
     Hash,
+    /// Ragged flakes that lap over one another, one to a unit of `x` and `y`: how high the topmost stands, how near its rim is, 0 to 1,
+    /// and a number that only this flake has.
+    Flakes,
 }
 
 #[derive(Clone, Debug)]
@@ -295,10 +299,20 @@ impl Field {
             Edge(a, l) => Step::Edge([self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)], l.clone()),
             Ask(p) => Step::Ask(p.clone()),
         };
-        // The same variable or number again needs no second step.
+        // What does not depend on the place is worked out now.
+        let step = match step {
+            Step::Op(o, ids, n) if ids[..n as usize].iter().all(|k| matches!(self.steps[*k as usize], Step::Is(_))) => {
+                let known = ids.map(|k| (if let Some(Step::Is(v)) = self.steps.get(k as usize) { *v } else { Vec3::ZERO }, 0.0));
+                Step::Is(op(o, &known[..n as usize]).0)
+            }
+            step => step,
+        };
+        // The same again needs no second step.
         let key = match &step {
             Step::Is(v) => Some(format!("{:?}", v.to_array().map(f32::to_bits))),
             Step::Var(i) => Some(format!("v{i}")),
+            Step::Op(o, ids, n) => Some(format!("{o:?}{:?}", &ids[..*n as usize])),
+            Step::Pattern(p, seed, ids, n) => Some(format!("{p:?}{seed}{:?}", &ids[..*n as usize])),
             _ => None,
         };
         if let Some(&k) = key.as_ref().and_then(|k| same.get(k)) {
@@ -338,7 +352,70 @@ impl Field {
     }
 }
 
+/// As many places at a time as [`Field::row`] works out.
+pub const ROW: usize = 64;
+
+impl Field {
+    /// The first `N` of its formulas at each of up to [`ROW`] places. Much faster than one place after the other.
+    pub fn row<const N: usize>(&self, places: &[Place]) -> Vec<[Vec3; N]> {
+        let n = places.len();
+        let mut room = ROOM.with_borrow_mut(|r| r.pop()).unwrap_or_default();
+        room.clear();
+        room.resize(self.steps.len() * n, (Vec3::ZERO, 0.0));
+        for (k, s) in self.steps.iter().enumerate() {
+            let (done, now) = room.split_at_mut(k * n);
+            s.run_row(done, places, &mut now[..n]);
+        }
+        let out = (0..n).map(|i| std::array::from_fn(|k| room[self.out[k] as usize * n + i].0)).collect();
+        ROOM.with_borrow_mut(|r| r.push(room));
+        out
+    }
+}
+
 impl Step {
+    fn run_row(&self, done: &[Known], places: &[Place], out: &mut [Known]) {
+        let n = places.len();
+        let of = |k: u32| &done[k as usize * n..(k as usize + 1) * n];
+        match self {
+            Step::Is(v) => out.fill((*v, 0.0)),
+            Step::Op(o, ids, count) => {
+                // One loop for each operation, so that none has to be looked up again for every place.
+                macro_rules! each {
+                    ($($k:ident)*) => {
+                        match o {
+                            $(Op::$k => match count {
+                                1 => out.iter_mut().zip(of(ids[0])).for_each(|(o, a)| *o = op(Op::$k, &[*a])),
+                                2 => out.iter_mut().zip(of(ids[0])).zip(of(ids[1])).for_each(|((o, a), b)| *o = op(Op::$k, &[*a, *b])),
+                                _ => out.iter_mut().zip(of(ids[0])).zip(of(ids[1])).zip(of(ids[2])).for_each(|(((o, a), b), c)| *o = op(Op::$k, &[*a, *b, *c])),
+                            },)*
+                            Op::Part(k) => out.iter_mut().zip(of(ids[0])).for_each(|(o, a)| *o = op(Op::Part(*k), &[*a])),
+                        }
+                    };
+                }
+                each!(Add Sub Mul Div Pow Neg Less More And Or Min Max Clamp Mix Smooth Abs Sin Cos Wave Floor Fract Round Sqrt Exp Atan2 Length Rgb)
+            }
+            Step::Pattern(kind, seed, ids, count) => {
+                if *count == 2 && matches!(kind, Pattern::Noise | Pattern::Ridged) && flat_row(*kind, *seed, of(ids[0]), of(ids[1]), places, out) {
+                    return;
+                }
+                let mut held = Held::none();
+                for (i, o) in out.iter_mut().enumerate() {
+                    let a = ids.map(|k| done[k as usize * n + i]);
+                    *o = pattern(*kind, *seed, &a[..*count as usize], &places[i], &mut held);
+                }
+            }
+            // The rest is rare: one place at a time.
+            _ => {
+                let known = done.len() / n.max(1);
+                let mut own = vec![(Vec3::ZERO, 0.0); known];
+                for (i, o) in out.iter_mut().enumerate() {
+                    own.iter_mut().enumerate().for_each(|(k, v)| *v = done[k * n + i]);
+                    *o = self.run(&own, &places[i]);
+                }
+            }
+        }
+    }
+
     fn run(&self, done: &[Known], p: &Place) -> Known {
         let v = |k: u32| done[k as usize];
         match self {
@@ -346,7 +423,7 @@ impl Step {
             Step::Var(i) => (Vec3::splat(p.of[*i]), p.change(*i)),
             Step::Op(o, a, n) => op(*o, &a.map(v)[..*n as usize]),
             Step::Many(o, a) => op(*o, &a.iter().map(|k| v(*k)).collect::<Vec<_>>()),
-            Step::Pattern(k, seed, a, n) => pattern(*k, *seed, &a.map(v)[..*n as usize], p),
+            Step::Pattern(k, seed, a, n) => pattern(*k, *seed, &a.map(v)[..*n as usize], p, &mut Held::none()),
             Step::Rand(site, a) => {
                 let f = unit(splitmix64(p.element ^ 0x5EED) ^ (u64::from(*site) << 20));
                 (v(a[0]).0.lerp(v(a[1]).0, f), 0.0)
@@ -409,6 +486,7 @@ pub fn smooth(t: f32) -> f32 {
     t * t * (3.0 - 2.0 * t)
 }
 
+#[inline(always)]
 fn op(o: Op, a: &[Known]) -> Known {
     let v = |k: usize| a[k].0;
     let w = |k: usize| a[k].1;
@@ -430,7 +508,10 @@ fn op(o: Op, a: &[Known]) -> Known {
             let (whole, e) = (v(1).x.fract() == 0.0 && v(1).x.abs() < 100.0, v(1).x);
             let b = if whole { v(0) } else { v(0).max(Vec3::ZERO) };
             let pow = |b: f32| if whole { b.powi(e as i32) } else { b.powf(e) };
-            (Vec3::new(pow(b.x), pow(b.y), pow(b.z)), (e * b.abs().max_element().max(1e-6).powf(e - 1.0)).abs().min(1e6) * w(0))
+            let out = if b.x == b.y && b.y == b.z { all(pow(b.x)) } else { Vec3::new(pow(b.x), pow(b.y), pow(b.z)) };
+            let size = b.abs().max_element();
+            let steep = if w(0) == 0.0 { 0.0 } else if size > 1e-6 { (e * out.abs().max_element() / size).abs() } else { (e * 1e-6f32.powf(e - 1.0)).abs() };
+            (out, steep.min(1e6) * w(0))
         }
         Op::Neg => (-v(0), w(0)),
         Op::Less => yes(v(0).x < v(1).x),
@@ -500,24 +581,140 @@ fn lumps(p: Vec3, turn: IVec3, seed: u32) -> f32 {
     mix(face(0), face(1), s.z)
 }
 
-fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place) -> Known {
+/// What a pattern looked up for the last place. In a row of a picture the next one mostly lies in the same square.
+struct Held {
+    /// For each size of lumps: the square, after how many the pattern repeats, and the slopes at its corners.
+    lumps: [(Vec3, IVec3, [glam::Vec2; 4]); 5],
+    /// The square, the repeat, and what random numbers the nine squares in and round it have.
+    cells: (Vec3, IVec3, [[f32; 6]; 9]),
+}
+
+impl Held {
+    #[inline(always)]
+    fn none() -> Self {
+        Self { lumps: [(Vec3::NAN, IVec3::ZERO, [glam::Vec2::ZERO; 4]); 5], cells: (Vec3::NAN, IVec3::ZERO, [[0.0; 6]; 9]) }
+    }
+
+    fn nine(&mut self, square: Vec3, turn: IVec3, numbers: impl Fn(i32, i32) -> [f32; 6]) -> &[[f32; 6]; 9] {
+        if self.cells.0 != square || self.cells.1 != turn {
+            let of = |k: i32| wrapped(square.as_ivec3() + IVec3::new(k % 3 - 1, k / 3 - 1, 0), turn);
+            self.cells = (square, turn, std::array::from_fn(|k| numbers(of(k as i32).x, of(k as i32).y)));
+        }
+        &self.cells.2
+    }
+}
+
+/// The same on a plane, for pictures: `x` and `y` only.
+#[inline(always)]
+fn flat_lumps(p: Vec3, turn: IVec3, seed: u32, held: &mut (Vec3, IVec3, [glam::Vec2; 4])) -> f32 {
+    let f = Vec3::new(p.x, p.y, 0.0).floor();
+    if held.0 != f || held.1 != turn {
+        *held = (f, turn, slopes(f, turn, seed));
+    }
+    let (x, y, w) = (p.x - f.x, p.y - f.y, &held.2);
+    let ease = |d: f32| d * d * d * (d * (d * 6.0 - 15.0) + 10.0);
+    let mix = |a: f32, b: f32, t: f32| a + (b - a) * t;
+    let corner = |k: usize, x: f32, y: f32| w[k].x * x + w[k].y * y;
+    let s = ease(x);
+    mix(mix(corner(0, x, y), corner(1, x - 1.0, y), s), mix(corner(2, x, y - 1.0), corner(3, x - 1.0, y - 1.0), s), ease(y))
+}
+
+fn slopes(square: Vec3, turn: IVec3, seed: u32) -> [glam::Vec2; 4] {
+    static WAYS: std::sync::LazyLock<[glam::Vec2; 16]> = std::sync::LazyLock::new(|| std::array::from_fn(|k| glam::Vec2::from_angle(k as f32 * TAU / 16.0) * 1.45));
+    std::array::from_fn(|k| {
+        let c = wrapped(square.as_ivec3() + IVec3::new(k as i32 % 2, k as i32 / 2, 0), turn);
+        WAYS[(hash(c.x, c.y, 0, seed) * 15.999) as usize]
+    })
+}
+
+/// In a picture that repeats, a pattern does so after as many whole cells as fit; its scale gives way a little. This is how many, and by
+/// how much, for a coordinate that changes by `wide` from one sample to the next.
+fn fitted(wide: f32, p: &Place) -> (i32, f32) {
+    let far = if p.wrap > 0.0 && p.cell > 0.0 { wide / p.cell * p.wrap } else { 0.0 };
+    if far > 0.01 { (far.round().max(1.0) as i32, far.round().max(1.0) / far) } else { (0, 1.0) }
+}
+
+/// Lumps of one size fade out between four and two samples each.
+fn seen(wide: f32, fine: f32) -> f32 {
+    1.0 - smooth((wide * fine - 0.25) / 0.25)
+}
+
+/// The same as [`pattern`] for flat noise in a row of a picture, many places at a time. Not where the scale changes along the row.
+fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], places: &[Place], out: &mut [Known]) -> bool {
+    let (n, p, across, up) = (out.len(), &places[0], x[0].1, y[0].1);
+    if p.wrap <= 0.0 || n > ROW || x.iter().any(|v| v.1 != across) || y.iter().any(|v| v.1 != up) {
+        return false;
+    }
+    let ((tx, sx), (ty, sy)) = (fitted(across, p), fitted(up, p));
+    let (turns, w) = (IVec3::new(tx, ty, 0), across.max(up));
+    let ridged = kind == Pattern::Ridged;
+    let (mut sum, mut weight, mut all, mut fine) = ([0.0f32; ROW], [1.0f32; ROW], 0.0, 1.0);
+    for o in 0..5u32 {
+        let s = seen(w, fine);
+        if s <= 0.0 && !ridged {
+            break;
+        }
+        let (mut px, mut py, mut fx, mut fy, mut lump) = ([0.0f32; ROW], [0.0f32; ROW], [0.0f32; ROW], [0.0f32; ROW], [0.0f32; ROW]);
+        if s > 0.0 {
+            for i in 0..n {
+                px[i] = x[i].0.x * sx * fine + o as f32 * 0.37;
+                py[i] = y[i].0.x * sy * fine + o as f32 * 0.37;
+            }
+            for i in 0..ROW {
+                (fx[i], fy[i]) = (px[i].floor(), py[i].floor());
+            }
+            let mut ways = [[0.0f32; ROW]; 8];
+            let mut known = [glam::Vec2::ZERO; 4];
+            for i in 0..n {
+                if i == 0 || fx[i] != fx[i - 1] || fy[i] != fy[i - 1] {
+                    known = slopes(Vec3::new(fx[i], fy[i], 0.0), turns * fine as i32, seed.wrapping_add(o * if ridged { 131 } else { 97 }));
+                }
+                for k in 0..4 {
+                    (ways[2 * k][i], ways[2 * k + 1][i]) = (known[k].x, known[k].y);
+                }
+            }
+            let ease = |d: f32| d * d * d * (d * (d * 6.0 - 15.0) + 10.0);
+            for i in 0..ROW {
+                let (x, y) = (px[i] - fx[i], py[i] - fy[i]);
+                let corner = |k: usize, x: f32, y: f32| ways[2 * k][i] * x + ways[2 * k + 1][i] * y;
+                let (a, b, c, d) = (corner(0, x, y), corner(1, x - 1.0, y), corner(2, x, y - 1.0), corner(3, x - 1.0, y - 1.0));
+                let (low, high) = (a + (b - a) * ease(x), c + (d - c) * ease(x));
+                lump[i] = low + (high - low) * ease(y);
+            }
+        }
+        for i in 0..ROW {
+            if ridged {
+                let r = 1.0 - (1.6 * lump[i]).abs().min(1.0);
+                sum[i] += (s * r * r + (1.0 - s) * 0.45) * weight[i] / fine;
+                weight[i] = if s > 0.0 { (r * 1.6).clamp(0.2, 1.0) } else { weight[i] };
+            } else {
+                sum[i] += s * lump[i] / fine;
+            }
+        }
+        all += 1.0 / fine;
+        fine *= 2.0;
+    }
+    for (o, sum) in out.iter_mut().zip(sum) {
+        *o = (Vec3::splat(if ridged { sum / all } else { (0.5 + 0.42 * sum).clamp(0.0, 1.0) }), w.min(1.0));
+    }
+    true
+}
+
+fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place, held: &mut Held) -> Known {
     let c = |k: usize| a.get(k).map_or(0.0, |v| v.0.x);
     let part = |k: usize| a.get(k).map_or(0.0, |v| v.1);
     // How far the pattern's own coordinates move from one sample to the next.
     let wide = |used: usize| (0..used).map(part).fold(0.0, f32::max);
-    // In a picture that repeats, a pattern does so after as many whole cells as fit; its scale gives way a little.
     let (mut at, mut turns) = (Vec3::new(c(0), c(1), c(2)), IVec3::ZERO);
     if p.wrap > 0.0 && p.cell > 0.0 {
         for k in 0..3 {
-            let far = part(k) / p.cell * p.wrap;
-            if far > 0.01 {
-                turns[k] = far.round().max(1.0) as i32;
-                at[k] *= turns[k] as f32 / far;
-            }
+            let (turn, scale) = fitted(part(k), p);
+            turns[k] = turn;
+            at[k] *= scale;
         }
     }
-    // Lumps of one size fade out between four and two samples each.
-    let seen = |wide: f32, fine: f32| 1.0 - smooth((wide * fine - 0.25) / 0.25);
+    let flat = p.wrap > 0.0 && a.len() == 2;
+    let mut lumps = |p: Vec3, turn: IVec3, seed: u32, size: u32| if flat { flat_lumps(p, turn, seed, &mut held.lumps[size as usize]) } else { lumps(p, turn, seed) };
     let known = |v: f32, w: f32| (Vec3::splat(v), w.min(1.0));
     match kind {
         Pattern::Noise | Pattern::Ring => {
@@ -532,7 +729,7 @@ fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place) -> Known {
                 if s <= 0.0 {
                     break;
                 }
-                sum += s * lumps(c * fine + o as f32 * if turn > 0.0 { Vec3::Y } else { Vec3::ONE } * 0.37, if turn > 0.0 { IVec3::X * (turn * fine) as i32 } else { turns * fine as i32 }, seed.wrapping_add(o * 97)) / fine;
+                sum += s * lumps(c * fine + o as f32 * if turn > 0.0 { Vec3::Y } else { Vec3::ONE } * 0.37, if turn > 0.0 { IVec3::X * (turn * fine) as i32 } else { turns * fine as i32 }, seed.wrapping_add(o * 97), o) / fine;
                 fine *= 2.0;
             }
             known((0.5 + 0.42 * sum).clamp(0.0, 1.0), w)
@@ -541,7 +738,7 @@ fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place) -> Known {
             let (c, w) = (at, wide(3));
             let (mut sum, mut fine, mut all, mut weight) = (0.0, 1.0, 0.0, 1.0);
             for o in 0..5u32 {
-                let r = 1.0 - (1.6 * lumps(c * fine + o as f32 * 0.37, turns * fine as i32, seed.wrapping_add(o * 131))).abs().min(1.0);
+                let r = 1.0 - (1.6 * lumps(c * fine + o as f32 * 0.37, turns * fine as i32, seed.wrapping_add(o * 131), o)).abs().min(1.0);
                 let s = seen(w, fine);
                 // A size too fine to see counts with its average.
                 sum += (s * r * r + (1.0 - s) * 0.45) * weight / fine;
@@ -551,9 +748,35 @@ fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place) -> Known {
             }
             known(sum / all, w)
         }
+        Pattern::Cells if a.len() != 3 => {
+            // Without a third coordinate the cells are flat.
+            let tall = if a.len() > 3 { c(3).max(1e-3) } else { 1.0 };
+            let f = Vec3::new(at.x, at.y, 0.0).floor();
+            let own = held.nine(f, turns, |i, j| [hash(i, j, 0, seed), hash(i, j, 0, seed ^ 0x5A17), hash(i, j, 0, seed ^ 0x71F1), 0.0, 0.0, 0.0]);
+            let near: [glam::Vec2; 9] = std::array::from_fn(|k| glam::Vec2::new(f.x + (k % 3) as f32 - 0.95 + 0.9 * own[k][0] - at.x, f.y + (k / 3) as f32 - 0.95 + 0.9 * own[k][1] - at.y));
+            let number = |k: usize| own[k][2];
+            let (mut best, mut far) = (0, f32::INFINITY);
+            for (k, q) in near.iter().enumerate() {
+                let d = q.length_squared();
+                if d < far {
+                    (best, far) = (k, d);
+                }
+            }
+            let middle = near[best];
+            let mut next = f32::INFINITY;
+            for (k, q) in near.iter().enumerate() {
+                if k != best {
+                    // To the wall halfway between the two, square to it as it lies on the thing.
+                    let d = *q - middle;
+                    next = next.min((q.length_squared() - far) * 0.5 / glam::Vec2::new(d.x, d.y / tall).length().max(1e-6));
+                }
+            }
+            (Vec3::new(far.sqrt(), next, number(best)), wide(2))
+        }
         Pattern::Cells => {
             let c = at;
-            let (f, mut best, mut next) = (c.floor(), (f32::INFINITY, 0.0, Vec3::ZERO), f32::INFINITY);
+            let (mut best, mut next) = ((f32::INFINITY, 0.0, Vec3::ZERO), f32::INFINITY);
+            let f = c.floor();
             let mut near = [(Vec3::ZERO, 0.0f32); 27];
             for (k, n) in near.iter_mut().enumerate() {
                 let o = Vec3::new((k % 3) as f32 - 1.0, (k / 3 % 3) as f32 - 1.0, (k / 9) as f32 - 1.0);
@@ -583,6 +806,33 @@ fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place) -> Known {
                 d = d.min(0.5 * (0.72 + 0.28 * h(3)) - c.dot(Vec3::new(r * round.cos(), y, r * round.sin())));
             }
             (Vec3::splat(d), wide(3))
+        }
+        Pattern::Flakes => {
+            let (w, floor) = (wide(2), at.floor());
+            let ragged = 0.32 * (flat_lumps(at * 2.0, turns * 2, seed ^ 5, &mut held.lumps[0]) + 0.5 * flat_lumps(at * 4.0, turns * 4, seed ^ 6, &mut held.lumps[1]));
+            let (mut best, mut top) = (Vec3::new(0.0, 1.0, 0.5), -1.0);
+            let nine = held.nine(Vec3::new(floor.x, floor.y, 0.0), turns, |i, j| std::array::from_fn(|z| hash(i, j, z as i32 + 1, seed)));
+            for (k, own) in nine.iter().enumerate() {
+                let g = floor + Vec3::new((k % 3) as f32 - 1.0, (k / 3) as f32 - 1.0, 0.0);
+                let order = own[0];
+                if order <= top {
+                    continue;
+                }
+                let dx = (at.x - g.x - 0.5 - (own[1] - 0.5) * 0.6) / (0.58 + 0.30 * own[2]);
+                let dy = (at.y - g.y - 0.5 - (own[3] - 0.5) * 0.6) / (0.58 + 0.30 * own[4]);
+                if dx.abs().max(dy.abs()) + ragged >= 1.0 {
+                    continue;
+                }
+                // Between an ellipse and a box, so that flakes have corners without being bricks.
+                let d = (dx.abs().powf(2.6) + dy.abs().powf(2.6)).powf(1.0 / 2.6) + ragged;
+                if d < 1.0 {
+                    top = order;
+                    // Lifted along the lower edge.
+                    let high = 0.16 + 0.58 * order + 0.24 * (0.5 - 0.5 * dy.clamp(-1.0, 1.0));
+                    best = Vec3::new(high * (1.0 - 0.25 * smooth((d - 0.86) / 0.14)), smooth((d - 0.80) / 0.20), own[5]);
+                }
+            }
+            (best, w)
         }
         Pattern::Hash => {
             (Vec3::splat(hash(at.x.round() as i32, at.y.round() as i32, at.z.round() as i32, seed)), 0.0)
@@ -705,6 +955,7 @@ impl Parser<'_> {
             "cells" => return Ok(Pattern(Pattern::Cells, site, a)),
             "hull" => return Ok(Pattern(Pattern::Hull, site, a)),
             "hash" => return Ok(Pattern(Pattern::Hash, site, a)),
+            "flakes" => return Ok(Pattern(Pattern::Flakes, site, a)),
             "min" => (Op::Min, 2, 9),
             "max" => (Op::Max, 2, 9),
             "clamp" => (Op::Clamp, 1, 3),
@@ -760,6 +1011,31 @@ mod tests {
         }
         for text in ["1 +", "foo(2)", "2 3", "(1", "min(1)", ""] {
             assert!(Formula::parse(text).is_err(), "{text} was taken");
+        }
+    }
+
+    #[test]
+    fn a_row_gives_what_single_places_give() {
+        let texts = ["noise(9 * u, 4 * v) ^ 0.7", "mix(rgb(1, 2, 3), flakes(6 * u, 5 * v), u > 0.4)", "cells(5 * u, 3 * v, 0, 2.5).y + cells(4 * u, 4 * v).z", "max(ridged(8 * u, 2 * v), abs(sin(9 * u))) / (1 + v)"];
+        let places: Vec<Place> = (0..ROW).map(|k| Place { wrap: 1.0, cell: 0.001, ..Default::default() }.with(U, k as f32 / ROW as f32).with(V, 0.31)).collect();
+        for text in texts {
+            let f = Field::new(&Formula::parse(text).unwrap().bind(&None).unwrap());
+            for (p, [got]) in places.iter().zip(f.row::<1>(&places)) {
+                assert!(got.distance(f.at(p)) < 1e-6, "{text}: {got} is not {}", f.at(p));
+            }
+        }
+    }
+
+    #[test]
+    fn flat_patterns_repeat_with_the_picture() {
+        for text in ["noise(7 * u, 3 * v)", "ridged(7 * u, 3 * v)", "cells(7 * u, 3 * v).y", "cells(7 * u, 3 * v, 0, 2.33).y", "cells(7 * u, 3 * v).z", "flakes(7 * u, 3 * v).x"] {
+            let look = |u: f32, v: f32| at(text, &Place { wrap: 1.0, cell: 0.001, ..Default::default() }.with(U, u).with(V, v));
+            let seen: Vec<f32> = (0..50).map(|k| look(0.013 + k as f32 * 0.019, 0.37)).collect();
+            assert!(seen.iter().any(|v| (v - seen[0]).abs() > 0.05), "{text} is flat");
+            for k in 0..50 {
+                let (u, v) = (0.013 + k as f32 * 0.019, 0.007 + k as f32 * 0.0191);
+                assert!((look(u, v) - look(u + 1.0, v + 1.0)).abs() < 1e-3, "{text} does not repeat at {u}, {v}");
+            }
         }
     }
 

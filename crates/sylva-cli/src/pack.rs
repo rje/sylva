@@ -462,7 +462,6 @@ mod tests {
         roughness = 0.9
         displacement_freq = 9.0
         [foliage]
-        leaf_shape = "rhododendron_oblong"
         leaf_length = 0.1
         leaf_width = 0.05
         deciduous = false

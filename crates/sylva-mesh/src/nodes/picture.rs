@@ -3,7 +3,7 @@
 use super::*;
 use rayon::prelude::*;
 use sylva_core::ImageBuf;
-use sylva_core::formula::{U, V};
+use sylva_core::formula::{ROW, U, V};
 
 /// What is painted at one spot: colour, roughness, how far the relief stands out, and how wide the spot is.
 #[derive(Clone, Copy, Default)]
@@ -14,6 +14,8 @@ struct Spot {
     cell: f32,
     /// How much light passes.
     through: f32,
+    /// How much of the sky it sees. Below 0: as its relief suggests.
+    open: f32,
 }
 
 /// Turns spots into pictures. Slopes come from the spots beside, those without width lie outside; `wraps` joins the edges.
@@ -41,7 +43,7 @@ fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 5] {
         let way = Vec3::new(-slope(beside(1, 0), beside(-1, 0)), -slope(beside(0, -1), beside(0, 1)), 1.0).normalize() * 0.5 + 0.5;
         let c = s.colour.clamp(Vec3::ZERO, Vec3::ONE).to_array().map(crate::raster::linear_to_srgb_u8);
         // Hollows see less of the sky.
-        let open = 1.0 - 0.6 * sylva_core::formula::smooth(-s.relief / deep);
+        let open = if s.open < 0.0 { 1.0 - 0.6 * sylva_core::formula::smooth(-s.relief / deep) } else { s.open };
         let h = byte(0.5 + 0.5 * s.relief / deep);
         let l = byte(s.through);
         [[c[0], c[1], c[2], 255], [byte(way.x), byte(way.y), byte(way.z), 255], [byte(open), byte(s.rough), 0, 255], [h, h, h, 255], [l, l, l, 255]]
@@ -68,17 +70,16 @@ fn painter<'a>(group: &'a NodeGraph, leaves: bool, path: &mut Vec<&'a str>) -> O
     None
 }
 
+/// The wood's picture of its own, laid out over the mesh.
 pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData) -> Res<()> {
-    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, false, seed, season, res, m)? {
+    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, false, seed, season, res, Some(m))? {
         (set.bark_albedo, set.bark_normal, set.bark_orm, set.bark_height) = (albedo, normal, orm, height);
-    }
-    if let Some([albedo, normal, orm, _, through]) = picture(recipe, group, true, seed, season, res.min(2048), m)? {
-        (set.leaf_albedo, set.leaf_normal, set.leaf_orm, set.leaf_sss) = (albedo, normal, orm, through);
     }
     Ok(())
 }
 
-fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, season: Season, res: u32, m: &mut MeshData) -> Res<Option<[ImageBuf; 5]>> {
+/// Colour, slopes, occlusion with roughness, height, and how much light passes. With a mesh only a picture of its own, without one only a tile.
+pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, season: Season, res: u32, m: Option<&mut MeshData>) -> Res<Option<[ImageBuf; 5]>> {
     let mut path = Vec::new();
     let Some(inputs) = painter(group, leaves, &mut path) else { return Ok(None) };
     let world = World { recipe, draft: false, needs: Mutex::default() };
@@ -90,25 +91,24 @@ fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, s
     let inner = Scope { world: &world, group: own, given: HashMap::new(), outline: None, seed: scope.seed, deep: 0, stand: Stand::HOME, above: Some(&scope), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let b = Block { scope: if path.is_empty() { &scope } else { &inner }, inputs, seed: splitmix64(scope.seed ^ hash_str(name)) };
     let rough = if leaves { recipe.foliage.roughness } else { recipe.bark.roughness };
-    let f = b.several(&[("colour", 0.5), ("rough", rough), ("relief", 0.0), ("through", 0.75)])?;
     let n = res as usize;
     let tile = b.number("tile", 0.0)?;
-    let paint = |p: &Place, relief_there: f32| {
-        let [colour, rough, relief, through] = f.all::<4>(p);
-        Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - relief_there, cell: p.cell, through: through.x }
+    if (tile > 0.0) == m.is_some() {
+        return if leaves && tile <= 0.0 { Err("a picture for leaves is a tile, which all of them share: give `tile`".into()) } else { Ok(None) };
+    }
+    let place = |i: usize| {
+        let (cell, x, y) = (tile / n as f32, (i % n) as f32 + 0.5, (n - 1 - i / n) as f32 + 0.5);
+        Place { cell, chart: [tile, tile], wrap: tile, ..Default::default() }.with(U, x * cell).with(V, y * cell)
     };
+    let all = b.several(&[("colour", 0.5), ("rough", rough), ("through", 0.75), ("open", -1.0), ("relief", 0.0)])?;
+    let spot = |[colour, rough, through, open, relief]: [Vec3; 5], cell: f32, less: f32| Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - less, cell, through: through.x, open: open.x };
     let spots = if tile > 0.0 {
-        let cell = tile / n as f32;
-        (0..n * n)
-            .into_par_iter()
-            .map(|i| {
-                let (x, y) = ((i % n) as f32 + 0.5, (n - 1 - i / n) as f32 + 0.5);
-                paint(&Place { cell, chart: [tile, tile], wrap: tile, ..Default::default() }.with(U, x * cell).with(V, y * cell), 0.0)
-            })
-            .collect()
-    } else if leaves {
-        return Err("a picture for leaves is a tile, which all of them share: give `tile`".into());
-    } else {
+        let row = |k: usize| {
+            let places: Vec<Place> = (k * ROW..((k + 1) * ROW).min(n * n)).map(place).collect();
+            all.row::<5>(&places).into_iter().map(|v| spot(v, tile / n as f32, 0.0)).collect::<Vec<_>>()
+        };
+        (0..(n * n).div_ceil(ROW)).into_par_iter().flat_map_iter(row).collect()
+    } else if let Some(m) = m {
         // In a small picture the gaps between patches may not fit; closer ones are better than none.
         let Some((mesh, tris)) = (0..4).find_map(|k| crate::skin::lay_out(m, n << k)) else { return Err("this surface is in too many pieces for a picture of its own".into()) };
         // The mesh has the coarse part of the relief already: what its corners would show of it.
@@ -136,7 +136,7 @@ fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, s
                         if within || (*border && w.iter().zip(edge).all(|(w, e)| *w > -1.5 * e)) {
                             let mix = |v: &[Vec3]| (0..3).map(|k| v[ids[k]] * w[k]).sum::<Vec3>();
                             let p = Place { cell, ..Default::default() }.at(mix(&mesh.positions)).facing(mix(&mesh.normals).normalize_or(Vec3::Y));
-                            out.push((y * n + x, within, paint(&p, (0..3).map(|k| there[ids[k]] * w[k]).sum())));
+                            out.push((y * n + x, within, spot(all.all(&p), cell, (0..3).map(|k| there[ids[k]] * w[k]).sum())));
                         }
                     }
                 }
@@ -148,6 +148,8 @@ fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, s
         found.iter().flatten().filter(|s| s.1).for_each(|s| spots[s.0] = s.2);
         *m = mesh;
         spots
+    } else {
+        Vec::new()
     };
     Ok(Some(develop(&spots, n, tile > 0.0)))
 }

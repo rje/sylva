@@ -13,7 +13,7 @@ use image::RgbaImage;
 use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::time::Instant;
-use sylva_core::{EditOp, GeneratedAsset, LeafShape, Season, SpeciesRecipe, StyleProfile, TargetProfile};
+use sylva_core::{EditOp, GeneratedAsset, Season, SpeciesRecipe, StyleProfile, TargetProfile};
 use sylva_mesh::MeshOptions;
 use sylva_render::{Camera, DiagMode, GpuAsset, RenderSceneSettings, Representation, SylvaRenderer, ViewportTarget};
 use sylva_species::{list_builtin_ids, load_builtin, load_from_path_or_id};
@@ -1721,43 +1721,6 @@ fn draw_studio_ui(
                     });
                 }
                 let shape_active = state.recipe.is_tree() || matches!(state.recipe.solver, sylva_core::GrowthSolver::Shrub | sylva_core::GrowthSolver::Vine);
-                let shape_row = ui.add_enabled_ui(shape_active, |ui| {
-                ui.spacing_mut().slider_width = (panel_w * 0.44).clamp(112.0, 155.0);
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new("Shape:").small().color(Color32::GRAY));
-                    let all_shapes = [
-                        LeafShape::OakLobed,
-                        LeafShape::BirchSerrate,
-                        LeafShape::WillowLanceolate,
-                        LeafShape::PineNeedleFascicle,
-                        LeafShape::SpruceNeedleSpray,
-                        LeafShape::MaplePalmate,
-                        LeafShape::OliveNarrow,
-                        LeafShape::CypressScale,
-                        LeafShape::IvyLobed,
-                        LeafShape::RhododendronOblong,
-                        LeafShape::BuxusOval,
-                    ];
-                    egui::ComboBox::from_id_salt("leaf_shape_dd")
-                        .selected_text(human_leaf_shape(state.recipe.foliage.leaf_shape))
-                        .width((panel_w - 52.0).max(110.0))
-                        .show_ui(ui, |ui| {
-                            let cur_shape = state.recipe.foliage.leaf_shape;
-                            for ls in all_shapes {
-                                let mut tmp = cur_shape;
-                                if ui.selectable_value(&mut tmp, ls, human_leaf_shape(ls)).clicked() && tmp != cur_shape {
-                                    state.push_undo();
-                                    state.recipe.foliage.leaf_shape = tmp;
-                                    state.mark_carousel_dirty();
-                                    act.changed_hero = true;
-                                }
-                            }
-                        });
-                });
-                });
-                if !shape_active {
-                    shape_row.response.on_disabled_hover_text("Leaf blade shapes apply to branching tree, shrub, and vine solvers only.");
-                }
                 if shape_active {
                     ui.spacing_mut().slider_width = (panel_w * 0.44).clamp(112.0, 155.0);
                     let before_lab = state.recipe.clone();
@@ -2032,22 +1995,6 @@ fn human_style_name(s: StyleProfile) -> &'static str {
         StyleProfile::Toon => "Toon",
         StyleProfile::LowPoly => "Low Poly",
         StyleProfile::Voxel => "Voxel",
-    }
-}
-
-fn human_leaf_shape(s: sylva_core::LeafShape) -> &'static str {
-    match s {
-        sylva_core::LeafShape::OakLobed => "Oak Lobed",
-        sylva_core::LeafShape::BirchSerrate => "Birch Serrate",
-        sylva_core::LeafShape::WillowLanceolate => "Willow Lanceolate",
-        sylva_core::LeafShape::PineNeedleFascicle => "Pine Fascicle",
-        sylva_core::LeafShape::SpruceNeedleSpray => "Spruce Spray",
-        sylva_core::LeafShape::MaplePalmate => "Maple Palmate",
-        sylva_core::LeafShape::OliveNarrow => "Olive Narrow",
-        sylva_core::LeafShape::BuxusOval => "Buxus Oval",
-        sylva_core::LeafShape::RhododendronOblong => "Rhododendron Oblong",
-        sylva_core::LeafShape::IvyLobed => "Ivy Lobed",
-        sylva_core::LeafShape::CypressScale => "Cypress Scale",
     }
 }
 

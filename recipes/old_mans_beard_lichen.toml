@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Fishbone Beard Lichen, Old Man's Beard (Usnea dasopoga) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/old_mans_beard_lichen.toml. The parts and what grows on them are in [assembly].
-recipe_version = 2
+recipe_version = 3
 id = "old_mans_beard_lichen"
 display_name = "Fishbone Beard Lichen, Old Man's Beard (Usnea dasopoga)"
 family = "fungi"
@@ -33,8 +33,6 @@ upper_color = [0.2, 0.17, 0.14]
 roughness = 0.85
 
 [foliage]                         # not used: a lichen has no leaves
-veins = "plain"
-leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.1
 leaf_width = 0.05
@@ -587,3 +585,39 @@ uv = ["a", "t"]
 [individuals]
 height = [0.8, 1.15]
 thread_length = [0.17, 0.24]
+
+# The picture of the bark: thin papery scales that lap over one another, lifted along their lower edge. Old ones are grey; where one has dropped, fresh bark shows.
+[nodes.bark_picture]
+bent_u = "(u + 0.01333 * (noise(3 * u, 1 * v) - 0.5) + 0.003167 * (noise(16 * u, 8 * v) - 0.5))"
+scale = "flakes(24 * bent_u, 17 * v)"
+chip = "flakes(52 * bent_u, 40 * v)"
+body = "0.45 * scale.x + 0.27 * chip.x + 0.13 * noise(7 * u, 3 * v) + 0.16 * noise(250 * u, 120 * v)"
+high = "clamp((body - 0.234) / 0.581) ^ 1.44"
+cut = "0.42 * scale.y + 0.3 * chip.y"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+grey = "(base.x + base.y + base.z) / 3"
+aged = "smooth(0.3, 0.72, 0.55 * scale.z + 0.45 * chip.z + 0.75 * (blotch - 0.5))"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.069 * mix(mix(mix(base, grey, 0.22), grey * rgb(1.1, 1.02, 0.94), 0.75 * aged) * (0.7 + 0.62 * high) * (0.88 + 0.2 * blotch), 0.7 * crevice, 0.75 * cut) * (0.56 + 0.44 * sees)"
+relief = "0.01555 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
+[nodes.leaf_picture]
+tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "blade"
+relief = "0.01 * (tone)"
+rough = "clamp(0.37 + 0.2 * tone, 0.42, 0.84)"
+through = "0.1"
+open = 1

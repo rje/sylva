@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Golden Barrel Cactus (Echinocactus grusonii)
 # Sizes come from the sources in quality/species/golden_barrel_cactus.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "golden_barrel_cactus"
 display_name = "Golden Barrel Cactus (Echinocactus grusonii)"
 family = "succulent"
@@ -27,8 +27,6 @@ upper_color = [0.085, 0.155, 0.05]
 roughness = 0.45
 
 [foliage]
-veins = "plain"
-leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.03
 leaf_width = 0.001
@@ -516,3 +514,43 @@ op = "paint"
 what = "@blade"
 colour = "rgb(0.9, 0.66, 0.05) * (1 + 0.24 * grain)"
 to = "flesh"
+
+# The picture of the bark: wax lies in patches. Wrinkles run across; scars are round and ringed.
+[nodes.bark_picture]
+chip = "(noise(16 * u, 8 * v) - 0.5)"
+fine = "noise(90 * u, 120 * v)"
+scars = "cells(11 * (u + 0.0095 * chip), 13 * v)"
+size = "max(0, 0.75 * (scars.z - 0.72))"
+scar = "(size > 0) * (1 - smooth(0.72 * size, size + 0.001, scars.x))"
+lip = "(size > 0) * max(0, 1 - abs((scars.x - 1.12 * size) / (0.3 * size + 0.001)))"
+flecks = "cells(70 * u, 76 * v)"
+fleck = "(flecks.z > 0.72) * (1 - smooth(0.06, 0.12 + 0.14 * fine, flecks.x))"
+high = "clamp(0.55 + 0.09 * (ridged(9 * u, 46 * v) - 0.39) + 0.14 * (fine - 0.5) - 0.45 * scar + 0.2 * lip + 0.08 * fleck)"
+cut = "max(scar, 0.45 * lip)"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.8 + 0.2 * high"
+shade = "base * (0.84 + 0.3 * high) * (0.83 + 0.33 * blotch)"
+skin = "mix(shade, 0.8 * shade + 0.055, 0.22 * smooth(0.476, 0.788, noise(6 * u, 8 * v)))"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "mix(mix(skin, 1.35 * base + 0.015, 0.4 * fleck), base * (0.2 + 0.6 * noise(48 * u, 28 * v)), 0.92 * cut) * (0.56 + 0.44 * sees)"
+relief = "0.01092 * (high - 0.5)"
+rough = "clamp(0.54 + 0.36 * cut + 0.16 * (0.5 - high) + 0.1 * (blotch - 0.5), 0.45, 0.96)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
+[nodes.leaf_picture]
+tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "blade"
+relief = "0.01 * (tone)"
+rough = "clamp(0.37 + 0.2 * tone, 0.42, 0.84)"
+through = "0.1"
+open = 1

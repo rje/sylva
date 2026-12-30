@@ -1,7 +1,7 @@
 # Camphor Tree (Camphora officinarum). A massive, low-forking evergreen: huge spreading limbs on a short, deeply fissured trunk under a billowing glossy crown wider than tall.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/camphor_tree.toml.
 
-recipe_version = 2
+recipe_version = 3
 id = "camphor_tree"
 display_name = "Camphor Tree (Camphora officinarum)"
 family = "broadleaf"
@@ -23,7 +23,7 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "furrowed_oak"            # drawn bark
+style = "furrowed_oak"
 base_color = [0.235, 0.2, 0.165]
 crevice_color = [0.075, 0.06, 0.05]
 upper_color = [0.24, 0.215, 0.18]
@@ -39,8 +39,6 @@ flare_decay = 10.9                # how fast the swelling of the foot dies away 
 seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
-side_veins = [3.5, 0.9, 0.9]
-leaf_shape = "birch_serrate"      # which vein map and twig builder
 deciduous = false                 # true drops foliage in winter
 leaf_length = 0.098               # leaf or needle length (m)
 leaf_width = 0.05                # leaf or needle width (m)
@@ -589,3 +587,60 @@ trunk_radius = [0.36, 0.8]
 leaf_length = [0.078, 0.12]
 leaf_width = [0.039, 0.058]
 petiole_length = [0.0195, 0.031]
+
+# The picture of the bark: thick ridges between furrows that wander and join, cut across into blocks, crumbling into flakes.
+[nodes.bark_picture]
+bent_u = "(u + 0.05 * (noise(3 * u, 3 * v) - 0.5) + 0.03 * (noise(40 * u, 24 * v) - 0.5))"
+bent_v = "(v + 0.1 * (noise(9 * u, 5 * v) - 0.5) + 0.03 * (noise(30 * u, 30 * v) - 0.5))"
+ridges = "cells(13 * bent_u, 3 * bent_v, 0, 4.33)"
+blocks = "cells(22 * bent_u, 9 * bent_v, 0, 2.44)"
+furrow = "1 - smooth(0.033, 0.15, ridges.y)"
+crack = "(1 - smooth(0.01, 0.085, blocks.y)) * (0.25 + 0.65 * smooth(0.26, 0.644, noise(8 * u, 7 * v)))"
+flake = "flakes(30 * bent_u, 17 * bent_v)"
+chip = "flakes(72 * bent_u, 44 * bent_v)"
+grain = "ridged(120 * bent_u, 30 * bent_v)"
+grit = "noise(230 * u, 170 * v)"
+split = "(1 - smooth(0.007, 0.045, cells(58 * bent_u, 11 * bent_v, 0, 5.3).y)) * smooth(0.308, 0.692, noise(26 * u, 12 * v))"
+ridge = "smooth(0.013, 0.34, ridges.y) ^ 0.55"
+body = "ridge * (0.72 + 0.16 * ridges.z + 0.12 * blocks.z) * (1 - 0.6 * crack) * (0.36 + 0.29 * (flake.x + chip.x) + 0.28 * grain) * (1 - 0.46 * split) + 0.08 * grit"
+high = "clamp((body - 0.023) / 0.935)"
+cut = "min(1, max(furrow, crack) + ridge * (0.24 * flake.y + 0.22 * chip.y + 0.55 * split))"
+old = "0.4 * blocks.z + 0.35 * flake.z + 0.25 * chip.z"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+cork = "mix(base, 0.3 * base.x + 0.45 * base.y + 0.25 * base.z, 0.35 + 0.4 * old) * mix(1, rgb(0.82, 1.06, 0.62), 0.2 * smooth(0.452, 0.716, noise(4 * u, 3 * v)))"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.112 * mix(0.45 * crevice, cork * (0.84 + 0.32 * old) * (0.88 + 0.2 * blotch) * (0.42 + 0.72 * (0.5 * grain + 0.5 * grit)), smooth(0.1, 0.6, high) * (1 - 0.62 * cut)) * (0.56 + 0.44 * sees)"
+relief = "0.0228 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: a midrib, side veins that leave it by turns and bend toward the tip, and a fine net between.
+[nodes.leaf_picture]
+bend = "0.15 * (noise(3 * u, 3 * v) - 0.5)"
+across = "2 * u - 1 + 0.028 * sin(3.1416 * v) + 0.045 * bend"
+off = "sqrt(across ^ 2 + 0.0004)"
+midrib = "exp(-max(0, off - 0.0235) * (52 + 135 * v)) * (1 - 0.42 * v ^ 2)"
+sway = "0.2 * (noise(4 * u, 4 * v) - 0.5)"
+count = "3.5 * v + 0.38 * (across > 0) - 0.9 * (2.95 * off ^ 1.52 + 0.08 * sin(3.2 * off)) + 0.58 * sway + 0.028 * (noise(10 * u, 10 * v) - 0.5)"
+side_vein = "0.9 * exp(-abs(count - round(count)) * (44 + 38 * off)) * (1 - 0.18 * off) * min(1, 3 * v)"
+beside = "smooth(0.008, 0.022, abs(across))"
+net = "beside * exp(-53 * cells(44 * (u + 0.09 * sway), 52 * (v + 0.08 * sway)).y)"
+fine = "beside * exp(-63 * cells(96 * (u + 0.09 * sway), 112 * (v + 0.08 * sway)).y)"
+tone = "0.5 + 0.83 * (0.68 * noise(6 * u, 6 * v) + 0.32 * noise(20 * u, 20 * v) - 0.5)"
+vein = "min(1, max(midrib, 0.78 * side_vein) + 0.165 * net + 0.045 * fine)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.029 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.008205 * (0.42 * max(midrib, 0.74 * side_vein) + 0.09 * net + 0.024 * fine + 0.126 * beside * abs(sin(3.1416 * count)) ^ 0.62 * (1 - 0.28 * off) + 0.08 * tone)"
+rough = "clamp(0.1538 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Barley (Hordeum vulgare) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "barley"
 display_name = "Barley (Hordeum vulgare)"
 family = "herbaceous"             # botanical family taxonomy id
@@ -31,7 +31,6 @@ roughness = 0.62                  # PBR roughness [0.2..1.0]
 
 [foliage]
 scan = "grass_blades"             # blades wear the scanned ones
-leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.21                # individual leaf/blade length (m)
 leaf_width = 0.0125                # individual leaf/blade width (m)
@@ -446,3 +445,17 @@ leaf_width = [0.0105, 0.0150]
 stem_count = [12.0, 23.0]
 spike_length = [0.064, 0.090]
 awn_length = [0.115, 0.145]
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"

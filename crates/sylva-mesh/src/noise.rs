@@ -82,35 +82,6 @@ pub fn grad_fbm2_tile(u: f32, v: f32, freq_x: i32, freq_y: i32, octaves: u32, se
     sum / norm.max(1e-5)
 }
 
-/// Multi-octave seamless periodic 2D Gradient ridged multifractal in `[0, 1]`.
-pub fn grad_ridged2_tile(u: f32, v: f32, freq_x: i32, freq_y: i32, octaves: u32, seed: u32) -> f32 {
-    let mut sum = 0.0;
-    let mut amp = 0.5;
-    let mut weight = 1.0;
-    let mut norm = 0.0;
-    let mut fx = freq_x.max(1);
-    let mut fy = freq_y.max(1);
-    for o in 0..octaves {
-        // Seamless per-octave phase offsets prevent horizontal/vertical grid-line alignment across octaves!
-        let n = grad2_tile(
-            u * fx as f32 + o as f32 * 0.373,
-            v * fy as f32 + o as f32 * 0.531,
-            fx,
-            fy,
-            seed.wrapping_add(o * 137),
-        );
-        let mut r = 1.0 - (n * 2.0 - 1.0).abs();
-        r = r * r * weight;
-        weight = (r * 1.65).clamp(0.25, 1.0);
-        sum += amp * r;
-        norm += amp;
-        amp *= 0.5;
-        fx *= 2;
-        fy *= 2;
-    }
-    (sum / norm.max(1e-5)).clamp(0.0, 1.0)
-}
-
 /// Seamless tileable 2D Worley returning `(f1, f2, cell_hash)` where `cell_hash in [0, 1)`
 /// uniquely identifies each rhytidome bark plate / scale / leaf areole for per-plate height & color!
 pub fn worley2_ext_tile(u: f32, v: f32, freq_x: i32, freq_y: i32, seed: u32) -> (f32, f32, f32) {
@@ -349,7 +320,7 @@ pub fn streaked(bark: &sylva_core::BarkParams, angle: f32, y: f32, color: glam::
     let light = 0.66 + 0.42 * at(5.0, 0.11, 811) + 0.26 * at(1.4, 0.045, 813);
     let old = ((at(3.2, 0.07, 817) - 0.42) * 2.6).clamp(0.0, 1.0);
     let grey = glam::Vec3::splat(color.dot(glam::Vec3::new(0.30, 0.59, 0.11)) * 1.12);
-    color.lerp(grey, old * 0.84 * bark.ridges.weather) * (1.0 + (light - 1.0) * (bark.ridges.weather * 2.0).min(1.0))
+    color.lerp(grey, old * 0.84 * bark.weather) * (1.0 + (light - 1.0) * (bark.weather * 2.0).min(1.0))
 }
 
 /// Seamless cylindrical 3D bark displacement sample wrapping cleanly around `angle in [0, TAU)`.

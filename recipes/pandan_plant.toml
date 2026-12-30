@@ -1,7 +1,7 @@
 # Fragrant Pandan (Pandanus amaryllifolius). A clump of short leaning stems on thin prop roots, each with a spiral fountain of long, soft, bright green, keeled leaves without big spines.
 # Sizes come from the sources in quality/species/pandan_plant.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "pandan_plant"
 display_name = "Fragrant Pandan (Pandanus amaryllifolius)"
 family = "herbaceous"
@@ -28,8 +28,6 @@ upper_color = [0.3, 0.27, 0.17]
 roughness = 0.82
 
 [foliage]
-veins = "along"
-leaf_shape = "willow_lanceolate" # only names the texture
 deciduous = false
 leaf_length = 0.62
 leaf_width = 0.038
@@ -301,3 +299,43 @@ op = "paint"
 what = "@body"
 colour = "tipped * (1 + 0.24 * grain)"
 uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
+
+# The picture of the bark: smooth, with soft blotches and fine pale pores that run across.
+[nodes.bark_picture]
+mottle = "noise(5 * u, 5 * v)"
+silk = "noise(32 * u, 4 * v)"
+pore = "smooth(0.836, 1.004, noise(8 * u, 56 * v))"
+body = "0.067 * mottle + 0.042 * silk - 0.04 * pore + 0.025 * noise(250 * u, 120 * v)"
+high = "clamp((body - 0.0156) / 0.1008)"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+skin = "mix(0.82 * crevice, 1.16 * base * (0.84 + 0.32 * mottle), high ^ 0.82)"
+lichen = "0.133 * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.049 * mix(skin * (0.88 + 0.24 * (0.65 * silk + 0.35 * mottle)) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
+relief = "0.00746 * (high - 0.5)"
+rough = "clamp(0.86 + 0.006 * pore - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: veins side by side from foot to tip, with a keel along the middle.
+[nodes.leaf_picture]
+rib = "ridged(44 * u, 3 * v)"
+tone = "noise(88 * u, 6 * v)"
+strong = "(1 - abs(2 * fract(11 * u) - 1)) ^ 3"
+keel = "exp(-16 * abs(2 * u - 1))"
+vein = "clamp(0.03 + 0.24 * rib + 0.42 * strong + 0.55 * keel)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01029 * (0.17 * rib + 0.08 * tone + 0.34 * strong + 0.2 * keel)"
+rough = "clamp(0.2384 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Pampas Grass (Cortaderia selloana) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "pampas_grass"
 display_name = "Pampas Grass (Cortaderia selloana)"
 family = "grass"                  # botanical family taxonomy id
@@ -30,7 +30,6 @@ roughness = 0.65                  # PBR roughness [0.2..1.0]
 
 [foliage]
 scan = "grass_blades"             # scanned blades to wear
-leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 1.5                 # individual leaf/blade length (m)
 leaf_width = 0.014                # individual leaf/blade width (m)
@@ -325,3 +324,17 @@ op = "paint"
 what = "@face"
 to = "flesh"
 colour = "mix(heart, silk, min(1, 0.4 + 0.9 * deep)) * draw(0.88, 1.1) * (0.85 + 0.25 * t)"
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"

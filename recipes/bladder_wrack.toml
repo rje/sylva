@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Bladder Wrack (Fucus vesiculosus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/bladder_wrack.toml.
-recipe_version = 2
+recipe_version = 3
 id = "bladder_wrack"
 display_name = "Bladder Wrack (Fucus vesiculosus)"
 family = "herbaceous"
@@ -30,8 +30,6 @@ upper_color = [0.1, 0.075, 0.02]
 roughness = 0.6
 
 [foliage]
-veins = "plain"
-leaf_shape = "willow_lanceolate"  # only names the texture
 deciduous = false
 leaf_length = 0.08
 leaf_width = 0.015
@@ -343,3 +341,32 @@ uv = ["a", "t"]
 [individuals]
 strap_length = [0.07, 0.10]
 strap_width = [0.012, 0.0185]
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
+[nodes.leaf_picture]
+tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "blade"
+relief = "0.01 * (tone)"
+rough = "clamp(0.229 + 0.2 * tone, 0.42, 0.84)"
+through = "0.1"
+open = 1

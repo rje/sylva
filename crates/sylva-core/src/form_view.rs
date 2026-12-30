@@ -63,7 +63,7 @@ pub fn about(op: &str) -> &'static str {
         "merge" => "Several things as one.",
         "part" => "Names a thing for the export, or keeps it still in the wind.",
         "paint" => "Sets colour, roughness and fine relief.",
-        "pattern" => "Noise, ridges or cells, in metres.",
+        "pattern" => "Noise, ridges, cells or flakes, in metres.",
         "measure" => "Reads a fact: height, facing, place along a line, distance to a thing, hollows.",
         "ramp" => "A value drawn as a curve.",
         "random" => "Another value for each copy, or for each run of the group.",

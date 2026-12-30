@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Saguaro Cactus (Carnegiea gigantea) (succulent family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "saguaro_cactus"
 display_name = "Saguaro Cactus (Carnegiea gigantea)"
 family = "succulent"              # botanical family taxonomy id
@@ -27,7 +27,6 @@ upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]
 roughness = 0.68                  # PBR roughness [0.2..1.0]
 
 [foliage]
-leaf_shape = "rhododendron_oblong" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.06                # individual leaf/blade length (m)
 leaf_width = 0.02                 # individual leaf/blade width (m)

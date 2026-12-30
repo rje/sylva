@@ -1,7 +1,7 @@
 # Cedar of Lebanon (Cedrus libani). An old tree: massive low trunk, heavy limbs, and dark foliage in broad level plates with sky between them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cedar_of_lebanon.toml.
 
-recipe_version = 2
+recipe_version = 3
 id = "cedar_of_lebanon"
 display_name = "Cedar of Lebanon (Cedrus libani)"
 family = "conifer"
@@ -24,7 +24,7 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "spruce_scaly"       # drawn bark
+style = "spruce_scaly"
 base_color = [0.105, 0.088, 0.075]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.04, 0.032, 0.028] # cracks, linear RGB [0..1]
 upper_color = [0.125, 0.11, 0.095] # upper trunk and limbs, linear RGB [0..1]
@@ -40,7 +40,6 @@ flare_decay = 12.9                # how fast the swelling of the foot dies away 
 seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
-leaf_shape = "spruce_needle_spray" # which vein map and twig builder
 deciduous = false                 # true drops foliage in winter
 leaf_length = 0.023               # leaf or needle length (m)
 leaf_width = 0.0012               # leaf or needle width (m)
@@ -558,3 +557,43 @@ leaf_length = [0.02, 0.026]
 leaf_width = [0.0011, 0.0014]
 cone_length = [0.08, 0.105]
 cone_width = [0.045, 0.055]
+
+# The picture of the bark: thin papery scales that lap over one another, lifted along their lower edge. Old ones are grey; where one has dropped, fresh bark shows.
+[nodes.bark_picture]
+bent_u = "(u + 0.01333 * (noise(3 * u, 1 * v) - 0.5) + 0.003167 * (noise(16 * u, 8 * v) - 0.5))"
+scale = "flakes(24 * bent_u, 17 * v)"
+chip = "flakes(52 * bent_u, 40 * v)"
+body = "0.45 * scale.x + 0.27 * chip.x + 0.13 * noise(7 * u, 3 * v) + 0.16 * noise(250 * u, 120 * v)"
+high = "clamp((body - 0.234) / 0.581) ^ 1.44"
+cut = "0.42 * scale.y + 0.3 * chip.y"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+grey = "(base.x + base.y + base.z) / 3"
+aged = "smooth(0.3, 0.72, 0.55 * scale.z + 0.45 * chip.z + 0.75 * (blotch - 0.5))"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.069 * mix(mix(mix(base, grey, 0.22), grey * rgb(1.1, 1.02, 0.94), 0.75 * aged) * (0.7 + 0.62 * high) * (0.88 + 0.2 * blotch), 0.7 * crevice, 0.75 * cut) * (0.56 + 0.44 * sees)"
+relief = "0.01555 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: a waxy needle with a ridge along the middle and rows of pale pores.
+[nodes.leaf_picture]
+pores = "0.3 * (noise(36 * u, 4 * v) - 0.5)"
+tone = "0.5 + 0.83 * (noise(14 * u, 10 * v) - 0.5)"
+ridge = "0.42 * exp(-4.2 * abs(2 * u - 1))"
+vein = "ridge + 0.45 * max(0, pores)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.021 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
+rough = "clamp(0.323 + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

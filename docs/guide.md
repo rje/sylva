@@ -70,7 +70,7 @@ A good order: sizes, then the way it grows, then leaves, then colours and bark, 
 | `[foliage] leaf_length`, `leaf_width` | Size of a leaf |
 | `[foliage] summer_color`, `spring_color`, `autumn_color`, `sss_color` | Colours of leaves; `sss_color` is light through the leaf |
 | `[foliage] deciduous` | `true`: leaves take their autumn colour. When they fall, `leafy` in `[nodes]` says |
-| `[bark] style`, `base_color`, `crevice_color`, `upper_color` | The bark. On soft plants `upper_color` is the colour of the stems |
+| `[bark] style` (relief of thick wood), `base_color`, `crevice_color`, `upper_color` | The bark. On soft plants `upper_color` is the colour of the stems |
 | `[individuals]` | Ranges that each seed draws its own sizes from. **They win over the fields above**: see the first of the typical mistakes |
 
 The graph in `[nodes]` sets the form.
@@ -212,8 +212,9 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
   every group knows: `height`, `trunk_radius`, `crown_radius`, `age`, `spring summer autumn winter` and `dead` (1 or 0), the recipe's colours `base crevice leaf accent`, `sky` (the way up, seen from inside the group), and every
   name in `[individuals]`.
 - **Directions.** A thing grows along its own Y, and its upper side looks to −Z. `rise = 90` is straight up. A copy on a line stands out from it; `turn = 180, lean = L - 90` leans it by `L` degrees from the way along.
-- **Material.** `to` in `paint` is `wood`, `leaf` or `flesh`. `[foliage] veins` says how the picture of a leaf looks: `plain`, `along`, `across` or `net`; `side_veins` gives the pairs, lean and strength of a net.
-- **Pictures of its own.** `paint` with `tile = 1` draws the picture of the bark, or with `to = "leaf"` that of the leaf, from formulas over a square `u v`: `colour`, `rough`, `relief`, and `through` for the light a leaf lets pass.
+- **Material.** `to` in `paint` is `wood`, `leaf` or `flesh`. 
+- **Pictures.** `paint` with `tile = 1` and no `what` draws the picture of the bark, or with `to = "leaf"` that of the leaf, from formulas over a square `u v`: `colour`, `rough`, `relief` in metres, `open` (how much sky a spot sees, 0 to 1), and `through` for the light a leaf lets pass.
+  Patterns repeat with the picture by themselves. Every recipe that has no scan ends with its two: `scots_pine` shows plates and flakes, `european_beech` a leaf with side veins. Give `tile` the same number as `[bark] tile`.
   What differs from leaf to leaf then goes into `tint`. One picture for each of the two; `agave` paints the marks that its leaves leave on each other in the bud.
 - **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending, and with `limbs = true` every line of a skin sways on its own, as the canes of a shrub do.
 

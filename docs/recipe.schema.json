@@ -90,7 +90,6 @@
         "canopy_density": 1.0,
         "deciduous": false,
         "leaf_length": 0.07999999821186066,
-        "leaf_shape": "oak_lobed",
         "leaf_width": 0.03999999910593033,
         "roughness": 0.5199999809265137,
         "spring_color": [
@@ -244,12 +243,6 @@
           "format": "float",
           "default": 0.18000000715255737
         },
-        "blocks": {
-          "description": "Blocks side by side across about two metres of bark, for the `blocky` style.",
-          "type": "integer",
-          "format": "uint32",
-          "minimum": 0
-        },
         "crevice_color": {
           "description": "Secondary crevice / fissure RGB albedo.",
           "type": "array",
@@ -289,28 +282,25 @@
             "$ref": "#/definitions/Peel"
           }
         },
-        "ridges": {
-          "description": "What the `ridged` style draws.",
-          "allOf": [
-            {
-              "$ref": "#/definitions/BarkRidges"
-            }
-          ]
-        },
         "roughness": {
           "type": "number",
           "format": "float",
           "default": 0.8799999952316284
         },
         "scan": {
-          "description": "A scanned surface from `sylva-mesh/surfaces` to use in place of the drawn `style`.",
+          "description": "A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.",
           "type": [
             "string",
             "null"
           ]
         },
         "style": {
-          "$ref": "#/definitions/BarkStyle"
+          "description": "How the wood itself is shaped: ridges, flakes, plates and corky feet of thick trunks. The graph paints the picture.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BarkStyle"
+            }
+          ]
         },
         "tile": {
           "description": "Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.",
@@ -333,6 +323,11 @@
           "format": "float",
           "default": 0.4000000059604645
         },
+        "weather": {
+          "description": "How much the bark weathers to grey, in streaks many metres long [0..1].",
+          "type": "number",
+          "format": "float"
+        },
         "wood_color": {
           "description": "Young wood, on the cut face of a stump.",
           "type": "array",
@@ -351,65 +346,6 @@
         "crevice_color",
         "upper_color"
       ]
-    },
-    "BarkRidges": {
-      "description": "The bark of the `ridged` style. The defaults make the soft, stringy bark of a redwood.",
-      "type": "object",
-      "properties": {
-        "across": {
-          "description": "Ridges side by side in one repeat of the texture (`bark.tile`).",
-          "type": "integer",
-          "format": "uint32",
-          "default": 15,
-          "minimum": 0
-        },
-        "along": {
-          "description": "Ridges one above the other in one repeat: 1 = as long as the repeat is wide.",
-          "type": "integer",
-          "format": "uint32",
-          "default": 1,
-          "minimum": 0
-        },
-        "depth": {
-          "description": "Depth of the furrows [0..1].",
-          "type": "number",
-          "format": "float",
-          "default": 0.7200000286102295
-        },
-        "fray": {
-          "description": "How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy.",
-          "type": "number",
-          "format": "float",
-          "default": 0.699999988079071
-        },
-        "furrow": {
-          "description": "Width of the furrows, least and most, as a share of a ridge.",
-          "type": "array",
-          "default": [
-            0.1599999964237213,
-            0.36000001430511475
-          ],
-          "items": {
-            "type": "number",
-            "format": "float"
-          },
-          "maxItems": 2,
-          "minItems": 2
-        },
-        "weather": {
-          "description": "How much the bark weathers to grey, in streaks many metres long [0..1].",
-          "type": "number",
-          "format": "float",
-          "default": 0.5
-        },
-        "weave": {
-          "description": "How far ridges wander from side to side: 0 = straight.",
-          "type": "number",
-          "format": "float",
-          "default": 0.5
-        }
-      },
-      "additionalProperties": false
     },
     "BarkStyle": {
       "oneOf": [
@@ -430,7 +366,7 @@
           ]
         },
         {
-          "description": "Long ridges that run into one another, parted by furrows. `bark.ridges` says how many, how long and how frayed.",
+          "description": "Long ridges that run into one another, parted by furrows.",
           "type": "string",
           "const": "ridged"
         },
@@ -888,9 +824,6 @@
           "type": "number",
           "format": "float"
         },
-        "leaf_shape": {
-          "$ref": "#/definitions/LeafShape"
-        },
         "leaf_width": {
           "description": "Individual leaf width in meters.",
           "type": "number",
@@ -902,24 +835,11 @@
           "default": 0.4399999976158142
         },
         "scan": {
-          "description": "Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`.",
+          "description": "Scanned leaves from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.",
           "type": [
             "string",
             "null"
           ]
-        },
-        "side_veins": {
-          "description": "Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. On an ivy leaf the third is\nhow pale the veins are, from 0 to 1.",
-          "type": [
-            "array",
-            "null"
-          ],
-          "items": {
-            "type": "number",
-            "format": "float"
-          },
-          "maxItems": 3,
-          "minItems": 3
         },
         "spring_color": {
           "description": "Spring fresh-shoot RGB.",
@@ -950,22 +870,10 @@
           },
           "maxItems": 3,
           "minItems": 3
-        },
-        "veins": {
-          "description": "How the picture of a leaf shows its veins, for leaves that a node graph makes.",
-          "anyOf": [
-            {
-              "$ref": "#/definitions/VeinStyle"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       },
       "additionalProperties": false,
       "required": [
-        "leaf_shape",
         "leaf_length",
         "leaf_width",
         "summer_color",
@@ -1145,22 +1053,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "LeafShape": {
-      "type": "string",
-      "enum": [
-        "oak_lobed",
-        "birch_serrate",
-        "willow_lanceolate",
-        "pine_needle_fascicle",
-        "spruce_needle_spray",
-        "maple_palmate",
-        "olive_narrow",
-        "cypress_scale",
-        "ivy_lobed",
-        "rhododendron_oblong",
-        "buxus_oval"
-      ]
     },
     "LodParams": {
       "type": "object",
@@ -1447,30 +1339,6 @@
         "nanite",
         "lod",
         "ue57"
-      ]
-    },
-    "VeinStyle": {
-      "oneOf": [
-        {
-          "description": "Smooth skin with a little wax; hardly lets light through.",
-          "type": "string",
-          "const": "plain"
-        },
-        {
-          "description": "Parallel lines from foot to tip; on a round leaf, spokes from the middle.",
-          "type": "string",
-          "const": "along"
-        },
-        {
-          "description": "Many fine parallel side veins from the midrib to the margin.",
-          "type": "string",
-          "const": "across"
-        },
-        {
-          "description": "A midrib with side veins and a net between them.",
-          "type": "string",
-          "const": "net"
-        }
       ]
     },
     "WindParams": {

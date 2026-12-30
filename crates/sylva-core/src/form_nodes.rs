@@ -44,7 +44,7 @@ pub const OPS: [(&str, &[&str]); 19] = [
     ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart", "plumb"]),
     ("merge", &["@of"]),
     ("part", &["@what", "=called", "pick", "still", "limbs"]),
-    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "tint", "flat"]),
+    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "open", "tint", "flat"]),
 ];
 
 /// The operations whose result is a value: a number or colour that may differ from place to place.
@@ -95,7 +95,8 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
                 "cells" => Pattern::Cells,
                 "hull" => Pattern::Hull,
                 "hash" => Pattern::Hash,
-                other => return Err(one_of("kind", other, &["noise", "ridged", "ring", "cells", "hull", "hash"])),
+                "flakes" => Pattern::Flakes,
+                other => return Err(one_of("kind", other, &["noise", "ridged", "ring", "cells", "hull", "hash", "flakes"])),
             };
             let mut at: Vec<Formula> = match inputs.get("at") {
                 None => (X..X + 3).map(Formula::Var).collect(),
@@ -115,13 +116,13 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
                 at.push(get("faces", 12.0)?);
             }
             let f = Formula::Pattern(kind, 1, at);
-            let usual = if kind == Pattern::Cells { "all" } else { "middle" };
+            let usual = if matches!(kind, Pattern::Cells | Pattern::Flakes) { "all" } else { "middle" };
             fit(match word("give", usual)? {
                 "all" => f,
-                "middle" => part(f, 0),
-                "border" => part(f, 1),
+                "middle" | "height" => part(f, 0),
+                "border" | "rim" => part(f, 1),
                 "number" => part(f, 2),
-                other => return Err(one_of("give", other, &["middle", "border", "number", "all"])),
+                other => return Err(one_of("give", other, &["middle", "border", "number", "height", "rim", "all"])),
             })
         }
         "measure" => fit(match word("what", "height")? {

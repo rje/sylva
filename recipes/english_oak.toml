@@ -1,7 +1,7 @@
 # Sylva Species Recipe — English Oak (Quercus robur)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 
-recipe_version = 2
+recipe_version = 3
 id = "english_oak"
 display_name = "English Oak (Quercus robur)"
 family = "broadleaf"              # broadleaf | conifer | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
@@ -66,7 +66,6 @@ second_order = true               # branches near the trunk are sculpted into th
 
 [foliage]
 scan = "oak_leaves"               # scanned leaves used in place of the drawn shape
-leaf_shape = "oak_lobed"          # oak_lobed | birch_serrate | willow_lanceolate | pine_needle_fascicle | spruce_needle_spray | maple_palmate | olive_narrow | cypress_scale | ivy_lobed | rhododendron_oblong | buxus_oval
 deciduous = true                  # true = drops foliage in winter variant
 leaf_length = 0.108               # individual leaf blade length (m) [0.015..0.35]
 leaf_width = 0.061                # individual leaf blade width (m) [0.005..0.25]

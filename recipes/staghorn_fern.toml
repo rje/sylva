@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Staghorn Fern (Platycerium bifurcatum)
 # Sizes come from the sources in quality/species/staghorn_fern.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "staghorn_fern"
 display_name = "Staghorn Fern (Platycerium bifurcatum)"
 family = "fern"
@@ -28,8 +28,6 @@ roughness = 0.85
 displacement_freq = 12.0
 
 [foliage]
-veins = "plain"
-leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.5
 leaf_width = 0.03
@@ -456,3 +454,48 @@ what = "@body"
 colour = "below * (leaf / rgb(0.185, 0.245, 0.14)) * (1 + 0.24 * grain)"
 to = "leaf"
 uv = ["0.5 + 0.5 * across", "t"]
+
+# The picture of the bark: thick ridges between furrows that wander and join, cut across into blocks, crumbling into flakes.
+[nodes.bark_picture]
+bent_u = "(u + 0.05 * (noise(3 * u, 3 * v) - 0.5) + 0.03 * (noise(40 * u, 24 * v) - 0.5))"
+bent_v = "(v + 0.1 * (noise(9 * u, 5 * v) - 0.5) + 0.03 * (noise(30 * u, 30 * v) - 0.5))"
+ridges = "cells(13 * bent_u, 3 * bent_v, 0, 4.33)"
+blocks = "cells(22 * bent_u, 9 * bent_v, 0, 2.44)"
+furrow = "1 - smooth(0.033, 0.15, ridges.y)"
+crack = "(1 - smooth(0.01, 0.085, blocks.y)) * (0.25 + 0.65 * smooth(0.26, 0.644, noise(8 * u, 7 * v)))"
+flake = "flakes(30 * bent_u, 17 * bent_v)"
+chip = "flakes(72 * bent_u, 44 * bent_v)"
+grain = "ridged(120 * bent_u, 30 * bent_v)"
+grit = "noise(230 * u, 170 * v)"
+split = "(1 - smooth(0.007, 0.045, cells(58 * bent_u, 11 * bent_v, 0, 5.3).y)) * smooth(0.308, 0.692, noise(26 * u, 12 * v))"
+ridge = "smooth(0.013, 0.34, ridges.y) ^ 0.55"
+body = "ridge * (0.72 + 0.16 * ridges.z + 0.12 * blocks.z) * (1 - 0.6 * crack) * (0.36 + 0.29 * (flake.x + chip.x) + 0.28 * grain) * (1 - 0.46 * split) + 0.08 * grit"
+high = "clamp((body - 0.023) / 0.935)"
+cut = "min(1, max(furrow, crack) + ridge * (0.24 * flake.y + 0.22 * chip.y + 0.55 * split))"
+old = "0.4 * blocks.z + 0.35 * flake.z + 0.25 * chip.z"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+cork = "mix(base, 0.3 * base.x + 0.45 * base.y + 0.25 * base.z, 0.35 + 0.4 * old)"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.112 * mix(0.45 * crevice, cork * (0.84 + 0.32 * old) * (0.88 + 0.2 * blotch) * (0.42 + 0.72 * (0.5 * grain + 0.5 * grit)), smooth(0.1, 0.6, high) * (1 - 0.62 * cut)) * (0.56 + 0.44 * sees)"
+relief = "0.0228 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
+[nodes.leaf_picture]
+tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "blade"
+relief = "0.01 * (tone)"
+rough = "clamp(0.5768 + 0.2 * tone, 0.42, 0.84)"
+through = "0.1"
+open = 1

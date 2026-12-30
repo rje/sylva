@@ -126,32 +126,6 @@ pub enum GrowthSolver {
     Deadwood,
 }
 
-/// The bark of the `ridged` style. The defaults make the soft, stringy bark of a redwood.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(default, deny_unknown_fields)]
-pub struct BarkRidges {
-    /// Ridges side by side in one repeat of the texture (`bark.tile`).
-    pub across: u32,
-    /// Ridges one above the other in one repeat: 1 = as long as the repeat is wide.
-    pub along: u32,
-    /// Width of the furrows, least and most, as a share of a ridge.
-    pub furrow: [f32; 2],
-    /// Depth of the furrows [0..1].
-    pub depth: f32,
-    /// How far ridges wander from side to side: 0 = straight.
-    pub weave: f32,
-    /// How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy.
-    pub fray: f32,
-    /// How much the bark weathers to grey, in streaks many metres long [0..1].
-    pub weather: f32,
-}
-
-impl Default for BarkRidges {
-    fn default() -> Self {
-        Self { across: 15, along: 1, furrow: [0.16, 0.36], depth: 0.72, weave: 0.5, fray: 0.7, weather: 0.5 }
-    }
-}
-
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum BarkStyle {
@@ -167,7 +141,7 @@ pub enum BarkStyle {
     GreenCulm,
     FibrousFern,
     CypressFibrous,
-    /// Long ridges that run into one another, parted by furrows. `bark.ridges` says how many, how long and how frayed.
+    /// Long ridges that run into one another, parted by furrows.
     Ridged,
     /// Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
     SucculentSkin,
@@ -177,23 +151,6 @@ pub enum BarkStyle {
     Ribboned,
     /// Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
     Blocky,
-}
-
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case")]
-pub enum LeafShape {
-    #[default]
-    OakLobed,
-    BirchSerrate,
-    WillowLanceolate,
-    PineNeedleFascicle,
-    SpruceNeedleSpray,
-    MaplePalmate,
-    OliveNarrow,
-    CypressScale,
-    IvyLobed,
-    RhododendronOblong,
-    BuxusOval,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
@@ -537,8 +494,9 @@ fn default_flare_lobes() -> u32 { 6 }
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct BarkParams {
+    /// How the wood itself is shaped: ridges, flakes, plates and corky feet of thick trunks. The graph paints the picture.
     pub style: BarkStyle,
-    /// A scanned surface from `sylva-mesh/surfaces` to use in place of the drawn `style`.
+    /// A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scan: Option<String>,
     /// Base lower-trunk linear-ish RGB albedo (0..1).
@@ -558,15 +516,12 @@ pub struct BarkParams {
     /// Circumferential/longitudinal furrow frequency.
     #[serde(default = "default_disp_freq")]
     pub displacement_freq: f32,
-    /// Blocks side by side across about two metres of bark, for the `blocky` style.
-    #[serde(default = "default_blocks", skip_serializing_if = "is_default_blocks")]
-    pub blocks: u32,
     /// Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.
     #[serde(default = "default_bark_tile", skip_serializing_if = "is_default_bark_tile")]
     pub tile: f32,
-    /// What the `ridged` style draws.
-    #[serde(default, skip_serializing_if = "is_default_ridges")]
-    pub ridges: BarkRidges,
+    /// How much the bark weathers to grey, in streaks many metres long [0..1].
+    #[serde(default = "default_weather", skip_serializing_if = "is_default_weather")]
+    pub weather: f32,
     /// Subtle base moss tint strength.
     #[serde(default = "default_moss")]
     pub base_moss: f32,
@@ -624,8 +579,9 @@ fn default_upper_start() -> f32 { 0.4 }
 fn default_roughness() -> f32 { 0.88 }
 fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
-fn is_default_ridges(x: &BarkRidges) -> bool {
-    *x == BarkRidges::default()
+fn default_weather() -> f32 { 0.5 }
+fn is_default_weather(x: &f32) -> bool {
+    *x == 0.5
 }
 
 fn default_bark_tile() -> f32 {
@@ -637,8 +593,6 @@ fn is_default_bark_tile(x: &f32) -> bool {
 }
 
 fn default_moss() -> f32 { 0.18 }
-fn default_blocks() -> u32 { 13 }
-fn is_default_blocks(n: &u32) -> bool { *n == default_blocks() }
 fn default_wood() -> [f32; 3] { [0.56, 0.39, 0.22] }
 fn default_heart() -> [f32; 3] { [0.40, 0.235, 0.115] }
 fn is_default_wood(c: &[f32; 3]) -> bool { *c == default_wood() }
@@ -817,34 +771,12 @@ impl CollarParams {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case")]
-pub enum VeinStyle {
-    /// Smooth skin with a little wax; hardly lets light through.
-    #[default]
-    Plain,
-    /// Parallel lines from foot to tip; on a round leaf, spokes from the middle.
-    Along,
-    /// Many fine parallel side veins from the midrib to the margin.
-    Across,
-    /// A midrib with side veins and a net between them.
-    Net,
-}
-
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
-    pub leaf_shape: LeafShape,
-    /// Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`.
+    /// Scanned leaves from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scan: Option<String>,
-    /// How the picture of a leaf shows its veins, for leaves that a node graph makes.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub veins: Option<VeinStyle>,
-    /// Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. On an ivy leaf the third is
-    /// how pale the veins are, from 0 to 1.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub side_veins: Option<[f32; 3]>,
     /// Whether this species sheds leaves in winter (false for evergreen conifers).
     #[serde(default = "default_deciduous")]
     pub deciduous: bool,
@@ -874,10 +806,7 @@ fn default_leaf_rough() -> f32 { 0.44 }
 impl Default for FoliageParams {
     fn default() -> Self {
         Self {
-            leaf_shape: LeafShape::OakLobed,
             scan: None,
-            veins: None,
-            side_veins: None,
             deciduous: false,
             leaf_length: 0.08,
             leaf_width: 0.04,

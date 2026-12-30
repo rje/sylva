@@ -392,7 +392,7 @@ A body that is told to keep still (a wall, stems tied to it, runners in the grou
 
 ### Trees
 
-All 170, compared old beside new in summer, and a sample also from close by, in winter, in spring and at a third of their age. With them every plant is a graph. The growth solvers and twig builders, about 6,000 lines, are deleted.
+All 170, compared old beside new in summer, and a sample also from close by, in winter, in spring and at a third of their age. With them every plant is a graph. With the growth solvers and twig builders about 8,400 lines of Rust are gone.
 
 - **Grow** is the one new operation: from given lines toward points, a step at a time, each step to the points nearest to it. It is the space colonisation that the tree solver had inside, and what Houdini artists build from a loop. Wood gets thicker by the ends that hang on it, so Thicken is not needed, and the crown is points in a heap of balls, so neither is Crown.
 - **`keep`** lets a given line go on as itself. Without it the trunk of a pine would turn into its strongest branch.
@@ -415,6 +415,6 @@ One run each.
 - Copy has 18 inputs.
 - One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
 - Not built: Blend, Fracture, Coat, and the processes Settle, Flow and Drape. Thicken and Crown turned out not to be needed.
-- The bark of trees and leaf pictures come from settings (`[bark]`, `[collar]`, `[foliage]`), not from the graph, though a graph can paint both.
+- The coarse relief of thick bark (`[bark] style`), the sculpted base of trees (`[collar]`) and peeling bark come from settings, not from the graph. Scans are settings too.
 - Reach goes straight to its goals; it does not go round obstacles.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

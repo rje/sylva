@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Golden Wheat Clump (Triticum aestivum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "wheat_clump"
 display_name = "Golden Wheat Clump (Triticum aestivum)"
 family = "herbaceous"             # botanical family taxonomy id
@@ -31,7 +31,6 @@ roughness = 0.62                  # PBR roughness [0.2..1.0]
 
 [foliage]
 scan = "grass_blades"             # blades wear the scanned ones
-leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.20                # individual leaf/blade length (m)
 leaf_width = 0.010                # individual leaf/blade width (m)
@@ -447,3 +446,17 @@ stem_count = [15.0, 27.0]
 spike_length = [0.068, 0.082]
 florets_per_spikelet = [3.0, 5.0]
 awn_length = [0.025, 0.048]
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"

@@ -1,7 +1,7 @@
 # London Plane (Platanus x hispanica). Patchwork bark in cream, olive and brown, huge twisting limbs, maple-like leaves, hanging bristly balls.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 2
+recipe_version = 3
 id = "london_plane"
 display_name = "London Plane (Platanus x hispanica)"
 family = "broadleaf"
@@ -23,7 +23,7 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "mottled"                 # drawn bark
+style = "mottled"
 base_color = [0.36, 0.36, 0.24]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.17, 0.14, 0.095] # cracks, linear RGB [0..1]
 upper_color = [0.5, 0.49, 0.37]   # upper trunk and limbs, linear RGB [0..1]
@@ -39,8 +39,6 @@ flare_decay = 12.7                # how fast the swelling of the foot dies away 
 seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
-side_veins = [5.2, 1, 1]
-leaf_shape = "maple_palmate"      # which vein map and twig builder
 deciduous = true                  # true drops foliage in winter
 leaf_length = 0.162               # leaf or needle length (m)
 leaf_width = 0.215                # leaf or needle width (m)
@@ -501,3 +499,49 @@ trunk_radius = [0.45, 0.75]
 leaf_length = [0.152, 0.178]
 leaf_width = [0.202, 0.245]
 petiole_length = [0.055, 0.095]
+
+# The picture of the bark: thin plates drop off one by one, large and small. Each bares bark of its own age: fresh bark is palest, the oldest plates are darkest.
+[nodes.bark_picture]
+bent_u = "(u + 0.08333 * (noise(9 * u, 7 * v) - 0.5))"
+bent_v = "(v + 0.08333 * (noise(9 * u, 7 * v) - 0.5))"
+large = "cells(6 * bent_u, 4 * bent_v)"
+small = "cells(13 * bent_u, 8 * bent_v)"
+streak = "noise(24 * u, 12 * v)"
+fallen = "small.z > 0.62"
+years = "mix(large.z, (small.z - 0.62) / 0.38, fallen)"
+rim = "1 - smooth(0, 0.04, mix(large.y, small.y, fallen))"
+pore = "smooth(0.812, 0.98, noise(70 * u, 50 * v))"
+body = "0.22 * years - 0.1 * rim - 0.05 * pore + 0.04 * noise(250 * u, 120 * v)"
+high = "clamp((body - -0.061) / 0.31) ^ 1.77"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+cut = "0.35 * rim + 0.25 * pore"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.24 * mix(mix(1.45 * base + 0.05, base, smooth(0.36, 0.4, years)), crevice, smooth(0.7, 0.74, years)) * (0.86 + 0.28 * streak) * (0.88 + 0.2 * blotch) * (1 - 0.45 * cut) * (0.56 + 0.44 * sees)"
+relief = "0.007818 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: main veins fan out from the stalk, one to each lobe, with a fine web between.
+[nodes.leaf_picture]
+far = "max(0.0001, length(u - 0.5, v - 0.08))"
+turn = "abs(atan2(u - 0.5, v - 0.08))"
+ribs = "(1 - 0.14 * far) * exp(-far * (48 + 32 * far) * min(turn, min(abs(turn - 0.681), abs(turn - 1.361))))"
+web = "ridged(24 * u, 24 * v)"
+tone = "0.5 + 0.83 * (noise(14 * u, 14 * v) - 0.5)"
+vein = "min(1, 0.98 * ribs + 0.05 * web)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.026 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01019 * (0.68 * ribs + 0.024 * web + 0.14 * tone)"
+rough = "clamp(0.2948 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

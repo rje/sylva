@@ -1,7 +1,7 @@
 # Paperbark Maple (Acer griseum). Copper-red bark that peels in papery curls, leaves of three blunt-toothed leaflets, scarlet autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_maple.toml.
 
-recipe_version = 2
+recipe_version = 3
 id = "paperbark_maple"
 display_name = "Paperbark Maple (Acer griseum)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -48,8 +48,6 @@ blend = [1.18, 0.11, 0.085, 0.165] # narrow crotch: share of bough and trunk rad
 second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
-side_veins = [7, 1, 0.9]
-leaf_shape = "maple_palmate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
 leaf_length = 0.09               # individual leaf/blade length (m)
 leaf_width = 0.1                # individual leaf/blade width (m)
@@ -619,3 +617,44 @@ leaf_width = [0.09, 0.11]
 leaflet_length = [0.048, 0.07]
 leaflet_width = [0.026, 0.038]
 petiole_length = [0.024, 0.045]
+
+# The picture of the bark: smooth, with soft blotches and fine pale pores that run across.
+[nodes.bark_picture]
+mottle = "noise(5 * u, 5 * v)"
+silk = "noise(32 * u, 4 * v)"
+pore = "smooth(0.836, 1.004, noise(8 * u, 56 * v))"
+body = "0.067 * mottle + 0.042 * silk - 0.04 * pore + 0.025 * noise(250 * u, 120 * v)"
+high = "clamp((body - 0.0156) / 0.1008)"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+skin = "mix(0.82 * crevice, 1.16 * base * (0.84 + 0.32 * mottle), high ^ 0.82)"
+lichen = "0.1429 * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.049 * mix(skin * (0.88 + 0.24 * (0.65 * silk + 0.35 * mottle)) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
+relief = "0.00746 * (high - 0.5)"
+rough = "clamp(0.86 + 0.006 * pore - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: main veins fan out from the stalk, one to each lobe, with a fine web between.
+[nodes.leaf_picture]
+far = "max(0.0001, length(u - 0.5, v - 0.08))"
+turn = "abs(atan2(u - 0.5, v - 0.08))"
+ribs = "(1 - 0.14 * far) * exp(-far * (48 + 32 * far) * min(turn, min(abs(turn - 0.681), abs(turn - 1.361))))"
+web = "ridged(24 * u, 24 * v)"
+tone = "0.5 + 0.83 * (noise(14 * u, 14 * v) - 0.5)"
+vein = "min(1, 0.98 * ribs + 0.05 * web)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.026 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01019 * (0.68 * ribs + 0.024 * web + 0.14 * tone)"
+rough = "clamp(0.2572 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

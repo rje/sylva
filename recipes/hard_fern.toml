@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Hard Fern (Blechnum spicant) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/hard_fern.toml.
-recipe_version = 2
+recipe_version = 3
 id = "hard_fern"
 display_name = "Hard Fern (Blechnum spicant)"
 family = "herbaceous"
@@ -32,8 +32,6 @@ upper_color = [0.1, 0.05, 0.035]
 roughness = 0.6
 
 [foliage]
-side_veins = [8, 0.8, 0.4]
-leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.31
 leaf_width = 0.058
@@ -384,3 +382,44 @@ colour = "mix(mix(green * draw(0.93, 1.07) * (0.9 + 0.2 * noise(3 * q, 4.5 * t) 
 [individuals]
 leaf_length = [0.24, 0.37]
 leaves_per_shoot = [18, 30]
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: a midrib, side veins that leave it by turns and bend toward the tip, and a fine net between.
+[nodes.leaf_picture]
+bend = "0.15 * (noise(3 * u, 3 * v) - 0.5)"
+across = "2 * u - 1 + 0.028 * sin(3.1416 * v) + 0.045 * bend"
+off = "sqrt(across ^ 2 + 0.0004)"
+midrib = "exp(-max(0, off - 0.0235) * (52 + 135 * v)) * (1 - 0.42 * v ^ 2)"
+sway = "0.2 * (noise(4 * u, 4 * v) - 0.5)"
+count = "8 * v + 0.38 * (across > 0) - 0.8 * (2.95 * off ^ 1.52 + 0.08 * sin(3.2 * off)) + 0.58 * sway + 0.028 * (noise(10 * u, 10 * v) - 0.5)"
+side_vein = "0.4 * exp(-abs(count - round(count)) * (44 + 38 * off)) * (1 - 0.18 * off) * min(1, 3 * v)"
+beside = "smooth(0.008, 0.022, abs(across))"
+net = "beside * exp(-53 * cells(44 * (u + 0.09 * sway), 52 * (v + 0.08 * sway)).y)"
+fine = "beside * exp(-63 * cells(96 * (u + 0.09 * sway), 112 * (v + 0.08 * sway)).y)"
+tone = "0.5 + 0.83 * (0.68 * noise(6 * u, 6 * v) + 0.32 * noise(20 * u, 20 * v) - 0.5)"
+vein = "min(1, max(midrib, 0.78 * side_vein) + 0.165 * net + 0.045 * fine)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.029 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.008205 * (0.42 * max(midrib, 0.74 * side_vein) + 0.09 * net + 0.024 * fine + 0.056 * beside * abs(sin(3.1416 * count)) ^ 0.62 * (1 - 0.28 * off) + 0.08 * tone)"
+rough = "clamp(0.2196 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

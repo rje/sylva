@@ -265,14 +265,12 @@ fn parts_that_touch_along_an_edge_share_no_edge_of_four_faces() {
 
 #[test]
 fn a_leaf_has_a_picture_of_its_own() {
-    let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/agave.toml")).unwrap();
-    let group: NodeGraph = toml::from_str("out = { op = \"paint\", what = \"@blade\", to = \"leaf\", tile = 1, colour = \"rgb(u > 0.5, 0, 0)\", through = 0.2 }\nblade = { op = \"solid\", inside = \"0.5 - r\" }").unwrap();
-    let mut set = crate::textures::bake_textures(&recipe, Season::Summer, 1, 128);
-    let bark = set.bark_albedo.data.clone();
-    picture::bake(&recipe, &group, 1, Season::Summer, 128, &mut set, &mut MeshData::default()).unwrap();
-    assert_eq!(bark, set.bark_albedo.data);
-    let red = |x: usize| set.leaf_albedo.data[(64 * 128 + x) * 4];
-    assert!(red(20) < 5 && red(100) > 250 && (50..53).contains(&set.leaf_sss.data[0]));
+    let mut recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/agave.toml")).unwrap();
+    recipe.nodes = Some(toml::from_str("out = { op = \"paint\", what = \"@blade\", to = \"leaf\", tile = 1, colour = \"rgb(u > 0.5, 0, 0)\", through = 0.2 }\nblade = { op = \"solid\", inside = \"0.5 - r\" }").unwrap());
+    let set = crate::textures::bake_textures(&recipe, Season::Summer, 1, 128);
+    let red = |b: &sylva_core::ImageBuf, x: usize| b.data[(64 * 128 + x) * 4];
+    assert!(red(&set.leaf_albedo, 20) < 5 && red(&set.leaf_albedo, 100) > 250 && (50..53).contains(&set.leaf_sss.data[0]));
+    assert!(red(&set.bark_albedo, 20).abs_diff(red(&set.bark_albedo, 100)) < 60, "the leaf's picture is on the bark");
 }
 
 #[test]
@@ -435,4 +433,14 @@ fn a_thinner_crown_has_fewer_twigs_on_the_same_branches() {
     assert_eq!(thin.branches.pos, full.branches.pos);
     let share = thin.organs.len() as f32 / full.organs.len() as f32;
     assert!((0.4..0.6).contains(&share), "{share}");
+}
+
+#[test]
+fn a_recipe_without_pictures_gets_plain_ones() {
+    let mut recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
+    recipe.nodes = None;
+    for leaves in [false, true] {
+        let [colour, ..] = tile(&recipe, leaves, 3, Season::Summer, 128);
+        assert!(colour.data.as_chunks::<4>().0.iter().any(|p| p[..3] != colour.data[..3]), "leaves {leaves}: one flat colour");
+    }
 }

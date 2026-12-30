@@ -9,7 +9,7 @@ type Step = fn(&mut Table);
 
 /// To rename, move or remove a field: change it in the code and in `recipes/`, and add a step here that does the same to a recipe's
 /// tables. A new field with a default needs no step.
-const STEPS: &[Step] = &[drop_growth_settings];
+const STEPS: &[Step] = &[drop_growth_settings, drop_picture_settings];
 
 /// Every plant is a graph now, which says itself how trunks and twigs grow.
 fn drop_growth_settings(recipe: &mut Table) {
@@ -26,6 +26,19 @@ fn drop_growth_settings(recipe: &mut Table) {
         if let Some(t) = recipe.get_mut(table).and_then(toml::Value::as_table_mut) {
             names.iter().for_each(|n| drop(t.remove(*n)));
         }
+    }
+}
+
+/// The graph paints bark and leaves. Weathering is the one thing left of `ridges`.
+fn drop_picture_settings(recipe: &mut Table) {
+    if let Some(bark) = recipe.get_mut("bark").and_then(toml::Value::as_table_mut) {
+        bark.remove("blocks");
+        if let Some(weather) = bark.remove("ridges").and_then(|r| r.get("weather").cloned()) {
+            bark.insert("weather".into(), weather);
+        }
+    }
+    if let Some(foliage) = recipe.get_mut("foliage").and_then(toml::Value::as_table_mut) {
+        ["leaf_shape", "veins", "side_veins"].iter().for_each(|n| drop(foliage.remove(*n)));
     }
 }
 
@@ -72,6 +85,13 @@ impl SpeciesRecipe {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn picture_settings_go_and_weathering_stays() {
+        let mut t: Table = toml::from_str("bark = { style = \"ridged\", blocks = 9, ridges = { across = 12, weather = 0.2 } }\nfoliage = { leaf_shape = \"oak_lobed\", veins = \"net\", leaf_length = 0.1 }").unwrap();
+        drop_picture_settings(&mut t);
+        assert_eq!(t, toml::from_str("bark = { style = \"ridged\", weather = 0.2 }\nfoliage = { leaf_length = 0.1 }").unwrap());
+    }
 
     #[test]
     fn an_old_recipe_takes_every_step_and_a_new_one_none() {

@@ -431,6 +431,13 @@ pub(crate) fn textures(recipe: &SpeciesRecipe, seed: u64, season: Season, res: u
     }
 }
 
+/// The tile that the graph paints for the leaves or for the wood, if it does: colour, slopes, occlusion with roughness, height, and how much light passes.
+pub(crate) fn tile(recipe: &SpeciesRecipe, leaves: bool, seed: u64, season: Season, res: u32) -> [sylva_core::ImageBuf; 5] {
+    static PLAIN: std::sync::LazyLock<NodeGraph> = std::sync::LazyLock::new(|| toml::from_str(include_str!("plain.toml")).expect("the built-in pictures are a graph"));
+    let paint = |group| picture::picture(recipe, group, leaves, seed, season, res, None).unwrap_or_else(|e| panic!("{}: {e}", recipe.id));
+    recipe.nodes.as_ref().and_then(paint).or_else(|| paint(&PLAIN)).expect("the built-in graph has both pictures")
+}
+
 fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec3> {
     let mut given: HashMap<String, Vec3> = recipe.individuals.keys().map(|k| (k.clone(), Vec3::splat(recipe.own(k, 0.0)))).collect();
     let g = &recipe.growth;

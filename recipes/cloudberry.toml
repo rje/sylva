@@ -1,6 +1,6 @@
 # Cloudberry (Rubus chamaemorus). Single low stems from a creeping root, each with two or three round lobed leaves and one white flower or one amber berry.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "cloudberry"
 display_name = "Cloudberry (Rubus chamaemorus)"
 family = "herbaceous"
@@ -32,8 +32,6 @@ upper_color = [0.2, 0.15, 0.07]
 roughness = 0.6
 
 [foliage]
-side_veins = [4, 1.2, 1]
-leaf_shape = "maple_palmate"       # veins that spread like a hand
 deciduous = true
 leaf_length = 0.041
 leaf_width = 0.075
@@ -555,3 +553,38 @@ uv = ["0.5 + 0.48 * x_ * shape", "t"]
 colour = "mix(rgb(0.86, 0.85, 0.82), straw, faded) * (0.95 + 0.05 * cos(9.4248 * x_)) * draw(0.93, 1.06)"
 
 # A few big amber drupelets over spread sepals.
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: main veins fan out from the stalk, one to each lobe, with a fine web between.
+[nodes.leaf_picture]
+far = "max(0.0001, length(u - 0.5, v - 0.08))"
+turn = "abs(atan2(u - 0.5, v - 0.08))"
+ribs = "(1 - 0.14 * far) * exp(-far * (48 + 32 * far) * min(turn, min(abs(turn - 0.681), abs(turn - 1.361))))"
+web = "ridged(24 * u, 24 * v)"
+tone = "0.5 + 0.83 * (noise(14 * u, 14 * v) - 0.5)"
+vein = "min(1, 0.98 * ribs + 0.05 * web)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.026 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01019 * (0.68 * ribs + 0.024 * web + 0.14 * tone)"
+rough = "clamp(0.464 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

@@ -109,8 +109,8 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
-| `style` | [BarkStyle](#barkstyle) |  |  |
-| `scan` | text |  | A scanned surface from `sylva-mesh/surfaces` to use in place of the drawn `style`. |
+| `style` | [BarkStyle](#barkstyle) |  | How the wood itself is shaped: ridges, flakes, plates and corky feet of thick trunks. The graph paints the picture. |
+| `scan` | text |  | A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints. |
 | `base_color` | 3 numbers |  | Base lower-trunk linear-ish RGB albedo (0..1). |
 | `crevice_color` | 3 numbers |  | Secondary crevice / fissure RGB albedo. |
 | `upper_color` | 3 numbers |  | Upper-trunk color (e.g. coppery red upper Scots Pine or crisp white Silver Birch). |
@@ -118,9 +118,8 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 | `roughness` | number | `0.88` | After `upper_transition_t`. |
 | `displacement_amp` | number | `0.018` | Vertex displacement depth in meters for macro bark relief. |
 | `displacement_freq` | number | `10.0` | Circumferential/longitudinal furrow frequency. |
-| `blocks` | whole number | `13` | Blocks side by side across about two metres of bark, for the `blocky` style. |
 | `tile` | number | `1.0` | Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show. |
-| `ridges` | [BarkRidges](#barkridges) |  | What the `ridged` style draws. |
+| `weather` | number | `0.5` | How much the bark weathers to grey, in streaks many metres long [0..1]. |
 | `base_moss` | number | `0.18` | Subtle base moss tint strength. |
 | `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
 | `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
@@ -151,10 +150,7 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
-| `leaf_shape` | [LeafShape](#leafshape) | `"oak_lobed"` |  |
-| `scan` | text |  | Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`. |
-| `veins` | [VeinStyle](#veinstyle) |  | How the picture of a leaf shows its veins, for leaves that a node graph makes. |
-| `side_veins` | 3 numbers |  | Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. On an ivy leaf the third is how pale the veins are, from 0 to 1. |
+| `scan` | text |  | Scanned leaves from `sylva-mesh/surfaces` to use in place of the picture that the graph paints. |
 | `deciduous` | true or false | `false` | Whether this species sheds leaves in winter (false for evergreen conifers). |
 | `leaf_length` | number | `0.08` | Individual leaf/needle length in meters. |
 | `leaf_width` | number | `0.04` | Individual leaf width in meters. |
@@ -200,25 +196,11 @@ Suggested motion for engines with a simple wind shader, passed on in the manifes
 - `"green_culm"`
 - `"fibrous_fern"`
 - `"cypress_fibrous"`
-- `"ridged"`: Long ridges that run into one another, parted by furrows. `bark.ridges` says how many, how long and how frayed.
+- `"ridged"`: Long ridges that run into one another, parted by furrows.
 - `"succulent_skin"`: Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
 - `"mottled"`: Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
 - `"ribboned"`: Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
 - `"blocky"`: Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
-
-### BarkRidges
-
-The bark of the `ridged` style. The defaults make the soft, stringy bark of a redwood.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `across` | whole number | `15` | Ridges side by side in one repeat of the texture (`bark.tile`). |
-| `along` | whole number | `1` | Ridges one above the other in one repeat: 1 = as long as the repeat is wide. |
-| `furrow` | 2 numbers | `[0.16, 0.36]` | Width of the furrows, least and most, as a share of a ridge. |
-| `depth` | number | `0.72` | Depth of the furrows [0..1]. |
-| `weave` | number | `0.5` | How far ridges wander from side to side: 0 = straight. |
-| `fray` | number | `0.7` | How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy. |
-| `weather` | number | `0.5` | How much the bark weathers to grey, in streaks many metres long [0..1]. |
 
 ### Peel
 
@@ -294,27 +276,6 @@ A second sculpted piece round the boughs above the base.
 | `boughs` | whole number |  | The most boughs it takes in, counted from the lowest. |
 | `blend` | 3 numbers | `[1.85, 0.11, 0.24]` | Width of the blend between bough and trunk: share of the bough's radius, least and most in metres. |
 | `cell` | number | `0.028` | Size of the sculpting grid's cells in metres. |
-
-### LeafShape
-
-- `"oak_lobed"`
-- `"birch_serrate"`
-- `"willow_lanceolate"`
-- `"pine_needle_fascicle"`
-- `"spruce_needle_spray"`
-- `"maple_palmate"`
-- `"olive_narrow"`
-- `"cypress_scale"`
-- `"ivy_lobed"`
-- `"rhododendron_oblong"`
-- `"buxus_oval"`
-
-### VeinStyle
-
-- `"plain"`: Smooth skin with a little wax; hardly lets light through.
-- `"along"`: Parallel lines from foot to tip; on a round leaf, spokes from the middle.
-- `"across"`: Many fine parallel side veins from the midrib to the margin.
-- `"net"`: A midrib with side veins and a net between them.
 
 ### ImpostorUse
 

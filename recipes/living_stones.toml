@@ -1,6 +1,6 @@
 # Living Stones (Lithops lesliei). A few pairs of thick flat-topped leaves sunk in the ground, brown-green with a fine ochre net, a yellow daisy from the slit.
 # Sizes come from the sources in quality/species/living_stones.toml. Units: metres, degrees, linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "living_stones"
 display_name = "Living Stones (Lithops lesliei)"
 family = "succulent"
@@ -30,8 +30,6 @@ upper_color = [0.10, 0.10, 0.06]
 roughness = 0.6
 
 [foliage]
-veins = "along"
-leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.026
 leaf_width = 0.030
@@ -396,3 +394,48 @@ what = "@body"
 colour = "tipped * (1 + 0.24 * grain)"
 to = "flesh"
 uv = ["a", "t"]
+
+# The picture of the bark: wax lies in patches. Wrinkles run across; scars are round and ringed.
+[nodes.bark_picture]
+chip = "(noise(16 * u, 8 * v) - 0.5)"
+fine = "noise(90 * u, 120 * v)"
+scars = "cells(11 * (u + 0.0095 * chip), 13 * v)"
+size = "max(0, 0.75 * (scars.z - 0.72))"
+scar = "(size > 0) * (1 - smooth(0.72 * size, size + 0.001, scars.x))"
+lip = "(size > 0) * max(0, 1 - abs((scars.x - 1.12 * size) / (0.3 * size + 0.001)))"
+flecks = "cells(70 * u, 76 * v)"
+fleck = "(flecks.z > 0.72) * (1 - smooth(0.06, 0.12 + 0.14 * fine, flecks.x))"
+high = "clamp(0.55 + 0.09 * (ridged(9 * u, 46 * v) - 0.39) + 0.14 * (fine - 0.5) - 0.45 * scar + 0.2 * lip + 0.08 * fleck)"
+cut = "max(scar, 0.45 * lip)"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.8 + 0.2 * high"
+shade = "base * (0.84 + 0.3 * high) * (0.83 + 0.33 * blotch)"
+skin = "mix(shade, 0.8 * shade + 0.055, 0.22 * smooth(0.476, 0.788, noise(6 * u, 8 * v)))"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "mix(mix(skin, 1.35 * base + 0.015, 0.4 * fleck), base * (0.2 + 0.6 * noise(48 * u, 28 * v)), 0.92 * cut) * (0.56 + 0.44 * sees)"
+relief = "0.01092 * (high - 0.5)"
+rough = "clamp(0.54 + 0.36 * cut + 0.16 * (0.5 - high) + 0.1 * (blotch - 0.5), 0.45, 0.96)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: veins side by side from foot to tip, with a keel along the middle.
+[nodes.leaf_picture]
+rib = "ridged(44 * u, 3 * v)"
+tone = "noise(88 * u, 6 * v)"
+strong = "(1 - abs(2 * fract(11 * u) - 1)) ^ 3"
+keel = "exp(-16 * abs(2 * u - 1))"
+vein = "clamp(0.03 + 0.24 * rib + 0.42 * strong + 0.55 * keel)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01029 * (0.17 * rib + 0.08 * tone + 0.34 * strong + 0.2 * keel)"
+rough = "clamp(0.417 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

@@ -1,7 +1,7 @@
 # Wild Service Tree (Torminalis glaberrima). Domed crown of glossy leaves like a maple's but set singly, flat bunches of white flowers, brown dotted fruit, squarish bark flakes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/wild_service_tree.toml.
 
-recipe_version = 2
+recipe_version = 3
 id = "wild_service_tree"
 display_name = "Wild Service Tree (Torminalis glaberrima)"
 family = "broadleaf"
@@ -23,7 +23,7 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "blocky"             # drawn bark
+style = "blocky"
 upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.87
 displacement_amp = 0.005          # relief of the mesh (m)
@@ -32,7 +32,6 @@ base_moss = 0.2                   # moss at the foot [0..1]
 base_color = [0.25, 0.225, 0.19]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.075, 0.055] # cracks
 upper_color = [0.27, 0.25, 0.225] # upper trunk and limbs
-blocks = 30
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
@@ -40,8 +39,6 @@ flare_decay = 29.2                # how fast the swelling of the foot dies away 
 seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
-side_veins = [9, 0.9, 0.6]
-leaf_shape = "maple_palmate"      # which vein map and twig builder
 deciduous = true
 leaf_length = 0.098               # leaf length without its stalk (m)
 leaf_width = 0.098                # leaf width (m)
@@ -585,3 +582,48 @@ trunk_radius = [0.15, 0.3]
 leaf_length = [0.082, 0.118]
 leaf_width = [0.082, 0.118]
 petiole_length = [0.027, 0.046]
+
+# The picture of the bark: blocks about as wide as tall, flat on top, with chipped edges and cracks that go deep.
+[nodes.bark_picture]
+bent_u = "(u + 0.04167 * (noise(6 * u, 6 * v) - 0.5) + 0.009389 * (noise(75 * u, 67.5 * v) - 0.5))"
+bent_v = "(v + 0.04167 * (noise(6 * u, 6 * v) - 0.5) + 0.009389 * (noise(67.5 * u, 75 * v) - 0.5))"
+blocks = "cells(30 * bent_u, 25 * bent_v, 0, 1.25)"
+flake = "flakes(75 * bent_u, 67.5 * bent_v)"
+gap = "1 - smooth(0.03, 0.15 + 0.12 * smooth(0.236, 0.692, noise(9 * u, 9 * v)), blocks.y)"
+grain = "noise(120 * u, 90 * v)"
+body = "(0.52 + 0.22 * smooth(0.05, 0.4, blocks.y) + 0.1 * blocks.z + 0.18 * flake.x) * (1 - 0.88 * gap) + 0.14 * (grain - 0.5)"
+high = "clamp((body - 0.037) / 0.957) ^ 1.04"
+cut = "0.9 * gap + 0.16 * flake.y * (1 - gap)"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+skin = "mix(0.82 * crevice, 1.16 * base * (0.84 + 0.32 * (0.6 * blocks.z + 0.4 * flake.z)), high ^ 0.82)"
+lichen = "0.1824 * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.158 * mix(skin * (0.88 + 0.24 * grain) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
+relief = "0.02233 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"
+
+# The picture of a leaf, `u` across it and `v` from foot to tip: main veins fan out from the stalk, one to each lobe, with a fine web between.
+[nodes.leaf_picture]
+far = "max(0.0001, length(u - 0.5, v - 0.08))"
+turn = "abs(atan2(u - 0.5, v - 0.08))"
+ribs = "(1 - 0.14 * far) * exp(-far * (48 + 32 * far) * min(turn, min(abs(turn - 0.681), abs(turn - 1.361))))"
+web = "ridged(24 * u, 24 * v)"
+tone = "0.5 + 0.83 * (noise(14 * u, 14 * v) - 0.5)"
+vein = "min(1, 0.98 * ribs + 0.05 * web)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.026 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01019 * (0.68 * ribs + 0.024 * web + 0.14 * tone)"
+rough = "clamp(0.2384 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

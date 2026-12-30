@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Broadleaf Cattail (Typha latifolia) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 2
+recipe_version = 3
 id = "broadleaf_cattail"
 display_name = "Broadleaf Cattail (Typha latifolia)"
 family = "grass"
@@ -31,9 +31,7 @@ upper_color = [0.16, 0.21, 0.09]
 roughness = 0.6
 
 [foliage]
-side_veins = [5.2, 1, 1]
 scan = "grass_blades"
-leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 1.85
 leaf_width = 0.017
@@ -299,3 +297,17 @@ leaf_width = [0.012, 0.021]
 trunk_radius = [0.0055, 0.0095]
 shoot_count = [11, 20]
 stem_count = [4, 8]
+
+# The picture of the bark: fine streaks along the stem.
+[nodes.bark_picture]
+streak = "noise(56 * u, 3 * v)"
+high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
+sees = "0.8 + 0.2 * high"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
+relief = "0.005 * (high - 0.5)"
+rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
+open = "sees"
