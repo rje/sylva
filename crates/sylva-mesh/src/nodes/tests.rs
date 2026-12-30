@@ -456,9 +456,19 @@ fn pumpkins_rest_on_the_soil() {
 /// Short bases that hold the stems of a clump together would tip over in the wind and take them along.
 #[test]
 fn a_stub_is_no_trunk() {
-    for id in ["common_reed", "foxglove", "garden_tulip"] {
+    for id in ["common_reed", "foxglove", "garden_tulip", "garden_carrot", "stemless_gentian"] {
         let limbs = shipped(id, 0, 1.0).0.limbs;
         assert!(limbs.is_none_or(|l| l.branches.is_empty() && l.organs.iter().all(|o| o.0.is_none())), "{id}: stems hang on the stub");
+    }
+}
+
+/// The wind asks how thick a stem is, also where only the sweep says so.
+#[test]
+fn a_sweep_knows_how_thick_it_is() {
+    for (radius, line) in [("radius = 0.2", ""), ("", "thick = 0.2")] {
+        let t = thing(&format!("bow = {{ op = \"line\", length = 5, rise = 90, steps = 9{}{line} }}\nout = {{ op = \"sweep\", line = \"@bow\", sides = 40{}{radius} }}", if line.is_empty() { "" } else { ", " }, if radius.is_empty() { "" } else { ", " })).unwrap();
+        let firm = &t.sways.as_ref().unwrap().radius;
+        assert!(firm.len() == 10 && firm.iter().all(|r| (r - 0.2).abs() < 0.003), "{firm:?}");
     }
 }
 

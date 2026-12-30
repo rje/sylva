@@ -209,9 +209,15 @@ when = "stage > 0.1"
 [nodes.fruit.origin]
 op = "points"
 
-[nodes.fruit.out]
+[nodes.fruit.whole]
 op = "merge"
 of = ["@body", "@ridged"]
+
+# A mushroom does not sway. Without this it would do so along the first of its ridges.
+[nodes.fruit.out]
+op = "part"
+what = "@whole"
+still = true
 
 # The picture of the bark: smooth, with soft blotches and fine pale pores that run across.
 [nodes.bark_picture]

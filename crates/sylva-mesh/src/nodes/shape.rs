@@ -340,6 +340,8 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
     let sides = b.formula("sides", 12.0)?;
     let mut skin = Skin::default();
     let (mut spans, mut welds) = (Vec::with_capacity(source.lines.len()), 0u32);
+    // How thick the first one is along its line, for the wind.
+    let mut firm: Vec<(f32, f32)> = vec![];
     for l in &source.lines {
         spans.push((skin.m.positions.len() as u32, skin.m.positions.len() as u32));
         // A thin line needs fewer than a thick one.
@@ -389,6 +391,13 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
             uncross(&mut loops, &rows.iter().map(|r| r.at).collect::<Vec<_>>());
         }
         let girth = rows.iter().enumerate().map(|(i, r)| (0..around).map(|s| loops[i * around + s].distance(r.at)).sum::<f32>() / around as f32).fold(0.0, f32::max) * TAU;
+        if firm.is_empty() {
+            // As thick as a round one with the same section.
+            firm = rows.iter().zip(loops.chunks(around)).map(|(r, ring)| {
+                let area: Vec3 = (0..around).map(|k| (ring[k] - r.at).cross(ring[(k + 1) % around] - r.at)).sum();
+                (r.t, (0.5 * area.length() / std::f32::consts::PI).sqrt())
+            }).collect();
+        }
         let (first, weld) = (skin.m.positions.len(), welds);
         welds += (rows.len() * around + 2) as u32;
         let mut grid = Grid { rows: vec![], across, panels };
@@ -457,7 +466,11 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
     }
     skin.smooth();
     let l = &source.lines[0];
-    let sways = (!turned).then(|| Stem { line: l.at.clone(), radius: l.thick.iter().map(|r| r.max(1e-4)).collect(), ..Default::default() });
+    // A line that says nothing of its thickness is as thick as what was made of it.
+    let thin = l.thick.iter().all(|r| *r < 1e-4);
+    let run = run_of(&l.at);
+    let thick = |k: usize| firm.iter().min_by(|a, b| (a.0 - run[k] / run[run.len() - 1].max(1e-6)).abs().total_cmp(&(b.0 - run[k] / run[run.len() - 1].max(1e-6)).abs())).map_or(0.0, |f| f.1);
+    let sways = (!turned).then(|| Stem { line: l.at.clone(), radius: l.thick.iter().enumerate().map(|(k, r)| if thin { thick(k) } else { *r }.max(1e-4)).collect(), ..Default::default() });
     Ok(Thing { skin, lines: source.lines.clone(), sways, spans, ..Default::default() })
 }
 

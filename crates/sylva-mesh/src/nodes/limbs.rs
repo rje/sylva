@@ -29,10 +29,18 @@ fn list(copies: &[Copied], by: Option<(usize, Copied)>, out: &mut Vec<Item>, tak
     }
 }
 
-/// A stub that stems stand on, at least seven times as tall as itself, is no trunk. It would tip over in the wind and take them along.
+/// A stub that others stand on, reaching at least seven times as far as it is long, is no trunk. It would tip over in the wind and
+/// take them along. Nor is one that lies wholly in the ground.
 pub(super) fn stub(t: &Thing) -> bool {
-    let long = |t: &Thing| t.sways.as_ref().map_or(0.0, |s| s.line.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>());
-    long(t) * 7.0 < t.copies.iter().filter(|c| !c.still).map(|c| c.size.y * long(&c.piece)).fold(0.0, f32::max)
+    let buried = t.sways.as_ref().is_some_and(|s| s.line[0].y < -1e-3 && s.line.iter().all(|p| p.y <= 0.0));
+    let long = t.sways.as_ref().map_or(0.0, |s| s.line.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>());
+    t.copies.iter().any(|c| !c.still && (buried || c.size.y * reach(&c.piece) > 7.0 * long))
+}
+
+/// How far a thing reaches from where it stands, with all that it carries.
+fn reach(t: &Thing) -> f32 {
+    let own = t.skin.m.positions.iter().map(|p| p.length()).fold(0.0, f32::max);
+    t.copies.iter().map(|c| c.at.length() + c.size.max_element() * reach(&c.piece)).fold(own, f32::max)
 }
 
 /// A tuft that bends as a fan is no rod that others could hang on.
