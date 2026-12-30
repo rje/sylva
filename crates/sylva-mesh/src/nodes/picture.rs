@@ -102,7 +102,7 @@ pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, s
     };
     let all = b.several(&[("colour", 0.5), ("rough", rough), ("through", 0.75), ("open", -1.0), ("relief", 0.0)])?;
     let spot = |[colour, rough, through, open, relief]: [Vec3; 5], cell: f32, less: f32| Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - less, cell, through: through.x, open: open.x };
-    let spots = if tile > 0.0 {
+    let mut spots: Vec<Spot> = if tile > 0.0 {
         let row = |k: usize| {
             let places: Vec<Place> = (k * ROW..((k + 1) * ROW).min(n * n)).map(place).collect();
             all.row::<5>(&places).into_iter().map(|v| spot(v, tile / n as f32, 0.0)).collect::<Vec<_>>()
@@ -151,7 +151,20 @@ pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, s
     } else {
         Vec::new()
     };
+    let from = if tile > 0.0 && !leaves { usual_strip(&spots, n) } else { 0 };
+    spots.chunks_mut(n).for_each(|row| row.rotate_left(from));
     Ok(Some(develop(&spots, n, tile > 0.0)))
+}
+
+/// Twigs wear only a strip at the left edge of the bark, a fiftieth of its width and the lowest quarter of its height. Where in a row the
+/// picture should start, so that this strip is about as bright as the rest and not all furrow. It repeats, so nothing else changes.
+fn usual_strip(spots: &[Spot], n: usize) -> usize {
+    let light = |rows: std::ops::Range<usize>, x: usize| rows.clone().map(|y| spots[y * n + x % n].colour.element_sum()).sum::<f32>() / rows.len() as f32;
+    let whole = (0..n).map(|x| light(0..n, x)).sum::<f32>() / n as f32;
+    let low: Vec<f32> = (0..n).map(|x| light(n - n / 4..n, x)).collect();
+    let wide = (n / 50).max(1);
+    let off = |from: usize| ((0..wide).map(|k| low[(from + k) % n]).sum::<f32>() / wide as f32 - whole).abs();
+    (0..32).map(|k| k * n / 32).min_by(|a, b| off(*a).total_cmp(&off(*b))).unwrap_or(0)
 }
 
 fn mean_edge(m: &MeshData) -> f32 {
