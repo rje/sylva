@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Puffball (Lycoperdon perlatum) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_puffball.toml. The parts and what grows on them are in [assembly].
-recipe_version = 4
+recipe_version = 5
 id = "common_puffball"
 display_name = "Common Puffball (Lycoperdon perlatum)"
 family = "fungi"

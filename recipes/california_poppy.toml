@@ -1,7 +1,7 @@
 # California Poppy (Eschscholzia californica). Low tuft of finely cut blue-green leaves under silky orange four-petalled cups on long bare stalks; pointed caps and long thin pods.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/california_poppy.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "california_poppy"
 display_name = "California Poppy (Eschscholzia californica)"
 family = "herbaceous"

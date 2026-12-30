@@ -1,7 +1,7 @@
 # Ponderosa Pine (Pinus ponderosa). Tall orange column of flat jigsaw-like bark plates under a narrow crown of long-needled tufts.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "ponderosa_pine"
 display_name = "Ponderosa Pine (Pinus ponderosa)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.25, 0.15, 0.085]
 height = 31.0                     # full height (m)
 crown_radius = 3.4                # horizontal crown radius (m)
 trunk_radius = 0.42               # base trunk radius (m)
-root_flare = 0.4                  # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -31,8 +29,6 @@ roughness = 0.88
 
 [collar]
 top = { fixed = 3.0 }             # height of the sculpted base (m)
-flare_decay = 12.0                # how fast the swelling dies away up the trunk
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 boughs = false
 
 [foliage]
@@ -184,10 +180,12 @@ fresh = "0.8 * clamp((plate.z - 0.62) / 0.25)"
 plated = "mix(0.8 * crevice, base * mix(1, rgb(1.28, 0.95, 0.78), fresh) * (0.84 + 0.34 * fract(7 * plate.z)), 0.12 + 0.88 * top)"
 shaded = "mix(crevice, mix(mix(base, plated, level < 0.5), upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-12 * max(0, y) / tall))"
 sides = 56
 
 [nodes.bark.shaped]

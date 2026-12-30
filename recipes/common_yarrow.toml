@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Yarrow (Achillea millefolium) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_yarrow.toml.
-recipe_version = 4
+recipe_version = 5
 id = "common_yarrow"
 display_name = "Common Yarrow (Achillea millefolium)"
 family = "herbaceous"

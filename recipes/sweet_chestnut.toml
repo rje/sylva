@@ -1,7 +1,7 @@
 # Sweet Chestnut (Castanea sativa). Massive trunk with ridges that twist round it, long saw-toothed leaves, spiny green burs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "sweet_chestnut"
 display_name = "Sweet Chestnut (Castanea sativa)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 27.0                     # full height (m)
 crown_radius = 6.6                # horizontal crown radius (m)
 trunk_radius = 0.62               # base trunk radius (m)
-root_flare = 0.6                  # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -31,9 +29,6 @@ roughness = 0.85
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 top = { fixed = 3.9 }             # height of the sculpted base (m)
-flutes = { count = 9, twist = 0.9, depth = 0.055, top = 3.8, fade = 0.6 } # hollows running up the lower trunk
-flare_decay = 12.4                # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -182,10 +177,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground, with 9 hollows that fade out 3.8 m up.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.132 * draw(0.8, 1.2) * exp(-12.4 * max(0, y) / tall)) + 0.055 * foot * clamp(1 - max(0, y) / 3.8) ^ 0.6 * wave(9 * a + 0.1432 * y)"
 
 [nodes.bark.shaped]
 op = "displace"

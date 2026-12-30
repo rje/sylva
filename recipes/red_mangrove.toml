@@ -1,7 +1,7 @@
 # Red Mangrove (Rhizophora mangle). A dense glossy crown lifted on a cage of arching stilt roots; pencil-shaped seedlings hang from the twigs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "red_mangrove"
 display_name = "Red Mangrove (Rhizophora mangle)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 9.5                      # full height (m)
 crown_radius = 3.75               # horizontal crown radius (m)
 trunk_radius = 0.13               # base trunk radius (m)
-root_flare = 0.0                  # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -31,8 +29,6 @@ roughness = 0.85
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 top = { fixed = 2.6 }             # height of the sculpted base (m)
-flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

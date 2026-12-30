@@ -1,7 +1,7 @@
 # Prayer Plant (Maranta leuconeura var. erythroneura), the red-veined form. A low clump of oval leaves held flat, each dark green with red side veins and a jagged light band along the middle.
 # Sizes come from the sources in quality/species/prayer_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "prayer_plant"
 display_name = "Prayer Plant (Maranta leuconeura)"
 family = "herbaceous"

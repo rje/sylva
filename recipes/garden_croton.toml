@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Garden Croton (Codiaeum variegatum) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "garden_croton"
 display_name = "Garden Croton (Codiaeum variegatum)"
 family = "shrub"

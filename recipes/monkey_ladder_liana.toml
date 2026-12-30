@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Monkey Ladder Liana (Entada gigas) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "monkey_ladder_liana"
 display_name = "Monkey Ladder Liana (Entada gigas)"
 family = "vine"

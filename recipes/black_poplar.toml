@@ -1,7 +1,7 @@
 # Black Poplar (Populus nigra). Leaning near-black furrowed trunk, heavy limbs that arch down and turn up, diamond leaves that flutter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "black_poplar"
 display_name = "Black Poplar (Populus nigra)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 25.0                     # full height (m)
 crown_radius = 6.6                # horizontal crown radius (m)
 trunk_radius = 0.8                # base trunk radius (m)
-root_flare = 0.45                 # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -31,8 +29,6 @@ tile = 1.8                        # width of bark that one repeat of the texture
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -182,10 +178,12 @@ upward = "smooth(0.46, 1.02, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.099 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

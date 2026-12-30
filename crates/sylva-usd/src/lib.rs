@@ -3360,7 +3360,6 @@ mod tests {
             target: TargetProfile::Ue57,
             growth: GrowthParams {
                 height: 10.0, crown_radius: 4.0, trunk_radius: 0.4,
-                root_flare: 0.4, flare_lobes: 6,
             },
             bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
                 base_color: [0.2, 0.16, 0.12],
@@ -3511,7 +3510,6 @@ mod tests {
             target: TargetProfile::Ue57,
             growth: GrowthParams {
                 height: 10.0, crown_radius: 4.0, trunk_radius: 0.4,
-                root_flare: 0.4, flare_lobes: 6,
             },
             bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
                 base_color: [0.2, 0.16, 0.12],

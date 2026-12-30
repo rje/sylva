@@ -1,7 +1,7 @@
 # Giant Sequoia (Sequoiadendron giganteum). A colossal cinnamon-red column with a flared foot, bare far up, under a billowing crown of cord-like shoots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "giant_sequoia"
 display_name = "Giant Sequoia (Sequoiadendron giganteum)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.2, 0.13, 0.07]
 height = 66.0                     # full height (m)
 crown_radius = 7.4                # horizontal crown radius (m)
 trunk_radius = 2.2                # base trunk radius (m)
-root_flare = 0.011                # basal flare strength [0..1.2]
-flare_lobes = 9
 
 [wind]
 sway = 0.18
@@ -32,11 +30,7 @@ tile = 4.0                        # width of bark that one repeat of the texture
 
 [collar]
 top = { fixed = 7.0 }             # height of the sculpted base (m)
-flutes = { count = 11, twist = 0.0, depth = 0.17, top = 7.5, fade = 0.8 }
-flare = 0.62                      # swelling of the trunk at the ground (share of its radius)
-flare_decay = 13.0                # how fast the swelling dies away up the trunk
 boughs = false
-seamless = 2.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false
@@ -167,10 +161,12 @@ light = "0.66 + 0.42 * ring(a, 0.11 * y, 31) + 0.26 * ring(a, 0.045 * y, 9)"
 worn = "0.336 * clamp(2.6 * (ring(a, 0.07 * y, 20) - 0.42))"
 grey = "1.12 * (0.3 * shaded.x + 0.59 * shaded.y + 0.11 * shaded.z)"
 
+# The trunk swells toward the ground, with 11 hollows that fade out 7.5 m up.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.62 * draw(0.8, 1.2) * exp(-13 * max(0, y) / tall)) + 0.17 * foot * clamp(1 - max(0, y) / 7.5) ^ 0.8 * wave(11 * a)"
 
 [nodes.bark.shaped]
 op = "displace"

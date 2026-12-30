@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Rhododendron Shrub (Rhododendron ponticum) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "rhododendron"
 display_name = "Rhododendron Shrub (Rhododendron ponticum)"
 family = "shrub"                  # botanical family taxonomy id

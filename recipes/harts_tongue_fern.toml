@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Hart's Tongue Fern (Asplenium scolopendrium) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/harts_tongue_fern.toml.
-recipe_version = 4
+recipe_version = 5
 id = "harts_tongue_fern"
 display_name = "Hart's Tongue Fern (Asplenium scolopendrium)"
 family = "fern"

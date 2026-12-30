@@ -1,7 +1,7 @@
 # Sylva Species Recipe — English Oak (Quercus robur)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "english_oak"
 display_name = "English Oak (Quercus robur)"
 family = "broadleaf"              # broadleaf | conifer | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
@@ -41,8 +41,6 @@ variation = 0.9                   # shape only; sizes are drawn from [individual
 height = 21.8                     # full height (m)
 crown_radius = 10.8               # target horizontal crown radius (m) [1.5..12.0]
 trunk_radius = 0.50               # base trunk radius (m) [0.10..1.50], blended with Pipe Model
-root_flare = 0.72                 # basal buttress flute multiplier [0.0..1.2]
-flare_lobes = 7                   # harmonic buttress lobe count [3..12]
 
 [wind]
 sway = 0.18                       # how far the plant swings (m)
@@ -207,10 +205,12 @@ upward = "smooth(0.41, 0.97, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.34 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.1584 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

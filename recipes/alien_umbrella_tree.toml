@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Alien Umbrella Tree (invented)
 # Sizes come from the sources in quality/species/alien_umbrella_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "alien_umbrella_tree"
 display_name = "Alien Umbrella Tree (invented)"
 family = "palm"

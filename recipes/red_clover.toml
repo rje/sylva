@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Red Clover (Trifolium pratense) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/red_clover.toml.
-recipe_version = 4
+recipe_version = 5
 id = "red_clover"
 display_name = "Red Clover (Trifolium pratense)"
 family = "herbaceous"

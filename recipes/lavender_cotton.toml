@@ -1,7 +1,7 @@
 # Lavender Cotton (Santolina chamaecyparissus). A tight low cushion of silver-white, finely knobbed foliage, dotted with bright yellow buttons on thin bare stalks.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/lavender_cotton.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "lavender_cotton"
 display_name = "Lavender Cotton (Santolina chamaecyparissus)"
 family = "shrub"                  # botanical family taxonomy id

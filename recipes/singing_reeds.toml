@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Singing Reeds (fantasy: Sylva original) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "singing_reeds"
 display_name = "Singing Reeds (fantasy: Sylva original)"
 family = "grass"

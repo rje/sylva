@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Oilseed Rape (Brassica napus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/oilseed_rape.toml.
-recipe_version = 4
+recipe_version = 5
 id = "oilseed_rape"
 display_name = "Oilseed Rape (Brassica napus)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Açaí Palm (Euterpe oleracea). A clump of very slender grey stems of all heights, each with a smooth green shaft and a small crown of long leaves whose leaflets hang like curtains.
 # Sizes come from the sources in quality/species/acai_palm.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "acai_palm"
 display_name = "Açaí Palm (Euterpe oleracea)"
 family = "palm"

@@ -1,7 +1,7 @@
 # Heavenly Bamboo (Nandina domestica). Unbranched canes in a clump, each topped by layers of airy, twice to three times divided leaves; upright sprays of red berries in winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/heavenly_bamboo.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "heavenly_bamboo"
 display_name = "Heavenly Bamboo (Nandina domestica)"
 family = "shrub"

@@ -1,6 +1,6 @@
 # Sago Palm (Cycas revoluta), a cycad. Sizes come from the sources in quality/species/sago_palm.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "sago_palm"
 display_name = "Sago Palm (Cycas revoluta)"
 family = "palm"                   # botanical family taxonomy id

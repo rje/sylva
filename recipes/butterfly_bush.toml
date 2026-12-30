@@ -1,7 +1,7 @@
 # Butterfly Bush (Buddleja davidii). Long arching shoots, each ending in a lilac cone of tiny flowers; narrow grey-green leaves, white beneath.
 # Sizes come from the sources in quality/species/butterfly_bush.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "butterfly_bush"
 display_name = "Butterfly Bush (Buddleja davidii)"
 family = "shrub"

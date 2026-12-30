@@ -1,7 +1,7 @@
 # Common Gorse (Ulex europaeus). A dense dark mound that is all green spines, with yellow pea flowers crowded between them in spring.
 # Sizes come from the sources in quality/species/common_gorse.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "common_gorse"
 display_name = "Common Gorse (Ulex europaeus)"
 family = "shrub"

@@ -1,6 +1,6 @@
 # Sizes come from the sources in quality/species/grass_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "grass_tree"
 display_name = "Austral Grass Tree (Xanthorrhoea australis)"
 family = "palm"

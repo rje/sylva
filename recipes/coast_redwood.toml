@@ -1,7 +1,7 @@
 # Coast Redwood (Sequoia sempervirens). The tallest tree: a dead-straight red-brown trunk with stringy furrows, and a narrow crown of short drooping limbs with flat feathery sprays.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "coast_redwood"
 display_name = "Coast Redwood (Sequoia sempervirens)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.2, 0.12, 0.07]
 height = 86.0                     # full height (m)
 crown_radius = 6.2                # horizontal crown radius (m)
 trunk_radius = 2.1               # base trunk radius (m)
-root_flare = 0.3                  # basal flare strength [0..1.2]
-flare_lobes = 8
 
 [wind]
 sway = 0.18
@@ -32,11 +30,7 @@ tile = 3.2                        # width of bark that one repeat of the texture
 
 [collar]
 top = { fixed = 9.0 }             # height of the sculpted base (m)
-flutes = { count = 9, twist = 0.06, depth = 0.15, top = 8.6, fade = 0.8 }
-flare = 0.6                      # swelling of the trunk at the ground (share of its radius)
-flare_decay = 17.0                # how fast the swelling dies away up the trunk
 boughs = false
-seamless = 2.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false
@@ -171,10 +165,12 @@ worn = "0.42 * clamp(2.6 * (ring(a, 0.07 * y, 20) - 0.42))"
 grey = "1.12 * (0.3 * shaded.x + 0.59 * shaded.y + 0.11 * shaded.z)"
 moss = "0.04 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground, with 9 hollows that fade out 8.6 m up.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.6 * draw(0.8, 1.2) * exp(-17 * max(0, y) / tall)) + 0.15 * foot * clamp(1 - max(0, y) / 8.6) ^ 0.8 * wave(9 * a + 0.009549 * y)"
 
 [nodes.bark.shaped]
 op = "displace"

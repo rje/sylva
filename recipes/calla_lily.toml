@@ -1,6 +1,6 @@
 # Calla Lily (Zantedeschia aethiopica). Clump of glossy arrow-shaped leaves on thick stalks; one-piece white funnels round a yellow finger just above them.
 # Units: metres, degrees, linear RGB [0..1]. Sizes come from the sources in quality/species/calla_lily.toml.
-recipe_version = 4
+recipe_version = 5
 id = "calla_lily"
 display_name = "Calla Lily (Zantedeschia aethiopica)"
 family = "herbaceous"

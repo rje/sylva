@@ -1,7 +1,7 @@
 # Japanese Cedar (Cryptomeria japonica). A straight red-brown trunk with peeling strips under a dense cone of drooping, rope-like sprays of short curved needles.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/japanese_cedar.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "japanese_cedar"
 display_name = "Japanese Cedar (Cryptomeria japonica)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.2, 0.13, 0.07]
 height = 29.0                     # full height (m)
 crown_radius = 2.6                # horizontal crown radius (m)
 trunk_radius = 0.44               # base trunk radius (m)
-root_flare = 0.08                 # basal flare strength [0..1.2]
-flare_lobes = 8
 
 [wind]
 sway = 0.18
@@ -31,11 +29,7 @@ roughness = 0.92
 
 [collar]
 top = { fixed = 2.6 }             # height of the sculpted base (m)
-flutes = { count = 7, twist = 0.03, depth = 0.09, top = 2.2, fade = 0.8 }
-flare = 0.35                      # swelling of the trunk at the ground (share of its radius)
-flare_decay = 16.0                # how fast the swelling dies away up the trunk
 boughs = false
-seamless = 1.2                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false
@@ -162,10 +156,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.15 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground, with 7 hollows that fade out 2.2 m up.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.35 * draw(0.8, 1.2) * exp(-16 * max(0, y) / tall)) + 0.09 * foot * clamp(1 - max(0, y) / 2.2) ^ 0.8 * wave(7 * a + 0.004775 * y)"
 
 [nodes.bark.shaped]
 op = "displace"

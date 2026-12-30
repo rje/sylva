@@ -1,7 +1,7 @@
 # Common Hollyhock (Alcea rosea). One to three very tall straight stems set with wide crinkled flowers from the waist to the tip, over large rough rounded leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/common_hollyhock.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "common_hollyhock"
 display_name = "Common Hollyhock (Alcea rosea)"
 family = "herbaceous"

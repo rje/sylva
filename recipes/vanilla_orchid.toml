@@ -1,7 +1,7 @@
 # Vanilla (Vanilla planifolia). A thick, juicy, jointed green stem that climbs a small tree trunk, the part named post, holds on with pale roots and hangs down again in loops, with one flat fleshy leaf at every joint, greenish-yellow orchid flowers and bunches of long green pods.
 # Sizes come from the sources in quality/species/vanilla_orchid.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "vanilla_orchid"
 display_name = "Vanilla (Vanilla planifolia)"
 family = "vine"

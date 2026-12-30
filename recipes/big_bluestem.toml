@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Big Bluestem (Andropogon gerardi) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/big_bluestem.toml.
-recipe_version = 4
+recipe_version = 5
 id = "big_bluestem"
 display_name = "Big Bluestem (Andropogon gerardi)"
 family = "herbaceous"

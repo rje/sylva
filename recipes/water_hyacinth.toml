@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Water Hyacinth (Pontederia crassipes)
 # Sizes come from the sources in quality/species/water_hyacinth.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "water_hyacinth"
 display_name = "Water Hyacinth (Pontederia crassipes)"
 family = "herbaceous"

@@ -3,7 +3,7 @@
 
 use glam::Vec3;
 use std::f32::consts::TAU;
-use sylva_core::formula::{A, LEVEL, Place, Q, R, T, U, V};
+use sylva_core::formula::{A, LEVEL, NX, Place, Q, R, T, U, V, X};
 use sylva_core::{PlantGraph, SpeciesRecipe, WoodLook};
 
 /// A place on a limb.
@@ -40,6 +40,26 @@ impl<'a> Look<'a> {
     /// How far relief goes, in metres.
     pub fn deep(&self) -> f32 {
         self.says.map_or(0.0, |l| l.deep)
+    }
+
+    /// How wide the trunk is where its line, `r` thick, passes the height `y`, on the side toward `turn` radians from X.
+    pub fn wide(&self, y: f32, r: f32, turn: f32) -> f32 {
+        let Some(f) = self.says.and_then(|l| l.wide.as_ref()) else { return r };
+        let out = Vec3::new(turn.cos(), 0.0, turn.sin());
+        let a = (turn / TAU).rem_euclid(1.0);
+        let at = (out * r).with_y(y);
+        f.num(&Place::default().at(at).facing(out).with(A, a).with(U, a * TAU * r).with(V, y).with(R, r)).max(0.002)
+    }
+
+    /// The same as a mean of all sides.
+    pub fn round(&self, y: f32, r: f32) -> f32 {
+        const N: usize = 48;
+        if self.uneven() { (0..N).map(|k| self.wide(y, r, k as f32 * TAU / N as f32)).sum::<f32>() / N as f32 } else { self.wide(y, r, 0.0) }
+    }
+
+    /// Whether some sides of the trunk are wider than others.
+    pub fn uneven(&self) -> bool {
+        self.says.and_then(|l| l.wide.as_ref()).is_some_and(|f| [A, U, NX, NX + 2, X, X + 2].iter().any(|v| f.asks(*v)))
     }
 
     /// How many sides the trunk is to have at least.

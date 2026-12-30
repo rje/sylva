@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden Tulip (Tulipa gesneriana) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_tulip.toml.
-recipe_version = 4
+recipe_version = 5
 id = "garden_tulip"
 display_name = "Garden Tulip (Tulipa gesneriana)"
 family = "herbaceous"

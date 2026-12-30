@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Oyster Mushroom (Pleurotus ostreatus) (fungi family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/oyster_mushroom.toml.
-recipe_version = 4
+recipe_version = 5
 id = "oyster_mushroom"
 display_name = "Oyster Mushroom (Pleurotus ostreatus)"
 family = "fungi"

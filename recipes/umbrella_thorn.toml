@@ -1,7 +1,7 @@
 # Umbrella Thorn (Vachellia tortilis). A thin level parasol on bare rising limbs, fine grey-green leaves, pairs of long white spines.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "umbrella_thorn"
 display_name = "Umbrella Thorn (Vachellia tortilis)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 10.4                     # full height (m)
 crown_radius = 5.6                # horizontal crown radius (m)
 trunk_radius = 0.2                # base trunk radius (m)
-root_flare = 0.4                  # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -30,8 +28,6 @@ roughness = 0.85
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 11.5                # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -183,10 +179,12 @@ high = "y / tall"
 upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-11.5 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

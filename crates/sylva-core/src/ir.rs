@@ -379,6 +379,8 @@ pub struct Standing {
 pub struct WoodLook {
     /// Two formulas: how far it stands out from the plain limb, in metres, and its colour.
     pub says: crate::formula::Field,
+    /// How far the bark of the trunk is from its middle line, in metres; `r` is what the line says.
+    pub wide: Option<crate::formula::Field>,
     /// How far that goes on the trunk, in metres.
     pub deep: f32,
     /// How many sides the trunk has at least; 0 leaves it to the mesher.

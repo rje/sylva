@@ -466,6 +466,11 @@ skin = {{ op = "sweep", line = "@tall", join = true }}
     let shaped = grown("raised = { op = \"displace\", what = \"@skin\", by = \"0.04 * (y > 1.5)\" }\nout = { op = \"paint\", what = \"@raised\", colour = \"rgb(0.1, 0.5, 0.2)\" }");
     let more = wide(&shaped) - wide(&plain);
     assert!((more - 0.04).abs() < 0.004, "{more}");
+    // The sweep's own radius may differ all round.
+    let oval = grown("wood = { op = \"sweep\", line = \"@tall\", join = true, radius = \"r * (1 + 0.3 * wave(2 * a))\" }\nout = { op = \"merge\", of = \"@wood\" }");
+    let r: Vec<f32> = oval.positions.iter().filter(|p| (2.0..3.0).contains(&p.y)).map(|p| p.x.hypot(p.z)).collect();
+    let (low, high) = r.iter().fold((9.0f32, 0.0f32), |m, r| (m.0.min(*r), m.1.max(*r)));
+    assert!((low - 0.21).abs() < 0.02 && (high - 0.39).abs() < 0.02, "{low} to {high}");
     let c = shaped.colors[shaped.colors.len() / 2];
     assert!(c.distance(Vec3::new(0.1, 0.5, 0.2)) < 0.02, "{c}");
 }

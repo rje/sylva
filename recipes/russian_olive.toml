@@ -1,7 +1,7 @@
 # Russian olive (Elaeagnus angustifolia). Low thorny tree, silver all over from narrow scaly leaves; dark shreddy bark; small yellow flowers; mealy silver-yellow fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/russian_olive.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "russian_olive"
 display_name = "Russian Olive (Elaeagnus angustifolia)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 6.6
 crown_radius = 2.75
 trunk_radius = 0.11
-root_flare = 0.4
-flare_lobes = 6                   # buttress flute lobe count [3..12]
 
 [wind]
 sway = 0.18                       # how far the plant swings (m)
@@ -30,8 +28,6 @@ roughness = 0.9
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 9
-seamless = 1
 
 [foliage]
 deciduous = true
@@ -215,10 +211,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.08 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

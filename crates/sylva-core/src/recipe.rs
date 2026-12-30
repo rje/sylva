@@ -348,7 +348,6 @@ impl SpeciesRecipe {
         g.height *= vigour * build;
         g.crown_radius *= vigour / build * vary(0.08);
         g.trunk_radius *= vigour * vary(0.12);
-        g.root_flare *= vary(0.30);
         for name in self.individuals.keys() {
             if let (Some(to), Some(from)) = (r.field(name), drawn.clone().field(name)) {
                 *to = *from;
@@ -453,16 +452,8 @@ pub struct GrowthParams {
     pub crown_radius: f32,
     /// Trunk base radius in meters.
     pub trunk_radius: f32,
-    /// Root buttress flare multiplier (0 = none, 0.55 = classic oak).
-    #[serde(default = "default_flare")]
-    pub root_flare: f32,
-    /// Number of harmonic buttress flutes around the base.
-    #[serde(default = "default_flare_lobes")]
-    pub flare_lobes: u32,
 }
 
-fn default_flare() -> f32 { 0.42 }
-fn default_flare_lobes() -> u32 { 6 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -566,22 +557,6 @@ pub enum CollarTop {
     },
 }
 
-/// Twisted hollows running up the lower trunk.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct CollarFlutes {
-    /// Hollows around the trunk.
-    pub count: u32,
-    /// Turn in radians per metre of height, shared between the hollows.
-    pub twist: f32,
-    /// Depth at the ground, as a share of the trunk's radius.
-    pub depth: f32,
-    /// Height in metres at which they have faded out.
-    pub top: f32,
-    /// Exponent of the fade: below 1 the hollows stay deep for longer.
-    pub fade: f32,
-}
-
 /// Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -655,25 +630,12 @@ pub struct CollarParams {
     pub top: Option<CollarTop>,
     /// Whether a trunk of up to 6.5 m may be sculpted in one piece.
     pub whole_trunk: bool,
-    /// Twisted hollows running up the lower trunk.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub flutes: Option<CollarFlutes>,
     /// Makes the roots of `growth.exposed_roots` upright walls.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub planks: Option<Planks>,
     /// Woody cones that stand up from the roots around the trunk.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub knees: Option<Knees>,
-    /// Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub flare: Option<f32>,
-    /// How fast the swelling dies away up the trunk.
-    pub flare_decay: f32,
-    /// Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and
-    /// what limbs add to its width sets in over this many metres.
-    /// It also stays whole where it bends over at the top.
-    #[serde(skip_serializing_if = "nothing")]
-    pub seamless: f32,
     /// Second-order limbs from this radius in metres up are sculpted into the base too.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limbs_from: Option<f32>,
@@ -694,23 +656,14 @@ impl Default for CollarParams {
             boughs: true,
             top: None,
             whole_trunk: true,
-            flutes: None,
             planks: None,
             knees: None,
-            flare: None,
-            flare_decay: 9.0,
-            seamless: 0.0,
             limbs_from: None,
             blend: None,
             second_order: false,
             upper: None,
         }
     }
-}
-
-/// Settings that are off are left out of a written recipe.
-fn nothing(v: &f32) -> bool {
-    *v == 0.0
 }
 
 impl CollarParams {

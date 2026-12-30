@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Pumpkin Vine (Cucurbita pepo) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "pumpkin_vine"
 display_name = "Pumpkin Vine (Cucurbita pepo)"
 family = "herbaceous"

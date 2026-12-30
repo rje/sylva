@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Oat (Avena sativa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_oat.toml.
-recipe_version = 4
+recipe_version = 5
 id = "common_oat"
 display_name = "Common Oat (Avena sativa)"
 family = "herbaceous"

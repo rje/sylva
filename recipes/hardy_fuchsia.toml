@@ -1,7 +1,7 @@
 # Hardy Fuchsia (Fuchsia magellanica). A twiggy shrub of long arching red-brown canes and small toothed leaves, hung all over with slim red flowers on thin stalks: four spread red sepals, a short purple skirt, long red stamens.
 # Sizes come from the sources in quality/species/hardy_fuchsia.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "hardy_fuchsia"
 display_name = "Hardy Fuchsia (Fuchsia magellanica)"
 family = "shrub"

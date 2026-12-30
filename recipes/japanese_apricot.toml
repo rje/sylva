@@ -1,7 +1,7 @@
 # Japanese Apricot (Prunus mume). Small crooked dark tree whose bare green shoots are studded with stalkless pink-white flowers at the end of winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/japanese_apricot.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "japanese_apricot"
 display_name = "Japanese Apricot (Prunus mume)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "spring"
 height = 5.4                      # full height (m)
 crown_radius = 2.45               # horizontal crown radius (m)
 trunk_radius = 0.12               # base trunk radius (m)
-root_flare = 0.6                  # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -30,8 +28,6 @@ roughness = 0.85
 
 [collar]
 second_order = true
-flare_decay = 10.4
-seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -182,10 +178,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.132 * draw(0.8, 1.2) * exp(-10.4 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

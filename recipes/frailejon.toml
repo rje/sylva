@@ -1,7 +1,7 @@
 # Frailejón (Espeletia grandiflora). One thick column in a coat of hanging dead leaves, a dense rosette of silver woolly leaves on top, and nodding yellow daisies on woolly stalks.
 # Sizes come from the sources in quality/species/frailejon.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "frailejon"
 display_name = "Frailejón (Espeletia grandiflora)"
 family = "palm"

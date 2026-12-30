@@ -1,7 +1,7 @@
 # Spider Plant (Chlorophytum comosum), the common garden form 'Vittatum'. A fountain of cream-striped ribbons; thin stalks arch out of it and end in small plantlets.
 # Sizes come from the sources in quality/species/spider_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "spider_plant"
 display_name = "Spider Plant (Chlorophytum comosum)"
 family = "herbaceous"

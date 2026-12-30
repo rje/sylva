@@ -1,7 +1,7 @@
 # Eulalia Grass (Miscanthus sinensis). A tall fountain of arching blades with a white midrib, and above it in autumn silky, silvery fans of drooping fingers.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eulalia_grass.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "eulalia_grass"
 display_name = "Eulalia Grass (Miscanthus sinensis)"
 family = "grass"

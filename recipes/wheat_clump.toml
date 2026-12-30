@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Golden Wheat Clump (Triticum aestivum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "wheat_clump"
 display_name = "Golden Wheat Clump (Triticum aestivum)"
 family = "herbaceous"             # botanical family taxonomy id
@@ -303,7 +303,6 @@ variants = 5
 op = "points"
 count = "min(3, round(florets_per_spikelet)) * (1 - bare_)"
 at = { x = "lie.x", y = "lie.y", z = "lie.z" }
-
 
 [nodes.spikelet.awns]
 op = "copy"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Plantain Lily (Hosta sieboldiana) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/plantain_lily.toml.
-recipe_version = 4
+recipe_version = 5
 id = "plantain_lily"
 display_name = "Plantain Lily (Hosta sieboldiana)"
 family = "herbaceous"

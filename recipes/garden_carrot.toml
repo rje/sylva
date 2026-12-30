@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Carrot (Daucus carota) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_carrot.toml.
-recipe_version = 4
+recipe_version = 5
 id = "garden_carrot"
 display_name = "Carrot (Daucus carota)"
 family = "herbaceous"

@@ -1,6 +1,6 @@
 # Soft Spinifex (Triodia pungens). An even low dome of stiff needle leaves, green outside, straw and grey within, with thin pale flower stalks high above it.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/soft_spinifex.toml.
-recipe_version = 4
+recipe_version = 5
 id = "soft_spinifex"
 display_name = "Soft Spinifex (Triodia pungens)"
 family = "grass"

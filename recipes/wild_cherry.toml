@@ -1,7 +1,7 @@
 # Wild Cherry (Prunus avium). Shiny red-brown ringed bark, tiers of boughs on a straight trunk, drooping leaves, white blossom.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "wild_cherry"
 display_name = "Wild Cherry (Prunus avium)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 21.0                     # full height (m)
 crown_radius = 5.2                # horizontal crown radius (m)
 trunk_radius = 0.3                # base trunk radius (m)
-root_flare = 0.55                 # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -30,8 +28,6 @@ roughness = 0.6
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 21.3                # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -187,10 +183,12 @@ scarred = "mix(barked, rgb(0.045, 0.04, 0.036), 0.82 * q)"
 shaded = "mix(crevice, mix(rgb(0.14, 0.08, 0.06), scarred, max(level < 0.5, smooth(0.014, 0.036, r))), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.03 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.121 * draw(0.8, 1.2) * exp(-21.3 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

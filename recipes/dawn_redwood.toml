@@ -1,7 +1,7 @@
 # Dawn Redwood (Metasequoia glyptostroboides). Dead straight trunk on a fluted foot, a narrow pointed cone of upswept boughs, soft two-ranked needles that turn fox red.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/dawn_redwood.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "dawn_redwood"
 display_name = "Dawn Redwood (Metasequoia glyptostroboides)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.17, 0.2, 0.09]
 height = 22.5                     # full height (m)
 crown_radius = 2.9                # horizontal crown radius (m)
 trunk_radius = 0.26               # base trunk radius (m)
-root_flare = 0.7                  # basal flare strength [0..1.2]
-flare_lobes = 8
 
 [wind]
 sway = 0.18
@@ -31,11 +29,7 @@ roughness = 0.9
 
 [collar]
 top = { fixed = 3.2 }             # height of the sculpted base (m)
-flutes = { count = 9, twist = 0.0, depth = 0.17, top = 3.0, fade = 0.8 } # hollows running up the lower trunk
-flare = 0.5
-flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
 boughs = false
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -167,10 +161,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground, with 9 hollows that fade out 3 m up.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.5 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall)) + 0.17 * foot * clamp(1 - max(0, y) / 3) ^ 0.8 * wave(9 * a)"
 
 [nodes.bark.shaped]
 op = "displace"

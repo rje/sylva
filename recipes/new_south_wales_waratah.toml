@@ -1,6 +1,6 @@
 # New South Wales Waratah (Telopea speciosissima). Few straight stems, hardly branched, long stiff wedge leaves with coarse teeth, one domed crimson head on a collar of red bracts at each top.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/new_south_wales_waratah.toml.
-recipe_version = 4
+recipe_version = 5
 id = "new_south_wales_waratah"
 display_name = "New South Wales Waratah (Telopea speciosissima)"
 family = "herbaceous"

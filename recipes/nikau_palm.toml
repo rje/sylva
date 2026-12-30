@@ -1,7 +1,7 @@
 # Nikau Palm (Rhopalostylis sapida). A slim ringed trunk, a swollen green crownshaft, and stiff feathers that all point steeply up like a shuttlecock.
 # Sizes come from the sources in quality/species/nikau_palm.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "nikau_palm"
 display_name = "Nikau Palm (Rhopalostylis sapida)"
 family = "palm"

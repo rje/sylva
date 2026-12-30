@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Common Bluebell (Hyacinthoides non-scripta) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "common_bluebell"
 display_name = "Common Bluebell (Hyacinthoides non-scripta)"
 family = "grass"

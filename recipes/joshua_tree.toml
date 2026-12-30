@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Joshua Tree (Yucca brevifolia)
 # Sizes come from the sources in quality/species/joshua_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "joshua_tree"
 display_name = "Joshua Tree (Yucca brevifolia)"
 family = "palm"

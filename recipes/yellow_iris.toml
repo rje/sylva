@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Yellow Iris (Iris pseudacorus) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "yellow_iris"
 display_name = "Yellow Iris (Iris pseudacorus)"
 family = "grass"

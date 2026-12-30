@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Fireweed (Chamaenerion angustifolium) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "fireweed"
 display_name = "Fireweed (Chamaenerion angustifolium)"
 family = "herbaceous"

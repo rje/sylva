@@ -1,7 +1,7 @@
 # Lenten Rose (Helleborus orientalis). A low evergreen clump of leathery leaves like open hands, with nodding dusky pink cups between them at the end of winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/lenten_rose.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "lenten_rose"
 display_name = "Lenten Rose (Helleborus orientalis)"
 family = "herbaceous"

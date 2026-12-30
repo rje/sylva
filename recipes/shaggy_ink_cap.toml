@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Shaggy Ink Cap (Coprinus comatus) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/shaggy_ink_cap.toml. The parts and what grows on them are in [assembly].
-recipe_version = 4
+recipe_version = 5
 id = "shaggy_ink_cap"
 display_name = "Shaggy Ink Cap (Coprinus comatus)"
 family = "fungi"

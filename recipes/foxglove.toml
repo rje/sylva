@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Foxglove (Digitalis purpurea) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "foxglove"
 display_name = "Foxglove (Digitalis purpurea)"
 family = "herbaceous"

@@ -628,11 +628,23 @@ fn voxelize_caps(
         }
     }
 
+    // How wide the trunk is on average, every few centimetres up.
+    const STEP: f32 = 0.05;
+    let uneven = look.uneven();
+    let highest = m.positions.iter().map(|p| p.y).fold(0.0, f32::max);
+    let rounds: Vec<f32> = (0..if uneven { (highest / STEP) as usize + 2 } else { 0 })
+        .into_par_iter()
+        .map(|k| {
+            let y = k as f32 * STEP;
+            look.round(y, graph.branches.sample(BranchId(0), (y / trunk_top_y_ref).clamp(0.0, 1.0)).2)
+        })
+        .collect();
+
     let shade = |vi: usize| -> Shaded {
         let p = m.positions[vi];
         let n = m.normals[vi];
         // Centerline-relative azimuth matching `bark_mesh.rs` even on leaning trunks (ZERO horizontal UV seam!)
-        let (tc, _, _) = graph.branches.sample(BranchId(0), (p.y / trunk_top_y_ref).clamp(0.0, 1.0));
+        let (tc, _, line_r) = graph.branches.sample(BranchId(0), (p.y / trunk_top_y_ref).clamp(0.0, 1.0));
         let ang_raw = (p.z - tc.z).atan2(p.x - tc.x);
         let _ = (y_fade_top, y_fade_bot);
 
@@ -659,11 +671,12 @@ fn voxelize_caps(
         let (theta, v) = (place.angle, place.along);
         let girth = own.2.ra + (own.2.rb - own.2.ra) * own.1;
         let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0);
-        // Twisted gnarled axial fluted hollows on the lower trunk
-        let flute = if let Some(f) = &recipe.collar.flutes && p.y < f.top {
-            let fade = (1.0 - (p.y / f.top).clamp(0.0, 1.0)).powf(f.fade);
-            let side = if recipe.collar.seamless > 0.0 { 1.0 - n.y * n.y } else { 1.0 };
-            (ang_raw * f.count as f32 + p.y * f.twist).sin() * f.depth * trunk_r0 * fade * side
+        // Hollows and folds of the trunk, which is a round capsule up to here. They run out over its roots and limbs.
+        let flute = if uneven {
+            let k = (p.y / STEP).clamp(0.0, (rounds.len() - 1) as f32);
+            let (lo, f) = (k.floor() as usize, k.fract());
+            let mean = rounds[lo] + (rounds[(lo + 1).min(rounds.len() - 1)] - rounds[lo]) * f;
+            (look.wide(p.y, line_r, ang_raw) - mean) * (1.0 - n.y * n.y)
         } else {
             0.0
         };
@@ -938,6 +951,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         push_cap(caps, a, b, ra, rb, k_blend, is_trunk, false, bone0, bone1, false);
     };
 
+    let look = Look::of(graph, recipe);
     // 1. Trunk capsules from y = -0.10 up to `trunk_cut_y` (gentle basal flare swelling)
     let trunk_base_p = t_pts[0] - Vec3::Y * 0.10;
     let trunk_b0 = 0u16;
@@ -979,9 +993,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         let f1 = (p1.y / trunk_top_y.max(0.5)).clamp(0.0, 1.0);
         let b0 = ((f0 * spine_n.saturating_sub(1) as f32).round() as usize).min(spine_n.saturating_sub(1)) as u16;
         let b1 = ((f1 * spine_n.saturating_sub(1) as f32).round() as usize).min(spine_n.saturating_sub(1)) as u16;
-        let flare = recipe.collar.flare.unwrap_or(recipe.growth.root_flare * 0.22);
-        let flare0 = 1.0 + flare * (-f0 * recipe.collar.flare_decay).exp();
-        let flare1 = 1.0 + flare * (-f1 * recipe.collar.flare_decay).exp();
+        let flare0 = look.round(p0.y, r0) / r0;
+        let flare1 = look.round(p1.y, r1) / r1;
         let (end_p, end_r, taper_top) = if p1.y > trunk_cut_y {
             let tt = ((trunk_cut_y - p0.y) / (p1.y - p0.y).max(1e-4)).clamp(0.0, 1.0);
             (

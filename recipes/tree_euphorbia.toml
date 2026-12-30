@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Giant Tree Euphorbia (Euphorbia ingens)
 # Sizes come from the sources in quality/species/tree_euphorbia.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "tree_euphorbia"
 display_name = "Giant Tree Euphorbia (Euphorbia ingens)"
 family = "succulent"

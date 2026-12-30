@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Globe artichoke (Cynara cardunculus var. scolymus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/globe_artichoke.toml.
-recipe_version = 4
+recipe_version = 5
 id = "globe_artichoke"
 display_name = "Globe artichoke (Cynara cardunculus var. scolymus)"
 family = "herbaceous"

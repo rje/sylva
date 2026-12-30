@@ -1,7 +1,7 @@
 # Cacao Tree (Theobroma cacao). Low umbrella of large hanging leaves; ribbed pods hang straight from the trunk and the thick limbs.
 # Sizes come from the sources in quality/species/cacao_tree.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "cacao_tree"
 display_name = "Cacao Tree (Theobroma cacao)"
 family = "broadleaf"

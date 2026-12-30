@@ -1,7 +1,7 @@
 # Bleeding Heart (Lamprocapnos spectabilis). A loose clump of soft divided leaves with long arching stalks, each hung with a row of pink hearts that drip white.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/bleeding_heart.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "bleeding_heart"
 display_name = "Bleeding Heart (Lamprocapnos spectabilis)"
 family = "herbaceous"

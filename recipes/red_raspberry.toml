@@ -1,7 +1,7 @@
 # Red Raspberry (Rubus idaeus). Clump of upright canes with fine bristles, tips nodding; leaves of 3 or 5 leaflets, white-felted below; hanging red fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/red_raspberry.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "red_raspberry"
 display_name = "Red Raspberry (Rubus idaeus)"
 family = "shrub"

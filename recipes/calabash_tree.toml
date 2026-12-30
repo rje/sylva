@@ -1,7 +1,7 @@
 # Calabash Tree (Crescentia cujete). A low tree with a short trunk and long, crooked, wide-spreading limbs that carry tufts of spoon-shaped leaves all along, and huge smooth green fruit hung on short stalks straight from trunk and limbs.
 # Sizes come from the sources in quality/species/calabash_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "calabash_tree"
 display_name = "Calabash Tree (Crescentia cujete)"
 family = "broadleaf"

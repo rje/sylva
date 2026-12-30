@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Great White Trillium (Trillium grandiflorum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/great_white_trillium.toml.
-recipe_version = 4
+recipe_version = 5
 id = "great_white_trillium"
 display_name = "Great White Trillium (Trillium grandiflorum)"
 family = "herbaceous"

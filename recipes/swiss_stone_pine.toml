@@ -1,7 +1,7 @@
 # Swiss Stone Pine (Pinus cembra). Dense dark column with a blunt top, thick brushes of five-needle bundles down to low height.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "swiss_stone_pine"
 display_name = "Swiss Stone Pine (Pinus cembra)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.13, 0.075, 0.085]
 height = 16.5                     # full height (m)
 crown_radius = 2.7                # horizontal crown radius (m)
 trunk_radius = 0.3                # base trunk radius (m)
-root_flare = 0.4                  # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -28,10 +26,6 @@ base_color = [0.2, 0.17, 0.145]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.05, 0.04] # cracks, linear RGB [0..1]
 upper_color = [0.22, 0.195, 0.17] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.9
-
-[collar]
-flare_decay = 39.2                # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false                 # true drops foliage in winter
@@ -180,10 +174,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.1 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-39.2 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

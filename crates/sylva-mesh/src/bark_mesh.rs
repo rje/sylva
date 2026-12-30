@@ -272,9 +272,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
     }
 
     // Collect attachment points + exit directions on parent branches for localized directional fork collar swelling
-    // + collect root azimuths of trunk 0 so buttress flutes phase-lock seamlessly into every root!
     let mut fork_bumps: Vec<Vec<(f32, f32, Vec3)>> = vec![Vec::new(); bcount];
-    let mut root_azimuths: Vec<f32> = Vec::new();
     for i in 0..bcount {
         if let Some(p) = graph.branches.parent[i] {
             let role = graph.branches.role[i];
@@ -287,11 +285,6 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     Vec3::X
                 };
                 fork_bumps[p.0 as usize].push((graph.branches.parent_t[i], cr, exit_dir));
-            } else if role == BranchRole::Root && p.0 == 0 {
-                let cpts = graph.branches.points(BranchId(i as u32));
-                if let Some(far) = cpts.get(cpts.len().saturating_sub(1).min(4)) {
-                    root_azimuths.push(far.z.atan2(far.x));
-                }
             }
         }
     }
@@ -622,7 +615,6 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let ring_stride = sides + 1;
             let base_v = m.positions.len();
 
-            let trunk_top_y = raw_pts.last().copied().unwrap_or(Vec3::Y).y.max(0.5);
             let path = |p: &[Vec3]| p.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>().max(1e-3);
             let own_length = path(raw_pts);
             // Whether it has come clear of its parent, and its share of its own thickness there.
@@ -684,8 +676,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
 
                     // Localized directional parent collar swell ONLY on child's exit side!
                     let mut fork_scar_w = 0.0f32;
-                    let seamless = if is_trunk && sdf_trimmed { recipe.collar.seamless } else { 0.0 };
-                    let set_in = if seamless > 0.0 { sylva_core::formula::smooth((r_s[ri] - 0.1) / seamless) } else { 1.0 };
+                    // Over the first metre above the sculpted base, which has none of it.
+                    let set_in = if is_trunk && sdf_trimmed { sylva_core::formula::smooth(r_s[ri] - 0.1) } else { 1.0 };
                     // Where many leave together they share one swelling. Added up, they would make a rim.
                     let (mut most, mut sum) = (0.0f32, 0.0f32);
                     for &(from, cr, exit_dir) in &bumps {
@@ -732,34 +724,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                         local_r *= w_scale * (1.0 - vy) + h_scale * vy;
                     }
 
-                    // Phase-locked buttress flutes flowing directly into each exposed root azimuth!
-                    if is_trunk && !sdf_trimmed && t < 0.34 && recipe.growth.root_flare > 0.01 {
-                        let decay = (-t * 8.2).exp();
-                        if !root_azimuths.is_empty() {
-                            let world_ang = (p.z + radial.z).atan2(p.x + radial.x);
-                            let mut flute_sum = 0.0f32;
-                            for &ra in &root_azimuths {
-                                let mut da = (world_ang - ra).abs() % TAU;
-                                if da > std::f32::consts::PI {
-                                    da = TAU - da;
-                                }
-                                flute_sum += (-da * da / (2.0 * 0.34 * 0.34)).exp();
-                            }
-                            local_r *= 1.0 + recipe.growth.root_flare * decay * (0.16 + 0.72 * flute_sum.min(1.25));
-                        } else {
-                            let lobes = recipe.growth.flare_lobes.max(3) as f32;
-                            let flute = (ang * lobes + 0.4).cos() * 0.5 + 0.5;
-                            let flute2 = (ang * (lobes * 2.0 - 1.0) - 1.1).cos() * 0.5 + 0.5;
-                            local_r *= 1.0 + recipe.growth.root_flare * decay * (0.24 + 0.58 * flute.powf(1.2) + 0.18 * flute2);
-                        }
-                    } else if is_trunk && sdf_trimmed {
-                        // Match the exact smooth scalar bole flare used in `collar_sdf.rs` (zero mid-trunk lip!)
-                        let f_world = (p.y / trunk_top_y).clamp(0.0, 1.0);
-                        local_r *= if seamless > 0.0 {
-                            1.0 + recipe.collar.flare.unwrap_or(recipe.growth.root_flare * 0.22) * (-f_world * recipe.collar.flare_decay).exp()
-                        } else {
-                            1.0 + recipe.growth.root_flare * 0.22 * (-f_world * 9.0).exp()
-                        };
+                    if is_trunk {
+                        local_r *= look.wide(p.y, r_rads[ri], radial.z.atan2(radial.x)) / r_rads[ri].max(1e-6);
                     }
                     // Where a tube carries on from a sculpted fork it starts with the fork's own relief.
                     let limit = match &sdf_union {

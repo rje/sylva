@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Gum Rockrose (Cistus ladanifer) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "gum_rockrose"
 display_name = "Gum Rockrose (Cistus ladanifer)"
 family = "shrub"

@@ -102,8 +102,6 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 | `height` | number |  | Total approximate mature height in meters. |
 | `crown_radius` | number |  | Approximate crown horizontal radius in meters. |
 | `trunk_radius` | number |  | Trunk base radius in meters. |
-| `root_flare` | number | `0.42` | Root buttress flare multiplier (0 = none, 0.55 = classic oak). |
-| `flare_lobes` | whole number | `6` | Number of harmonic buttress flutes around the base. |
 
 ### BarkParams
 
@@ -129,12 +127,8 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 | `boughs` | true or false | `true` | Whether boughs that leave the trunk low down are sculpted into its base. |
 | `top` | [CollarTop](#collartop) |  | How far up the sculpted base reaches; if absent, just past the lowest boughs. |
 | `whole_trunk` | true or false | `true` | Whether a trunk of up to 6.5 m may be sculpted in one piece. |
-| `flutes` | [CollarFlutes](#collarflutes) |  | Twisted hollows running up the lower trunk. |
 | `planks` | [Planks](#planks) |  | Makes the roots of `growth.exposed_roots` upright walls. |
 | `knees` | [Knees](#knees) |  | Woody cones that stand up from the roots around the trunk. |
-| `flare` | number |  | Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`. |
-| `flare_decay` | number | `9.0` | How fast the swelling dies away up the trunk. |
-| `seamless` | number | `0.0` | Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and what limbs add to its width sets in over this many metres. It also stays whole where it bends over at the top. |
 | `limbs_from` | number |  | Second-order limbs from this radius in metres up are sculpted into the base too. |
 | `blend` | 4 numbers |  | Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres. |
 | `second_order` | true or false | `false` | Whether second-order branches near the trunk are sculpted into the boughs they grow on. |
@@ -203,18 +197,6 @@ How far up the sculpted base of a tree reaches, in metres.
 - `"fixed"`: Always the same height.
 - `"radii"`: A number of trunk radii, but at least `min`.
 - `"above_bough"`: Above the lowest bough, within `min`, `max` and a share of the trunk's height; `without_bough` if there is none.
-
-### CollarFlutes
-
-Twisted hollows running up the lower trunk.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | whole number |  | Hollows around the trunk. |
-| `twist` | number |  | Turn in radians per metre of height, shared between the hollows. |
-| `depth` | number |  | Depth at the ground, as a share of the trunk's radius. |
-| `top` | number |  | Height in metres at which they have faded out. |
-| `fade` | number |  | Exponent of the fade: below 1 the hollows stay deep for longer. |
 
 ### Planks
 

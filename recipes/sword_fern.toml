@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Sword Fern (Polystichum munitum) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "sword_fern"
 display_name = "Sword Fern (Polystichum munitum)"
 family = "fern"                   # botanical family taxonomy id

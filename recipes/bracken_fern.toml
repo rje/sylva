@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Bracken Fern (Pteridium aquilinum) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "bracken_fern"
 display_name = "Bracken Fern (Pteridium aquilinum)"
 family = "fern"                   # botanical family taxonomy id

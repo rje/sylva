@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Barley (Hordeum vulgare) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "barley"
 display_name = "Barley (Hordeum vulgare)"
 family = "herbaceous"             # botanical family taxonomy id
@@ -303,7 +303,6 @@ variants = 5
 op = "points"
 count = "min(3, round(3)) * (1 - bare_)"
 at = { x = "lie.x", y = "lie.y", z = "lie.z" }
-
 
 [nodes.spikelet.awns]
 op = "copy"

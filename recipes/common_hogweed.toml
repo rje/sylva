@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Hogweed (Heracleum sphondylium) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_hogweed.toml.
-recipe_version = 4
+recipe_version = 5
 id = "common_hogweed"
 display_name = "Common Hogweed (Heracleum sphondylium)"
 family = "herbaceous"

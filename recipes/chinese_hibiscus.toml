@@ -1,7 +1,7 @@
 # Chinese Hibiscus (Hibiscus x rosa-sinensis). Dense rounded evergreen bush with single red flowers as large as a hand, each with a long column.
 # Sizes come from the sources in quality/species/chinese_hibiscus.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "chinese_hibiscus"
 display_name = "Chinese Hibiscus (Hibiscus × rosa-sinensis)"
 family = "shrub"

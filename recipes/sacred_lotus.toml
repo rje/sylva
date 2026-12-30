@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Sacred Lotus (Nelumbo nucifera)
 # Sizes come from the sources in quality/species/sacred_lotus.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "sacred_lotus"
 display_name = "Sacred Lotus (Nelumbo nucifera)"
 family = "herbaceous"

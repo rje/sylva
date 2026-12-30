@@ -2,7 +2,7 @@
 # from the tallest a bare stalk rises high above the leaves, with a plume of cream bells in early summer and woody seed cases after.
 # Sizes come from the sources in quality/species/soaptree_yucca.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "soaptree_yucca"
 display_name = "Soaptree Yucca (Yucca elata)"
 family = "palm"

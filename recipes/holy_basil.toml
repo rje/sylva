@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Holy Basil (Ocimum tenuiflorum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/holy_basil.toml.
-recipe_version = 4
+recipe_version = 5
 id = "holy_basil"
 display_name = "Holy Basil (Ocimum tenuiflorum)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Raffles' Pitcher Plant (Nepenthes rafflesiana)
 # Sizes come from the sources in quality/species/tropical_pitcher_plant.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "tropical_pitcher_plant"
 display_name = "Raffles' Pitcher Plant (Nepenthes rafflesiana)"
 family = "succulent"

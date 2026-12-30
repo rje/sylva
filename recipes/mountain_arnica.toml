@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Mountain Arnica (Arnica montana) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/mountain_arnica.toml.
-recipe_version = 4
+recipe_version = 5
 id = "mountain_arnica"
 display_name = "Mountain Arnica (Arnica montana)"
 family = "herbaceous"

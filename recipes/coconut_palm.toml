@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Coconut Palm (Cocos nucifera) (palm family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "coconut_palm"
 display_name = "Coconut Palm (Cocos nucifera)"
 family = "palm"                   # botanical family taxonomy id

@@ -1,7 +1,7 @@
 # Royal Palm (Roystonea regia). Sizes come from the sources in quality/species/royal_palm.toml.
 # Built from parts: a smooth pale column that swells below its middle, a green crownshaft, a full crown of plumes, flower heads under the crownshaft.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "royal_palm"
 display_name = "Royal Palm (Roystonea regia)"
 family = "palm"

@@ -1,7 +1,7 @@
 # Persian silk tree (Albizia julibrissin). Low forked trunk under a wide, flat, layered crown of feathery leaves, with pink powder puffs on its upper side.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persian_silk_tree.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "persian_silk_tree"
 display_name = "Persian Silk Tree (Albizia julibrissin)"
 family = "broadleaf"
@@ -14,8 +14,6 @@ season = "summer"
 height = 7.4
 crown_radius = 5.2
 trunk_radius = 0.14
-root_flare = 0.4
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -30,8 +28,6 @@ roughness = 0.85
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -189,10 +185,12 @@ scarred = "mix(barked, rgb(0.045, 0.04, 0.036), 0.82 * q)"
 shaded = "mix(crevice, mix(rgb(0.14, 0.08, 0.06), scarred, max(level < 0.5, smooth(0.014, 0.036, r))), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.04 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

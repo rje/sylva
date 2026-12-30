@@ -1,7 +1,7 @@
 # Silk Floss Tree (Ceiba speciosa). A green-grey trunk swollen like a bottle and studded with cone-shaped thorns, under a wide crown of big pink star flowers and hand-shaped leaves.
 # Sizes come from the sources in quality/species/silk_floss_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "silk_floss_tree"
 display_name = "Silk Floss Tree (Ceiba speciosa)"
 family = "broadleaf"

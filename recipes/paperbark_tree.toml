@@ -1,7 +1,7 @@
 # Broad-leaved Paperbark (Melaleuca quinquenervia). Pale trunks in layers of torn paper, a narrow broken grey-green crown, short creamy bottlebrushes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_tree.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "paperbark_tree"
 display_name = "Broad-leaved Paperbark (Melaleuca quinquenervia)"
 family = "broadleaf"
@@ -15,8 +15,6 @@ accent_roughness = 0.6
 height = 12                     # full height (m)
 crown_radius = 3.2                # horizontal crown radius (m)
 trunk_radius = 0.27               # base trunk radius (m)
-root_flare = 0.4                  # basal flare strength [0..1.2]
-flare_lobes = 5
 
 [wind]
 sway = 0.18
@@ -49,8 +47,6 @@ inner_color = [0.55, 0.36, 0.25]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 10                # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false                 # true drops foliage in winter
@@ -194,10 +190,12 @@ high = "y / tall"
 upward = "smooth(0.06, 0.62, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-10 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

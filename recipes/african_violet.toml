@@ -1,7 +1,7 @@
 # African Violet (Streptocarpus ionanthus). A flat rosette of round velvety leaves on thick stalks, a posy of violet flowers with yellow anthers over its middle.
 # Sizes come from the sources in quality/species/african_violet.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "african_violet"
 display_name = "African Violet (Streptocarpus ionanthus)"
 family = "herbaceous"

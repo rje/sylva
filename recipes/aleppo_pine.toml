@@ -1,7 +1,7 @@
 # Aleppo Pine (Pinus halepensis). A light, untidy pine: leaning trunk, irregular open crown of thin yellow-green tufts, narrow glossy cones.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 4
+recipe_version = 5
 id = "aleppo_pine"
 display_name = "Aleppo Pine (Pinus halepensis)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.27, 0.10, 0.045]
 height = 16.5                     # full height (m)
 crown_radius = 4.6                # horizontal crown radius (m)
 trunk_radius = 0.26               # base trunk radius (m)
-root_flare = 0.35                 # basal flare strength [0..1.2]
-flare_lobes = 6
 
 [wind]
 sway = 0.18
@@ -31,8 +29,6 @@ roughness = 0.85
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 12.9                # how fast the swelling of the foot dies away upwards
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false                 # true drops foliage in winter
@@ -179,10 +175,12 @@ plated = "mix(0.8 * crevice, base * mix(1, rgb(1.28, 0.95, 0.78), fresh) * (0.84
 shaded = "mix(crevice, mix(mix(base, plated, level < 0.5), upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.03 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.077 * draw(0.8, 1.2) * exp(-12.9 * max(0, y) / tall))"
 sides = 56
 
 [nodes.bark.shaped]

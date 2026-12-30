@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Wisteria Vine (Wisteria sinensis) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "wisteria_vine"
 display_name = "Wisteria Vine (Wisteria sinensis)"
 family = "vine"                   # botanical family taxonomy id

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Weeping Willow (Salix babylonica) (broadleaf family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "weeping_willow"
 display_name = "Weeping Willow (Salix babylonica)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -13,8 +13,6 @@ season = "summer"                 # default preview season
 height = 13.7                     # target height (m)
 crown_radius = 6.2                # target horizontal crown/footprint radius (m)
 trunk_radius = 0.295              # base trunk/stem radius (m)
-root_flare = 0.58                 # basal buttress flare strength [0..1.2]
-flare_lobes = 6                   # buttress flute lobe count [3..12]
 
 [wind]
 sway = 0.18                       # how far the plant swings (m)
@@ -182,10 +180,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.26 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.1276 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

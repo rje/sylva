@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Greater Burdock (Arctium lappa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/greater_burdock.toml.
-recipe_version = 4
+recipe_version = 5
 id = "greater_burdock"
 display_name = "Greater Burdock (Arctium lappa)"
 family = "herbaceous"

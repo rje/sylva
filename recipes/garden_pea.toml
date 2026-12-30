@@ -1,7 +1,7 @@
 # Garden Pea (Pisum sativum), a low kind. A loose tangle of weak waxy stems that lean on each other and hold on with branched tendrils; big stipules clasp every joint, with white flowers above and plump pods below.
 # Sizes come from the sources in quality/species/garden_pea.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "garden_pea"
 display_name = "Garden Pea (Pisum sativum)"
 family = "herbaceous"

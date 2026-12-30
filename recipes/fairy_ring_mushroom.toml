@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Fairy Ring Mushroom (Marasmius oreades) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/fairy_ring_mushroom.toml. The parts and what grows on them are in [assembly].
-recipe_version = 4
+recipe_version = 5
 id = "fairy_ring_mushroom"
 display_name = "Fairy Ring Mushroom (Marasmius oreades)"
 family = "fungi"

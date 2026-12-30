@@ -1,7 +1,7 @@
 # Broad bean (Vicia faba). Stiff upright square stems, blue-green leaves of a few broad leaflets, bunches of white flowers with a black spot in the leaf corners, and thick upright green pods below them.
 # Sizes come from the sources in quality/species/broad_bean.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "broad_bean"
 display_name = "Broad bean (Vicia faba)"
 family = "herbaceous"

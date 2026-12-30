@@ -1,7 +1,7 @@
 # Moso Bamboo (Phyllostachys edulis). A grove of very thick, straight, matt grey-green culms with close-set single rings at the foot; plumes of tiny leaves only in the upper half.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/moso_bamboo.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "moso_bamboo"
 display_name = "Moso Bamboo (Phyllostachys edulis)"
 family = "grass"

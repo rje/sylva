@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden parsley (Petroselinum crispum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_parsley.toml.
-recipe_version = 4
+recipe_version = 5
 id = "garden_parsley"
 display_name = "Garden parsley (Petroselinum crispum)"
 family = "herbaceous"

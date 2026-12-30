@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Silver Birch (Betula pendula) (broadleaf family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "silver_birch"
 display_name = "Silver Birch (Betula pendula)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -13,8 +13,6 @@ season = "summer"                 # default preview season
 height = 15.5                     # target height (m)
 crown_radius = 3.8                # target horizontal crown/footprint radius (m)
 trunk_radius = 0.138              # base trunk/stem radius (m)
-root_flare = 0.72                 # grounded basal buttress flare strength [0..1.2]
-flare_lobes = 5                   # buttress flute lobe count [3..12]
 
 [wind]
 sway = 0.18                       # how far the plant swings (m)
@@ -38,8 +36,6 @@ inner_color = [0.5, 0.3, 0.18]
 
 [collar]
 top = { above_bough = 1.25, min = 3.6, max = 5.5, without_bough = 3.6 } # sculpted base reaches past the first fork (m)
-flare = 0.52                      # swelling of the trunk at the ground (share of its radius)
-flare_decay = 7.5                 # how fast the swelling dies away up the trunk
 second_order = true               # branches near the trunk are sculpted into their boughs
 upper = { below = 0.55, above = 4.4, boughs = 12, blend = [2.45, 0.14, 0.30], cell = 0.028 } # second sculpted piece above the base (m)
 
@@ -199,10 +195,12 @@ scarred = "mix(barked, rgb(0.045, 0.04, 0.036), 0.82 * q)"
 shaded = "mix(crevice, mix(rgb(0.14, 0.08, 0.06), scarred, max(level < 0.5, smooth(0.014, 0.036, r))), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.1 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.52 * draw(0.8, 1.2) * exp(-7.5 * max(0, y) / tall))"
 
 [nodes.bark.shaped]
 op = "displace"

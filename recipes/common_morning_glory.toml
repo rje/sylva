@@ -1,7 +1,7 @@
 # Common Morning Glory (Ipomoea purpurea). Thin hairy stems that wind up a garden stake, the part named post, soft heart-shaped leaves, and wide purple funnels with a white throat and five redder rays.
 # Sizes come from the sources in quality/species/common_morning_glory.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "common_morning_glory"
 display_name = "Common Morning Glory (Ipomoea purpurea)"
 family = "herbaceous"

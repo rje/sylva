@@ -1,6 +1,6 @@
 # Living Stones (Lithops lesliei). A few pairs of thick flat-topped leaves sunk in the ground, brown-green with a fine ochre net, a yellow daisy from the slit.
 # Sizes come from the sources in quality/species/living_stones.toml. Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "living_stones"
 display_name = "Living Stones (Lithops lesliei)"
 family = "succulent"

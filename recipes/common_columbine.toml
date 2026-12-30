@@ -1,7 +1,7 @@
 # Common Columbine (Aquilegia vulgaris). A low clump of leaves in threes under thin branched stems with nodding blue flowers, five hooked spurs on top of each.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/common_columbine.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "common_columbine"
 display_name = "Common Columbine (Aquilegia vulgaris)"
 family = "herbaceous"

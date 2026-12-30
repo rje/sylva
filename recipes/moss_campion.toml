@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Moss Campion (Silene acaulis)
 # Sizes come from the sources in quality/species/moss_campion.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "moss_campion"
 display_name = "Moss Campion (Silene acaulis)"
 family = "herbaceous"

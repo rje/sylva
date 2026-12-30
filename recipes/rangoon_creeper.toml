@@ -1,7 +1,7 @@
 # Rangoon Creeper (Combretum indicum). Thick curtain of pointed opposite leaves on a wall, hung with clusters of long-tubed stars, white, pink and red at once.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/rangoon_creeper.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "rangoon_creeper"
 display_name = "Rangoon Creeper (Combretum indicum)"
 family = "vine"

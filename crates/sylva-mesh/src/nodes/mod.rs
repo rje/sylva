@@ -26,9 +26,9 @@ use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Seas
 pub(crate) struct Thing {
     points: Vec<Point>,
     lines: Vec<Line>,
-    /// Lines that get one common bark, and how far it stands out, its colour, and how many sides the trunk has.
+    /// Lines that get one common bark, and what the graph says about it.
     wood: Vec<Line>,
-    bark: (Option<Formula>, Option<Formula>, usize),
+    bark: Bark,
     skin: Skin,
     solid: Option<Arc<solid::Solid>>,
     copies: Vec<Copied>,
@@ -43,6 +43,16 @@ pub(crate) struct Thing {
     spans: Vec<(u32, u32)>,
     /// Its stems, if each of them sways on its own.
     limbs: Vec<Limb>,
+}
+
+#[derive(Clone, Default)]
+struct Bark {
+    /// How far the trunk is from its middle line, place by place.
+    wide: Option<Formula>,
+    relief: Option<Formula>,
+    colour: Option<Formula>,
+    /// How many the trunk has at least.
+    sides: usize,
 }
 
 /// A stem that is a stretch of the skin.

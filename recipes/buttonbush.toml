@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Buttonbush (Cephalanthus occidentalis) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "buttonbush"
 display_name = "Buttonbush (Cephalanthus occidentalis)"
 family = "shrub"

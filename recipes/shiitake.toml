@@ -1,7 +1,7 @@
 # Shiitake (Lentinula edodes). Dark brown, pale-flecked umbrellas on short tough curved stems, breaking out of the bark of a lying oak log.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/shiitake.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "shiitake"
 display_name = "Shiitake (Lentinula edodes)"
 family = "fungi"

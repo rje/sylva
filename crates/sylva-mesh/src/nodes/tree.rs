@@ -67,10 +67,11 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
     }
 
     let foot = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.05);
-    if let (relief, colour, sides) = &out.bark && (relief.is_some() || colour.is_some()) {
+    if let Bark { wide, relief, colour, sides } = &out.bark && (wide.is_some() || relief.is_some() || colour.is_some()) {
         let usual = [Formula::Is(Vec3::ZERO), Formula::Is(Vec3::from_array(recipe.bark.base_color))];
         let says = Field::several(&[relief.clone().unwrap_or(usual[0].clone()), colour.clone().unwrap_or(usual[1].clone())]);
-        let mut look = sylva_core::WoodLook { says, deep: 0.0, sides: *sides };
+        let wide = wide.as_ref().map(Field::new);
+        let mut look = sylva_core::WoodLook { says, wide, deep: 0.0, sides: *sides };
         graph.wood = Some(Arc::new(look.clone()));
         let asked = crate::look::Look::of(&graph, recipe);
         look.deep = (0..400).map(|k| {

@@ -1,7 +1,7 @@
 # True Sago Palm (Metroxylon sagu). A swamp palm in a clump: thick stem with rings and old leaf feet, a huge shuttlecock of upright, arching feathers with pale spiny stalks, and young shoots of all sizes round its foot.
 # Sizes come from the sources in quality/species/sago_starch_palm.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "sago_starch_palm"
 display_name = "Sago Palm (Metroxylon sagu)"
 family = "palm"

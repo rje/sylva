@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Upland Cotton (Gossypium hirsutum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/upland_cotton.toml.
-recipe_version = 4
+recipe_version = 5
 id = "upland_cotton"
 display_name = "Upland Cotton (Gossypium hirsutum)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Monkey Puzzle (Araucaria araucana). A bare straight stem under a wide dome of ropes armoured with sharp triangular leaves.
 # Sizes come from the sources in quality/species/monkey_puzzle.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "monkey_puzzle"
 display_name = "Monkey Puzzle (Araucaria araucana)"
 family = "conifer"

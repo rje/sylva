@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Giant Kelp (Macrocystis pyrifera)
 # Sizes come from the sources in quality/species/giant_kelp.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "giant_kelp"
 display_name = "Giant Kelp (Macrocystis pyrifera)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Hyacinth (Hyacinthus orientalis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_hyacinth.toml.
-recipe_version = 4
+recipe_version = 5
 id = "common_hyacinth"
 display_name = "Common Hyacinth (Hyacinthus orientalis)"
 family = "herbaceous"

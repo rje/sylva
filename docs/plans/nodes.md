@@ -398,7 +398,7 @@ All 170, compared old beside new in summer, and a sample also from close by, in 
 - **`keep`** lets a given line go on as itself. Without it the trunk of a pine would turn into its strongest branch.
 - **Spruces need no process.** Rings of boughs are points on a line and lines from points.
 - **Lines and a `sweep` with `join`** hand the tree's skeleton to the bark, wind and detail levels that trees had before.
-- **`displace` and `paint` on such a sweep** say how its bark stands out and what colour it has. The skin of a tree is made last, so the formulas go along and are asked place by place: `a` round the limb, `v` metres along it, `t`, its radius `r`, `level` (0 on the trunk) and `q`, how near another limb's foot is. Relief that the mesh is too coarse for is cut off.
+- **`displace` and `paint` on such a sweep** say how its bark stands out and what colour it has. The skin of a tree is made last, so the formulas go along and are asked place by place: `a` round the limb, `v` metres along it, `t`, its radius `r`, `level` (0 on the trunk) and `q`, how near another limb's foot is. Relief that the mesh is too coarse for is cut off. Large forms of the trunk belong in `radius` of the sweep, which is not cut and leaves limbs alone: it may differ all round (`a`), and `r` is what the line says.
 - **A value given to a group no longer leaks** into groups that it calls, if they have a value of their own by that name.
 
 | | Triangles after | Geometry after |
@@ -416,6 +416,6 @@ One run each.
 - Copy has 18 inputs.
 - One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
 - Not built: Blend, Fracture, Coat, and the processes Settle, Flow and Drape. Thicken and Crown turned out not to be needed.
-- The sculpted base of trees (`[collar]`) and peeling bark come from settings, not from the graph. Scans are settings too.
+- How far a tree is sculpted in one piece, walls of root and knees (`[collar]`) and peeling bark come from settings, not from the graph. Scans are settings too.
 - Reach goes straight to its goals; it does not go round obstacles.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

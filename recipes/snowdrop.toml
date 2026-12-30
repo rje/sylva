@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Snowdrop (Galanthus nivalis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/snowdrop.toml.
-recipe_version = 4
+recipe_version = 5
 id = "snowdrop"
 display_name = "Common Snowdrop (Galanthus nivalis)"
 family = "herbaceous"

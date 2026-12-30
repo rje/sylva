@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Dwarf Birch (Betula nana) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "dwarf_birch"
 display_name = "Dwarf Birch (Betula nana)"
 family = "shrub"

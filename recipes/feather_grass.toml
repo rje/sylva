@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Feather Grass (Stipa pennata) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "feather_grass"
 display_name = "Feather Grass (Stipa pennata)"
 family = "grass"

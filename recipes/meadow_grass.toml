@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Meadow Grass Clump (Festuca) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 4
+recipe_version = 5
 id = "meadow_grass"
 display_name = "Meadow Grass Clump (Festuca)"
 family = "grass"                  # botanical family taxonomy id

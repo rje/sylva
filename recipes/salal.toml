@@ -1,7 +1,7 @@
 # Salal (Gaultheria shallon). Waist-high evergreen thicket of wiry zigzag shoots with two rows of leathery, glossy, egg-shaped leaves, and one-sided strings of pink-white urn flowers.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/salal.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "salal"
 display_name = "Salal (Gaultheria shallon)"
 family = "shrub"

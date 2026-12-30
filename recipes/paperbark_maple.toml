@@ -1,7 +1,7 @@
 # Paperbark Maple (Acer griseum). Copper-red bark that peels in papery curls, leaves of three blunt-toothed leaflets, scarlet autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_maple.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "paperbark_maple"
 display_name = "Paperbark Maple (Acer griseum)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -14,8 +14,6 @@ season = "autumn"                 # default preview season
 height = 7.6                      # target height (m)
 crown_radius = 2.9                # target horizontal crown/footprint radius (m)
 trunk_radius = 0.15               # base trunk/stem radius (m)
-root_flare = 0.45                 # basal buttress flare strength [0..1.2]
-flare_lobes = 5                   # buttress flute lobe count [3..12]
 
 [wind]
 sway = 0.18                       # how far the plant swings (m)
@@ -221,10 +219,12 @@ upward = "smooth(0.31, 0.87, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
 moss = "0.04 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.099 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 
 [nodes.bark.out]
 op = "paint"

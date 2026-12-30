@@ -2,7 +2,7 @@
 # `accent_color` is the cap, `[bark]` base_color the stem.
 # Units: lengths/heights/radii in meters; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/chanterelle_cluster.toml.
-recipe_version = 4
+recipe_version = 5
 id = "chanterelle_cluster"
 display_name = "Golden Chanterelle (Cantharellus cibarius)"
 family = "fungi"                  # botanical family taxonomy id

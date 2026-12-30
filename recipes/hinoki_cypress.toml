@@ -1,7 +1,7 @@
 # Hinoki Cypress (Chamaecyparis obtusa). A blunt cone on a straight red-brown trunk; level boughs carry flat, fan-shaped sprays of tiny blunt scales.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/hinoki_cypress.toml.
 
-recipe_version = 4
+recipe_version = 5
 id = "hinoki_cypress"
 display_name = "Hinoki Cypress (Chamaecyparis obtusa)"
 family = "conifer"
@@ -15,8 +15,6 @@ accent_color = [0.24, 0.14, 0.07]
 height = 21.0                     # full height (m)
 crown_radius = 2.1                # horizontal crown radius (m)
 trunk_radius = 0.3               # base trunk radius (m)
-root_flare = 0.4
-flare_lobes = 8
 
 [wind]
 sway = 0.18
@@ -31,11 +29,7 @@ roughness = 0.9
 
 [collar]
 top = { fixed = 1.8 }             # height of the sculpted base (m)
-flutes = { count = 6, twist = 0.0, depth = 0.07, top = 1.6, fade = 0.8 } # hollows running up the lower trunk
-flare = 0.3
-flare_decay = 13.0                 # how fast the swelling of the foot dies away upwards
 boughs = false
-seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 deciduous = false                 # true drops foliage in winter
@@ -182,10 +176,12 @@ upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
 shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
 moss = "0.1 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
+# The trunk swells toward the ground, with 6 hollows that fade out 1.6 m up.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+radius = "r * (1 + 0.3 * draw(0.8, 1.2) * exp(-13 * max(0, y) / tall)) + 0.07 * foot * clamp(1 - max(0, y) / 1.6) ^ 0.8 * wave(6 * a)"
 
 [nodes.bark.shaped]
 op = "displace"
