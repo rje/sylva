@@ -12,3 +12,4 @@ __pycache__/
 /quality/reviews/**/*.jpg
 /quality/reviews/**/*.png
 /tools/*/target/
+crates/sylva-py/target/
