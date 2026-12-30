@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Version 1.1.0** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Version 1.2.0** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
 **[Project page and gallery of all plants](https://rje.github.io/sylva/)** · **[Downloads for Windows, Mac and Linux](https://github.com/rje/sylva/releases)**
 

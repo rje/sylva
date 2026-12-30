@@ -422,3 +422,10 @@ One run each.
 ### Beside version 1.1 (30 December)
 
 Every plant was built with 1.1 and as a graph. The graphs had twice the placed triangles (7.6 against 15 billion for all together), nearly all of it in conifers: a needle was a closed strip of 8 to 16 triangles, where 1.1 had 3 or 4. The median plant was even (1.06). Needles are now a folded strip in the light and a sliver in the shade, and `sheet` leaves out corners inside a leaf that do not change its surface.
+Now it is 9.7 billion, the median plant is even (1.02), and what is stored grew by 3%. The rest is mostly shrubs that have more twigs and look better for it.
+
+The work to build them, in processor instructions for one plant each: 4,012 billion with 1.1, 2,751 billion as graphs. At first it was far more. Every one of these was a loop that went over everything again for each piece: joining small skins, points that do not even ask to keep apart, looking for the cane that carries a leaf, the length of a stem for every corner on it, and reading the same formula from its text for each of a thousand twigs.
+
+Built twice, 10 of 532 plants differed: pieces shared by groups that run side by side took the sky of whichever came first. The way of the sky, rounded to fourteen, is now part of what they share. `upright` counts as asking for the sky.
+
+Still open: `prickly_pear` stores five times what it did (634,000 triangles), one pad for each way and size; `forest_moss_cushion`, `crystal_tree` and `hardy_fuchsia` take four times the work or more, though all are quick.

@@ -4,7 +4,7 @@
 
 use crate::splitmix64;
 use glam::{IVec3, Vec3};
-use std::collections::HashMap;
+use crate::quick::HashMap;
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
@@ -77,13 +77,22 @@ impl Place {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum Op {
     Add, Sub, Mul, Div, Pow, Neg, Less, More, And, Or,
     Min, Max, Clamp, Mix, Smooth, Abs, Sin, Cos, Wave, Floor, Fract, Round, Sqrt, Exp, Atan2, Length, Rgb, Part(u8),
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
+/// What makes two steps the same.
+#[derive(Eq, Hash, PartialEq)]
+enum Alike {
+    Is([u32; 3]),
+    Var(usize),
+    Op(Op, [u32; 3], u8),
+    Pattern(Pattern, u32, [u32; 4], u8),
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum Pattern {
     /// Lumps of several sizes, 0 to 1.
     Noise,
@@ -280,12 +289,12 @@ impl Field {
     /// Several formulas that share what they have in common.
     pub fn several(all: &[Formula]) -> Self {
         let mut field = Self { steps: vec![], out: vec![] };
-        let (mut shared, mut same) = (HashMap::new(), HashMap::new());
+        let (mut shared, mut same) = (HashMap::default(), HashMap::default());
         field.out = all.iter().map(|f| field.lay(f, &mut shared, &mut same)).collect();
         field
     }
 
-    fn lay(&mut self, f: &Formula, shared: &mut HashMap<*const Formula, u32>, same: &mut HashMap<String, u32>) -> u32 {
+    fn lay(&mut self, f: &Formula, shared: &mut HashMap<*const Formula, u32>, same: &mut HashMap<Alike, u32>) -> u32 {
         let step = match f {
             Shared(g) => {
                 if let Some(&k) = shared.get(&Arc::as_ptr(g)) {
@@ -323,10 +332,10 @@ impl Field {
         };
         // The same again needs no second step.
         let key = match &step {
-            Step::Is(v) => Some(format!("{:?}", v.to_array().map(f32::to_bits))),
-            Step::Var(i) => Some(format!("v{i}")),
-            Step::Op(o, ids, n) => Some(format!("{o:?}{:?}", &ids[..*n as usize])),
-            Step::Pattern(p, seed, ids, n) => Some(format!("{p:?}{seed}{:?}", &ids[..*n as usize])),
+            Step::Is(v) => Some(Alike::Is(v.to_array().map(f32::to_bits))),
+            Step::Var(i) => Some(Alike::Var(*i)),
+            Step::Op(o, ids, n) => Some(Alike::Op(*o, *ids, *n)),
+            Step::Pattern(p, seed, ids, n) => Some(Alike::Pattern(*p, *seed, *ids, *n)),
             _ => None,
         };
         if let Some(&k) = key.as_ref().and_then(|k| same.get(k)) {

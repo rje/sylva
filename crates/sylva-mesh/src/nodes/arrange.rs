@@ -213,6 +213,14 @@ fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()>
     Ok(())
 }
 
+/// The nearest of fourteen ways: the sides and corners of a cube.
+fn coarse(way: Vec3) -> Vec3 {
+    let most = way.abs().max_element();
+    let side = Vec3::from_array(way.to_array().map(|x| if x.abs() == most { x.signum() } else { 0.0 })).normalize_or(Vec3::Y);
+    let corner = Vec3::from_array(way.to_array().map(f32::signum)).normalize();
+    if side.dot(way) >= corner.dot(way) { side } else { corner }
+}
+
 pub(super) fn copy(b: &Block) -> Res<Thing> {
     let at = b.thing("at")?;
     let what = b.names("what")?;
@@ -303,14 +311,23 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
         .iter()
         .map(|p| {
             let k = picked(&p.place);
-            let given = given(what[k], p, stand(p, &p.place).1)?;
+            let mut given = given(what[k], p, stand(p, &p.place).1)?;
             if own {
                 jobs.push((&**p, given, None));
                 return Ok(jobs.len() - 1);
             }
-            let values = given.iter().filter(|(k, _)| *k != "sky" && *k != "north" && (needs[picked(&p.place)].contains(*k))).map(|(k, v)| (k.clone(), v.to_array().map(f32::to_bits)));
+            // Groups that run side by side share these. Whose sky a piece hangs under must not depend on which of them comes first.
+            let beside = !std::ptr::eq(b.scope.holder(what[k])?, std::ptr::from_ref(b.scope).cast());
+            if beside {
+                for way in ["sky", "north"] {
+                    given.entry(way.into()).and_modify(|v| *v = coarse(*v));
+                }
+            }
+            let values = given.iter().filter(|(k, _)| (beside || *k != "sky" && *k != "north") && needs[picked(&p.place)].contains(*k)).map(|(k, v)| (k.clone(), v.to_array().map(f32::to_bits)));
             let mut values: Vec<_> = values.collect();
             values.sort_unstable();
+            // One for each way is variety enough.
+            let few = if beside && values.iter().any(|v| v.0 == "sky") { 1 } else { few };
             let kind = (what[k].to_string(), values, (splitmix64(p.place.element ^ b.seed) >> 9) as usize % few);
             Ok(*kinds.entry(kind.clone()).or_insert_with(|| {
                 jobs.push((&**p, given, Some(kind)));

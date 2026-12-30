@@ -19,7 +19,7 @@ use crate::parts::Plant;
 use glam::{Quat, Vec2, Vec3};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex};
-use sylva_core::form_nodes::{is_value, like, op_of, read};
+use sylva_core::form_nodes::{is_value, like, op_of, read_again};
 use sylva_core::formula::{Field, Formula, Names, Place, num};
 use sylva_core::wind::Stem;
 use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Season, SpeciesRecipe, TextureSet, hash_str, splitmix64};
@@ -245,10 +245,10 @@ impl<'a> Scope<'a> {
                 let f = match op_of(node) {
                     Some((op, inputs)) => {
                         // Each input draws from a seed of its own, and is not bound a second time with the block.
-                        let of = |input: &str, n: &NodeInput| read(n).and_then(|f| f.bind(&Seeds(self, splitmix64(seed ^ hash_str(input))))).map_err(|e| format!("{input}: {e}")).map(shared);
+                        let of = |input: &str, n: &NodeInput| read_again(n).and_then(|f| f.bind(&Seeds(self, splitmix64(seed ^ hash_str(input))))).map_err(|e| format!("{input}: {e}")).map(shared);
                         sylva_core::form_nodes::value(op, inputs, &of, &|what| probe::ask(&Block { scope: self, inputs, seed }, what))
                     }
-                    None => read(node),
+                    None => read_again(node).map(|f| (*f).clone()),
                 };
                 let f = f.and_then(|f| f.bind(&Seeds(self, seed))).map(shared).map_err(|e| format!("{name}: {e}"))?;
                 Ok(self.known.lock().unwrap().entry(name.into()).or_insert(f).clone())
@@ -374,7 +374,7 @@ impl Block<'_> {
 
     fn bound(&self, input: &str, node: &NodeInput) -> Res<Formula> {
         let seed = splitmix64(self.seed ^ hash_str(input));
-        read(node).and_then(|f| f.bind(&Seeds(self.scope, seed))).map_err(|e| format!("{input}: {e}"))
+        read_again(node).and_then(|f| f.bind(&Seeds(self.scope, seed))).map_err(|e| format!("{input}: {e}"))
     }
 
     fn bind(&self, input: &str, node: &NodeInput) -> Res<Field> {

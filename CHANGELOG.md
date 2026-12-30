@@ -4,9 +4,11 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
-## Not released yet
+## 1.2.0 (30 December 2026)
 
-- **Recipes can be graphs.** A `[nodes]` table builds a plant from general operations (line, sweep, sheet, points, copy, paint and others) and formulas. This is a trial: names and inputs will still change.
+Every plant is a graph of general operations now. **Every seed gives another plant than in 1.1, of the same kind, and recipes of your own that use the old tables need work** (see below); keep 1.1 for them if they are in use.
+
+- **Recipes are graphs.** A `[nodes]` table builds a plant from general operations (line, sweep, sheet, points, copy, paint and others) and formulas. Names and inputs may still change in small ways; recipes carry a version and older graphs are upgraded as they are read.
   Design and results: [docs/plans/nodes.md](docs/plans/nodes.md).
   Noise, masks, curves and random values are blocks of the graph as well, and a block can measure another: how far it is, or how hollow.
 - **Studio shows and edits graphs.** The Graph tab draws the blocks and wires of a recipe that has one; wires are drawn by hand, inputs typed, groups opened. What cannot be built is refused with the reason.
@@ -22,7 +24,8 @@ The same version, recipe and seed give the same files (since 0.9.2 detail levels
 - **Four new operations for solid things.** `blend` melts solids and skins into one, or cuts them out of each other. `fracture` breaks a solid into fitting pieces. `settle` lets copies fall and come to rest on each other. `coat` lays snow or moss on what faces up. `merge` takes `fuse`.
   A rock, a wall or a pile says `solver = "prop"`. Examples: [docs/plans/nodes](docs/plans/nodes).
 - **Conifers are light again.** As graphs they had up to five times the triangles of 1.1; a needle is now a few triangles, as it was. Broad leaves keep their outline and lose the triangles inside that changed nothing.
-- **Graphs run faster.** Bark formulas work on whole limbs at once, and what holds a leaf in the wind is found in a fraction of the time.
+- **Building is a third less work than in 1.1**, over 532 plants together, and memory is the same. Ferns take half as long or less. The median plant takes 15% more, and 45 plants take more than twice as much, mostly small ones and trees with thick swollen trunks; the slowest plant is still made in a few seconds.
+- **The same seed gives the same plant again, for every plant.** As graphs, 10 of 532 came out a little different each time (never in a release), because pieces shared between branches took the way of the branch that was made first. Each is made for one of fourteen ways now, so the flowers of a fuchsia really hang.
 - **A stump keeps what stands beside it or grows below the saw.**
 - **Recipes have version 6.** Settings that only the old builders and painters read are gone from `[growth]`, `[bark]` and `[foliage]`, such as `gnarl`, `crown_base`, `twig_length`, `leaf_shape`, `veins`, `style`, `displacement_amp`, `upper_transition_t`, `base_moss`, `root_flare`, `flutes`, `peel` and the whole of `[collar]`. Older recipes with a graph are upgraded as they are read.
   **A recipe of your own then has a plain smooth bark in one colour and leaves without veins**: copy the two pictures and `[nodes.bark]` from a recipe that comes with Sylva.

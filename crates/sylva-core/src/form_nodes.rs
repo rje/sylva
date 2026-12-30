@@ -214,6 +214,18 @@ pub fn read(input: &NodeInput) -> Res<Formula> {
     })
 }
 
+/// [`read`] for inputs that are asked for again and again, as in a group with thousands of copies.
+pub fn read_again(input: &NodeInput) -> Res<Arc<Formula>> {
+    thread_local!(static KNOWN: std::cell::RefCell<std::collections::HashMap<String, Arc<Formula>>> = Default::default());
+    let NodeInput::Text(t) = input else { return read(input).map(Arc::new) };
+    if let Some(f) = KNOWN.with_borrow(|k| k.get(t).cloned()) {
+        return Ok(f);
+    }
+    let f = Arc::new(read(input)?);
+    KNOWN.with_borrow_mut(|k| k.insert(t.clone(), f.clone()));
+    Ok(f)
+}
+
 /// The operation of a block and its inputs; nothing for a group.
 pub fn op_of(node: &NodeInput) -> Option<(&str, &NodeGraph)> {
     let NodeInput::Table(t) = node else { return None };
@@ -368,6 +380,10 @@ pub fn uses(node: &NodeInput) -> Vec<String> {
         Some((op, inputs)) => {
             let words: Vec<&str> = inputs_of(op).unwrap_or(&[]).iter().filter(|i| i.starts_with('=')).map(|i| bare(i)).chain(["op"]).collect();
             inputs.iter().filter(|i| !words.contains(&i.0.as_str())).for_each(|i| texts(i.1, &mut out));
+            // It turns toward the sky without saying so.
+            if op == "copy" && inputs.contains_key("upright") {
+                out.push("sky".into());
+            }
         }
         None => texts(node, &mut out),
     }

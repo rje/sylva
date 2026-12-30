@@ -581,3 +581,29 @@ out = { op = "paint", what = "@sheet", to = "wood", colour = "mix(under, rgb(0.9
     }
     assert!(outer > 100 && inner == outer, "{outer} outside, {inner} inside");
 }
+
+#[test]
+fn a_seed_always_gives_the_same_pieces() {
+    // Many groups side by side share a piece that hangs from the sky: which of them comes first must not matter.
+    let hangs = r#"
+flower = { bow = { op = "line", length = 0.1, steps = 6, toward = "-sky", pull = 0.8 }, out = { op = "sweep", line = "@bow", radius = 0.01 } }
+twig = { rod = { op = "line", length = 0.5 }, along = { op = "points", on = "@rod", count = 4, at = { t = "(i + 1) / 4", a = "rand(0, 1)" } }, out = { op = "copy", what = "@flower", at = "@along", lean = 60, variants = 1 } }
+at = { op = "points", count = 200, at = { x = "rand(0, 9)", z = "rand(0, 9)" } }
+out = { op = "copy", what = "@twig", at = "@at", turn = "rand(0, 360)", lean = "rand(-90, 90)", with = { old = "rand(0, 1)" } }
+"#;
+    // One that holds its parts upright asks for the sky as well, without a word of it.
+    let stands = hangs.replace(r#"bow = { op = "line", length = 0.1, steps = 6, toward = "-sky", pull = 0.8 }, out = { op = "sweep", line = "@bow", radius = 0.01 }"#, r#"rod = { op = "line", length = 0.1 }, tip = { op = "points", on = "@rod", count = 1, at = { t = 1 } }, out = { op = "copy", what = "@bud", at = "@tip", upright = 0.5 }"#)
+        + "bud = { up = { op = \"line\", length = 0.02 }, out = { op = \"sweep\", line = \"@up\", radius = 0.01 } }";
+    let all = |t: &Thing| {
+        let mut out = Vec::new();
+        t.copies.iter().for_each(|c| c.spread(&mut out));
+        out.iter().flat_map(|c| c.moved().m.positions).collect::<Vec<Vec3>>()
+    };
+    for text in [hangs, stands.as_str()] {
+        let first = all(&thing(text).unwrap());
+        assert!(first.len() > 1000);
+        for _ in 0..10 {
+            assert!(first == all(&thing(text).unwrap()));
+        }
+    }
+}
