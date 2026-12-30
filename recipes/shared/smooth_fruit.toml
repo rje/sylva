@@ -1,0 +1,15 @@
+# A smooth fruit, turned round Y from the outline `body_line`.
+[body_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0.003273, 0.01403], [0, 0.009818, 0.02529], [0, 0.01636, 0.03248], [0, 0.02291, 0.03728], [0, 0.02945, 0.04008], [0, 0.036, 0.041], [0, 0.04255, 0.04008], [0, 0.04909, 0.03728], [0, 0.05564, 0.03248], [0, 0.06218, 0.02529], [0, 0.06873, 0.01403], [0, 0.072, 0]]
+
+[body_skin]
+op = "revolve"
+line = "@body_line"
+sides = 18
+
+[out]
+op = "paint"
+what = "@body_skin"
+to = "flesh"
+colour = "hue_"

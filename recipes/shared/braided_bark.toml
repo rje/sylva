@@ -1,0 +1,23 @@
+# The picture of the bark: braided upright ridges with chipped edges.
+lichens = 0.1947  # pale spots of lichen
+bend = "0.01533 * (noise(3 * u, 1 * v) - 0.5) + 0.003167 * (noise(16 * u, 8 * v) - 0.5)"
+narrow = "ridged(76 * (u + bend), 14 * v)"
+fibre = "0.48 * ridged(192 * u, 38 * v) + 0.52 * noise(192 * u, 32 * v)"
+braid = "0.56 * ridged(22 * (u + bend), 4 * v) + 0.3 * ridged(38 * (u - 0.8 * bend), 7 * v) + 0.14 * narrow"
+ridge = "0.82 * smooth(0.06, 0.57, braid) + 0.18 * clamp((1.08 * braid + 0.1) / 0.2)"
+patch = "0.7 + 0.3 * noise(16 * u, 5 * v)"
+body = "0.7 * ridge ^ 0.72 * patch + 0.12 * narrow + 0.12 * fibre + 0.06 * noise(250 * u, 120 * v)"
+high = "clamp((body - 0.26) / 0.575) ^ 1.35"
+cut = "1 - smooth(0.06, 0.57, braid)"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+skin = "mix(mix(0.82 * crevice, rgb(0.12, 0.065, 0.032), 0.25), 1.16 * base * (0.84 + 0.32 * patch), high ^ 0.82)"
+lichen = "lichens * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
+
+[out]
+op = "paint"
+tile = 1
+colour = "1.096 * mix(skin * (0.88 + 0.24 * (0.6 * fibre + 0.4 * narrow)) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
+relief = "0.0141 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"

@@ -1,0 +1,23 @@
+# The picture of the bark: straight, shredded strips that weave through one another.
+lichens = 0.133  # pale spots of lichen
+bright = 1.077  # the whole picture lighter or darker
+bend = "0.01417 * (noise(3 * u, 1 * v) - 0.5) + 0.003167 * (noise(16 * u, 8 * v) - 0.5) + 0.008 * sin(6.283 * v)"
+strips = "cells(28 * (u + bend), 4 * v)"
+fibre = "0.48 * ridged(192 * u, 38 * v) + 0.52 * noise(192 * u, 32 * v)"
+lift = "mix(0.5, strips.z, smooth(0.018, 0.17, strips.y))"
+strip = "smooth(0.02, 0.63, 0.58 * ridged(32 * (u + bend), 4 * v) + 0.42 * ridged(64 * (u - bend), 8 * v))"
+body = "strip * (0.62 + 0.26 * lift) + 0.2 * fibre + 0.08 * noise(250 * u, 120 * v)"
+high = "clamp((body - 0.119) / 0.911) ^ 1.15"
+cut = "1 - strip"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+skin = "mix(0.82 * crevice, 1.16 * base * (0.84 + 0.32 * lift), high ^ 0.82)"
+lichen = "lichens * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
+
+[out]
+op = "paint"
+tile = 1
+colour = "bright * mix(skin * (0.88 + 0.24 * fibre) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
+relief = "0.01367 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"

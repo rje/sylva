@@ -1,0 +1,30 @@
+# A closed cone with a knob on every scale, `cone_length` and `cone_width` in size.
+rhomb = "(1 - abs(2 * fract(5 * a + 7 * t) - 1)) * (1 - abs(2 * fract(5 * a - 7 * t) - 1))"
+
+[side]
+op = "curve"
+through = [[0, 0, 0], [0, 0.03, 0.2347], [0, 0.1, 0.3805], [0, 0.22, 0.479], [0, 0.38, 0.4958], [0, 0.55, 0.4359], [0, 0.72, 0.3239], [0, 0.88, 0.1774], [0, 0.97, 0.06495], [0, 1, 0]]
+steps = 22
+
+[skin]
+op = "revolve"
+line = "@side"
+sides = 20
+radius = "0.9 + 0.25 * rhomb"
+
+[paint_]
+op = "paint"
+what = "@skin"
+to = "flesh"
+colour = "hue_ * mix(0.4, 1.35, rhomb)"
+
+[one]
+op = "points"
+count = 1
+
+[out]
+op = "copy"
+what = "@paint_"
+at = "@one"
+size = "rgb(0.5 * cone_width * 2, cone_length, 0.5 * cone_width * 2)"
+fuse = true

@@ -95,8 +95,8 @@ hand = "(pair < 0.5) - (pair > 0.5 and pair < 1.5)"
 peak = "0.5 + 0.36 * hand * (1 - apart)"
 off = "abs(2 * q - 1)"
 sharp = "1 - min(1, sqrt(off ^ 2 + 0.012)) ^ 1.25"
-shared = "(hand > 0 and q > 0.5) or (hand < 0 and q < 0.5)"
-crest = { op = "mix", a = "sharp", b = "max(sharp, (1 - apart) * (0.9 + 0.1 * (1 - (1 - off) ^ 2)))", by = "shared" }
+both = "(hand > 0 and q > 0.5) or (hand < 0 and q < 0.5)"
+crest = { op = "mix", a = "sharp", b = "max(sharp, (1 - apart) * (0.9 + 0.1 * (1 - (1 - off) ^ 2)))", by = "both" }
 flat = { op = "mix", a = "0.8 + 0.2 * smooth(v / 0.02)", b = "smooth((v - neck * 0.65) / max(0.001, neck * 0.6))", by = "neck > 0" }
 deep = "0.23 * flat * (0.45 + 0.55 * smooth((long - v) / 0.25))"
 girth = { op = "mix", a = "trunk", b = "thick * (0.5 + 0.5 * smooth((v - straight * 0.8) / max(0.001, thick * 1.25))) * (1 + 0.022 * sin(v * 6)) * (1 - 0.1 * smooth((v - long * 0.6) / (long * 0.4)))", by = "thick > 0" }

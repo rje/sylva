@@ -1,0 +1,56 @@
+# A leafy shoot along Y, the young leaves at its end folded together. It puts `@foil` on itself, in the colours `tone`, `fresh` and `flush`.
+long = 0.2  # metres
+thin = 0.0016  # half its thickness at the foot
+dense = 24  # leaves on a metre
+least = 0.7854  # how far leaves stand off at least, in radians
+most = 1.309  # and at most
+back = "(i / max(1, n - 1))"
+row = "i"
+young = "min(1, 0.45 + 0.3 * row - 0.04 * row * min(row, 3))"
+over = "rgb(0, 0.62, 0.78)"
+open_ = "rand(least, most) * young"
+ring = "rgb(nx, ny, nz)"
+leaf_way = "ring * sin(open_) + way * cos(open_)"
+grown_leaf = "min(1, 0.55 + 0.27 * row - 0.05 * row * min(row, 3)) * rand(0.82, 1.12)"
+
+[axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+shift = "long * (1.5 * t * t - 0.5 * t) * rgb(draw(-0.13, 0.13), 0, draw(-0.13, 0.13))"
+thick = "thin * (1 - 0.55 * t)"
+
+[twigs]
+op = "merge"
+of = ["@axis"]
+
+[twigs_skin]
+op = "sweep"
+line = "@twigs"
+sides = 4
+
+[bark]
+op = "paint"
+what = "@twigs_skin"
+colour = "twig"
+uv = ["a", "3 * v"]
+
+[leaves_at]
+op = "points"
+on = "@axis"
+count = "((1 + max(1, round(v * dense))))"
+at = { t = "1 - 0.9 * back", a = "0.382 * i + rand(-0.03, 0.03) + draw(0, 1)" }
+face = "1 * way + 0.35 * over + rgb(rand(-0.15, 0.15), rand(-0.15, 0.15), rand(-0.15, 0.15))"
+
+[leaves]
+op = "copy"
+what = "@foil"
+at = "@leaves_at"
+frame = "leaf_way"
+with = { big = "grown_leaf", hue_ = "mix(tone, fresh * rand(0.85, 1.15), flush * max(0, 1 - row / 3))" }
+fuse = true
+
+[out]
+op = "merge"
+of = ["@bark", "@leaves"]

@@ -138,30 +138,17 @@ ease = "0.62 * (level < 0.5) + 0.2 * (level > 0.5) * (level < 1.5)"
 
 # Low scales in uneven rows.
 [nodes.bark]
+shared = "trunk_bark"
+deep = 0.00645
+craggy = 0.00486
+mossy = 0.1
 scale = "0.5 + 0.5 * wave(9 * a + 0.34 * ring(a, 0.3402 * v, 7))"
 swell = "1.1 * scale + 0.6 * ring(a, 1.361 * v, 19) - 0.85"
-crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
-high = "y / tall"
-upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
-shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
-moss = "0.1 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
 [nodes.bark.skin]
-op = "sweep"
 line = "@branches"
-join = true
 radius = "r * (1 + 0.044 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
-
-[nodes.bark.shaped]
-op = "displace"
-what = "@skin"
-by = "0.00645 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.00486 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
-
-[nodes.bark.out]
-op = "paint"
-what = "@shaped"
-colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"
@@ -320,59 +307,14 @@ of = ["@wood", "@needles", "@cones"]
 
 # One needle along Y, its upper side along Z.
 [nodes.needle]
-wide = "leaf_width * mix(1.4, 1, light > 0.44)"
-shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
+shared = "flat_needle"
 
 [nodes.needle.mid]
-op = "line"
-start = "rgb(0.5 * wide, 0, 0)"
-length = "leaf_length"
-steps = 2
-veer = 180
 rise = "90 - draw(-10, 10) * t"
-
-[nodes.needle.blade]
-op = "sheet"
-line = "@mid"
-right = "wide * shape"
-
-[nodes.needle.out]
-op = "paint"
-what = "@blade"
-to = "leaf"
-colour = "hue_ * mix(0.7, 1.2, t)"
 
 # A pointed cone with closed scales that show as raised rhombs.
 [nodes.cone]
-rhomb = "(1 - abs(2 * fract(5 * a + 7 * t) - 1)) * (1 - abs(2 * fract(5 * a - 7 * t) - 1))"
-
-[nodes.cone.side]
-op = "curve"
-through = [[0, 0, 0], [0, 0.03, 0.2347], [0, 0.1, 0.3805], [0, 0.22, 0.479], [0, 0.38, 0.4958], [0, 0.55, 0.4359], [0, 0.72, 0.3239], [0, 0.88, 0.1774], [0, 0.97, 0.06495], [0, 1, 0]]
-steps = 22
-
-[nodes.cone.skin]
-op = "revolve"
-line = "@side"
-sides = 20
-radius = "0.9 + 0.25 * rhomb"
-
-[nodes.cone.paint_]
-op = "paint"
-what = "@skin"
-to = "flesh"
-colour = "hue_ * mix(0.4, 1.35, rhomb)"
-
-[nodes.cone.one]
-op = "points"
-count = 1
-
-[nodes.cone.out]
-op = "copy"
-what = "@paint_"
-at = "@one"
-size = "rgb(0.5 * cone_width * 2, cone_length, 0.5 * cone_width * 2)"
-fuse = true
+shared = "knobbed_cone"
 
 # Every year's shoot ends in a whorl of short brushes; the older wood behind them is bare.
 [nodes.spray]
@@ -474,40 +416,8 @@ cone_width = [0.0165, 0.026]
 
 # The picture of the bark: thin papery scales that lap over one another, lifted along their lower edge. Old ones are grey; where one has dropped, fresh bark shows.
 [nodes.bark_picture]
-bent_u = "(u + 0.01333 * (noise(3 * u, 1 * v) - 0.5) + 0.003167 * (noise(16 * u, 8 * v) - 0.5))"
-scale = "flakes(24 * bent_u, 17 * v)"
-chip = "flakes(52 * bent_u, 40 * v)"
-body = "0.45 * scale.x + 0.27 * chip.x + 0.13 * noise(7 * u, 3 * v) + 0.16 * noise(250 * u, 120 * v)"
-high = "clamp((body - 0.234) / 0.581) ^ 1.44"
-cut = "0.42 * scale.y + 0.3 * chip.y"
-blotch = "noise(3 * u, 3 * v)"
-sees = "0.2 + 0.65 * high ^ 0.65"
-grey = "(base.x + base.y + base.z) / 3"
-aged = "smooth(0.3, 0.72, 0.55 * scale.z + 0.45 * chip.z + 0.75 * (blotch - 0.5))"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.069 * mix(mix(mix(base, grey, 0.22), grey * rgb(1.1, 1.02, 0.94), 0.75 * aged) * (0.7 + 0.62 * high) * (0.88 + 0.2 * blotch), 0.7 * crevice, 0.75 * cut) * (0.56 + 0.44 * sees)"
-relief = "0.01555 * (high - 0.5)"
-rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
-open = "sees"
+shared = "scaly_bark"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: a waxy needle with a ridge along the middle and rows of pale pores.
 [nodes.leaf_picture]
-pores = "0.3 * (noise(36 * u, 4 * v) - 0.5)"
-tone = "0.5 + 0.83 * (noise(14 * u, 10 * v) - 0.5)"
-ridge = "0.42 * exp(-4.2 * abs(2 * u - 1))"
-vein = "ridge + 0.45 * max(0, pores)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "1.021 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
-rough = "clamp(0.323 + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "needle_leaf"

@@ -322,6 +322,11 @@ enum Cmd {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// List the shared groups that a recipe can start a part of its graph from, or print one of them.
+    Shared {
+        /// The one to print, such as `netted_leaf`.
+        name: Option<String>,
+    },
     /// List built-in species recipe IDs.
     ListSpecies {
         /// Optional botanical family filter (e.g. broadleaf, conifer, fern, palm, fungi).
@@ -585,6 +590,15 @@ fn main() -> Result<()> {
             Some(file) => std::fs::write(&file, schema_text()?).with_context(|| format!("cannot write {}", file.display()))?,
             None => print!("{}", schema_text()?),
         },
+        Cmd::Shared { name: None } => {
+            for (name, text) in sylva_core::shared::SHARED {
+                println!("{name:16} {}", sylva_core::shared::about(text));
+            }
+        }
+        Cmd::Shared { name: Some(name) } => {
+            let found = sylva_core::shared::SHARED.iter().find(|s| s.0 == name);
+            print!("{}", found.with_context(|| format!("there is no shared group `{name}`; `sylva shared` lists them"))?.1);
+        }
         Cmd::ListSpecies { family, json } => {
             let mut recipes = load_all_builtin()?;
             recipes.sort_by(|a, b| a.family.cmp(&b.family).then_with(|| a.id.cmp(&b.id)));

@@ -1,0 +1,18 @@
+# The picture of a leaf, `u` across it and `v` from foot to tip: a waxy needle with a ridge along the middle and rows of pale pores.
+matt = 0.323  # 0.2 for a glossy leaf, 0.5 for a dull one
+pores = "0.3 * (noise(36 * u, 4 * v) - 0.5)"
+tone = "0.5 + 0.83 * (noise(14 * u, 10 * v) - 0.5)"
+ridge = "0.42 * exp(-4.2 * abs(2 * u - 1))"
+vein = "ridge + 0.45 * max(0, pores)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.021 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
+rough = "clamp(matt + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

@@ -1,0 +1,20 @@
+# A flat hair with a length of 1, along Y.
+wide = 0.1  # half its width
+[axis]
+op = "line"
+length = 1
+steps = 1
+rise = 90
+
+[sheet_]
+op = "sheet"
+line = "@axis"
+left = "0.07944 * (1 - t)"
+right = "0.07944 * (1 - t)"
+across = "rgb(1, 0, 0)"
+
+[out]
+op = "paint"
+what = "@sheet_"
+to = "flesh"
+colour = "hue_ * mix(0.88, 1.5, t)"

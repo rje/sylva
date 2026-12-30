@@ -415,59 +415,14 @@ of = ["@wood", "@needles", "@cones"]
 
 # One needle along Y, its upper side along Z.
 [nodes.needle]
-wide = "leaf_width * mix(1.4, 1, light > 0.44)"
-shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
+shared = "flat_needle"
 
 [nodes.needle.mid]
-op = "line"
-start = "rgb(0.5 * wide, 0, 0)"
-length = "leaf_length"
-steps = 2
-veer = 180
 rise = "90 - draw(-10, 10) * t"
-
-[nodes.needle.blade]
-op = "sheet"
-line = "@mid"
-right = "wide * shape"
-
-[nodes.needle.out]
-op = "paint"
-what = "@blade"
-to = "leaf"
-colour = "hue_ * mix(0.7, 1.2, t)"
 
 # A pointed cone with closed scales that show as raised rhombs.
 [nodes.cone]
-rhomb = "(1 - abs(2 * fract(5 * a + 7 * t) - 1)) * (1 - abs(2 * fract(5 * a - 7 * t) - 1))"
-
-[nodes.cone.side]
-op = "curve"
-through = [[0, 0, 0], [0, 0.03, 0.2347], [0, 0.1, 0.3805], [0, 0.22, 0.479], [0, 0.38, 0.4958], [0, 0.55, 0.4359], [0, 0.72, 0.3239], [0, 0.88, 0.1774], [0, 0.97, 0.06495], [0, 1, 0]]
-steps = 22
-
-[nodes.cone.skin]
-op = "revolve"
-line = "@side"
-sides = 20
-radius = "0.9 + 0.25 * rhomb"
-
-[nodes.cone.paint_]
-op = "paint"
-what = "@skin"
-to = "flesh"
-colour = "hue_ * mix(0.4, 1.35, rhomb)"
-
-[nodes.cone.one]
-op = "points"
-count = 1
-
-[nodes.cone.out]
-op = "copy"
-what = "@paint_"
-at = "@one"
-size = "rgb(0.5 * cone_width * 2, cone_length, 0.5 * cone_width * 2)"
-fuse = true
+shared = "knobbed_cone"
 
 # Every year's shoot ends in a whorl of short brushes; the older wood behind them is bare.
 [nodes.spray]
@@ -659,45 +614,9 @@ cone_width = [0.020, 0.029]
 
 # The picture of the bark: upright plates with chipped edges between dark cracks. Each is a stack of thin flakes; where one has dropped, the reddish layer below shows.
 [nodes.bark_picture]
-bent_u = "(u + 0.05833 * (noise(5 * u, 4 * v) - 0.5) + 0.04167 * (noise(24 * u, 12 * v) - 0.5))"
-bent_v = "(v + 0.06667 * (noise(7 * u, 5 * v) - 0.5) + 0.06667 * (noise(22 * u, 18 * v) - 0.5))"
-plates = "cells(14 * bent_u, 6 * bent_v, 0, 2.33)"
-wide = "smooth(0.26, 0.692, noise(9 * u, 6 * v))"
-grain = "noise(150 * u, 60 * v)"
-gap = "(1 - smooth(0.014, 0.084 + 0.154 * wide + 0.09 * (noise(60 * u, 40 * v) - 0.5), plates.y)) * (0.45 + 0.55 * wide)"
-flake = "flakes(26 * (u + 0.025 * (noise(9 * u, 6 * v) - 0.5)), 11 * v)"
-chip = "flakes(58 * (u + 0.025 * (noise(9 * u, 6 * v) - 0.5)), 25 * v)"
-body = "(0.1 + 0.44 * flake.x + 0.36 * chip.x + 0.2 * smooth(0, 0.42, plates.y) + 0.06 * plates.z) * (1 - 0.86 * gap) + 0.12 * (grain - 0.5)"
-high = "clamp((body - 0.057) / 0.973) ^ 1.26"
-cut = "0.9 * gap + (0.28 * flake.y + 0.22 * chip.y) * (1 - gap)"
-blotch = "noise(3 * u, 3 * v)"
-sees = "0.2 + 0.65 * high ^ 0.65"
-fresh = "smooth(0.52, 0.74, 0.45 * flake.z + 0.4 * chip.z + 0.15 * plates.z + 0.42 * (blotch - 0.5))"
-tone = "(0.5 + 0.75 * high) * (0.58 + 0.42 * (grain + chip.z)) * (0.83 + 0.33 * blotch)"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.093 * mix(base * mix(rgb(1.1, 1.1, 1.12), rgb(1.28, 0.9, 0.74), fresh) * tone, 0.75 * crevice, cut) * (0.56 + 0.44 * sees)"
-relief = "0.02021 * (high - 0.5)"
-rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
-open = "sees"
+shared = "plated_bark"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: a waxy needle with a ridge along the middle and rows of pale pores.
 [nodes.leaf_picture]
-pores = "0.3 * (noise(36 * u, 4 * v) - 0.5)"
-tone = "0.5 + 0.83 * (noise(14 * u, 10 * v) - 0.5)"
-ridge = "0.42 * exp(-4.2 * abs(2 * u - 1))"
-vein = "ridge + 0.45 * max(0, pores)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "1.021 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
-rough = "clamp(0.3512 + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "needle_leaf"
+matt = 0.3512

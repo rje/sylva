@@ -396,85 +396,14 @@ of = ["@wood", "@needles", "@stalks_", "@cones"]
 
 # One needle along Y, its upper side along Z.
 [nodes.needle]
-wide = "leaf_width * mix(1.4, 1, light > 0.44)"
-shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
-
-[nodes.needle.mid]
-op = "line"
-start = "rgb(0.5 * wide, 0, 0)"
-length = "leaf_length"
-steps = 2
-veer = 180
-rise = 90
-
-[nodes.needle.blade]
-op = "sheet"
-line = "@mid"
-right = "wide * shape"
-
-# Its pale lower side is a single triangle just below.
-[nodes.needle.under_line]
-op = "line"
-when = "light > 0.44"
-start = "rgb(-0.2 * wide, 0, -0.3 * leaf_width)"
-length = "0.97 * leaf_length"
-shift = "rgb(0.7 * wide * t, 0, 0)"
-steps = 1
-rise = 90
-
-[nodes.needle.under]
-op = "sheet"
-line = "@under_line"
-right = "0.7 * wide * (1 - t)"
-
-[nodes.needle.upper]
-op = "paint"
-what = "@blade"
-to = "leaf"
-colour = "hue_ * mix(0.7, 1.2, t)"
+shared = "pale_needle"
 
 [nodes.needle.lower]
-op = "paint"
-what = "@under"
-to = "leaf"
 colour = "rgb(0.24, 0.32, 0.22) * mix(0.7, 1.2, t)"
-
-[nodes.needle.out]
-op = "merge"
-of = ["@upper", "@lower"]
 
 # A woody ball of shields.
 [nodes.cone]
-dir_ = "rgb(x, y - 0.46, z)"
-seam = { op = "pattern", kind = "cells", at = "dir_", frequency = "0.62 * sqrt(cone_scales)", give = "border", fit = [0, 0.16] }
-
-[nodes.cone.side]
-op = "curve"
-through = [[0, 0, 0], [0, 0.06, 0.22], [0, 0.2, 0.38], [0, 0.45, 0.46], [0, 0.72, 0.38], [0, 0.88, 0.22], [0, 0.94, 0]]
-steps = 16
-
-[nodes.cone.skin]
-op = "revolve"
-line = "@side"
-sides = 20
-radius = "0.93 + 0.09 * seam"
-
-[nodes.cone.paint_]
-op = "paint"
-what = "@skin"
-to = "flesh"
-colour = "hue_ * mix(0.3, 1.1, seam)"
-
-[nodes.cone.one]
-op = "points"
-count = 1
-
-[nodes.cone.out]
-op = "copy"
-what = "@paint_"
-at = "@one"
-size = "cone_length"
-fuse = true
+shared = "round_cone"
 
 # A flat fan of shoots along Y, its upper side along Z. `light` is how sunny it stands.
 [nodes.spray]
@@ -735,19 +664,5 @@ open = "sees"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: a waxy needle with a ridge along the middle and rows of pale pores.
 [nodes.leaf_picture]
-pores = "0.3 * (noise(36 * u, 4 * v) - 0.5)"
-tone = "0.5 + 0.83 * (noise(14 * u, 10 * v) - 0.5)"
-ridge = "0.42 * exp(-4.2 * abs(2 * u - 1))"
-vein = "ridge + 0.45 * max(0, pores)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "1.021 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
-rough = "clamp(0.2948 + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "needle_leaf"
+matt = 0.2948

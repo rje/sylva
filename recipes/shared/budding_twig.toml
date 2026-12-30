@@ -1,0 +1,27 @@
+# The forking twig of a tree that sheds its leaves: `leafy` is how many are left, 0 to 1. In winter every shoot ends in a `@bud`.
+shared = "forking_twig"
+
+[leaves_at]
+where = "rand(0, 1) < leafy"
+
+[leaves]
+when = "leafy > 0"
+
+[buds_at]
+op = "points"
+on = "@shoots"
+count = 1
+at = { t = 1 }
+when = "winter"
+
+[buds]
+op = "copy"
+what = "@bud"
+at = "@buds_at"
+frame = "way"
+size = 0.75
+variants = 1
+fuse = true
+
+[out]
+of = ["@wood", "@leaves", "@buds"]

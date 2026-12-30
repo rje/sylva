@@ -28,7 +28,7 @@ fn main() -> anyhow::Result<()> {
     for name in &names {
         let (id, changes) = name.split_once('@').unwrap_or((name, ""));
         let mut r = match std::fs::read_to_string(id) {
-            Ok(text) if id.ends_with(".toml") => SpeciesRecipe::from_toml(&text)?,
+            Ok(text) if id.ends_with(".toml") => SpeciesRecipe::from_toml_in(&text, std::path::Path::new(id).parent())?,
             _ => all.iter().find(|r| r.id == id).with_context(|| format!("no species {id}"))?.clone(),
         };
         let name = &name.replace(id, &r.id);

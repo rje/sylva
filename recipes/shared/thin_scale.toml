@@ -1,0 +1,24 @@
+# A thin rounded scale with a length of 1, along Y.
+shape = { op = "ramp", join = "straight", keys = [[0, 0.35], [0.5, 1], [1, 0.5]] }
+
+[mid]
+op = "line"
+length = 1
+steps = 2
+rise = 90
+
+[sheet_]
+op = "sheet"
+line = "@mid"
+left = "shape"
+right = "shape"
+columns = 1
+rings = 2
+across = "rgb(1, 0, 0)"
+fold = 6
+
+[out]
+op = "paint"
+what = "@sheet_"
+to = "flesh"
+colour = "hue_ * mix(0.45, 1.25, t)"

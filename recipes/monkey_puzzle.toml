@@ -372,15 +372,5 @@ open = "sees"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
 [nodes.leaf_picture]
-tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "blade"
-relief = "0.01 * (tone)"
-rough = "clamp(0.2572 + 0.2 * tone, 0.42, 0.84)"
-through = "0.1"
-open = 1
+shared = "plain_leaf"
+matt = 0.2572

@@ -1,0 +1,16 @@
+# The joint of a stem, a ring round it.
+[outline]
+op = "curve"
+through = [[0, -1.44, 0.98], [0, -0.45, 1.25], [0, 0.45, 1.25], [0, 1.44, 0.98]]
+
+[ring_]
+op = "revolve"
+line = "@outline"
+sides = 8
+open = true
+
+[out]
+op = "paint"
+what = "@ring_"
+to = "wood"
+colour = "mix(rgb(0.17, 0.25, 0.07) * 0.7, straw, 0.8 * dried)"

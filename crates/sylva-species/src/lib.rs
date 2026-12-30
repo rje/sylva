@@ -590,8 +590,9 @@ pub fn load_builtin(id: &str) -> Result<SpeciesRecipe> {
 }
 
 pub fn load_all_builtin() -> Result<Vec<SpeciesRecipe>> {
+    use rayon::prelude::*;
     BUILTIN_RECIPES
-        .iter()
+        .par_iter()
         .map(|(id, src)| {
             SpeciesRecipe::from_toml(src).with_context(|| format!("Failed to parse '{id}'"))
         })
@@ -620,7 +621,7 @@ pub fn load_from_path_or_id(spec: &str) -> Result<SpeciesRecipe> {
     if p.is_file() {
         let text = std::fs::read_to_string(p)
             .with_context(|| format!("Failed to read recipe {}", p.display()))?;
-        return SpeciesRecipe::from_toml(&text)
+        return SpeciesRecipe::from_toml_in(&text, p.parent())
             .with_context(|| format!("Failed to parse recipe {}", p.display()));
     }
     load_builtin(spec)

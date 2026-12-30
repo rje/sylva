@@ -610,40 +610,9 @@ uv = ["a", "t"]
 
 # The picture of the bark: thin plates drop off one by one, large and small. Each bares bark of its own age: fresh bark is palest, the oldest plates are darkest.
 [nodes.bark_picture]
-bent_u = "(u + 0.08333 * (noise(9 * u, 7 * v) - 0.5))"
-bent_v = "(v + 0.08333 * (noise(9 * u, 7 * v) - 0.5))"
-large = "cells(6 * bent_u, 4 * bent_v)"
-small = "cells(13 * bent_u, 8 * bent_v)"
-streak = "noise(24 * u, 12 * v)"
-fallen = "small.z > 0.62"
-years = "mix(large.z, (small.z - 0.62) / 0.38, fallen)"
-rim = "1 - smooth(0, 0.04, mix(large.y, small.y, fallen))"
-pore = "smooth(0.812, 0.98, noise(70 * u, 50 * v))"
-body = "0.22 * years - 0.1 * rim - 0.05 * pore + 0.04 * noise(250 * u, 120 * v)"
-high = "clamp((body - -0.061) / 0.31) ^ 1.77"
-blotch = "noise(3 * u, 3 * v)"
-sees = "0.2 + 0.65 * high ^ 0.65"
-cut = "0.35 * rim + 0.25 * pore"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.24 * mix(mix(1.45 * base + 0.05, base, smooth(0.36, 0.4, years)), crevice, smooth(0.7, 0.74, years)) * (0.86 + 0.28 * streak) * (0.88 + 0.2 * blotch) * (1 - 0.45 * cut) * (0.56 + 0.44 * sees)"
-relief = "0.007818 * (high - 0.5)"
-rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
-open = "sees"
+shared = "patchy_bark"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
 [nodes.leaf_picture]
-tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "blade"
-relief = "0.01 * (tone)"
-rough = "clamp(0.417 + 0.2 * tone, 0.42, 0.84)"
-through = "0.1"
-open = 1
+shared = "plain_leaf"
+matt = 0.417

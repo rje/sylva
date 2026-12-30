@@ -1,0 +1,46 @@
+# A flat needle along Y with a pale underside.
+wide = "leaf_width * mix(1.4, 1, light > 0.44)"
+shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
+
+[mid]
+op = "line"
+start = "rgb(0.5 * wide, 0, 0)"
+length = "leaf_length"
+steps = 2
+veer = 180
+rise = 90
+
+[blade]
+op = "sheet"
+line = "@mid"
+right = "wide * shape"
+
+[under_line]
+op = "line"
+when = "light > 0.44"
+start = "rgb(-0.2 * wide, 0, -0.3 * leaf_width)"
+length = "0.97 * leaf_length"
+shift = "rgb(0.7 * wide * t, 0, 0)"
+steps = 1
+rise = 90
+
+[under]
+op = "sheet"
+line = "@under_line"
+right = "0.7 * wide * (1 - t)"
+
+[upper]
+op = "paint"
+what = "@blade"
+to = "leaf"
+colour = "hue_ * mix(0.7, 1.2, t)"
+
+[lower]
+op = "paint"
+what = "@under"
+to = "leaf"
+colour = "rgb(0.3, 0.38, 0.33) * mix(0.7, 1.2, t)"
+
+[out]
+op = "merge"
+of = ["@upper", "@lower"]

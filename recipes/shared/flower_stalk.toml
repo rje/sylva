@@ -1,0 +1,38 @@
+# The upper end of a stem with one flower, or whatever `flower` names.
+thin = 0.0005  # metres from the middle to the edge
+nod = 0.1745  # how far flowers stray from the way of the stem
+[axis]
+op = "line"
+length = "far_"
+steps = 6
+rise = "90 - open_"
+thick = "thin * grown * (1.1 - 0.3 * t)"
+
+[stalk_]
+op = "sweep"
+line = "@axis"
+sides = 4
+
+[stalk]
+op = "paint"
+what = "@stalk_"
+colour = "mix(rgb(0.3, 0.2, 0.32), straw, dried)"
+
+[ends]
+op = "points"
+on = "@axis"
+at = { t = 1 }
+face = "rgb(0, 0, 1)"
+
+[flower]
+op = "copy"
+what = "@star"
+at = "@ends"
+frame = "way + rgb(rand(-nod, nod), rand(-nod, nod), rand(-nod, nod))"
+size = "big"
+variants = 4
+fuse = true
+
+[out]
+op = "merge"
+of = ["@stalk", "@flower"]

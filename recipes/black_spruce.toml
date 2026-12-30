@@ -442,73 +442,10 @@ colour = "hue_ * mix(0.65, 1.15, t)"
 
 # Thin rounded scales in spirals round a dark core.
 [nodes.cone]
-long = "cone_length * draw(0.93, 1.07)"
-girth = "0.5 * cone_width"
-core_ = { op = "ramp", join = "straight", keys = [[0, 0.2431], [0.03, 0.3555], [0.1, 0.5002], [0.25, 0.645], [0.45, 0.6798], [0.65, 0.592], [0.85, 0.3811], [0.95, 0.1393], [1, 0.0000001]] }
-t_ = "0.02 + 0.93 * i / n"
-g_ = "girth * max(0, sin(3.1416 * min(1, 1.02 * t_ + 0.02))) ^ 0.42 * (1.08 - 0.3 * t_)"
-
-[nodes.cone.core_line]
-op = "line"
-length = "long"
-steps = 9
-rise = 90
-
-[nodes.cone.core_skin]
-op = "sweep"
-line = "@core_line"
-sides = 8
-radius = "max(0.0002, girth * core_)"
-
-[nodes.cone.core]
-op = "paint"
-what = "@core_skin"
-to = "flesh"
-colour = "hue_ * 0.35"
-
-[nodes.cone.scales_at]
-op = "points"
-count = 130
-at = { x = "0.62 * g_ * cos(2.4 * i)", y = "t_ * long", z = "0.62 * g_ * sin(2.4 * i)" }
-face = "rgb(cos(2.4 * i), 0, sin(2.4 * i))"
-
-[nodes.cone.scales]
-op = "copy"
-what = "@scale"
-at = "@scales_at"
-frame = "rgb(0, 0.135 * long, 0) + 0.36 * g_ * rgb(cos(2.4 * i), 0, sin(2.4 * i))"
-size = "rgb(max(0.003, 0.62 * g_), 0.14 * long, 0.14 * long)"
-variants = 1
-fuse = true
-
-[nodes.cone.out]
-op = "merge"
-of = ["@core", "@scales"]
+shared = "spiral_cone"
 
 [nodes.scale]
-shape = { op = "ramp", join = "straight", keys = [[0, 0.35], [0.5, 1], [1, 0.5]] }
-
-[nodes.scale.mid]
-op = "line"
-length = 1
-steps = 2
-rise = 90
-
-[nodes.scale.sheet_]
-op = "sheet"
-line = "@mid"
-left = "shape"
-right = "shape"
-columns = 1
-rings = 2
-across = "rgb(1, 0, 0)"
-fold = 6
-
-[nodes.scale.out]
-op = "paint"
-what = "@sheet_"
-to = "flesh"
-colour = "hue_ * mix(0.45, 1.25, t)"
+shared = "thin_scale"
 
 # A flat fan of shoots along Y, its upper side along Z. `light` is how sunny it stands.
 [nodes.spray]
@@ -748,22 +685,8 @@ cone_width = [0.014, 0.019]
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: a waxy needle with a ridge along the middle and rows of pale pores.
 [nodes.leaf_picture]
-pores = "0.3 * (noise(36 * u, 4 * v) - 0.5)"
-tone = "0.5 + 0.83 * (noise(14 * u, 10 * v) - 0.5)"
-ridge = "0.42 * exp(-4.2 * abs(2 * u - 1))"
-vein = "ridge + 0.45 * max(0, pores)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "1.021 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
-rough = "clamp(0.3136 + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "needle_leaf"
+matt = 0.3136
 
 # The picture of the bark, from a scan. Half of its hue is its own, and half that of `base`.
 [nodes.bark_picture]

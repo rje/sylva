@@ -115,21 +115,16 @@ op = "merge"
 of = ["@stub", "@shoots", "@stems"]
 
 [nodes.shoot]
-inner = "mix(i / max(1, n - 1), rand(0, 1), n < 1.5)"
+shared = "rosette"
+crown = 0.014
+many = 9
+flat = 80
+steep = 88.5
 round_ = "180 * i + rand(-6.3, 6.3) + draw(0, 360)"
 
-[nodes.shoot.leaves_at]
-op = "points"
-count = "max(1, 9 * sqrt(grown) + draw(-0.4, 0.4))"
-at = { x = "0.014 * (1 - inner) * sin(round_ / 57.2958)", y = "0.0005 * i / n", z = "0.014 * (1 - inner) * cos(round_ / 57.2958)" }
-
 [nodes.shoot.out]
-op = "copy"
 what = "@strap_leaf"
-at = "@leaves_at"
-turn = "round_"
 with = { rise_ = "mix(80, 88.5, inner) + rand(-7, 7)", big = "mix(0.85, 1, inner) * rand(0.85, 1.08)" }
-fuse = true
 
 [nodes.strap_leaf]
 green = "mix(leaf * draw(0.86, 1.12), straw, dried * draw(0.8, 1))"
@@ -298,17 +293,7 @@ stem_count = [4, 8]
 
 # The picture of the bark: fine streaks along the stem.
 [nodes.bark_picture]
-streak = "noise(56 * u, 3 * v)"
-high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
-sees = "0.8 + 0.2 * high"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
-relief = "0.005 * (high - 0.5)"
-rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
-open = "sees"
+shared = "green_stem"
 
 # The picture of the leaves, from a scan that is stored at half brightness. Veins are paler than the blade, and thicker.
 [nodes.leaf_picture]

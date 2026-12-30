@@ -211,6 +211,20 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it every copy may differ. `with = { stage = "rand(0, 1)" }`
   hands values in. `apart = [reach, share]` leaves out copies that come too close to one of the same kind, anywhere on the plant: `reach` is how large one is, and at a `share` of 1 they just touch.
   `sink` pushes a copy back along the way it faces; one that should start in the middle of a line needs no `sink`, only points without `a`. A group may copy itself, for limbs on limbs, as long as something ends it: hand in `deep = "deep + 1"` and let the `count` become 0.
+- **Shared groups** are parts of graphs that many recipes use: the picture of a leaf with netted veins, a forking twig with leaves, a bunch of fruit, a cone, a stone wall. `sylva shared` lists all 44, `sylva shared netted_leaf` prints one.
+  A group starts from one with `shared`, and what stands beside that comes on top: a named number, one input of a block, or a whole block with its own `op`.
+
+  ```toml
+  [nodes.leaf_picture]
+  shared = "netted_leaf"
+  veins = 9                # one of the numbers at the top of the shared group
+
+  [nodes.leaf_picture.out]
+  open = 1                 # one input of its block `out`
+  ```
+
+  Your own go into a folder `shared` next to your recipe, one file for each, `shared/my_leaf.toml`; a shared group may start from another one. A file there with the name of a built-in one is taken instead of it.
+  `sylva export` writes a recipe with everything filled in, so what you hand on needs no other file.
 - **Lines from points.** `line` with `from = "@places"` starts one line at every point, and with `way` it heads where a formula says. `p` is then how far along its bearer it stands, `v` how long that one is, and `r` how thick.
 - **Any number may be a formula.** It can use the place (`t` along, `a` round in turns, `x y z`, `r`, `nx ny nz`, `way` for the direction of a line), which one (`i` of `n`, `rand(lo, hi)` for each, `draw(lo, hi)` once per group or plant), and what
   every group knows: `height`, `trunk_radius`, `crown_radius`, `age`, `spring summer autumn winter` and `dead` (1 or 0), the recipe's colours `base crevice upper_bark leaf accent`, `sky` (the way up, seen from inside the group), and every
@@ -220,7 +234,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - **The bark of a tree.** A `sweep` with `join = true` makes one skin of trunk, limbs and roots. `displace` it with `by` (metres outward) and `paint` it with `colour`: the formulas may use `a` and `v` (round and along the limb), `r`, `level` (0 is the trunk), `y` and `q` (how near the foot of another limb is). `radius` shapes the trunk alone, such as its swollen foot or hollows (`wave(5 * a)` makes five); limbs are as thick as their lines. `soft` is how wide the seam is where a limb leaves another (0 for none), `high` how many metres up trunk and limbs are one solid. `part` with `called = "wall"` makes roots upright walls. `[nodes.bark]` of any tree is an example.
 - **Things on bark.** `points` with `on = "@bark"` and a `spacing` stand all over it; `where = "(r > 0.05) * (y > 1)"` chooses stout wood above the ground. A copy there with `fuse = true` becomes part of the bark. Its `way` points along the limb, `nx ny nz` outward, and inside the group `under` is the colour of the bark there. `paper_birch` makes its curls so.
 - **Pictures.** `paint` with `tile = 1` and no `what` draws the picture of the bark, with `to = "leaf"` that of the leaf, or with `to = "flesh"` that of flowers and fruits, from formulas over a square `u v`: `colour`, `rough`, `relief` in metres, `open` (how much sky a spot sees, 0 to 1), and `through` for the light a leaf lets pass.
-  Patterns repeat with the picture by themselves. `scots_pine` shows plates and flakes, `european_beech` a leaf with side veins, `english_oak` two scans. Give `tile` the same number as `[bark] tile`.
+  Patterns repeat with the picture by themselves. The shared groups `plated_bark` and `netted_leaf` show how; `english_oak` uses two scans. Give `tile` the same number as `[bark] tile`.
   What differs from leaf to leaf then goes into `tint`. One picture for each of the three; `agave` paints the marks that its leaves leave on each other in the bud.
 - **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending, and with `limbs = true` every line of a skin sways on its own, as the canes of a shrub do.
 

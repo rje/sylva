@@ -1,0 +1,20 @@
+# The picture of a leaf, `u` across it and `v` from foot to tip: main veins fan out from the stalk, one to each lobe, with a fine web between.
+matt = 0.2948  # 0.2 for a glossy leaf, 0.5 for a dull one
+far = "max(0.0001, length(u - 0.5, v - 0.08))"
+turn = "abs(atan2(u - 0.5, v - 0.08))"
+ribs = "(1 - 0.14 * far) * exp(-far * (48 + 32 * far) * min(turn, min(abs(turn - 0.681), abs(turn - 1.361))))"
+web = "ridged(24 * u, 24 * v)"
+tone = "0.5 + 0.83 * (noise(14 * u, 14 * v) - 0.5)"
+vein = "min(1, 0.98 * ribs + 0.05 * web)"
+rim = "max(abs(2 * u - 1), 0.96 * v)"
+blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
+
+[out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "1.026 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
+relief = "0.01019 * (0.68 * ribs + 0.024 * web + 0.14 * tone)"
+rough = "clamp(matt + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
+through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
+open = "1 - 0.2 * vein"

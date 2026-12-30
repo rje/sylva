@@ -1,0 +1,22 @@
+# A flat needle along Y, `leaf_length` and `leaf_width` in size.
+wide = "leaf_width * mix(1.4, 1, light > 0.44)"
+shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
+
+[mid]
+op = "line"
+start = "rgb(0.5 * wide, 0, 0)"
+length = "leaf_length"
+steps = 2
+veer = 180
+rise = 90
+
+[blade]
+op = "sheet"
+line = "@mid"
+right = "wide * shape"
+
+[out]
+op = "paint"
+what = "@blade"
+to = "leaf"
+colour = "hue_ * mix(0.7, 1.2, t)"

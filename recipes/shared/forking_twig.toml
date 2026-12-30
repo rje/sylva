@@ -1,0 +1,99 @@
+# A forking twig with leaves, along Y, facing Z: a main shoot, side shoots by turns to both sides, and small ones on those. It puts `@foil`
+# on them. Flowers and fruits can stand on `@shoots` too; `out` merges it all.
+span = 0.4  # metres along the main shoot
+forks = 4  # side shoots
+short = 0.35  # the shortest of them, as a share of the main shoot
+far = 0.6  # and the longest
+high = 0.4  # how far they leave the plane of the twig
+crooked = 0.1
+foot = 0.0036  # half the thickness where it leaves the limb, in metres
+tip = 0.0018  # and at the ends
+dense = 24  # places for leaves on a metre
+whorl = 1  # leaves at each place
+open = 1.012  # how far a leaf stands off, in radians
+last = 0.3  # the same for the last leaf, as a share of that
+hang = 0.3  # how much leaves point down, 0 to 1
+aside = 0.25  # how much they face away from the shoot instead of up
+stray = 0.204  # how unevenly they face
+long = "span * draw(0.88, 1.12)"
+bend_ = "crooked * rgb(rand(-1, 1) * 2 * t + rand(-1, 1) * sin(6 * t), 0, rand(-1, 1) * 2 * t + rand(-1, 1) * sin(5 * t))"
+beside = "rgb(way.y, -way.x, 0) / max(0.05, length(way.x, way.y))"
+above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
+side_ = "1 - 2 * (i - 2 * floor(i / 2))"
+fork_way = "way * rand(0.65, 0.95) + side_ * rand(0.6, 0.85) * beside + rand(-0.7 * high, high) * above"
+nodes_ = "max(1, floor(1 + v * dense * (0.28 + 0.78 * light)))"
+node_ = "floor(i / whorl)"
+leaf_turn = "2.4 * i"
+ring = "beside * cos(leaf_turn) + above * sin(leaf_turn)"
+leaf_open = "open * rand(0.82, 1.18) * mix(1, last, i > n - 1.5)"
+spray_turn = "rand(0, 6.2832)"
+leaf_dir = "(1 - hang) * (way * cos(leaf_open) + ring * sin(leaf_open)) + hang * rgb(0, 0, -1) + rgb(rand(-0.14, 0.14), rand(-0.14, 0.14), rand(-0.14, 0.14))"
+
+[axis]
+op = "line"
+length = "long"
+steps = 9
+way = "rgb(0, 1, draw(-0.35, -0.1) * t) + bend_"
+thick = "mix(foot, tip, t) * (1 + 0.16 * max(0, cos(t * rand(25, 44))) ^ 4)"
+
+[sides_at]
+op = "points"
+on = "@axis"
+count = "forks"
+at = { t = "0.12 + 0.8 * (i + rand(0, 0.6)) / forks" }
+
+[side_shoots]
+op = "line"
+from = "@sides_at"
+steps = 5
+length = "long * rand(short, far) * (1 - 0.45 * p)"
+way = "fork_way / length(fork_way) + bend_ - rgb(0, 0, 0.08) * t"
+thick = "mix(0.65 * foot, tip, t) * (1 + 0.16 * max(0, cos(t * rand(25, 44))) ^ 4)"
+
+[subs_at]
+op = "points"
+on = "@side_shoots"
+count = "2 * (v > 0.25 * long)"
+at = { t = "rand(0.35, 0.65)" }
+
+[sub_shoots]
+op = "line"
+from = "@subs_at"
+steps = 5
+length = "v / max(p, 0.1) * rand(0.35, 0.6)"
+way = "fork_way / length(fork_way) + bend_ - rgb(0, 0, 0.08) * t"
+thick = "mix(0.45 * foot, tip, t) * (1 + 0.16 * max(0, cos(t * rand(25, 44))) ^ 4)"
+
+[shoots]
+op = "merge"
+of = ["@axis", "@side_shoots", "@sub_shoots"]
+
+[wood_skin]
+op = "sweep"
+line = "@shoots"
+sides = 5
+
+[wood]
+op = "paint"
+what = "@wood_skin"
+colour = "twig_ * draw(0.88, 1.12) * mix(rgb(1, 1, 1), rgb(1.12, 1.02, 0.9), t)"
+uv = ["draw(0, 1) + 6.2832 * foot * a", "0.24 * v"]
+
+[leaves_at]
+op = "points"
+on = "@shoots"
+count = "whorl * nodes_"
+at = { t = "0.1 + 0.9 * (node_ + 1) / (n / whorl)" }
+face = "rgb(0, 0, 1.12 - 1.2 * aside) + aside * ring + rgb(rand(-stray, stray), rand(-stray, stray), rand(-stray, stray))"
+
+[leaves]
+op = "copy"
+what = "@foil"
+at = "@leaves_at"
+frame = "leaf_dir"
+with = { big = "rand(0.74, 1.1) * (1 - 0.35 * t ^ 8)", hue_ = "tone * rgb(1 + 0.16 * (t - 0.45), 1 + 0.1 * (t - 0.45), 1)" }
+fuse = true
+
+[out]
+op = "merge"
+of = ["@wood", "@leaves"]

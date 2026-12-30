@@ -55,8 +55,8 @@ pub fn draw(renderer: &SylvaRenderer, asset: &GeneratedAsset, shot: &Shot) -> Re
 }
 
 /// The recipe in `text`, or what is wrong with it, with the line.
-pub fn parse(text: &str) -> Result<SpeciesRecipe> {
-    SpeciesRecipe::from_toml(text).map_err(|e| anyhow::anyhow!("{}", e.to_string().trim_end()))
+pub fn parse(text: &str, home: Option<&Path>) -> Result<SpeciesRecipe> {
+    SpeciesRecipe::from_toml_in(text, home).map_err(|e| anyhow::anyhow!("{}", e.to_string().trim_end()))
 }
 
 pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
@@ -74,7 +74,7 @@ pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
         let text = std::fs::read_to_string(file).ok();
         if text.is_some() && text != last {
             let start = Instant::now();
-            let drawn = parse(text.as_deref().unwrap_or("")).and_then(|r| {
+            let drawn = parse(text.as_deref().unwrap_or(""), file.parent()).and_then(|r| {
                 let asset = grow(&r, shot)?;
                 save(&draw(&renderer, &asset, shot)?, out)?;
                 Ok((r, asset))

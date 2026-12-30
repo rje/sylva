@@ -136,13 +136,13 @@ fn single(ui: &mut egui::Ui, id: &str, key: &str, v: &mut Value) -> bool {
 }
 
 /// The recipe's file with the values of `recipe`: comments and order stay where they can. `None` if they cannot.
-pub fn keep_comments(old: &str, recipe: &SpeciesRecipe) -> Option<String> {
+pub fn keep_comments(old: &str, recipe: &SpeciesRecipe, home: Option<&std::path::Path>) -> Option<String> {
     let want = recipe.to_toml().ok()?;
-    let same = |text: &str| SpeciesRecipe::from_toml(text).ok().and_then(|r| r.to_toml().ok()).is_some_and(|t| t == want);
+    let same = |text: &str| SpeciesRecipe::from_toml_in(text, home).ok().and_then(|r| r.to_toml().ok()).is_some_and(|t| t == want);
     if same(old) {
         return Some(old.to_string());
     }
-    let before = Value::try_from(SpeciesRecipe::from_toml(old).ok()?).ok()?;
+    let before = Value::try_from(SpeciesRecipe::from_toml_in(old, home).ok()?).ok()?;
     let after = Value::try_from(recipe).ok()?;
     let mut changes = Vec::new();
     differences("", &before, &after, &mut changes);
@@ -213,12 +213,12 @@ mod tests {
     fn saving_keeps_the_comments() {
         for (id, text) in sylva_species::BUILTIN_RECIPES {
             let mut r = SpeciesRecipe::from_toml(text).unwrap();
-            assert_eq!(keep_comments(text, &r).as_deref(), Some(*text), "{id}");
+            assert_eq!(keep_comments(text, &r, None).as_deref(), Some(*text), "{id}");
             r.growth.height *= 1.1;
             r.default_seed += 1;
             r.bark.roughness = 0.123;
             r.foliage.summer_color = [0.1, 0.2, 0.3];
-            let saved = keep_comments(text, &r).unwrap_or_else(|| panic!("{id} lost its comments"));
+            let saved = keep_comments(text, &r, None).unwrap_or_else(|| panic!("{id} lost its comments"));
             assert_eq!(SpeciesRecipe::from_toml(&saved).unwrap().to_toml().unwrap(), r.to_toml().unwrap(), "{id}");
             assert_eq!(saved.matches('#').count(), text.matches('#').count(), "{id}");
         }

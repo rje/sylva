@@ -244,6 +244,11 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
+        Self::from_toml_in(text, None)
+    }
+
+    /// The same for the text of a file in the folder `home`, which may have shared groups of its own (see [`crate::shared`]).
+    pub fn from_toml_in(text: &str, home: Option<&std::path::Path>) -> Result<Self, toml::de::Error> {
         for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb", "shrub", "vine", "conifer", "crown", "broadleaf"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
@@ -254,7 +259,8 @@ impl SpeciesRecipe {
         if let Some(wrong) = r.unbuildable() {
             return Err(serde::de::Error::custom(wrong));
         }
-        if let Some(graph) = &r.nodes {
+        if let Some(graph) = &mut r.nodes {
+            crate::shared::fill(graph, home).map_err(serde::de::Error::custom)?;
             crate::form_nodes::check(graph, r.individuals.keys().map(String::as_str)).map_err(serde::de::Error::custom)?;
         }
         r.authored_seed.get_or_insert(r.default_seed);

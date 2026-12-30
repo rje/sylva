@@ -1,0 +1,22 @@
+# A strip of bark that has come loose.
+long = "draw(0.05, 0.13)"
+half = "draw(0.0015, 0.0032)"
+
+[mid]
+op = "line"
+length = "long"
+steps = 4
+rise = "90 - draw(2, 12) * t"
+start = [0, 0, 0]
+
+[flat]
+op = "sweep"
+line = "@mid"
+sides = 4
+section = ["half * (1 - 0.7 * t * t) * cos(6.2832 * a)", "0.0005 * sin(6.2832 * a)"]
+
+[out]
+op = "paint"
+what = "@flat"
+uv = ["0.08 * a + draw(0, 1)", "t * 0.3 + draw(0, 1)"]
+colour = "base * draw(0.9, 1.6)"

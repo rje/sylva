@@ -8,3 +8,4 @@ license.workspace = true
 sylva-core.workspace = true
 toml.workspace = true
 anyhow.workspace = true
+rayon.workspace = true

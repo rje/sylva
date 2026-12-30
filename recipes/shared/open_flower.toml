@@ -1,0 +1,32 @@
+# A flower of flat petals round an eye.
+many = 5  # petals
+[petals_at]
+op = "points"
+count = "many"
+
+[petals]
+op = "copy"
+what = "@petal"
+at = "@petals_at"
+turn = "(360 / many) * i"
+variants = 1
+fuse = true
+
+[eye_line]
+op = "curve"
+through = [[0, 0, 0], [0, 0.001116, 0.002114], [0, 0.003906, 0.00341], [0, 0.007254, 0.002114], [0, 0.0093, 0]]
+
+[eye_skin]
+op = "revolve"
+line = "@eye_line"
+sides = 5
+
+[eye]
+op = "paint"
+what = "@eye_skin"
+to = "flesh"
+colour = "rgb(0.7, 0.6, 0.22)"
+
+[out]
+op = "merge"
+of = ["@petals", "@eye"]

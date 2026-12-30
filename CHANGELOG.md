@@ -4,6 +4,15 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.3.0 (30 December 2026)
+
+- **Shared groups.** A recipe can start a part of its graph from one that many plants use, `shared = "netted_leaf"`, and change what it needs to: a number, an input or a block. There are 44, from bark and leaf pictures to twigs, cones, bunches and a stone wall; `sylva shared` lists them, and a folder `shared` next to your recipe holds your own. The built-in recipes are a fifth shorter for it. The recipe in an export has everything filled in and needs no other file.
+- **Wind:** the saguaro stands still again and keeps every limit, as in 1.1; since 1.2.0 it swayed like a reed. Carrot, beetroot, radish, onion, cabbage, stemless gentian and bird's nest fern move as in 1.1 again, and the chanterelle stands still.
+- `sylva list-species` answers at once again; it had come to need a second.
+- A name in a group that is called `shared` has this meaning now. A recipe of yours with a value of that name needs another.
+
+Shapes and pictures are the same as in 1.2.5, but for the pattern of stones behind the four climbers and a few leaves of the red raspberry.
+
 ## 1.2.5 (30 December 2026)
 
 - **The wall behind the four climbers no longer flickers.** Since 1.2.0 neighbouring stones lay up to 30 cm in each other with their faces at the same depth, which Sylva's own pictures do not show but Blender did, as dark noisy stones; any engine would have the same. Stones now end where the next begins, and each is a full box: its back and one side had been cut off at a slant.

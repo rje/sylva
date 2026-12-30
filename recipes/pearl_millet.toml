@@ -213,21 +213,12 @@ op = "merge"
 of = ["@skin", "@leaf1_knots", "@leaf1_sheaths", "@leaf1_leaves", "@head"]
 
 [nodes.knot]
+shared = "stem_joint"
 
 [nodes.knot.outline]
-op = "curve"
 through = [[0, -1.44, 0.98], [0, -0.45, 1.22], [0, 0.45, 1.22], [0, 1.44, 0.98]]
 
-[nodes.knot.ring_]
-op = "revolve"
-line = "@outline"
-sides = 8
-open = true
-
 [nodes.knot.out]
-op = "paint"
-what = "@ring_"
-to = "wood"
 colour = "mix(rgb(0.17, 0.205, 0.075), straw, 0.8 * dried)"
 
 [nodes.sheath]
@@ -366,43 +357,15 @@ uv = ["0.5 + 0.48 * x_ * shape", "t"]
 colour = "mix(rgb(0.66, 0.6, 0.38), straw, faded) * (0.95 + 0.05 * cos(9.4248 * x_)) * draw(0.93, 1.06)"
 
 [nodes.stem_head]
-
-[nodes.stem_head.axis]
-op = "line"
-length = "far_"
-steps = 6
-rise = "90 - open_"
-thick = "0.0005 * grown * (1.1 - 0.3 * t)"
-
-[nodes.stem_head.stalk_]
-op = "sweep"
-line = "@axis"
-sides = 4
+shared = "flower_stalk"
+nod = 0.2793
 
 [nodes.stem_head.stalk]
-op = "paint"
-what = "@stalk_"
 colour = "mix(rgb(0.24, 0.2, 0.09), straw, dried)"
 
-[nodes.stem_head.ends]
-op = "points"
-on = "@axis"
-at = { t = 1 }
-face = "rgb(0, 0, 1)"
-
 [nodes.stem_head.flower]
-op = "copy"
 what = ["@grain_", "@floret_"]
-at = "@ends"
 pick = "phase > 0.5"
-frame = "way + rgb(rand(-0.2793, 0.2793), rand(-0.2793, 0.2793), rand(-0.2793, 0.2793))"
-size = "big"
-variants = 4
-fuse = true
-
-[nodes.stem_head.out]
-op = "merge"
-of = ["@stalk", "@flower"]
 
 [nodes.stem2]
 long = "(height * mix(0.93, 0.7, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare) / 0.998"
@@ -508,21 +471,12 @@ op = "merge"
 of = ["@skin", "@leaf1_knots", "@leaf1_sheaths", "@leaf1_leaves", "@head"]
 
 [nodes.knot2]
+shared = "stem_joint"
 
 [nodes.knot2.outline]
-op = "curve"
 through = [[0, -1.44, 0.98], [0, -0.45, 1.22], [0, 0.45, 1.22], [0, 1.44, 0.98]]
 
-[nodes.knot2.ring_]
-op = "revolve"
-line = "@outline"
-sides = 8
-open = true
-
 [nodes.knot2.out]
-op = "paint"
-what = "@ring_"
-to = "wood"
 colour = "mix(rgb(0.17, 0.205, 0.075), straw, 0.8 * dried)"
 
 [nodes.sheath2]
@@ -546,43 +500,15 @@ what = "@tube"
 colour = "mix(mix(leaf, mix(rgb(0.13, 0.2, 0.065), straw, dried), 0.4), straw, 0.8 * dried) * (1 + 0.05 * t)"
 
 [nodes.stem2_head]
-
-[nodes.stem2_head.axis]
-op = "line"
-length = "far_"
-steps = 6
-rise = "90 - open_"
-thick = "0.0005 * grown * (1.1 - 0.3 * t)"
-
-[nodes.stem2_head.stalk_]
-op = "sweep"
-line = "@axis"
-sides = 4
+shared = "flower_stalk"
+nod = 0.2793
 
 [nodes.stem2_head.stalk]
-op = "paint"
-what = "@stalk_"
 colour = "mix(rgb(0.24, 0.2, 0.09), straw, dried)"
 
-[nodes.stem2_head.ends]
-op = "points"
-on = "@axis"
-at = { t = 1 }
-face = "rgb(0, 0, 1)"
-
 [nodes.stem2_head.flower]
-op = "copy"
 what = ["@grain_", "@floret_"]
-at = "@ends"
 pick = "phase > 0.5"
-frame = "way + rgb(rand(-0.2793, 0.2793), rand(-0.2793, 0.2793), rand(-0.2793, 0.2793))"
-size = "big"
-variants = 4
-fuse = true
-
-[nodes.stem2_head.out]
-op = "merge"
-of = ["@stalk", "@flower"]
 
 [individuals]
 height = [1.6, 3.1]
@@ -592,34 +518,9 @@ trunk_radius = [0.0085, 0.013]
 
 # The picture of the bark: fine streaks along the stem.
 [nodes.bark_picture]
-streak = "noise(56 * u, 3 * v)"
-high = "clamp(0.5 + 0.9 * (streak - 0.5) + 0.3 * (noise(250 * u, 120 * v) - 0.5))"
-sees = "0.8 + 0.2 * high"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v)) * (0.56 + 0.44 * sees)"
-relief = "0.005 * (high - 0.5)"
-rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
-open = "sees"
+shared = "green_stem"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: veins side by side from foot to tip, with a keel along the middle.
 [nodes.leaf_picture]
-rib = "ridged(44 * u, 3 * v)"
-tone = "noise(88 * u, 6 * v)"
-strong = "(1 - abs(2 * fract(11 * u) - 1)) ^ 3"
-keel = "exp(-16 * abs(2 * u - 1))"
-vein = "clamp(0.03 + 0.24 * rib + 0.42 * strong + 0.55 * keel)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.01029 * (0.17 * rib + 0.08 * tone + 0.34 * strong + 0.2 * keel)"
-rough = "clamp(0.37 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "ribbed_leaf"
+matt = 0.37

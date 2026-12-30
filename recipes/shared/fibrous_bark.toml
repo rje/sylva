@@ -1,0 +1,24 @@
+# The picture of the bark: bare palm wood: fine checks and long upright cracks. The lowest tenth stays free of cracks, for leafstalks wear it.
+along = "v"
+free = "smooth(0.1, 0.17, along) * (1 - smooth(0.96, 1, along))"
+fibre = "0.48 * ridged(192 * u, 38 * v) + 0.52 * noise(192 * u, 32 * v)"
+bent = "(u + 0.025 * (noise(5 * u, 11 * v) - 0.5))"
+crack = "free * (1 - smooth(0.008, 0.035, cells(14 * bent, 1.6 * v, 0, 8.75).y)) * smooth(0.524, 0.62, noise(6 * u, 3 * v))"
+checks = "cells(52 * bent, 30 * v)"
+check = "free * (1 - smooth(0.012, 0.085, checks.y))"
+body = "0.62 + 0.22 * (fibre - 0.5) + 0.1 * (noise(250 * u, 120 * v) - 0.5) - 0.06 * check - 0.5 * crack"
+high = "clamp((body - 0.085) / 0.599) ^ 4.67"
+cut = "min(1, crack + 0.14 * check)"
+patch = "0.7 * noise(5 * u, 4 * v) + 0.3 * checks.z * free"
+blotch = "noise(3 * u, 3 * v)"
+sees = "0.2 + 0.65 * high ^ 0.65"
+skin = "mix(0.82 * crevice, 1.16 * base * (0.84 + 0.32 * patch), high ^ 0.82)"
+lichen = "0.133 * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
+
+[out]
+op = "paint"
+tile = 1
+colour = "1.085 * mix(skin * (0.88 + 0.24 * fibre) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
+relief = "0.007931 * (high - 0.5)"
+rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
+open = "sees"

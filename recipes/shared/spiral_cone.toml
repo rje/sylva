@@ -1,0 +1,43 @@
+# A cone of thin scales in spirals round a dark core, `cone_length` and `cone_width` in size. The scales are `@scale`.
+long = "cone_length * draw(0.93, 1.07)"
+girth = "0.5 * cone_width"
+core_ = { op = "ramp", join = "straight", keys = [[0, 0.2431], [0.03, 0.3555], [0.1, 0.5002], [0.25, 0.645], [0.45, 0.6798], [0.65, 0.592], [0.85, 0.3811], [0.95, 0.1393], [1, 0.0000001]] }
+t_ = "0.02 + 0.93 * i / n"
+g_ = "girth * max(0, sin(3.1416 * min(1, 1.02 * t_ + 0.02))) ^ 0.42 * (1.08 - 0.3 * t_)"
+
+[core_line]
+op = "line"
+length = "long"
+steps = 9
+rise = 90
+
+[core_skin]
+op = "sweep"
+line = "@core_line"
+sides = 8
+radius = "max(0.0002, girth * core_)"
+
+[core]
+op = "paint"
+what = "@core_skin"
+to = "flesh"
+colour = "hue_ * 0.35"
+
+[scales_at]
+op = "points"
+count = 130
+at = { x = "0.62 * g_ * cos(2.4 * i)", y = "t_ * long", z = "0.62 * g_ * sin(2.4 * i)" }
+face = "rgb(cos(2.4 * i), 0, sin(2.4 * i))"
+
+[scales]
+op = "copy"
+what = "@scale"
+at = "@scales_at"
+frame = "rgb(0, 0.135 * long, 0) + 0.36 * g_ * rgb(cos(2.4 * i), 0, sin(2.4 * i))"
+size = "rgb(max(0.003, 0.62 * g_), 0.14 * long, 0.14 * long)"
+variants = 1
+fuse = true
+
+[out]
+op = "merge"
+of = ["@core", "@scales"]

@@ -9,6 +9,7 @@ pub mod mesh;
 pub mod quick;
 pub mod rng;
 pub mod recipe;
+pub mod shared;
 pub mod texture;
 pub mod version;
 pub mod wind;

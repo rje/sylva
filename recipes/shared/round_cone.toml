@@ -1,0 +1,31 @@
+# A round cone: scales with seams between them. `cone_scales` is how many, `cone_length` how wide it is.
+dir_ = "rgb(x, y - 0.46, z)"
+seam = { op = "pattern", kind = "cells", at = "dir_", frequency = "0.62 * sqrt(cone_scales)", give = "border", fit = [0, 0.16] }
+
+[side]
+op = "curve"
+through = [[0, 0, 0], [0, 0.06, 0.22], [0, 0.2, 0.38], [0, 0.45, 0.46], [0, 0.72, 0.38], [0, 0.88, 0.22], [0, 0.94, 0]]
+steps = 16
+
+[skin]
+op = "revolve"
+line = "@side"
+sides = 20
+radius = "0.93 + 0.09 * seam"
+
+[paint_]
+op = "paint"
+what = "@skin"
+to = "flesh"
+colour = "hue_ * mix(0.3, 1.1, seam)"
+
+[one]
+op = "points"
+count = 1
+
+[out]
+op = "copy"
+what = "@paint_"
+at = "@one"
+size = "cone_length"
+fuse = true

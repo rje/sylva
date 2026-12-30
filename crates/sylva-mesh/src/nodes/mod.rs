@@ -349,11 +349,17 @@ impl<'a> Scope<'a> {
         known.get(name).copied().unwrap_or(0)
     }
 
-    /// Every name that the thing `name` of this scope uses, itself or through others.
+    /// Every name that the thing `name` of this scope takes from outside, itself or through others. Its own values count too, because a
+    /// copy may hand in others; those of the groups that it copies do not.
     fn needs(&self, name: &str) -> Arc<BTreeSet<String>> {
         fn all(node: &NodeInput, out: &mut Vec<String>) {
             match node {
-                NodeInput::Table(t) if op_of(node).is_none() => t.values().for_each(|n| all(n, out)),
+                NodeInput::Table(t) if op_of(node).is_none() => {
+                    let from = out.len();
+                    t.values().for_each(|n| all(n, out));
+                    let inner = out.split_off(from);
+                    out.extend(inner.into_iter().filter(|n| !t.contains_key(n)));
+                }
                 _ => out.extend(sylva_core::form_nodes::uses(node)),
             }
         }
@@ -363,7 +369,10 @@ impl<'a> Scope<'a> {
         }
         let mut out = BTreeSet::new();
         let mut todo = Vec::new();
-        all(&self.group[name], &mut todo);
+        match &self.group[name] {
+            NodeInput::Table(t) if op_of(&self.group[name]).is_none() => t.values().for_each(|n| all(n, &mut todo)),
+            node => all(node, &mut todo),
+        }
         while let Some(n) = todo.pop() {
             if out.insert(n.clone()) {
                 let mut at = Some(self);

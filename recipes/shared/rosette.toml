@@ -1,0 +1,20 @@
+# Leaves in a rosette on the ground, the outer ones flat and the inner ones steep.
+crown = 0.006  # how far out the leaves start, in metres
+many = 8  # leaves
+flat = 14  # how steep the outer ones stand, in degrees
+steep = 62  # and the inner ones
+inner = "mix(i / max(1, n - 1), rand(0, 1), n < 1.5)"
+round_ = "i * 137.508 + rand(-12.6, 12.6) + draw(0, 360)"
+
+[leaves_at]
+op = "points"
+count = "max(1, many * sqrt(grown) + draw(-0.4, 0.4))"
+at = { x = "crown * (1 - inner) * sin(round_ / 57.2958)", y = "0.0005 * i / n", z = "crown * (1 - inner) * cos(round_ / 57.2958)" }
+
+[out]
+op = "copy"
+what = "@lance_leaf"
+at = "@leaves_at"
+turn = "round_"
+with = { rise_ = "mix(flat, steep, inner) + rand(-7, 7)", big = "mix(1.05, 0.75, inner) * rand(0.85, 1.08)" }
+fuse = true

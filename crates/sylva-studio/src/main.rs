@@ -517,7 +517,7 @@ impl StudioState {
             let _ = std::fs::create_dir_all(parent);
         }
         let old = std::fs::read_to_string(&path).unwrap_or_default();
-        let kept = fields::keep_comments(&old, &self.recipe);
+        let kept = fields::keep_comments(&old, &self.recipe, path.parent());
         let lost = kept.is_none() && old.contains('#');
         let saved = self.recipe.to_toml().map_err(|e| e.to_string()).and_then(|plain| {
             std::fs::write(&path, kept.as_ref().unwrap_or(&plain)).map_err(|e| e.to_string())?;

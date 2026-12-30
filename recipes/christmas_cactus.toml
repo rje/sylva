@@ -509,35 +509,9 @@ uv = ["a", "t"]
 
 # The picture of the bark: smooth, with soft blotches and fine pale pores that run across.
 [nodes.bark_picture]
-mottle = "noise(5 * u, 5 * v)"
-silk = "noise(32 * u, 4 * v)"
-pore = "smooth(0.836, 1.004, noise(8 * u, 56 * v))"
-body = "0.067 * mottle + 0.042 * silk - 0.04 * pore + 0.025 * noise(250 * u, 120 * v)"
-high = "clamp((body - 0.0156) / 0.1008)"
-blotch = "noise(3 * u, 3 * v)"
-sees = "0.2 + 0.65 * high ^ 0.65"
-skin = "mix(0.82 * crevice, 1.16 * base * (0.84 + 0.32 * mottle), high ^ 0.82)"
-lichen = "0.133 * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.049 * mix(skin * (0.88 + 0.24 * (0.65 * silk + 0.35 * mottle)) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
-relief = "0.00746 * (high - 0.5)"
-rough = "clamp(0.86 + 0.006 * pore - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
-open = "sees"
+shared = "smooth_bark"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: without veins, with a faint bloom.
 [nodes.leaf_picture]
-tone = "0.55 + 0.05 * (noise(10 * u, 10 * v) - 0.5)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "blade"
-relief = "0.01 * (tone)"
-rough = "clamp(0.2008 + 0.2 * tone, 0.42, 0.84)"
-through = "0.1"
-open = 1
+shared = "plain_leaf"
+matt = 0.2008

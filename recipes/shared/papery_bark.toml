@@ -1,0 +1,18 @@
+# The picture of the bark: a smooth white sheet with short dark marks across it and a few knot eyes.
+paper = "noise(6 * u, 28 * v)"
+bent_v = "(v + 0.01833 * (noise(4 * u, 16 * v) - 0.5))"
+patch = "smooth(0.284, 0.716, noise(7 * u, 22 * v))"
+knots = "cells(4 * u, 11 * v)"
+eye = "0.92 * (knots.z > 0.93) * max(0, 1 - knots.x / 0.13 - 0.37 * (noise(14 * u, 14 * v) - 0.5)) ^ 0.55"
+mark = "max(eye, min(0.88, 0.78 * patch * smooth(0.716, 0.836, noise(5 * u, 76 * bent_v)) + 0.52 * (1 - patch) * smooth(0.74, 0.884, noise(13 * u, 152 * bent_v)) + 0.23 * smooth(0.788, 0.932, noise(21 * u, 112 * bent_v))))"
+high = "clamp(0.7 + 0.12 * (paper - 0.5) - 0.6 * mark)"
+sees = "0.45 + 0.4 * high"
+blotch = "noise(3 * u, 3 * v)"
+
+[out]
+op = "paint"
+tile = 1
+colour = "mix(0.9749 * base * rgb(1, 0.99, 0.96) * (0.86 + 0.18 * high) * (0.88 + 0.2 * blotch), mix(rgb(0.22, 0.14, 0.09), rgb(0.045, 0.04, 0.036), smooth(0.34, 0.78, mark)), mark > 0.34) * (0.56 + 0.44 * sees)"
+relief = "0.02751 * (high - 0.5)"
+rough = "clamp(0.58 + 0.38 * mark + 0.14 * (0.5 - high), 0.5, 0.96)"
+open = "sees"

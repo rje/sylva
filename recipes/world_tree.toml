@@ -197,32 +197,18 @@ of = ["@branches", "@walls", "@aerial"]
 
 # Furrows run up it, wander and part.
 [nodes.bark]
+shared = "trunk_bark"
+deep = 0.7525
+craggy = 0.567
+mossy = 0.25
 furrow = "0.5 + 0.5 * wave(14 * a + 0.3 * ring(a, 0.3969 * v, 15))"
 swell = "1.36 * furrow ^ 0.75 + 0.64 * ring(a, 1.021 * v, 43) - 1"
-crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
-high = "y / tall"
-upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
-shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
-moss = "0.25 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
 # Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
-op = "sweep"
-line = "@wood"
-join = true
 radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 high = 60
-
-[nodes.bark.shaped]
-op = "displace"
-what = "@skin"
-by = "0.7525 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.567 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
-
-[nodes.bark.out]
-op = "paint"
-what = "@shaped"
-colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"
@@ -267,7 +253,7 @@ above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
 side_ = "1 - 2 * (i - 2 * floor(i / 2))"
 fork_way = "way * rand(0.65, 0.95) + side_ * rand(0.6, 0.85) * beside + rand(-0.315, 0.45) * above"
 nodes_ = "max(1, floor(1 + v * 9 * (0.28 + 0.78 * light)))"
-node_ = "i"
+node_ = "floor(i / 1)"
 leaf_turn = "2.4 * i"
 ring = "beside * cos(leaf_turn) + above * sin(leaf_turn)"
 leaf_open = "1.082 * rand(0.82, 1.18) * mix(1, 0.3, i > n - 1.5)"
@@ -326,7 +312,7 @@ uv = ["draw(0, 1) + 0.1759 * a", "0.24 * v"]
 [nodes.twig.leaves_at]
 op = "points"
 on = "@shoots"
-count = "nodes_"
+count = "1 * nodes_"
 at = { t = "1 - 0.9 * (1 - (i + 1) / n) * 0.342" }
 where = "rand(0, 1) < leafy"
 face = "rgb(0, 0, 0.58) + 0.45 * ring + rgb(rand(-0.216, 0.216), rand(-0.216, 0.216), rand(-0.216, 0.216))"
@@ -362,81 +348,29 @@ of = ["@wood", "@leaves", "@buds"]
 
 # A leaf: `big` is its size and `hue_` its colour.
 [nodes.foil]
-long = "leaf_length * big"
-half = "leaf_width * big * 0.5"
+shared = "stalked_leaf"
+droop = 28.65
 shape = { op = "ramp", join = "curve", keys = [[0, 0], [0.02, 0.4502], [0.1, 0.8504], [0.28, 1], [0.5, 0.8604], [0.7, 0.5202], [0.86, 0.1801], [1, 0]] }
 edge = { op = "ramp", join = "curve", keys = [[0, 0], [0.02, -0.1], [0.1, -0.12], [0.28, -0.06], [0.5, -0.02], [0.7, 0], [0.86, 0], [1, 0]] }
 rows_ = { op = "ramp", join = "straight", keys = [[0, 0], [0.1111, 0.01114], [0.2222, 0.05429], [0.3333, 0.1511], [0.4444, 0.3028], [0.5556, 0.4762], [0.6667, 0.637], [0.7778, 0.775], [0.8889, 0.8951], [1, 1]] }
-side_ = "abs(2 * q - 1)"
 
 [nodes.foil.mid]
-op = "line"
-length = "long"
-steps = 5
-veer = 180
-rise = "90 - draw(5.73, 28.65) * t"
-shift = "rgb(draw(-0.06, 0.06) * long * t * t, 0, 0)"
 start = "rgb(0, 0.45 * big, 0)"
 
 [nodes.foil.sheet_]
-op = "sheet"
-line = "@mid"
-columns = 1
-rings = 9
 pace = "rows_"
-left = "half * shape"
-right = "half * shape"
 fold = "draw(5.711, 19.29)"
 ahead = "long * side_ * (edge)"
-lift = "draw(0, 0.01) * long * side_ * sin(14 * t)"
 back = "0.012 * long"
 
 [nodes.foil.blade]
-op = "paint"
-what = "@sheet_"
-to = "leaf"
 colour = "mix(hue_, mix(rgb(0.07, 0.16, 0.095), 1.2 * hue_, autumn), side) * (0.92 + 0.12 * t)"
 
 [nodes.foil.stalk]
-op = "line"
 length = "0.45 * big"
-steps = 1
-rise = 90
-
-[nodes.foil.stalk_skin]
-op = "sweep"
-line = "@stalk"
-sides = 3
-open = true
-radius = "clamp(0.064 * half, 0.0004, 0.0018)"
-
-[nodes.foil.stalk_]
-op = "paint"
-what = "@stalk_skin"
-to = "leaf"
-uv = [0.5, 0.04]
-colour = "hue_ * 1.3"
-
-[nodes.foil.out]
-op = "merge"
-of = ["@blade", "@stalk_"]
 
 [nodes.bud]
-
-[nodes.bud.side]
-op = "curve"
-through = [[0, -0.0008, 0], [0, -0.0008, 0.0011], [0, 0.0006, 0.0019], [0, 0.0024, 0.0016], [0, 0.0038, 0.0008], [0, 0.0045, 0]]
-
-[nodes.bud.skin]
-op = "revolve"
-line = "@side"
-sides = 5
-
-[nodes.bud.out]
-op = "paint"
-what = "@skin"
-colour = "twig_ * rgb(1.3, 0.85, 0.7) * mix(0.8, 1.05, t)"
-uv = ["0.015 * a", "0.006 * t"]
+shared = "small_bud"
 
 [individuals]
 height = [150.0, 192.0]
@@ -477,27 +411,8 @@ open = "sees"
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: a midrib, side veins that leave it by turns and bend toward the tip, and a fine net between.
 [nodes.leaf_picture]
-bend = "0.15 * (noise(3 * u, 3 * v) - 0.5)"
-across = "2 * u - 1 + 0.028 * sin(3.1416 * v) + 0.045 * bend"
-off = "sqrt(across ^ 2 + 0.0004)"
-midrib = "exp(-max(0, off - 0.0235) * (52 + 135 * v)) * (1 - 0.42 * v ^ 2)"
-sway = "0.2 * (noise(4 * u, 4 * v) - 0.5)"
-count = "10 * v + 0.38 * (across > 0) - 1.2 * (2.95 * off ^ 1.52 + 0.08 * sin(3.2 * off)) + 0.58 * sway + 0.028 * (noise(10 * u, 10 * v) - 0.5)"
-side_vein = "0.9 * exp(-abs(count - round(count)) * (44 + 38 * off)) * (1 - 0.18 * off) * min(1, 3 * v)"
-beside = "smooth(0.008, 0.022, abs(across))"
-net = "beside * exp(-53 * cells(44 * (u + 0.09 * sway), 52 * (v + 0.08 * sway)).y)"
-fine = "beside * exp(-63 * cells(96 * (u + 0.09 * sway), 112 * (v + 0.08 * sway)).y)"
-tone = "0.5 + 0.83 * (0.68 * noise(6 * u, 6 * v) + 0.32 * noise(20 * u, 20 * v) - 0.5)"
-vein = "min(1, max(midrib, 0.78 * side_vein) + 0.165 * net + 0.045 * fine)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5)) * (1 - 0.22 * smooth(0.58, 0.94, rim)) + rgb(0.01, 0, 0) * smooth(0.58, 0.94, rim)"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "1.029 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.008205 * (0.42 * max(midrib, 0.74 * side_vein) + 0.09 * net + 0.024 * fine + 0.126 * beside * abs(sin(3.1416 * count)) ^ 0.62 * (1 - 0.28 * off) + 0.08 * tone)"
-rough = "clamp(0.2572 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "netted_leaf"
+veins = 10
+swept = 1.2
+strong = 0.9
+matt = 0.2572

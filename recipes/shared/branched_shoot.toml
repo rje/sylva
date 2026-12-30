@@ -1,0 +1,41 @@
+# A leafy shoot with side shoots all round it.
+shared = "leafy_shoot"
+sides_ = 3  # side shoots
+near = 24  # leaves on a metre of them
+side_open = "0.6981 * rand(0.8, 1.2)"
+side_back = "(i / max(1, n - 1)) ^ 1.5"
+
+[sides_at]
+op = "points"
+on = "@axis"
+count = "sides_"
+at = { t = "min(0.9, 0.1 + 0.75 * (i + rand(0.2, 0.8)) / sides_)", a = "0.381966 * i + rand(-0.05, 0.05) + draw(0, 1)" }
+
+[sides]
+op = "line"
+from = "@sides_at"
+length = "0.5 * long * (1 - 0.45 * p) * rand(0.7, 1.2)"
+steps = 4
+way = "rgb(nx, ny, nz) * sin(side_open) + way * (cos(side_open) + 0.35 * t)"
+thick = "mix(0.62 * thin, 0.34 * thin, t)"
+
+[twigs]
+of = ["@axis", "@sides"]
+
+[side_leaves_at]
+op = "points"
+on = "@sides"
+count = "((1 + max(1, round(v * near))))"
+at = { t = "1 - 0.94 * side_back", a = "0.382 * i + rand(-0.03, 0.03) + 7.3 * p" }
+face = "1 * way + 0.35 * over + rgb(rand(-0.15, 0.15), rand(-0.15, 0.15), rand(-0.15, 0.15))"
+
+[side_leaves]
+op = "copy"
+what = "@foil"
+at = "@side_leaves_at"
+frame = "leaf_way"
+with = { big = "grown_leaf", hue_ = "mix(tone, fresh * rand(0.85, 1.15), flush * max(0, 1 - row / 3))" }
+fuse = true
+
+[out]
+of = ["@bark", "@leaves", "@side_leaves"]

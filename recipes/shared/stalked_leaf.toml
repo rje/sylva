@@ -1,0 +1,57 @@
+# A leaf on its stalk along Y: `big` is its size and `hue_` its colour. `shape` is half its outline from foot to tip, as a share of its half width.
+stiff = 5.73  # how far the tip hangs at least, in degrees
+droop = 34.38  # and at most
+folded = 7.97  # how far the halves fold up, at most
+long = "leaf_length * big"
+half = "leaf_width * big * 0.5"
+shape = { op = "ramp", join = "curve", keys = [[0, 0], [0.08, 0.5419], [0.22, 0.936], [0.4, 0.9853], [0.6, 0.7882], [0.8, 0.4434], [0.92, 0.1774], [1, 0]] }
+side_ = "abs(2 * q - 1)"
+
+[mid]
+op = "line"
+length = "long"
+steps = 5
+veer = 180
+rise = "90 - draw(stiff, droop) * t"
+shift = "rgb(draw(-0.06, 0.06) * long * t * t, 0, 0)"
+start = "rgb(0, petiole_length * big, 0)"
+
+[sheet_]
+op = "sheet"
+line = "@mid"
+columns = 1
+rings = 9
+left = "half * shape"
+right = "half * shape"
+fold = "draw(0, folded)"
+lift = "draw(0, 0.01) * long * side_ * sin(14 * t)"
+
+[blade]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "hue_ * (0.92 + 0.12 * t)"
+
+[stalk]
+op = "line"
+length = "petiole_length * big"
+steps = 1
+rise = 90
+
+[stalk_skin]
+op = "sweep"
+line = "@stalk"
+sides = 3
+open = true
+radius = "clamp(0.064 * half, 0.0004, 0.0018)"
+
+[stalk_]
+op = "paint"
+what = "@stalk_skin"
+to = "leaf"
+uv = [0.5, 0.04]
+colour = "hue_ * 1.3"
+
+[out]
+op = "merge"
+of = ["@blade", "@stalk_"]

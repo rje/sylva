@@ -1,0 +1,21 @@
+# A petal along Y that bends up from its foot.
+wide = 0.0013  # half its width in metres
+shape = { op = "ramp", join = "straight", keys = [[0, 0.3], [0.4851, 0.9], [0.7888, 0.85], [1, 0.25]] }
+
+[mid]
+op = "curve"
+through = [[0, 0, 0], [0, 0.000425, 0.0034], [0, 0.001088, 0.00544], [0, 0.0017, 0.0068]]
+
+[sheet_]
+op = "sheet"
+line = "@mid"
+left = "wide * shape"
+right = "wide * shape"
+across = "rgb(1, 0, 0)"
+fold = 5.711
+
+[out]
+op = "paint"
+what = "@sheet_"
+to = "flesh"
+colour = "hue_"

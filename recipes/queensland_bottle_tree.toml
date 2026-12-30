@@ -584,44 +584,10 @@ uv = ["a", "t"]
 
 # The picture of the bark: braided upright ridges with chipped edges.
 [nodes.bark_picture]
-bend = "0.01533 * (noise(3 * u, 1 * v) - 0.5) + 0.003167 * (noise(16 * u, 8 * v) - 0.5)"
-narrow = "ridged(76 * (u + bend), 14 * v)"
-fibre = "0.48 * ridged(192 * u, 38 * v) + 0.52 * noise(192 * u, 32 * v)"
-braid = "0.56 * ridged(22 * (u + bend), 4 * v) + 0.3 * ridged(38 * (u - 0.8 * bend), 7 * v) + 0.14 * narrow"
-ridge = "0.82 * smooth(0.06, 0.57, braid) + 0.18 * clamp((1.08 * braid + 0.1) / 0.2)"
-patch = "0.7 + 0.3 * noise(16 * u, 5 * v)"
-body = "0.7 * ridge ^ 0.72 * patch + 0.12 * narrow + 0.12 * fibre + 0.06 * noise(250 * u, 120 * v)"
-high = "clamp((body - 0.26) / 0.575) ^ 1.35"
-cut = "1 - smooth(0.06, 0.57, braid)"
-blotch = "noise(3 * u, 3 * v)"
-sees = "0.2 + 0.65 * high ^ 0.65"
-skin = "mix(mix(0.82 * crevice, rgb(0.12, 0.065, 0.032), 0.25), 1.16 * base * (0.84 + 0.32 * patch), high ^ 0.82)"
-lichen = "0.133 * smooth(0.788, 0.944, noise(16 * u, 16 * v)) * smooth(0.35, 0.7, high)"
-
-[nodes.bark_picture.out]
-op = "paint"
-tile = 1
-colour = "1.096 * mix(skin * (0.88 + 0.24 * (0.6 * fibre + 0.4 * narrow)) * (0.88 + 0.2 * blotch) * (0.56 + 0.44 * sees), rgb(0.34, 0.38, 0.3), lichen)"
-relief = "0.0141 * (high - 0.5)"
-rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
-open = "sees"
+shared = "braided_bark"
+lichens = 0.133
 
 # The picture of a leaf, `u` across it and `v` from foot to tip: fine veins side by side that leave a stout midrib.
 [nodes.leaf_picture]
-lines = "noise(90 * v, 2 * u)"
-strong = "(1 - abs(2 * fract(34 * v) - 1)) ^ 4"
-keel = "exp(-40 * max(0, abs(2 * u - 1) - 0.02))"
-vein = "clamp(0.22 * lines + 0.2 * strong + 0.7 * keel)"
-tone = "0.3 + 0.33 * noise(5 * u, 7 * v)"
-rim = "max(abs(2 * u - 1), 0.96 * v)"
-blade = "leaf * (rgb(0.96, 0.98, 0.94) + rgb(0.55, 0.51, 0.3) * (tone - 0.5))"
-
-[nodes.leaf_picture.out]
-op = "paint"
-to = "leaf"
-tile = 1
-colour = "1.028 * mix(blade, min(leaf * rgb(1.55, 1.4, 1.05) + rgb(0.035, 0.035, 0.015), rgb(0.86, 0.88, 0.46)), min(0.86, 0.78 * vein))"
-relief = "0.009239 * (0.16 * lines + 0.14 * strong + 0.2 * keel)"
-rough = "clamp(0.2384 + 0.2 * tone + 0.3 * vein, 0.42, 0.84)"
-through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
-open = "1 - 0.2 * vein"
+shared = "feathered_leaf"
+matt = 0.2384

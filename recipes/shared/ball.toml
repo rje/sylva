@@ -1,0 +1,12 @@
+# A ball with a radius of 1, to be sized by what copies it.
+[half]
+op = "line"
+length = 3.142
+steps = 14
+rise = "-180 * t"
+start = [0, 1, 0]
+
+[out]
+op = "revolve"
+line = "@half"
+sides = 20

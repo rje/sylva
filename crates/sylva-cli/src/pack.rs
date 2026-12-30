@@ -194,14 +194,14 @@ fn text_of(pack: &str) -> Result<(String, PathBuf)> {
 
 impl Entry {
     fn recipe(&self, home: &Path) -> Result<(String, SpeciesRecipe)> {
+        let file = home.join(&self.species);
         let text = if is_file_name(&self.species) {
-            let file = home.join(&self.species);
             std::fs::read_to_string(&file).with_context(|| format!("cannot read {}", file.display()))?
         } else {
             let found = sylva_species::BUILTIN_RECIPES.iter().find(|(id, _)| *id == self.species);
             found.context("no built-in species has this name; `sylva list-species` shows them. The name of a recipe file ends in .toml")?.1.to_string()
         };
-        let recipe = SpeciesRecipe::from_toml(&text)?;
+        let recipe = SpeciesRecipe::from_toml_in(&text, file.parent())?;
         ensure!(new::is_good_id(&recipe.id), "the recipe's id '{}' cannot name a folder: use small letters, digits and _", recipe.id);
         Ok((text, recipe))
     }

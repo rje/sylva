@@ -1,0 +1,22 @@
+# A catkin along Y, covered with small scales.
+long = 0.042  # metres
+wide = 0.0031  # half its width
+scale_ = "fract(3 * a + 7 * t) > 0.5"
+
+[axis]
+op = "line"
+length = "long"
+steps = 14
+rise = 90
+
+[body_skin]
+op = "sweep"
+line = "@axis"
+sides = 6
+radius = "wide * sin(3.1416 * clamp(t, 0.02, 0.98)) ^ 0.55 * mix(0.84, 1.16, scale_)"
+
+[out]
+op = "paint"
+what = "@body_skin"
+to = "flesh"
+colour = "hue_ * mix(0.74, 1.26, scale_)"

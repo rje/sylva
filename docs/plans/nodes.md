@@ -419,6 +419,18 @@ One run each.
 - Reach goes straight to its goals; it does not go round obstacles.
 - The pile of stones takes seconds, because `settle` tries many places for each stone.
 
+### Shared groups (30 December)
+
+A part of a graph that several recipes use is a file of its own in `recipes/shared`, and a recipe takes it with `shared = "netted_leaf"`, as an HDA is used in Houdini. What the recipe says beside that comes on top: a number that the group names, one input of a block, or a whole block.
+A shared group may be built on another (`budding_twig` on `forking_twig`), and a folder `shared` next to a recipe holds one's own.
+
+Before, the recipes had copied these parts from one another. Now the 533 recipes start 2,200 of their groups from 44 shared ones, 2 of the 9.7 MB of text are gone, and a repair to the picture of a leaf reaches all 343 plants that use it.
+Every plant was grown from its old and its new recipe and compared: no point lies more than 0.05 mm from where it was, no picture differs by more than 1 of 255. The four climbers have new stones in their wall, as that is now a group with its own random numbers.
+
+It showed one fault: a copy asked for a piece of its own when a value was handed around that a group further in defines for itself, though nothing depended on it. The red raspberry has 4% fewer triangles without it.
+
+What stays in the recipes is what differs between species: outlines, colours, counts, and how leaves stand.
+
 ### Beside version 1.1 (30 December)
 
 Every plant was built with 1.1 and as a graph. The graphs had twice the placed triangles (7.6 against 15 billion for all together), nearly all of it in conifers: a needle was a closed strip of 8 to 16 triangles, where 1.1 had 3 or 4. The median plant was even (1.06). Needles are now a folded strip in the light and a sliver in the shade, and `sheet` leaves out corners inside a leaf that do not change its surface.
