@@ -114,6 +114,8 @@ struct Near<'a> {
     cell: f32,
     /// The first and last point of each cell.
     cells: HashMap<IVec3, [u32; 2]>,
+    /// Which of them hold something, by blocks of `BLOCK` cells a side.
+    blocks: HashMap<IVec3, Vec<IVec3>>,
     /// Each with what holds it, unless that is its place on the way, and the next in its cell.
     points: Vec<(Vec3, Option<Held>, u32)>,
     /// The cell of the last one: the next is mostly in it as well.
@@ -123,10 +125,11 @@ struct Near<'a> {
 }
 
 const END: u32 = u32::MAX;
+const BLOCK: i32 = 8;
 
 impl<'a> Near<'a> {
     fn new(way: &'a Way<'a>, cell: f32) -> Self {
-        Self { way, cell, cells: HashMap::default(), points: Vec::new(), last: (IVec3::MIN, END), lo: IVec3::MAX, hi: IVec3::MIN }
+        Self { way, cell, cells: HashMap::default(), blocks: HashMap::default(), points: Vec::new(), last: (IVec3::MIN, END), lo: IVec3::MAX, hi: IVec3::MIN }
     }
 
     fn at(&self, p: Vec3) -> IVec3 {
@@ -149,6 +152,8 @@ impl<'a> Near<'a> {
         let here = self.cells.entry(c).or_insert([new, END]);
         if here[1] != END {
             self.points[here[1] as usize].2 = new;
+        } else if here[0] == new {
+            self.blocks.entry(c.div_euclid(IVec3::splat(BLOCK))).or_default().push(c);
         }
         here[1] = new;
         self.last = (c, new);
@@ -186,17 +191,52 @@ impl<'a> Near<'a> {
             if r > 0 && best <= wall + (r - 1) as f32 * self.cell {
                 break;
             }
-            if 24 * (r as usize).pow(2) > self.cells.len() {
-                // So far out a ring has more cells than hold anything: go through those. Of equals the one that the rings find first.
+            if r > 1 {
+                // From here on most cells are empty: only those that hold something. Of equals the one that the rings find first.
+                let gap = |lo: IVec3, side: i32| {
+                    let off = (lo - c).as_vec3();
+                    (off - inside).max(inside - off - side as f32).max(Vec3::ZERO).length() * self.cell * 0.9999
+                };
+                let far = (best / self.cell).min(last as f32).ceil() as i32 + 1;
+                let [from, to] = [c - far, c + far].map(|c| c.div_euclid(IVec3::splat(BLOCK)));
+                let around = (to - from + 1).as_vec3().element_product();
+                let mut blocks: Vec<(f32, &Vec<IVec3>)> = Vec::new();
+                let mut look = |b: IVec3, cells| {
+                    let off = gap(b * BLOCK, BLOCK);
+                    if off < best {
+                        blocks.push((off, cells));
+                    }
+                };
+                if around < self.blocks.len() as f32 {
+                    for x in from.x..=to.x {
+                        for y in from.y..=to.y {
+                            for z in from.z..=to.z {
+                                let b = IVec3::new(x, y, z);
+                                self.blocks.get(&b).into_iter().for_each(|cells| look(b, cells));
+                            }
+                        }
+                    }
+                } else {
+                    self.blocks.iter().for_each(|(b, cells)| look(*b, cells));
+                }
+                blocks.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
                 let mut first = (0, IVec3::ZERO);
-                for (at, [start, _]) in &self.cells {
-                    let off = *at - c;
-                    let ring = off.abs().max_element();
-                    for (q, held, _) in self.of(*start).filter(|_| ring >= r) {
-                        let (d, turn) = (q.distance(p), (ring, off));
-                        let sooner = found.is_some() && first.0 > 0 && d == best && (turn.0, turn.1.to_array()) < (first.0, first.1.to_array());
-                        if d < best || sooner {
-                            (best, first, found) = (d, turn, Some((d, *q, *held)));
+                for (off, cells) in blocks {
+                    if off > best {
+                        break;
+                    }
+                    for at in cells {
+                        let off = *at - c;
+                        let ring = off.abs().max_element();
+                        if ring < r || gap(*at, 1) > best {
+                            continue;
+                        }
+                        for (q, held, _) in self.of(self.cells[at][0]) {
+                            let (d, turn) = (q.distance(p), (ring, off));
+                            let sooner = found.is_some() && first.0 > 0 && d == best && (turn.0, turn.1.to_array()) < (first.0, first.1.to_array());
+                            if d < best || sooner {
+                                (best, first, found) = (d, turn, Some((d, *q, *held)));
+                            }
                         }
                     }
                 }

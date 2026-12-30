@@ -122,10 +122,10 @@ pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
         if skin.m.indices.is_empty() {
             continue;
         }
-        let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&skin.m, k));
+        let split = || [0, 1, 2].map(|k| only(&skin.m, k));
         if limb[i].is_some() || item.on.is_none() {
             // Its wood is the plant's own skin; the rest is a part that moves exactly as the limb does.
-            let mut wood = wood;
+            let [mut wood, leaf, flesh] = split();
             wood.positions.iter_mut().for_each(|p| *p = c.at + c.turn * (*p * c.size));
             wood.normals.iter_mut().for_each(|n| *n = c.turn * *n);
             held.body.extend(wood.positions.iter().map(|p| limb[i].map(|l| (l, along_line(held.branches.points(l), *p).0))));
@@ -137,9 +137,12 @@ pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
             }
             continue;
         }
-        let (id, bends) = *parts.entry(key).or_insert_with(|| match &c.piece.sways {
-            Some(s) if bending.contains(&c.name) => (plant.stem(&c.name, s.clone(), wood, leaf, flesh), true),
-            _ => (plant.part(&c.name, wood, leaf, flesh), false),
+        let (id, bends) = *parts.entry(key).or_insert_with(|| {
+            let [wood, leaf, flesh] = split();
+            match &c.piece.sways {
+                Some(s) if bending.contains(&c.name) => (plant.stem(&c.name, s.clone(), wood, leaf, flesh), true),
+                _ => (plant.part(&c.name, wood, leaf, flesh), false),
+            }
         });
         plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
         let hold = if !bends && (carries[i] || c.still || c.piece.still) { Hold::Firm } else { Hold::Twig };
