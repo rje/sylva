@@ -112,6 +112,8 @@ struct Skin {
     place: Vec<Place>,
     /// Corners at one place that differ in their chart share a number here.
     weld: Vec<u32>,
+    /// The first of those numbers that is free.
+    welds: u32,
     /// The rows and columns of a swept surface, to find places on it.
     grid: Vec<Grid>,
 }
@@ -620,6 +622,7 @@ impl Skin {
         self.m.mat_ids.push(mat);
         self.place.push(place.at(p));
         self.weld.push(weld);
+        self.welds = self.welds.max(weld + 1);
         self.m.positions.len() as u32 - 1
     }
 
@@ -633,8 +636,7 @@ impl Skin {
 
     /// Smooth normals across everything that shares a place.
     fn smooth(&mut self) {
-        let n = self.weld.iter().max().map_or(0, |m| *m as usize + 1);
-        let mut sum = vec![Vec3::ZERO; n];
+        let mut sum = vec![Vec3::ZERO; self.welds as usize];
         let mut own = vec![Vec3::ZERO; self.weld.len()];
         for t in self.m.indices.as_chunks::<3>().0 {
             let [a, b, c] = t.map(|i| self.m.positions[i as usize]);
@@ -654,7 +656,7 @@ impl Skin {
     }
 
     fn join(&mut self, other: &Skin) {
-        let (first, weld) = (self.m.positions.len() as u32, self.weld.iter().max().map_or(0, |m| m + 1));
+        let (first, weld) = (self.m.positions.len() as u32, self.welds);
         self.m.positions.extend(&other.m.positions);
         self.m.normals.extend(&other.m.normals);
         self.m.uvs.extend(&other.m.uvs);
@@ -664,6 +666,7 @@ impl Skin {
         self.m.indices.extend(other.m.indices.iter().map(|i| i + first));
         self.place.extend(&other.place);
         self.weld.extend(other.weld.iter().map(|w| w + weld));
+        self.welds += other.welds;
         self.grid.extend(other.grid.iter().map(|g| Grid { rows: g.rows.iter().map(|r| (r.0, r.1, r.2 + first)).collect(), ..g.clone() }));
     }
 }

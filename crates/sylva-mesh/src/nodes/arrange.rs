@@ -85,7 +85,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
         None => {
             let at = [b.part("at", "x", 0.0)?, b.part("at", "y", 0.0)?, b.part("at", "z", 0.0)?];
             let (k, apart) = (b.part("at", "k", 0.0)?, b.formula("apart", 0.0)?);
-            let mut room: Vec<f32> = Vec::new();
+            let (mut room, mut most): (Vec<f32>, f32) = (Vec::new(), 0.0);
             for i in 0..count {
                 let p = place(i, count);
                 let p = p.with(K, k.num(&p));
@@ -94,9 +94,10 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                 for again in 0..60u64 {
                     let q = Place { element: splitmix64(p.element ^ again << 40), ..p }.with(V, again as f32);
                     let at = Vec3::from_array(std::array::from_fn(|k| at[k].num(&q)));
-                    if again == 59 || out.iter().zip(&room).all(|(o, other)| o.at.distance(at) >= r + other) {
+                    if again == 59 || r + most <= 0.0 || out.iter().zip(&room).all(|(o, other)| o.at.distance(at) >= r + other) {
                         out.push(Point { at, out: Vec3::Y, up: Vec3::Z, place: p.at(at).facing(Vec3::Y), outline: None, under: None, bark: false, seat: None });
                         room.push(r);
+                        most = most.max(r);
                         break;
                     }
                 }

@@ -4,7 +4,7 @@ use crate::cards::eigen_sym;
 use glam::{IVec3, Mat3, Vec3};
 use rayon::prelude::*;
 use sylva_core::quick::HashMap;
-use sylva_core::wind::{Address, LEAF_STROKE, LIMB_LIMIT, Part, Stem, WindTable, arc_share, arc_span};
+use sylva_core::wind::{Address, LEAF_STROKE, LIMB_LIMIT, Part, Stem, WindTable, ArcShare, arc_span};
 use sylva_core::{BranchId, Hold, MeshData, PlantGraph, PrototypeMesh};
 
 /// Works out what holds what: the table of limbs, and the address of every vertex of the prototypes.
@@ -45,6 +45,7 @@ pub(crate) fn body(m: &mut MeshData, table: &WindTable, graph: &mut PlantGraph) 
 /// How the points of a placed part are held, in the part's own space.
 pub(crate) struct Way<'a> {
     stem: Option<&'a Stem>,
+    arc: ArcShare,
     reach: f32,
 }
 
@@ -55,7 +56,7 @@ const TILT: f32 = 0.28;
 impl<'a> Way<'a> {
     pub fn of(p: &'a PrototypeMesh) -> Self {
         let reach = [&p.wood, &p.foliage, &p.accent].iter().flat_map(|m| &m.positions).fold(1e-6f32, |r, v| r.max(v.length()));
-        Self { stem: p.stem.as_ref(), reach }
+        Self { stem: p.stem.as_ref(), arc: ArcShare::of(p.stem.as_ref().map_or(&[], |s| &s.line)), reach }
     }
 
     /// The longest share of the stem that a straight strip may stand for and stay within `metres` of it in the wind.
@@ -87,14 +88,14 @@ impl<'a> Way<'a> {
                 best = (off, on, i as f32 + t, far);
             }
         }
-        (best.1, Address::new(0, arc_share(line, best.2 / (line.len().max(2) - 1) as f32), 0.0))
+        (best.1, Address::new(0, self.arc.at(best.2 / (line.len().max(2) - 1) as f32), 0.0))
     }
 
     /// Along a stem: the place on its line. Otherwise the way from the foot, as a share of the longest.
     pub fn at(&self, p: Vec3) -> Address {
         match self.stem {
             Some(s) if s.fan => Address::new(0, s.rocks(p), 0.0),
-            Some(s) => Address::new(0, arc_share(&s.line, nearest(&s.line, p)), 0.0),
+            Some(s) => Address::new(0, self.arc.at(nearest(&s.line, p)), 0.0),
             None => Address::new(0, 0.0, (p.length() / self.reach).min(1.0)),
         }
     }
@@ -255,7 +256,8 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
     if p.stem.as_ref().is_some_and(|s| s.fan) {
         return out;
     }
-    let mut near = Near::new((way.reach / 40.0).max(1e-3));
+    let cell = (way.reach / 40.0).max(1e-3);
+    let mut near = Near::new(cell);
     near.add_mesh(&p.wood, &out[0], &way, (way.reach / 500.0).max(5e-4));
     let mut loose: Vec<Piece> = Vec::new();
     for mesh in [1, 2] {
@@ -290,11 +292,13 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
         });
     }
     let mut reach = (way.reach * 0.002).max(5e-4);
+    // What came in last. A piece that nothing else was near enough for can only touch that, until it may reach further.
+    let mut fresh: Option<Near> = None;
     while !loose.is_empty() {
         let foot = |piece: &Piece| {
             let look = |best: Option<(f32, Held, Vec3)>, i: &u32| {
                 let v = meshes[piece.mesh].positions[*i as usize];
-                near.nearest(v, best.map_or(reach, |b| b.0)).map(|(d, h)| (d, h, v)).or(best)
+                fresh.as_ref().unwrap_or(&near).nearest(v, best.map_or(reach, |b| b.0)).map(|(d, h)| (d, h, v)).or(best)
             };
             piece.corners.iter().fold(None, look)
         };
@@ -302,8 +306,10 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
         if feet.iter().all(Option::is_none) {
             // Nothing else touches: let the closest ones reach further.
             reach *= 2.0;
+            fresh = None;
             continue;
         }
+        let mut last = Near::new(cell);
         let mut rest = Vec::new();
         for (piece, foot) in loose.into_iter().zip(feet) {
             let Some((_, on, foot)) = foot else {
@@ -323,9 +329,11 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
                 let held = Held { at: leaf, stroke };
                 out[piece.mesh][i as usize] = held;
                 near.add(v, held);
+                last.add(v, held);
             }
         }
         loose = rest;
+        fresh = Some(last);
     }
     out
 }

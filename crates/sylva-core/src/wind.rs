@@ -242,8 +242,20 @@ impl Placed {
 /// Share of the length of the curve through `line` at the position `t`, which counts points as `BranchTable::sample` does.
 /// This is the `g` that a prototype with a [`Stem`] stores.
 pub fn arc_share(line: &[Vec3], t: f32) -> f32 {
-    let l = Line::through(line, &[]);
-    l.arc_at(t) / l.total().max(1e-9)
+    ArcShare::of(line).at(t)
+}
+
+/// [`arc_share`] for many positions on one line.
+pub struct ArcShare(Line);
+
+impl ArcShare {
+    pub fn of(line: &[Vec3]) -> Self {
+        Self(Line::through(line, &[]))
+    }
+
+    pub fn at(&self, t: f32) -> f32 {
+        self.0.arc_at(t) / self.0.total().max(1e-9)
+    }
 }
 
 /// A limb whose tip turns by `turn` strays by turn · length · share² / 8 from a straight line over that share of it.

@@ -871,7 +871,7 @@ pub(super) fn displace(b: &Block) -> Res<Thing> {
         })
         .collect();
     // Corners at one place, such as those of a seam or in the middle of a lid, go the same way.
-    let mut sum = vec![(Vec3::ZERO, 0.0f32); s.weld.iter().max().map_or(0, |m| *m as usize + 1)];
+    let mut sum = vec![(Vec3::ZERO, 0.0f32); s.welds as usize];
     for (w, by) in s.weld.iter().zip(&moved) {
         let s = &mut sum[*w as usize];
         *s = (s.0 + *by, s.1 + 1.0);
@@ -973,7 +973,7 @@ pub(super) fn coat(b: &Block) -> Res<Thing> {
     let skin = what.whole();
     let (deep, keep) = (b.formula("deep", 0.05)?, b.has("where").then(|| b.formula("where", 1.0)).transpose()?);
     // What corners at one place share, so that the layer does not tear along seams and edges.
-    let n = skin.weld.iter().max().map_or(0, |m| *m as usize + 1);
+    let n = skin.welds as usize;
     let (mut way, mut thick) = (vec![Vec3::ZERO; n], vec![0.0f32; n]);
     for (i, w) in skin.weld.iter().enumerate() {
         way[*w as usize] += skin.m.normals[i];

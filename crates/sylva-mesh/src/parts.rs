@@ -1,5 +1,6 @@
 //! Reusable plant parts, and the assembly that places them.
 
+use rayon::prelude::*;
 use glam::{Quat, Vec3};
 use sylva_core::wind::Stem;
 use sylva_core::{BoneId, BranchId, BranchRole, Hold, Limbs, LineageId, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, SpeciesRecipe};
@@ -228,12 +229,15 @@ impl Plant {
         let (mut lo, mut hi) = (Vec3::INFINITY, Vec3::NEG_INFINITY);
         let mut grow = |p: Vec3| (lo, hi) = (lo.min(p), hi.max(p));
         self.body.positions.iter().for_each(|&p| grow(p));
-        for i in 0..self.graph.organs.len() {
-            let (m, p) = (self.graph.organs.matrix(i), &self.protos[self.graph.organs.proto_id[i].0 as usize]);
-            for part in [&p.wood, &p.foliage, &p.accent] {
-                part.positions.iter().for_each(|&v| grow(m.transform_point3(v)));
-            }
-        }
+        let (organs, protos) = (&self.graph.organs, &self.protos);
+        let reach = (0..organs.len()).into_par_iter().map(|i| {
+            let (m, p) = (organs.matrix(i), &protos[organs.proto_id[i].0 as usize]);
+            let all = [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|part| &part.positions);
+            all.fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(lo, hi), &v| (lo.min(m.transform_point3(v)), hi.max(m.transform_point3(v))))
+        });
+        let (low, high) = reach.reduce(|| (Vec3::INFINITY, Vec3::NEG_INFINITY), |a, b| (a.0.min(b.0), a.1.max(b.1)));
+        // Without parts these are empty and change nothing.
+        (lo, hi) = (lo.min(low), hi.max(high));
         (self.graph.bounds_min, self.graph.bounds_max) = (lo, hi);
         let h = hi.y.max(0.05);
         if !self.canes.is_empty() {
@@ -257,11 +261,23 @@ impl Plant {
     fn limbs(&self, height: f32) -> Option<Limbs> {
         let canes = &self.canes;
         // The cane that passes nearest to a point, with the place on it. Not by its very foot, where others start as well.
+        let boxes: Vec<(Vec3, Vec3)> = canes.iter().map(|c| c.pts.iter().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(lo, hi), &p| (lo.min(p), hi.max(p)))).collect();
         let nearest = |p: Vec3, foot: Option<usize>| {
-            let places = canes.iter().enumerate().filter(|(i, _)| foot != Some(*i)).map(|(i, c)| (i, along_line(&c.pts, p)));
-            places.filter(|(_, (t, _))| foot.is_none() || *t > 1e-3).min_by(|a, b| a.1.1.total_cmp(&b.1.1))
+            let mut best: Option<(usize, (f32, f32))> = None;
+            for (i, c) in canes.iter().enumerate().filter(|(i, _)| foot != Some(*i)) {
+                // One whose box is farther off than the best so far cannot be nearer.
+                if best.is_some_and(|(_, (_, off))| p.distance(p.clamp(boxes[i].0, boxes[i].1)) > off * 1.0001) {
+                    continue;
+                }
+                let (t, off) = along_line(&c.pts, p);
+                if (foot.is_none() || t > 1e-3) && best.is_none_or(|b| off < b.1.1) {
+                    best = Some((i, (t, off)));
+                }
+            }
+            best
         };
         let mut on: Vec<Option<(usize, f32)>> = (0..canes.len())
+            .into_par_iter()
             .map(|i| {
                 let (foot, r) = (canes[i].pts[0], canes[i].radii[0]);
                 let (j, (t, off)) = nearest(foot, Some(i)).filter(|_| foot.y > 0.01)?;
@@ -319,8 +335,8 @@ impl Plant {
                 piece.iter().for_each(|v| limbs.body[*v as usize] = place(i, t));
             }
         }
-        let holds = self.borne.iter().map(|p| p.and_then(|p| nearest(p, None)).and_then(|(i, (t, _))| place(i, t)));
-        limbs.organs = holds.map(|h| (h.map(|h| h.0), h.map_or(0.0, |h| h.1), Hold::Twig)).collect();
+        let holds = self.borne.par_iter().map(|p| p.and_then(|p| nearest(p, None)).and_then(|(i, (t, _))| place(i, t)));
+        limbs.organs = holds.map(|h| (h.map(|h| h.0), h.map_or(0.0, |h| h.1), Hold::Twig)).collect::<Vec<_>>();
         Some(limbs)
     }
 }
