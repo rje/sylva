@@ -145,7 +145,7 @@ face = "north"
 op = "copy"
 what = "@slope"
 at = "@slope_at"
-with = { scale = "scale", old = "slope_old", level_deep = -1, slope_deep = 0 }
+with = { away = "round(slope_first * 6 + i * 2) * 60", scale = "scale", old = "slope_old", level_deep = -1, slope_deep = 0 }
 lean = 30
 frame = "sky"
 turn = "round(slope_first * 6 + i * 2) * 60"
@@ -163,7 +163,7 @@ face = "north"
 op = "copy"
 what = "@level_"
 at = "@level_at"
-with = { scale = "scale", old = "level_old", level_deep = 0, slope_deep = -1 }
+with = { away = "round(level_first * 6 + i * 3) * 60", scale = "scale", old = "level_old", level_deep = 0, slope_deep = -1 }
 lean = 90
 frame = "sky"
 turn = "round(level_first * 6 + i * 3) * 60"
@@ -309,10 +309,10 @@ op = "copy"
 what = "@level_"
 at = "@level_at"
 size = "level_size"
-with = { scale = "scale * level_size", old = "level_old", level_deep = "level_deep + 1" }
+with = { away = "away", scale = "scale * level_size", old = "level_old", level_deep = "level_deep + 1" }
 lean = 90
 frame = "sky"
-turn = "round(level_first * 6 + i * 1) * 60"
+turn = "away + 60 * (round(3 * fract((i + floor(3 * level_first)) / 3 + 0.01)) - 1)"
 sink = "r"
 tint = "rand(-0.4, 0.4)"
 
@@ -328,10 +328,10 @@ op = "copy"
 what = "@slope"
 at = "@slope_at"
 size = "slope_size"
-with = { scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
+with = { away = "away", scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
 lean = 30
 frame = "sky"
-turn = "round(slope_first * 6 + i * 1) * 60"
+turn = "away + 60 * (round(3 * fract((i + floor(3 * slope_first)) / 3 + 0.01)) - 1)"
 sink = "r"
 tint = "rand(-0.4, 0.4)"
 
@@ -432,10 +432,10 @@ op = "copy"
 what = "@slope"
 at = "@slope_at"
 size = "slope_size"
-with = { scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
+with = { away = "away", scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
 lean = 30
 frame = "sky"
-turn = "round(slope_first * 6 + i * 1) * 60"
+turn = "away + 60 * (round(3 * fract((i + floor(3 * slope_first)) / 3 + 0.01)) - 1)"
 sink = "r"
 tint = "rand(-0.4, 0.4)"
 
@@ -451,10 +451,10 @@ op = "copy"
 what = "@level_"
 at = "@level_at"
 size = "level_size"
-with = { scale = "scale * level_size", old = "level_old", level_deep = "level_deep + 1" }
+with = { away = "away", scale = "scale * level_size", old = "level_old", level_deep = "level_deep + 1" }
 lean = 90
 frame = "sky"
-turn = "round(level_first * 6 + i * 1) * 60"
+turn = "away + 60 * (round(3 * fract((i + floor(3 * level_first)) / 3 + 0.01)) - 1)"
 sink = "r"
 tint = "rand(-0.4, 0.4)"
 
@@ -487,10 +487,10 @@ op = "copy"
 what = "@twig"
 at = "@twig_at"
 size = "twig_size / scale"
-with = { scale = 1, old = 0.5 }
+with = { away = "away", scale = 1, old = 0.5 }
 lean = 90
 frame = "sky"
-turn = "round(twig_first * 6 + i * 1) * 60"
+turn = "away + 60 * (round(3 * fract((i + floor(3 * twig_first)) / 3 + 0.01)) - 1)"
 sink = "r"
 variants = 4
 tint = "rand(-0.4, 0.4)"
@@ -507,10 +507,10 @@ op = "copy"
 what = "@twig"
 at = "@twig2_at"
 size = "twig2_size / scale"
-with = { scale = 1, old = 0.5 }
+with = { away = "away", scale = 1, old = 0.5 }
 lean = 90
 frame = "sky"
-turn = "round(twig2_first * 6 + i * 3) * 60"
+turn = "away + 60 * (round(3 * fract((i + floor(3 * twig2_first)) / 3 + 0.01)) - 1)"
 sink = "0.6 * r"
 variants = 4
 tint = "rand(-0.4, 0.4)"
@@ -588,7 +588,7 @@ op = "copy"
 what = "@slope"
 at = "@slope_at"
 size = "slope_size"
-with = { scale = "scale * slope_size", old = "slope_old", level_deep = -1, slope_deep = 0 }
+with = { away = "round(slope_first * 6 + i * 2) * 60", scale = "scale * slope_size", old = "slope_old", level_deep = -1, slope_deep = 0 }
 lean = 30
 frame = "sky"
 turn = "round(slope_first * 6 + i * 2) * 60"
@@ -607,7 +607,7 @@ op = "copy"
 what = "@level_"
 at = "@level_at"
 size = "level_size"
-with = { scale = "scale * level_size", old = "level_old", level_deep = 0, slope_deep = -1 }
+with = { away = "round(level_first * 6 + i * 2) * 60", scale = "scale * level_size", old = "level_old", level_deep = 0, slope_deep = -1 }
 lean = 90
 frame = "sky"
 turn = "round(level_first * 6 + i * 2) * 60"
