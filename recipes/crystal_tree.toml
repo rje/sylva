@@ -331,7 +331,7 @@ size = "slope_size"
 with = { away = "away", scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
 lean = 30
 frame = "sky"
-turn = "away + 60 * (round(3 * fract((i + floor(3 * slope_first)) / 3 + 0.01)) - 1)"
+turn = "away + 60 * i"
 sink = "r"
 tint = "rand(-0.4, 0.4)"
 
@@ -435,7 +435,7 @@ size = "slope_size"
 with = { away = "away", scale = "scale * slope_size", old = "slope_old", slope_deep = "slope_deep + 1" }
 lean = 30
 frame = "sky"
-turn = "away + 60 * (round(3 * fract((i + floor(3 * slope_first)) / 3 + 0.01)) - 1)"
+turn = "away + 60 * i"
 sink = "r"
 tint = "rand(-0.4, 0.4)"
 

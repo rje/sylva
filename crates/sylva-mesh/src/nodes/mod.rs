@@ -617,8 +617,8 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
         });
         plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
     }
-    if out.firm && !all.is_empty() {
-        // The body stands like a wall. What grows on it sways from where it stands.
+    if !all.is_empty() && (out.firm || out.sways.is_none() && !bending.is_empty() && !plant.body.is_empty()) {
+        // The body stands like a wall, or lies there like a cushion. What grows on it sways from where it stands.
         plant.graph.limbs = Some(sylva_core::Limbs { body: vec![None; plant.body.positions.len()], organs: vec![(None, 0.0, sylva_core::Hold::Twig); all.len()], ..Default::default() });
     }
     Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()))
