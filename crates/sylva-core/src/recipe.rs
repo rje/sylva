@@ -3,7 +3,6 @@
 use glam::Vec3;
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use std::sync::atomic::Ordering::Relaxed;
 use toml::Table;
 
 /// Shared foliage dimension & age bounds across TOML recipes, CLI, Quick/Graph Studio sliders and Python.
@@ -189,9 +188,6 @@ pub struct SpeciesRecipe {
     /// `default_seed`, and kept when tools later change `default_seed`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authored_seed: Option<u64>,
-    /// Which names of `individuals` a builder has asked for, one bit each in their order. Copies of a recipe share it.
-    #[serde(skip)]
-    pub asked: std::sync::Arc<std::sync::atomic::AtomicU64>,
     #[serde(default)]
     pub edits: Vec<EditOp>,
 }
@@ -382,21 +378,25 @@ impl SpeciesRecipe {
         self.individuals = ranges;
     }
 
-    /// This individual's value for a trait its builder knows, or `usual` if the recipe gives no range for it.
+    /// This individual's value for a name in `individuals`, or `usual` if the recipe gives no range for it.
     pub fn own(&self, name: &str, usual: f32) -> f32 {
-        let Some((i, r)) = self.individuals.iter().enumerate().find(|(_, (k, _))| *k == name).map(|(i, (_, r))| (i, r)) else { return usual };
-        let bit = 1 << i.min(63);
-        if self.asked.load(Relaxed) & bit == 0 {
-            self.asked.fetch_or(bit, Relaxed);
-        }
-        0.5 * (r[0] + r[1])
+        self.individuals.get(name).map_or(usual, |r| 0.5 * (r[0] + r[1]))
     }
 
-    /// Names in `individuals` that no plant made from this recipe or a copy of it has asked for so far.
-    pub fn unasked(&self) -> Vec<&str> {
-        let asked = self.asked.load(Relaxed);
-        let known = |name: &str| self.clone().field(name).is_some();
-        self.individuals.keys().enumerate().filter(|(i, name)| asked & (1 << (*i).min(63)) == 0 && !known(name)).map(|(_, name)| name.as_str()).collect()
+    /// Names in `individuals` that no formula of the graph uses: misspelt, or left over.
+    pub fn unused_ranges(&self) -> Vec<&str> {
+        fn all(graph: &crate::NodeGraph, out: &mut std::collections::BTreeSet<String>) {
+            for node in graph.values() {
+                match node {
+                    crate::NodeInput::Table(t) if crate::form_nodes::op_of(node).is_none() => all(t, out),
+                    _ => out.extend(crate::form_nodes::uses(node)),
+                }
+            }
+        }
+        let mut used = std::collections::BTreeSet::new();
+        self.nodes.iter().for_each(|n| all(n, &mut used));
+        let known = |name: &str| ["height", "crown_radius", "trunk_radius", "leaf_length", "leaf_width"].contains(&name);
+        self.individuals.keys().map(String::as_str).filter(|n| !used.contains(*n) && !known(n)).collect()
     }
 }
 

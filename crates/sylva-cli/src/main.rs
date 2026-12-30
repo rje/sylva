@@ -391,8 +391,8 @@ fn warn_unread(r: &SpeciesRecipe) {
     if r.state != sylva_core::PlantState::Living {
         return;
     }
-    for name in sylva_verify::unknown_ranges(r) {
-        eprintln!("warning: {}: `{name}` in [individuals] does nothing. The builder of this plant knows no such name; is it misspelt?", r.id);
+    for name in r.unused_ranges() {
+        eprintln!("warning: {}: `{name}` in [individuals] does nothing. No formula of the graph uses it; is it misspelt?", r.id);
     }
 }
 

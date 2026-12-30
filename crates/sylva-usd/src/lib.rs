@@ -3385,7 +3385,6 @@ mod tests {
             variation: 1.0,
             individuals: Default::default(),
             authored_seed: None,
-            asked: Default::default(),
             edits: vec![],
         };
 
@@ -3534,7 +3533,6 @@ mod tests {
             variation: 1.0,
             individuals: Default::default(),
             authored_seed: None,
-            asked: Default::default(),
             edits: vec![],
         };
         asset.species_id = "spike_lod".into();
