@@ -138,7 +138,7 @@ flat = true
 op = "points"
 on = "@axis"
 count = 3
-at = { t = "1 - 0.4 * half / long", a = "slope_first - i * 0.3333" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.trunk.slopes]
@@ -149,14 +149,13 @@ with = { away = "round(slope_first * 6 + i * 2) * 60", scale = "scale", old = "s
 lean = 30
 frame = "sky"
 turn = "round(slope_first * 6 + i * 2) * 60"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.trunk.level_at]
 op = "points"
 on = "@axis"
 count = "level_n"
-at = { t = "mix(0.55, 0.85, 1 - level_old)", a = "i * 0.5" }
+at = { t = "mix(0.55, 0.85, 1 - level_old)" }
 face = "north"
 
 [nodes.trunk.levels]
@@ -167,7 +166,6 @@ with = { away = "round(level_first * 6 + i * 3) * 60", scale = "scale", old = "l
 lean = 90
 frame = "sky"
 turn = "round(level_first * 6 + i * 3) * 60"
-sink = "0.6 * r"
 tint = "rand(-0.4, 0.4)"
 apart = [0.86, 0.2]
 
@@ -301,7 +299,7 @@ flat = true
 op = "points"
 on = "@axis"
 count = "level_n"
-at = { t = "1 - 0.4 * half / long", a = "level_first - i * 0.1667 + rand(-0.009549, 0.009549)" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.slope.levels]
@@ -313,7 +311,6 @@ with = { away = "away", scale = "scale * level_size", old = "level_old", level_d
 lean = 90
 frame = "sky"
 turn = "away + 60 * (round(3 * fract((i + floor(3 * level_first)) / 3 + 0.01)) - 1)"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.slope.slope_at]
@@ -332,7 +329,6 @@ with = { away = "away", scale = "scale * slope_size", old = "slope_old", slope_d
 lean = 30
 frame = "sky"
 turn = "away + 60 * i"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.slope.crust_at]
@@ -424,7 +420,7 @@ flat = true
 op = "points"
 on = "@axis"
 count = "slope_n"
-at = { t = "1 - 0.4 * half / long", a = "slope_first - i * 0.1667 + rand(-0.009549, 0.009549)" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.level_.slopes]
@@ -436,14 +432,13 @@ with = { away = "away", scale = "scale * slope_size", old = "slope_old", slope_d
 lean = 30
 frame = "sky"
 turn = "away + 60 * i"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.level_.level_at]
 op = "points"
 on = "@axis"
 count = "level_n"
-at = { t = "1 - 0.4 * half / long", a = "level_first - i * 0.1667 + rand(-0.009549, 0.009549)" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.level_.levels]
@@ -455,7 +450,6 @@ with = { away = "away", scale = "scale * level_size", old = "level_old", level_d
 lean = 90
 frame = "sky"
 turn = "away + 60 * (round(3 * fract((i + floor(3 * level_first)) / 3 + 0.01)) - 1)"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.level_.crust_at]
@@ -479,7 +473,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "twig_n"
-at = { t = "1 - 0.4 * half / long", a = "twig_first - i * 0.1667 + rand(-0.0191, 0.0191)" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.level_.twigs]
@@ -491,7 +485,6 @@ with = { away = "away", scale = 1, old = 0.5 }
 lean = 90
 frame = "sky"
 turn = "away + 60 * (round(3 * fract((i + floor(3 * twig_first)) / 3 + 0.01)) - 1)"
-sink = "r"
 variants = 4
 tint = "rand(-0.4, 0.4)"
 
@@ -499,7 +492,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "twig2_n"
-at = { t = "mix(0.5, 0.9, 1 - twig2_old) + rand(-0.16, 0.16) * 0.4 / max(1, n - 1)", a = "0.25 - i * 0.5" }
+at = { t = "mix(0.5, 0.9, 1 - twig2_old) + rand(-0.16, 0.16) * 0.4 / max(1, n - 1)" }
 face = "north"
 
 [nodes.level_.twig2s]
@@ -511,7 +504,6 @@ with = { away = "away", scale = 1, old = 0.5 }
 lean = 90
 frame = "sky"
 turn = "away + 60 * (round(3 * fract((i + floor(3 * twig2_first)) / 3 + 0.01)) - 1)"
-sink = "0.6 * r"
 variants = 4
 tint = "rand(-0.4, 0.4)"
 
@@ -580,7 +572,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "slope_n"
-at = { t = "1 - 0.4 * half / long", a = "slope_first - i * 0.3333" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.leader.slopes]
@@ -592,14 +584,13 @@ with = { away = "round(slope_first * 6 + i * 2) * 60", scale = "scale * slope_si
 lean = 30
 frame = "sky"
 turn = "round(slope_first * 6 + i * 2) * 60"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.leader.level_at]
 op = "points"
 on = "@axis"
 count = "level_n"
-at = { t = "1 - 0.4 * half / long", a = "level_first - i * 0.3333" }
+at = { t = "1 - 0.4 * half / long" }
 face = "north"
 
 [nodes.leader.levels]
@@ -611,7 +602,6 @@ with = { away = "round(level_first * 6 + i * 2) * 60", scale = "scale * level_si
 lean = 90
 frame = "sky"
 turn = "round(level_first * 6 + i * 2) * 60"
-sink = "r"
 tint = "rand(-0.4, 0.4)"
 
 [nodes.leader.crust_at]
