@@ -285,27 +285,37 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
     let sw = cell / step;
     let small: Vec<_> = tiles.par_iter().map(|t| shrink(t, cell, step)).collect();
     // What a screen shows of what a view was drawn from.
-    let shows = |k: usize, sun: Vec3| {
+    let shows = |k: usize, under: std::ops::Range<usize>| -> Vec<f32> {
         let view = cell_frame(k % GRID, k / GRID).2;
-        let mut pixels = vec![[(0.0f32, 0.0f32); 2]; SHOWN * SHOWN];
-        for (j, (i, q, p)) in seen[k].iter().enumerate() {
-            let lit = dark.sun_on(*q + b.center, p.surface, sun);
-            let sent = light::shade(&light::Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: p.sky }, view, sun);
-            let to = &mut pixels[*i as usize][j % 2];
-            *to = (to.0 + light::luma(sent.total()), to.1 + 1.0);
+        let mut pixels = vec![[(0.0f32, 0.0f32); 2]; SHOWN * SHOWN * under.len()];
+        // Sun by sun over a few rows at a time: points side by side ask for places side by side in a map.
+        for (block, points) in seen[k].chunks(1024).enumerate() {
+            let look = |p: &GSample| light::Seen::new(&light::Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: 1.0, sky: p.sky }, view);
+            let looks: Vec<_> = points.iter().map(|(_, _, p)| look(p)).collect();
+            for (pixels, s) in pixels.chunks_exact_mut(SHOWN * SHOWN).zip(under.clone()) {
+                for (j, ((i, q, p), look)) in points.iter().zip(&looks).enumerate() {
+                    let sent = look.under(dark.sun(s), dark.on(s, *q + b.center, p.surface));
+                    let to = &mut pixels[*i as usize][(block * 1024 + j) % 2];
+                    *to = (to.0 + light::luma(sent.total()), to.1 + 1.0);
+                }
+            }
         }
         // A pixel shows the mean of many more points than are looked at here.
-        pixels.iter().map(|p| light::mean_shown(*p)).sum::<f32>() / seen[k].len().max(1) as f32
+        pixels.chunks_exact(SHOWN * SHOWN).map(|p| p.iter().map(|p| light::mean_shown(*p)).sum::<f32>() / seen[k].len().max(1) as f32).collect()
     };
     // The views are drawn from cards, which are not quite as bright as the plant: too bright from the side under a high sun, and too dark
     // from above. By how much is known for a few heights of the eye and of the sun, and runs on evenly between them.
     let real = plant.shown(SHOWN, Vec2::X, true);
-    let known = light::SCREEN.iter().flat_map(|&((col, row), suns)| suns.map(|s| (row * GRID + col, cell_frame(col, row).2.y, light::sun_dir(s))));
+    let first = suns.len();
+    let known = light::SCREEN.iter().enumerate().flat_map(|(i, &((col, row), own))| {
+        let shows = shows(row * GRID + col, first + 2 * i..first + 2 * i + 2);
+        own.into_iter().zip(shows).map(move |(s, shows)| (cell_frame(col, row).2.y, light::sun_dir(s), shows))
+    });
     let terms = |eye: f32, sun: f32| [1.0, eye, sun, eye * sun];
     let mut a = [[0.0f32; 5]; 4];
     (0..4).for_each(|i| a[i][i] = [1e-3, 0.03, 0.03, 0.03][i]);
-    for ((k, eye, sun), real) in known.zip(&real) {
-        let (t, more) = (terms(eye, sun.y), (real / shows(k, sun).max(1e-3)).clamp(0.7, 1.4) - 1.0);
+    for ((eye, sun, shows), real) in known.zip(&real) {
+        let (t, more) = (terms(eye, sun.y), (real / shows.max(1e-3)).clamp(0.7, 1.4) - 1.0);
         (0..4).for_each(|i| (0..4).for_each(|j| a[i][j] += t[i] * t[j]));
         (0..4).for_each(|i| a[i][4] += t[i] * more);
     }
@@ -313,7 +323,7 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
     let brighter = |eye: f32, sun: f32| (1.0 + terms(eye, sun).iter().zip(by).map(|(t, b)| t * b).sum::<f32>()).clamp(0.75, 1.35);
     tiles.par_iter_mut().zip(reaches).enumerate().for_each(|(k, (tile, reached))| {
         let (right, up, view) = cell_frame(k % GRID, k / GRID);
-        let want: Vec<f32> = suns.iter().map(|&sun| brighter(view.y, sun.y) * shows(k, sun)).collect();
+        let want: Vec<f32> = suns.iter().zip(shows(k, 0..suns.len())).map(|(sun, shows)| brighter(view.y, sun.y) * shows).collect();
         // For each texel its share, its sun map, and what it sends under each sun: body and gloss without the sun, and what the sun adds.
         let mut texels = Vec::new();
         for (i, p) in small[k].iter().enumerate() {
@@ -328,14 +338,15 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
             }
             let at = |i: usize| ((i as f32 + 0.5) / sw as f32 * 2.0 - 1.0) * b.radius;
             let (here, mask) = (right * at(i % sw) - up * at(i / sw) + view * p.z, p.sss * p.thin);
+            let look = light::Seen::new(
+                &light::Lit {
+                    albedo: p.albedo * gain.0, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: (mask * gain.1).min(1.0),
+                    foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: 1.0, sky: [1.0; 2],
+                },
+                view,
+            );
             let sent = |sun: Vec3, lit: f32| {
-                let s = light::shade(
-                    &light::Lit {
-                        albedo: p.albedo * gain.0, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: (mask * gain.1).min(1.0),
-                        foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: lit, sky: [1.0; 2],
-                    },
-                    view, sun,
-                );
+                let s = look.under(sun, lit);
                 (light::luma(s.reflected + s.through), light::luma(s.shine))
             };
             let dark = sent(Vec3::Y, 0.0);
@@ -401,7 +412,9 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
 fn sun_reach(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, dark: &Shadows) -> Vec<Vec<Vec4>> {
     let suns: Vec<Vec4> = suns().iter().map(|s| s.extend(1.0)).collect();
     let square = |a: Vec4| Mat4::from_cols(a * a.x, a * a.y, a * a.z, a);
-    let fit = |k: usize, tile: &[Option<Resolved>], four: [usize; 4]| -> Vec4 {
+    type Place = (Vec3, Vec3, f32);
+    // Places, mean directions and leafiness of four texels side by side, as many as show something.
+    let gather = |k: usize, tile: &[Option<Resolved>], four: [usize; 4]| -> ([Place; 4], usize) {
         let (right, up, view) = cell_frame(k % GRID, k / GRID);
         let at = |i: usize| ((i as f32 + 0.5) / cell as f32 * 2.0 - 1.0) * b.radius;
         let mut seen = [(Vec3::ZERO, Vec3::ZERO, 0.0f32); 4];
@@ -410,14 +423,13 @@ fn sun_reach(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, dark: &Sh
             seen[n] = (b.center + right * at(i % cell) - up * at(i / cell) + view * t.z, t.normal * t.coherence, t.foliage);
             n += 1;
         }
-        if n == 0 {
-            return Vec4::W;
-        }
-        let mean = seen[..n].iter().map(|s| s.1).sum::<Vec3>() / n as f32;
-        let looks: [(f32, bool); GRID * GRID / 2] = std::array::from_fn(|j| {
-            let (p, normal, foliage) = seen[j % n];
-            (light::mean_sun(mean, suns[j].truncate()) + 0.1 * foliage + 0.02, dark.on(j, p, normal.normalize_or(view)) > 0.5)
-        });
+        (seen, n)
+    };
+    // `lit` has a bit for each sun that reaches them.
+    let fit = |seen: &[Place], lit: u32| -> Vec4 {
+        let n = seen.len();
+        let mean = seen.iter().map(|s| s.1).sum::<Vec3>() / n as f32;
+        let looks: [(f32, bool); GRID * GRID / 2] = std::array::from_fn(|j| (light::mean_sun(mean, suns[j].truncate()) + 0.1 * seen[j % n].2 + 0.02, lit >> j & 1 == 1));
         let lit = looks.iter().filter(|l| l.1).count();
         if lit == 0 || lit == looks.len() {
             return Vec4::W * f32::from(u8::from(lit > 0));
@@ -450,12 +462,24 @@ fn sun_reach(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, dark: &Sh
         .par_iter()
         .enumerate()
         .map(|(k, tile)| {
-            let lines: Vec<Vec4> = (0..half * half)
-                .map(|i| {
-                    let first = i / half * 2 * cell + i % half * 2;
-                    fit(k, tile, [first, first + 1, first + cell + 1, first + cell])
-                })
-                .collect();
+            let view = cell_frame(k % GRID, k / GRID).2;
+            let mut lines = vec![Vec4::W; half * half];
+            for (row, lines) in lines.chunks_mut(half).enumerate() {
+                let fours = (0..half).map(|x| {
+                    let first = row * 2 * cell + x * 2;
+                    gather(k, tile, [first, first + 1, first + cell + 1, first + cell])
+                });
+                let fours: Vec<_> = fours.zip(lines).filter(|((_, n), _)| *n > 0).collect();
+                let mut lit = vec![0u32; fours.len()];
+                // Sun by sun: places side by side are near each other in its map.
+                for j in 0..suns.len() {
+                    for (((seen, n), _), lit) in fours.iter().zip(&mut lit) {
+                        let (p, normal, _) = seen[j % n];
+                        *lit |= u32::from(dark.on(j, p, normal.normalize_or(view)) > 0.5) << j;
+                    }
+                }
+                fours.into_iter().zip(lit).for_each(|(((seen, n), line), lit)| *line = fit(&seen[..n], lit));
+            }
             (0..cell * cell).map(|i| if tile[i].is_some() { lines[i / cell / 2 * half + i % cell / 2] } else { Vec4::W }).collect()
         })
         .collect()
@@ -530,8 +554,9 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
                     albedo: p.albedo, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: mask,
                     foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: 1.0, sky: [1.0; 2],
                 };
+                let look = light::Seen::new(&s, view);
                 for (got, reached) in got.iter_mut().zip([reach_at(i), depth_reach(&small, sw, b.radius, here, p.normal, sun)]) {
-                    got.add(&light::shade(&light::Lit { sun: reached, ..s }, view, sun), p.coverage);
+                    got.add(&look.under(sun, reached), p.coverage);
                 }
                 m += p.coverage;
             }

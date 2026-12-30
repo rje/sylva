@@ -224,38 +224,38 @@ fn visibility(mesh: &MeshData, tris: &[[u32; 3]]) -> Vec<[f32; 2]> {
             let k = PX as f32 * 0.5 / r;
             let at: Vec<Vec3> = mesh.positions.iter().map(|p| *p - c).map(|d| Vec3::new(d.dot(right) * k + PX as f32 * 0.5, d.dot(up) * k + PX as f32 * 0.5, d.dot(fwd))).collect();
             let mut near = vec![f32::NEG_INFINITY; PX * PX];
-            let mut each = |t: &[u32; 3], f: &mut dyn FnMut(&mut f32, f32)| {
+            // Every pixel each triangle covers, and how near it is there.
+            let (mut hit, mut ends) = (Vec::<(u32, f32)>::with_capacity(tris.len() * 4), Vec::with_capacity(tris.len()));
+            for t in tris {
                 let [a, b, c] = t.map(|i| at[i as usize]);
-                let area = (b - a).truncate().perp_dot((c - a).truncate());
+                let (ab, ac) = ((b - a).truncate(), (c - a).truncate());
+                let area = ab.perp_dot(ac);
                 let (lo, hi) = (a.min(b).min(c), a.max(b).max(c));
+                let xs = (lo.x - 0.5).ceil().max(0.0) as usize..((hi.x - 0.5).floor() + 1.0).clamp(0.0, PX as f32) as usize;
                 for y in (lo.y - 0.5).ceil().max(0.0) as usize..((hi.y - 0.5).floor() + 1.0).clamp(0.0, PX as f32) as usize {
-                    for x in (lo.x - 0.5).ceil().max(0.0) as usize..((hi.x - 0.5).floor() + 1.0).clamp(0.0, PX as f32) as usize {
-                        let q = glam::Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
-                        let wb = (q - a.truncate()).perp_dot((c - a).truncate()) / area;
-                        let wc = (b - a).truncate().perp_dot(q - a.truncate()) / area;
+                    for x in xs.clone() {
+                        let q = glam::Vec2::new(x as f32 + 0.5, y as f32 + 0.5) - a.truncate();
+                        let (wb, wc) = (q.perp_dot(ac) / area, ab.perp_dot(q) / area);
                         if wb >= 0.0 && wc >= 0.0 && wb + wc <= 1.0 {
-                            f(&mut near[y * PX + x], a.z + (b.z - a.z) * wb + (c.z - a.z) * wc);
+                            hit.push(((y * PX + x) as u32, a.z + (b.z - a.z) * wb + (c.z - a.z) * wc));
                         }
                     }
                 }
                 // Triangles between pixel centres are judged by their middle.
                 let m = (a + b + c) / 3.0;
                 if (0.0..PX as f32).contains(&m.x) && (0.0..PX as f32).contains(&m.y) {
-                    f(&mut near[m.y as usize * PX + m.x as usize], m.z);
+                    hit.push(((m.y as usize * PX + m.x as usize) as u32, m.z));
                 }
-            };
-            for t in tris {
-                each(t, &mut |near, z| *near = near.max(z));
+                ends.push(hit.len());
             }
+            hit.iter().for_each(|&(i, z)| near[i as usize] = near[i as usize].max(z));
             let slack = 3.0 / k;
-            tris.iter()
-                .map(|t| {
-                    let (mut seen, mut all) = (0.0f32, 0.0f32);
-                    each(t, &mut |near, z| {
-                        all += 1.0;
-                        seen += f32::from(u8::from(z >= *near - slack));
-                    });
-                    seen / all.max(1.0)
+            let mut from = 0;
+            ends.into_iter()
+                .map(|end| {
+                    let own = &hit[from..end];
+                    from = end;
+                    own.iter().filter(|(i, z)| *z >= near[*i as usize] - slack).count() as f32 / own.len().max(1) as f32
                 })
                 .collect()
         })

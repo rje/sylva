@@ -6,7 +6,7 @@
 
 use crate::impostor::cell_frame;
 use crate::shadow::Shadows;
-use crate::light::{Lit, Stage, luma, shade, sun_dir};
+use crate::light::{Lit, Seen, Stage, luma, shade, sun_dir};
 use crate::raster::{GBuffer, GSample, OrthoView};
 use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
@@ -56,18 +56,15 @@ fn place(stage: &Stage, tall: [f32; 2], p: Vec3) -> [(usize, f32); 4] {
 /// Adds one lit surface at `q`, seen from `fwd`. `up` is how far the surface itself faces up or down, 0 to 1. `turned` says that its normal is the mesh's turned round.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn add(out: &mut [Glow; REGIONS], stage: &Stage, tall: [f32; 2], q: Vec3, lit: &Lit, fwd: Vec3, sun: Vec3, up: f32, turned: bool, changes: bool, weight: f32) {
-    let sent = |normal: Vec3| {
-        let s = shade(&Lit { normal, ..*lit }, fwd, sun);
-        (luma(s.reflected + s.through), luma(s.shine))
-    };
-    let (body, shine) = sent(lit.normal);
+    let s = shade(lit, fwd, sun);
+    let (body, shine) = (luma(s.reflected + s.through), luma(s.shine));
     let mut g = Glow { rest: body + shine, ..Default::default() };
     if changes {
         (g.own, g.up, g.rest) = (body, body * up, shine);
         // A card seen from behind shows its normal turned round, and any lean with it.
         let (e, long) = (if turned { -0.25 } else { 0.25 }, lit.normal.length());
         let n = lit.normal / long.max(1e-4);
-        let step = |axis: Vec3| (sent((n + axis * e).normalize_or(n) * long).0 - body) / 0.25;
+        let step = |axis: Vec3| (luma(Seen::body(&Lit { normal: (n + axis * e).normalize_or(n) * long, ..*lit }, fwd, sun)) - body) / 0.25;
         g.lean = Vec3::new(step(Vec3::X), step(Vec3::Y), step(Vec3::Z));
     }
     for (r, share) in place(stage, tall, q) {

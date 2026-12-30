@@ -87,6 +87,11 @@ impl Shadows {
         self.on(self.maps.iter().position(|m| m.sun == sun).expect("a map for every sun"), p, n)
     }
 
+    /// Toward the `k`-th sun.
+    pub fn sun(&self, k: usize) -> Vec3 {
+        self.maps[k].sun
+    }
+
     /// The same for the `k`-th sun.
     pub fn on(&self, k: usize, p: Vec3, n: Vec3) -> f32 {
         let map = &self.maps[k];

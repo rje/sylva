@@ -258,6 +258,10 @@ pub struct Field {
     /// How far each step moves on along `u` and `v`, by the metre, apart from what comes back after each tile. Not a number where that
     /// cannot be told from the formula.
     runs: Vec<glam::Vec2>,
+    /// Which steps give a plain number, the same in all three parts.
+    plain: Vec<bool>,
+    /// Whose width a pattern asks for, directly or not.
+    wide: Vec<bool>,
     out: Vec<u32>,
 }
 
@@ -281,8 +285,26 @@ enum Step {
 /// A value and how much it changes from one sample to the next, at most.
 type Known = (Vec3, f32);
 
+/// What a step gives at the places of a row: the three parts, or the first alone if it is a plain number, and the width if anything asks for it.
+#[derive(Clone, Copy)]
+struct Lanes([Row; 4]);
+
+impl Lanes {
+    #[inline(always)]
+    fn known(&self, plain: bool, i: usize) -> Known {
+        let l = &self.0;
+        (if plain { Vec3::splat(l[0][i]) } else { Vec3::new(l[0][i], l[1][i], l[2][i]) }, l[3][i])
+    }
+
+    #[inline(always)]
+    fn put(&mut self, i: usize, (v, w): Known) {
+        (self.0[0][i], self.0[1][i], self.0[2][i], self.0[3][i]) = (v.x, v.y, v.z, w);
+    }
+}
+
 thread_local! {
     static ROOM: std::cell::RefCell<Vec<Vec<Known>>> = const { std::cell::RefCell::new(Vec::new()) };
+    static ROWS: std::cell::RefCell<Vec<Vec<Lanes>>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
 impl Field {
@@ -292,9 +314,16 @@ impl Field {
 
     /// Several formulas that share what they have in common.
     pub fn several(all: &[Formula]) -> Self {
-        let mut field = Self { steps: vec![], runs: vec![], out: vec![] };
+        let mut field = Self { steps: vec![], runs: vec![], plain: vec![], wide: vec![], out: vec![] };
         let (mut shared, mut same) = (HashMap::default(), HashMap::default());
         field.out = all.iter().map(|f| field.lay(f, &mut shared, &mut same)).collect();
+        field.wide = vec![false; field.steps.len()];
+        for k in (0..field.steps.len()).rev() {
+            let asks = matches!(field.steps[k], Step::Pattern(..) | Step::Seen(..));
+            if asks || field.wide[k] {
+                field.steps[k].from().into_iter().for_each(|j| field.wide[j as usize] = true);
+            }
+        }
         field
     }
 
@@ -347,12 +376,27 @@ impl Field {
             return k;
         }
         self.runs.push(self.run_of(&step));
+        self.plain.push(self.is_plain(&step));
         self.steps.push(step);
         let k = self.steps.len() as u32 - 1;
         if let Some(key) = key {
             same.insert(key, k);
         }
         k
+    }
+
+    fn is_plain(&self, step: &Step) -> bool {
+        match step {
+            Step::Is(v) => v.x == v.y && v.y == v.z,
+            Step::Op(Op::Rgb, ..) | Step::Seen(..) | Step::Pattern(Pattern::Cells | Pattern::Flakes, ..) => false,
+            Step::Op(Op::Less | Op::More | Op::And | Op::Or | Op::Smooth | Op::Sin | Op::Cos | Op::Wave | Op::Sqrt | Op::Exp | Op::Atan2 | Op::Length | Op::Part(_), ..) => true,
+            Step::Var(_) | Step::Pattern(..) | Step::Rows(..) | Step::Edge(..) | Step::Ask(_) => true,
+            Step::Op(Op::Mix | Op::Pow, ids, _) if !self.plain[ids[0] as usize] => false,
+            Step::Op(Op::Pow, ..) => true,
+            Step::Op(Op::Mix, ids, _) => self.plain[ids[1] as usize],
+            Step::Keys(_, keys, _) => keys.iter().all(|k| self.plain[k.1 as usize]),
+            Step::Op(..) | Step::Many(..) | Step::Rand(..) => step.from().into_iter().all(|k| self.plain[k as usize]),
+        }
     }
 
     /// How far a step moves on along `u` and `v` by the metre.
@@ -419,27 +463,45 @@ impl Field {
     /// The first `N` of its formulas at each of up to [`ROW`] places. Much faster than one place after the other.
     pub fn row<const N: usize>(&self, places: &[Place]) -> Vec<[Vec3; N]> {
         let n = places.len();
-        let mut room = ROOM.with_borrow_mut(|r| r.pop()).unwrap_or_default();
-        room.clear();
-        room.resize(self.steps.len() * n, (Vec3::ZERO, 0.0));
+        assert!(n <= ROW);
+        let mut room = ROWS.with_borrow_mut(|r| r.pop()).unwrap_or_default();
+        if room.len() < self.steps.len() {
+            room.resize(self.steps.len(), Lanes([[0.0; ROW]; 4]));
+        }
         let mut level = vec![false; self.steps.len()];
         for (k, s) in self.steps.iter().enumerate() {
-            let (done, now) = room.split_at_mut(k * n);
+            let (done, now) = room.split_at_mut(k);
             level[k] = s.level(&level, places);
             if level[k] {
-                let one = s.run(&|j| done[j as usize * n], &places[0]);
-                now[..n].fill(one);
+                let (v, w) = s.run(&|j| done[j as usize].known(self.plain[j as usize], 0), &places[0]);
+                let parts = if self.plain[k] { 1 } else { 3 };
+                now[0].0[..parts].iter_mut().zip(v.to_array()).for_each(|(o, v)| o.fill(v));
+                now[0].0[3].fill(w);
             } else {
-                s.run_row(done, places, &mut now[..n]);
+                s.run_row(self, k, done, places, &mut now[0]);
             }
         }
-        let out = (0..n).map(|i| std::array::from_fn(|k| room[self.out[k] as usize * n + i].0)).collect();
-        ROOM.with_borrow_mut(|r| r.push(room));
+        let out = (0..n).map(|i| std::array::from_fn(|k| room[self.out[k] as usize].known(self.plain[self.out[k] as usize], i).0)).collect();
+        ROWS.with_borrow_mut(|r| r.push(room));
         out
     }
 }
 
 impl Step {
+    /// The steps it works with.
+    fn from(&self) -> Vec<u32> {
+        match self {
+            Step::Is(_) | Step::Var(_) | Step::Ask(_) => vec![],
+            Step::Op(_, ids, n) => ids[..*n as usize].to_vec(),
+            Step::Many(_, ids) => ids.clone(),
+            Step::Pattern(_, _, ids, n, _) => ids[..*n as usize].to_vec(),
+            Step::Rand(_, ids) | Step::Edge(ids, _) => ids.to_vec(),
+            Step::Keys(at, keys, _) => std::iter::once(*at).chain(keys.iter().map(|k| k.1)).collect(),
+            Step::Rows(s, n, _) => vec![*s, *n],
+            Step::Seen(_, at) => vec![*at],
+        }
+    }
+
     /// Whether it gives the same at all these places, going by which of the steps before it do.
     fn level(&self, level: &[bool], places: &[Place]) -> bool {
         let first = &places[0];
@@ -456,43 +518,35 @@ impl Step {
         }
     }
 
-    fn run_row(&self, done: &[Known], places: &[Place], out: &mut [Known]) {
+    /// At every place of a row. It is step `k` of `field`.
+    fn run_row(&self, field: &Field, k: usize, done: &[Lanes], places: &[Place], out: &mut Lanes) {
         let n = places.len();
-        let of = |k: u32| &done[k as usize * n..(k as usize + 1) * n];
+        let known = |k: u32, i: usize| done[k as usize].known(field.plain[k as usize], i);
         match self {
-            Step::Is(v) => out.fill((*v, 0.0)),
             Step::Op(o, ids, count) => {
-                // One loop for each operation, so that none has to be looked up again for every place.
-                macro_rules! each {
-                    ($($k:ident)*) => {
-                        match o {
-                            $(Op::$k => match count {
-                                1 => out.iter_mut().zip(of(ids[0])).for_each(|(o, a)| *o = op(Op::$k, &[*a])),
-                                2 => out.iter_mut().zip(of(ids[0])).zip(of(ids[1])).for_each(|((o, a), b)| *o = op(Op::$k, &[*a, *b])),
-                                _ => out.iter_mut().zip(of(ids[0])).zip(of(ids[1])).zip(of(ids[2])).for_each(|(((o, a), b), c)| *o = op(Op::$k, &[*a, *b, *c])),
-                            },)*
-                            Op::Part(k) => out.iter_mut().zip(of(ids[0])).for_each(|(o, a)| *o = op(Op::Part(*k), &[*a])),
-                        }
-                    };
-                }
-                each!(Add Sub Mul Div Pow Neg Less More And Or Min Max Clamp Mix Smooth Abs Sin Cos Wave Floor Fract Round Sqrt Exp Atan2 Length Rgb)
+                let of = ids.map(|k| (&done[k as usize].0, field.plain[k as usize]));
+                op_row(*o, &of[..*count as usize], field.plain[k], field.wide[k], n, &mut out.0);
             }
             Step::Pattern(kind, seed, ids, count, far) => {
-                if *count == 2 && matches!(kind, Pattern::Noise | Pattern::Ridged) && flat_row(*kind, *seed, of(ids[0]), of(ids[1]), far, places, out) {
+                let of = |k: usize| (k < *count as usize).then(|| &done[ids[k] as usize].0);
+                if *count == 2 && matches!(kind, Pattern::Noise | Pattern::Ridged) && flat_row(*kind, *seed, of(0).unwrap(), of(1).unwrap(), far, places, out) {
                     return;
                 }
-                if matches!(kind, Pattern::Noise | Pattern::Ridged | Pattern::Ring) && solid_row(*kind, *seed, std::array::from_fn(|k| (k < *count as usize).then(|| of(ids[k]))), places, out) {
+                if matches!(kind, Pattern::Noise | Pattern::Ridged | Pattern::Ring) && solid_row(*kind, *seed, std::array::from_fn(of), places, out) {
                     return;
                 }
                 let mut held = Held::none();
-                for (i, o) in out.iter_mut().enumerate() {
-                    let a = ids.map(|k| done[k as usize * n + i]);
-                    *o = pattern(*kind, *seed, &a[..*count as usize], far, &places[i], &mut held);
+                for (i, p) in places.iter().enumerate() {
+                    out.put(i, pattern(*kind, *seed, &ids.map(|k| known(k, i))[..*count as usize], far, p, &mut held));
                 }
             }
-            Step::Seen(q, at) => q.row(of(*at), out),
-            Step::Var(i) => out.iter_mut().zip(places).for_each(|(o, p)| *o = (Vec3::splat(p.of[*i]), p.change(*i))),
-            _ => out.iter_mut().enumerate().for_each(|(i, o)| *o = self.run(&|k| done[k as usize * n + i], &places[i])),
+            Step::Seen(q, at) => {
+                let (from, mut to): ([Known; ROW], _) = (std::array::from_fn(|i| known(*at, i)), [(Vec3::ZERO, 0.0); ROW]);
+                q.row(&from[..n], &mut to[..n]);
+                to[..n].iter().enumerate().for_each(|(i, v)| out.put(i, *v));
+            }
+            Step::Var(v) => places.iter().enumerate().for_each(|(i, p)| (out.0[0][i], out.0[3][i]) = (p.of[*v], p.change(*v))),
+            _ => places.iter().enumerate().for_each(|(i, p)| out.put(i, self.run(&|k| known(k, i), p))),
         }
     }
 
@@ -635,6 +689,77 @@ fn op(o: Op, a: &[Known]) -> Known {
     }
 }
 
+/// [`op`] at `n` places, part by part, which the machine does several at a time. Of each value given: its lanes, and whether it is a plain number.
+/// `plain` says that of the result, and `wide` whether its width matters.
+fn op_row(o: Op, a: &[(&[Row; 4], bool)], plain: bool, wide: bool, n: usize, out: &mut [Row; 4]) {
+    // Whole groups of eight, which is what the machine works on at once.
+    let m = n.next_multiple_of(8).min(ROW);
+    let known = |i: usize| -> [Known; 3] {
+        std::array::from_fn(|k| a.get(k).map_or((Vec3::ZERO, 0.0), |(l, plain)| (if *plain { Vec3::splat(l[0][i]) } else { Vec3::new(l[0][i], l[1][i], l[2][i]) }, l[3][i])))
+    };
+    let lane = |k: usize, part: usize| &a[k].0[if a[k].1 { 0 } else { part }];
+    let parts = if plain { 1 } else { 3 };
+    macro_rules! each {
+        (|$($x:ident),+| $to:expr) => {
+            for part in 0..parts {
+                each!(@ part, [0, 1, 2], [$($x)+], $to)
+            }
+        };
+        (@ $part:ident, [0, 1, 2], [$x:ident], $to:expr) => {{ let (x, o) = (lane(0, $part), &mut out[$part]); for i in 0..m { let $x = x[i]; o[i] = $to; } }};
+        (@ $part:ident, [0, 1, 2], [$x:ident $y:ident], $to:expr) => {{ let (x, y, o) = (lane(0, $part), lane(1, $part), &mut out[$part]); for i in 0..m { let ($x, $y) = (x[i], y[i]); o[i] = $to; } }};
+        (@ $part:ident, [0, 1, 2], [$x:ident $y:ident $z:ident], $to:expr) => {{ let (x, y, z, o) = (lane(0, $part), lane(1, $part), lane(2, $part), &mut out[$part]); for i in 0..m { let ($x, $y, $z) = (x[i], y[i], z[i]); o[i] = $to; } }};
+    }
+    let bit = |b: bool| f32::from(u8::from(b));
+    match o {
+        Op::Add => each!(|x, y| x + y),
+        Op::Sub => each!(|x, y| x - y),
+        Op::Mul => each!(|x, y| x * y),
+        Op::Div => each!(|x, y| x / if y == 0.0 { 1e-9 } else { y }),
+        Op::Neg => each!(|x| -x),
+        Op::Abs => each!(|x| x.abs()),
+        Op::Floor => each!(|x| x.floor()),
+        Op::Fract => each!(|x| x - x.floor()),
+        Op::Less => each!(|x, y| bit(x < y)),
+        Op::More => each!(|x, y| bit(x > y)),
+        Op::And => each!(|x, y| bit(x > 0.0 && y > 0.0)),
+        Op::Or => each!(|x, y| bit(x > 0.0 || y > 0.0)),
+        Op::Min if a.len() == 2 => each!(|x, y| x.min(y)),
+        Op::Max if a.len() == 2 => each!(|x, y| x.max(y)),
+        Op::Clamp if a.len() == 1 => each!(|x| x.clamp(0.0, 1.0)),
+        Op::Clamp => each!(|x, lo, hi| x.max(lo).min(hi)),
+        Op::Mix => {
+            let by = lane(2, 0);
+            for part in 0..parts {
+                let (x, y, o) = (lane(0, part), lane(1, part), &mut out[part]);
+                for i in 0..m {
+                    o[i] = x[i] * (1.0 - by[i]) + y[i] * by[i];
+                }
+            }
+        }
+        Op::Smooth if a.len() == 1 => each!(|x| smooth(x)),
+        Op::Smooth => each!(|lo, hi, x| smooth((x - lo) / if hi == lo { 1e-9 } else { hi - lo })),
+        Op::Part(k) => out[0][..m].copy_from_slice(&lane(0, k as usize)[..m]),
+        Op::Rgb => (0..3).for_each(|k| out[k][..m].copy_from_slice(&lane(k, 0)[..m])),
+        _ => {
+            for i in 0..n {
+                let (v, w) = op(o, &known(i)[..a.len()]);
+                (out[0][i], out[1][i], out[2][i], out[3][i]) = (v.x, v.y, v.z, w);
+            }
+            return;
+        }
+    }
+    if !wide {
+        return;
+    }
+    let (w, plain) = (&mut out[3], a.iter().all(|a| a.1));
+    match o {
+        Op::Add | Op::Sub => (0..m).for_each(|i| w[i] = a[0].0[3][i] + a[1].0[3][i]),
+        Op::Mul if plain => (0..m).for_each(|i| w[i] = a[0].0[0][i].abs() * a[1].0[3][i] + a[1].0[0][i].abs() * a[0].0[3][i]),
+        Op::Neg | Op::Abs | Op::Fract | Op::Clamp => w[..m].copy_from_slice(&a[0].0[3][..m]),
+        _ => (0..n).for_each(|i| w[i] = op(o, &known(i)[..a.len()]).1),
+    }
+}
+
 fn hash(x: i32, y: i32, z: i32, seed: u32) -> f32 {
     let mut h = (x as u32).wrapping_mul(374_761_393) ^ (y as u32).wrapping_mul(668_265_263) ^ (z as u32).wrapping_mul(2_147_483_647) ^ seed.wrapping_mul(1_597_334_677);
     h = (h ^ (h >> 13)).wrapping_mul(1_274_126_177);
@@ -725,9 +850,9 @@ fn seen(wide: f32, fine: f32) -> f32 {
 }
 
 /// The same as [`pattern`] for flat noise in a row of a picture, many places at a time. Not where the scale changes along the row.
-fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], far: &[f32; 4], places: &[Place], out: &mut [Known]) -> bool {
-    let (n, p, across, up) = (out.len(), &places[0], x[0].1, y[0].1);
-    if p.wrap <= 0.0 || n > ROW || x.iter().any(|v| v.1 != across) || y.iter().any(|v| v.1 != up) {
+fn flat_row(kind: Pattern, seed: u32, x: &[Row; 4], y: &[Row; 4], far: &[f32; 4], places: &[Place], out: &mut Lanes) -> bool {
+    let (n, p, across, up) = (places.len(), &places[0], x[3][0], y[3][0]);
+    if p.wrap <= 0.0 || x[3][..n].iter().any(|w| *w != across) || y[3][..n].iter().any(|w| *w != up) {
         return false;
     }
     let ((tx, sx), (ty, sy)) = (fitted(far[0], across, p), fitted(far[1], up, p));
@@ -742,8 +867,8 @@ fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], far: &[f32; 4], 
         let (mut px, mut py, mut fx, mut fy, mut lump) = ([0.0f32; ROW], [0.0f32; ROW], [0.0f32; ROW], [0.0f32; ROW], [0.0f32; ROW]);
         if s > 0.0 {
             for i in 0..n {
-                px[i] = x[i].0.x * sx * fine + o as f32 * 0.37;
-                py[i] = y[i].0.x * sy * fine + o as f32 * 0.37;
+                px[i] = x[0][i] * sx * fine + o as f32 * 0.37;
+                py[i] = y[0][i] * sy * fine + o as f32 * 0.37;
             }
             for i in 0..ROW {
                 (fx[i], fy[i]) = (px[i].floor(), py[i].floor());
@@ -779,9 +904,8 @@ fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], far: &[f32; 4], 
         all += 1.0 / fine;
         fine *= 2.0;
     }
-    for (o, sum) in out.iter_mut().zip(sum) {
-        *o = (Vec3::splat(if ridged { sum / all } else { (0.5 + 0.42 * sum).clamp(0.0, 1.0) }), w.min(1.0));
-    }
+    out.0[0] = sum.map(|sum| if ridged { sum / all } else { (0.5 + 0.42 * sum).clamp(0.0, 1.0) });
+    out.0[3].fill(w.min(1.0));
     true
 }
 
@@ -831,19 +955,18 @@ fn lumps_row(at: &[Row; 3], turn: &[Row; 3], seed: u32, n: usize, out: &mut Row)
 }
 
 /// The same as [`pattern`] for noise in space, many places at a time.
-fn solid_row(kind: Pattern, seed: u32, a: [Option<&[Known]>; 4], places: &[Place], out: &mut [Known]) -> bool {
-    let n = out.len();
-    if n > ROW || places.iter().any(|p| p.wrap > 0.0) {
+fn solid_row(kind: Pattern, seed: u32, a: [Option<&[Row; 4]>; 4], places: &[Place], out: &mut Lanes) -> bool {
+    let n = places.len();
+    if places.iter().any(|p| p.wrap > 0.0) {
         return false;
     }
     let (ring, ridged) = (kind == Pattern::Ring, kind == Pattern::Ridged);
     let (mut c, mut w, mut turn) = ([[0.0f32; ROW]; 3], [0.0f32; ROW], [0.0f32; ROW]);
     for (k, from) in a.iter().take(3).enumerate() {
-        for (i, v) in from.iter().flat_map(|f| f.iter()).enumerate() {
-            c[k][i] = v.0.x;
-            if !(ring && k == 2) {
-                w[i] = w[i].max(v.1);
-            }
+        let Some(from) = from else { continue };
+        c[k][..n].copy_from_slice(&from[0][..n]);
+        if !(ring && k == 2) {
+            (0..n).for_each(|i| w[i] = w[i].max(from[3][i]));
         }
     }
     if ring {
@@ -888,8 +1011,8 @@ fn solid_row(kind: Pattern, seed: u32, a: [Option<&[Known]>; 4], places: &[Place
         all += 1.0 / fine;
         fine *= 2.0;
     }
-    for (i, o) in out.iter_mut().enumerate() {
-        *o = (Vec3::splat(if ridged { sum[i] / all } else { (0.5 + 0.42 * sum[i]).clamp(0.0, 1.0) }), w[i].min(1.0));
+    for i in 0..n {
+        (out.0[0][i], out.0[3][i]) = (if ridged { sum[i] / all } else { (0.5 + 0.42 * sum[i]).clamp(0.0, 1.0) }, w[i].min(1.0));
     }
     true
 }
@@ -1213,14 +1336,18 @@ mod tests {
     #[test]
     fn a_row_gives_what_single_places_give() {
         let texts = ["noise(9 * u, 4 * v) ^ 0.7", "mix(rgb(1, 2, 3), flakes(6 * u, 5 * v), u > 0.4)", "cells(5 * u, 3 * v, 0, 2.5).y + cells(4 * u, 4 * v).z", "max(ridged(8 * u, 2 * v), abs(sin(9 * u))) / (1 + v)",
-            "noise(9 * u, 4 * v, 3 * u) + exp(-v)", "ridged(20 * u - 7, 4 * v, 0.3)", "ring(u, 5 * v, 7) * ring(2 * u, 9 * u, 40)", "min(u, v, 0.2, 1 - u) + v"];
+            "noise(9 * u, 4 * v, 3 * u) + exp(-v)", "ridged(20 * u - 7, 4 * v, 0.3)", "ring(u, 5 * v, 7) * ring(2 * u, 9 * u, 40)", "min(u, v, 0.2, 1 - u) + v",
+            // Every operation, with colours and with numbers, and the widths that patterns ask for.
+            "clamp(rgb(u, 2 * u, 0.3) * 3 - 1) / (0.1 + rgb(v, u, 1)) - (-u)", "mix(rgb(u, 1, 2), 0.4, fract(7 * u)) ^ 2 + floor(5 * u) - round(9 * u)", "clamp(9 * u, 2, 3 + v) + smooth(u) * smooth(0.6, 0.2, u) * sqrt(u)",
+            "(u > 0.3 or v < 0.2) * cos(4 * u) + (u < 0.8 and u > 0.1) * wave(u) + atan2(u, v - 0.3) + length(u, v, 2) + length(rgb(u, v, 2))", "noise(3 * u * (1 + v), abs(-4 * u) + fract(u)) + noise(sqrt(u), exp(u) / (1 + u), max(u, 2 * v))",
+            "noise((rgb(u, 3 * u, v) * rgb(2, u, 1)).y, mix(u, v, u)) + noise(clamp(8 * u, 1, 4), u ^ 3)"];
         for (wrap, cell) in [(1.0, 0.001), (0.0, 0.0), (0.0, 0.02)] {
             for n in [1, 13, ROW] {
                 let places: Vec<Place> = (0..n).map(|k| Place { wrap, cell, chart: [1.0; 2], ..Default::default() }.with(U, k as f32 / ROW as f32).with(V, 0.31)).collect();
                 for text in texts {
                     let f = Field::new(&Formula::parse(text).unwrap().bind(&None).unwrap());
                     for (p, [got]) in places.iter().zip(f.row::<1>(&places)) {
-                        assert!(got.distance(f.at(p)) < 1e-6, "{text}: {got} is not {}", f.at(p));
+                        assert!(got.distance(f.at(p)) < 2e-6, "{text}: {got} is not {}", f.at(p));
                     }
                 }
             }

@@ -15,8 +15,11 @@ pub(crate) fn luma(c: Vec3) -> f32 {
 /// Mean of max(n·sun, 0) over surfaces whose directions average to `n`. A length of 1 means they all agree,
 /// 0.5 that they fill the hemisphere around `n`, 0 that they point everywhere.
 pub(crate) fn mean_sun(n: Vec3, sun: Vec3) -> f32 {
-    let c = n.length().min(1.0);
-    let x = n.dot(sun) / n.length().max(1e-4);
+    mean_facing(n.length().min(1.0), n.dot(sun) / n.length().max(1e-4))
+}
+
+/// The same for a mean `c` long at an angle to the sun whose cosine is `x`.
+fn mean_facing(c: f32, x: f32) -> f32 {
     let half = 0.25 * (1.0 + x);
     if c > 0.5 { half + (x.max(0.0) - half) * (2.0 * c - 1.0) } else { 0.25 + (half - 0.25) * 2.0 * c }
 }
@@ -74,34 +77,103 @@ pub(crate) fn sky_light(y: f32) -> Vec3 {
     Vec3::new(0.09, 0.09, 0.07).lerp(Vec3::new(0.21, 0.29, 0.42), y * 0.5 + 0.5)
 }
 
+/// The light of the full sun.
+const SUN: Vec3 = Vec3::new(2.576, 2.39568, 2.0608);
+
 /// What `shade` in the runtime shader sends towards `view`: the metallic-roughness material of glTF, with leaves that pass light.
 pub(crate) fn shade(s: &Lit, view: Vec3, to_sun: Vec3) -> Sent {
-    let sun = Vec3::new(1.0, 0.93, 0.80) * (2.8 * 0.92 * s.sun);
-    let [open, behind] = s.sky.map(|v| s.ao * v);
-    let n = s.normal;
-    let agree = n.length().min(1.0);
-    let dir = n / n.length().max(1e-4);
-    // Where a texel stands for surfaces facing every way, its mean direction says nothing about the angle they are seen at.
-    let nv = 0.5 + (dir.dot(view).abs().max(1e-3) - 0.5) * agree;
+    Seen::new(s, view).under(to_sun, s.sun)
+}
 
-    let a2 = (s.rough.max(0.05).powi(4) + 2.0 * (1.0 - agree) / agree.max(0.05)).min(1.0);
-    let h = (to_sun + view).normalize();
-    let (nl, nh) = (dir.dot(to_sun).max(0.0), dir.dot(h).max(0.0));
-    let lobe = nh * nh * (a2 - 1.0) + 1.0;
-    let vis = 0.5 / (nl * (nv * nv * (1.0 - a2) + a2).sqrt() + nv * (nl * nl * (1.0 - a2) + a2).sqrt()).max(1e-4);
-    let fresnel = 0.04 + 0.96 * (1.0 - view.dot(h).max(0.0)).powi(5);
-    let glint = sun * (a2 / (lobe * lobe) * vis * fresnel * nl);
-
-    let r = Vec4::new(1.0, 0.0425, 1.04, -0.04) + Vec4::new(-1.0, -0.0275, -0.572, 0.022) * s.rough;
+/// The share of light that a surface seen at an angle of cosine `nv` mirrors before it reaches the colour.
+fn skin(rough: f32, nv: f32) -> f32 {
+    let r = Vec4::new(1.0, 0.0425, 1.04, -0.04) + Vec4::new(-1.0, -0.0275, -0.572, 0.022) * rough;
     let a004 = (r.x * r.x).min((-9.28 * nv).exp2()) * r.x + r.y;
-    let skin = 0.04 * (-1.04 * a004 + r.z) + 1.04 * a004 + r.w;
-    let mirrored = (2.0 * dir.dot(view) * dir - view).y * (1.5 - 0.5 * s.rough) * agree;
-    let gloss = sky_light(mirrored).max(Vec3::ZERO) * (skin * open);
+    0.04 * (-1.04 * a004 + r.z) + 1.04 * a004 + r.w
+}
 
-    let reflected = s.albedo * (1.0 - skin) * (sky_light(n.y) * open + sun * mean_sun(n, to_sun));
-    let tint = if s.foliage > 0.5 { sylva_core::LEAF_THROUGH } else { Vec3::ONE };
-    let through = s.albedo * tint * s.sss * (sky_light(-n.y) * behind + sun * mean_sun(-n, to_sun));
-    Sent { reflected, through, shine: glint + gloss }
+/// A surface seen from one side, with all that no sun changes worked out once.
+pub(crate) struct Seen {
+    view: Vec3,
+    normal: Vec3,
+    /// How long the normal is, at least a little.
+    long: f32,
+    nv: f32,
+    a2: f32,
+    /// The part of the highlight's masking that hangs on the view alone.
+    mask: f32,
+    /// Colour of what is reflected and of what comes through, and the sky's light on either side.
+    front: Vec3,
+    back: Vec3,
+    sky: [Vec3; 2],
+    gloss: Vec3,
+}
+
+impl Seen {
+    pub fn new(s: &Lit, view: Vec3) -> Self {
+        let [open, behind] = s.sky.map(|v| s.ao * v);
+        let n = s.normal;
+        let (agree, long) = (n.length().min(1.0), n.length().max(1e-4));
+        let dir = n / long;
+        // Where a texel stands for surfaces facing every way, its mean direction says nothing about the angle they are seen at.
+        let nv = 0.5 + (dir.dot(view).abs().max(1e-3) - 0.5) * agree;
+        let a2 = (s.rough.max(0.05).powi(4) + 2.0 * (1.0 - agree) / agree.max(0.05)).min(1.0);
+
+        let skin = skin(s.rough, nv);
+        let mirrored = (2.0 * dir.dot(view) * dir - view).y * (1.5 - 0.5 * s.rough) * agree;
+        let tint = if s.foliage > 0.5 { sylva_core::LEAF_THROUGH } else { Vec3::ONE };
+        Self {
+            view,
+            normal: n,
+            long,
+            nv,
+            a2,
+            mask: (nv * nv * (1.0 - a2) + a2).sqrt(),
+            front: s.albedo * (1.0 - skin),
+            back: s.albedo * tint * s.sss,
+            sky: [sky_light(n.y) * open, sky_light(-n.y) * behind],
+            gloss: sky_light(mirrored).max(Vec3::ZERO) * (skin * open),
+        }
+    }
+
+    /// What [`shade`] sends but for the highlights.
+    pub fn body(s: &Lit, view: Vec3, to_sun: Vec3) -> Vec3 {
+        let n = s.normal;
+        let (agree, long) = (n.length().min(1.0), n.length().max(1e-4));
+        let nv = 0.5 + ((n / long).dot(view).abs().max(1e-3) - 0.5) * agree;
+        let tint = if s.foliage > 0.5 { sylva_core::LEAF_THROUGH } else { Vec3::ONE };
+        let open = s.sky.map(|v| s.ao * v);
+        let [mut front, mut back] = [sky_light(n.y) * open[0], sky_light(-n.y) * open[1]];
+        if s.sun > 0.0 {
+            let x = n.dot(to_sun) / long;
+            let sun = SUN * s.sun;
+            (front, back) = (front + sun * mean_facing(agree, x), back + sun * mean_facing(agree, -x));
+        }
+        s.albedo * ((1.0 - skin(s.rough, nv)) * front + tint * s.sss * back)
+    }
+
+    /// Under a sun of which `share` arrives.
+    pub fn under(&self, to_sun: Vec3, share: f32) -> Sent {
+        if share == 0.0 {
+            return Sent { reflected: self.front * self.sky[0], through: self.back * self.sky[1], shine: self.gloss };
+        }
+        let sun = SUN * share;
+        let (nv, a2) = (self.nv, self.a2);
+        let (c, x) = (self.long.min(1.0), self.normal.dot(to_sun) / self.long);
+        let mut shine = self.gloss;
+        // No highlight on the side away from the sun.
+        if x > 0.0 {
+            let h = (to_sun + self.view).normalize();
+            let nh = (self.normal.dot(h) / self.long).max(0.0);
+            let lobe = nh * nh * (a2 - 1.0) + 1.0;
+            let vis = 0.5 / (x * self.mask + nv * (x * x * (1.0 - a2) + a2).sqrt()).max(1e-4);
+            let fresnel = 0.04 + 0.96 * (1.0 - self.view.dot(h).max(0.0)).powi(5);
+            shine += sun * (a2 / (lobe * lobe) * vis * fresnel * x);
+        }
+        let reflected = self.front * (self.sky[0] + sun * mean_facing(c, x));
+        let through = self.back * (self.sky[1] + sun * mean_facing(c, -x));
+        Sent { reflected, through, shine }
+    }
 }
 
 /// How much more a surface must reflect, and how much more it must let through relative to that, to match `want` in every
