@@ -1,6 +1,6 @@
 """Builds the project page into a folder: python3 site/build.py <pictures> <out>
 
-<pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), big/ (trees for the opening
+<pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), big/ (trees for the opening
 scene), var/ (seeds, ages, seasons) and engine/ (the birch in Sylva and in Unreal). Needs the Python packages markdown and pillow."""
 import html, json, pathlib, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -91,6 +91,8 @@ for kind, id, cmd, items in [
 
 for name in ("birch-sylva", "birch-unreal"):
     shrink(PICS / "engine" / f"{name}.png", OUT / "img" / f"{name}.webp", 1100, 900, 86)
+for picture in sorted((PICS / "parts").glob("*.png")):
+    shrink(picture, OUT / "img/parts" / f"{picture.stem}.webp", 640, 520, 84)
 icon = Image.open(PICS / "raw/amanita_mushroom.png")
 icon.crop((int(icon.width * .24), 0, int(icon.width * .73), icon.height)).resize((96, 98), Image.LANCZOS).save(OUT / "img/icon.png")
 if (PICS / "share.jpg").exists():
