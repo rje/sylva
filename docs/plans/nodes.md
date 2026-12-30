@@ -430,4 +430,6 @@ Built twice, 10 of 532 plants differed: pieces shared by groups that run side by
 
 The bark picture of 50 plants, redwoods among them, had a hard seam at the upper edge of each tile. A pattern repeats after a whole number of cells, and that number was guessed from how fast its coordinate changes; bending the coordinate with noise made the guess far too high. Now it is read from the formula: how far the coordinate runs over one tile, without what comes back. No check looked for seams. A picture of the redwood beside the old one showed them.
 
+A full export takes about a fifth more work than with 1.1 for a tree (oak 210 to 254 billion instructions, Scots pine 155 to 187). It is spread over bark at every detail level, pictures and impostors, and no single cause stands out.
+
 Still open: `prickly_pear` stores five times what it did (634,000 triangles), one pad for each way and size; `forest_moss_cushion`, `crystal_tree` and `hardy_fuchsia` take four times the work or more, though all are quick.
