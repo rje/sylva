@@ -416,7 +416,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
     let mut plant = Plant::new(recipe, seed, age);
     if limbs::has(&out) {
         limbs::put(&mut plant, &out, age);
-        return Ok(plant.finish(recipe.growth.trunk_radius));
+        return Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()));
     }
     plant.body = out.skin.m.clone();
     if let Some(s) = &out.solid && plant.body.is_empty() {
@@ -442,7 +442,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
         });
         plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
     }
-    Ok(plant.finish(recipe.growth.trunk_radius))
+    Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()))
 }
 
 impl Copied {

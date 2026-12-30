@@ -31,7 +31,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
 | `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
-| `palm` | [PalmForm](#palmform) |  |  |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
 | `conifer` | [ConiferParams](#coniferparams) |  |  |
 | `variant` | text |  |  |
@@ -274,38 +273,6 @@ What sets one vine apart from another. Leaf and flower sizes in metres can also 
 | `flower` | number | `0.0235` | After `chain`. |
 | `pod` | number | `0.125` | After `chain`. |
 | `bud_color` | 3 numbers | `[0.24, 0.05, 0.36]` | Colour of closed flower buds. Open flowers have `accent_color`, paler above and deeper below. |
-
-### PalmForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `blade` | [PalmBlade](#palmblade) | `"feather"` |  |
-| `leaves` | number | `30.0` | Green leaves in a grown crown: `green_fronds`. |
-| `petiole_length` | number | `0.8` | Bare stalk of a leaf in metres: `petiole_length`. |
-| `blade_length` | number | `3.2` | Leaf without its stalk in metres: `blade_length`. |
-| `blade_width` | number | `1.1` | Width of a fan in metres: `blade_width`. |
-| `leaflet_pairs` | number | `80.0` | Pairs of leaflets along a feather: `leaflet_pairs`. |
-| `leaflet_fold` | number | `0.2` | How far leaflets are folded along their midrib: above 0 like a V, below 0 like a roof. |
-| `droop` | number | `0.4` | How far leaflets, or the ends of a fan's segments, hang: 0 = stiff, 1 = limp. |
-| `bristly` | number | `0.0` | 0 = leaflets evenly spaced in one plane, 1 = in groups that point different ways. |
-| `thorns` | number | `0.0` | Longest spine in metres: the lowest leaflets of a feather, or teeth along the stalk of a fan. 0 = none. |
-| `threads` | number | `0.0` | White threads that hang from the splits of a fan; old plants keep few. |
-| `rise_deg` | 2 numbers | `[80.0, -30.0]` | Angle above the horizon at which the youngest and the oldest green leaves leave the trunk, in degrees. |
-| `sag` | number | `1.0` | How far a level leaf bends down under its own weight, in radians. |
-| `stalk_width` | 2 numbers | `[0.14, 0.045]` | Width of a leaf's stalk in metres, where it clasps the trunk and halfway to the blade. |
-| `stalk_color` | [3 numbers; 2] | `[[0.20, 0.17, 0.06], [0.19, 0.21, 0.06]]` | Colour of the stalk, at its foot and further on. |
-| `crown_depth` | number | `0.6` | Height of trunk that carries the green leaves, in metres. |
-| `dead_leaves` | number | `2.0` | Dry leaves that still hang. |
-| `skirt_length` | number | `0.3` | Height of trunk that the dry leaves hang from, in metres: `skirt_length`. |
-| `boot_share` | number | `0.0` | Share of the trunk, from the crown down, that still wears the stubs of old leaves: `boot_share`. |
-| `boot_size` | 2 numbers | `[0.15, 0.15]` | Width and length of a stub in metres. |
-| `boot_split` | true or false | `false` | Whether stubs split in two as the trunk thickens. |
-| `fibre` | number | `0.0` | Pieces of brown fibre around the leaf bases. |
-| `ring_spacing` | number | `0.07` | Distance between leaf scars on the bare trunk, in metres. |
-| `taper` | number | `0.8` | Thickness of the trunk under the crown, as a share of that lower down. |
-| `foot` | number | `1.3` | Thickness of the trunk at the ground, as a multiple of that above the swelling. |
-| `foot_height` | number | `0.4` | Height of that swelling in metres. |
-| `fruit` | [PalmFruit](#palmfruit) |  | The branched clusters that bear flowers and then fruit. |
 
 ### FoliageParams
 
@@ -812,34 +779,6 @@ Flowers or fruits that a shrub bears in some seasons. Lengths in metres.
 
 - `"cling"`: Creeps over the surface and holds on to it, with undivided leaves in one layer.
 - `"twine"`: Woody stems wind round each other and spread in tiers along the wall, with divided leaves.
-
-### PalmBlade
-
-- `"feather"`: Two rows of leaflets along a midrib.
-- `"fan"`: A round pleated blade, split into segments at the rim.
-
-### PalmFruit
-
-The branched clusters that bear flowers and then fruit.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `clusters` | number | `4.0` | Clusters on a grown palm: `cluster_count`. |
-| `length` | number | `1.0` | Length of a cluster's main stalk in metres: `inflorescence_length`. |
-| `bare` | number | `0.4` | Share of the main stalk that is bare. |
-| `rise_deg` | number | `40.0` | Angle above the horizon at which clusters leave the trunk, in degrees, and how far their weight bends them, in radians. |
-| `sag` | number | `1.6` | After `rise_deg`. |
-| `branches` | number | `0.0` | Branches of the main stalk, and their length in metres. 0 = the strands sit on the main stalk. |
-| `branch_length` | number | `0.5` | After `branches`. |
-| `strands` | number | `40.0` | Strands of a cluster, and their length in metres. |
-| `strand_length` | number | `0.35` | After `strands`. |
-| `stalk_color` | 3 numbers | `[0.36, 0.26, 0.08]` | Colour of stalk and strands once the fruit is set. Flowers have the recipe's accent colour. |
-| `count` | number | `200.0` | Fruits in a cluster. If there are fewer than strands, each hangs on a strand of its own in a tight bunch. |
-| `size` | 2 numbers | `[0.015, 0.012]` | Length and width of a fruit in metres. |
-| `edges` | number | `0.0` | Height of the three keels of a fruit, as a share of its width. 0 = round. |
-| `colors` | [3 numbers; 2] | `[[0.20, 0.24, 0.05], [0.22, 0.05, 0.02]]` | Colour of unripe and of ripe fruit. |
-| `flower_seasons` | list of [Season](#season) | `["spring"]` | After `colors`. |
-| `fruit_seasons` | list of [Season](#season) | `["summer", "autumn"]` | Seasons with fruit. It ripens from the first to the last; with all four, every stage is there at once. |
 
 ### LeafShape
 

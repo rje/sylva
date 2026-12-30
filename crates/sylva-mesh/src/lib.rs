@@ -7,7 +7,6 @@ mod parts;
 mod vines;
 mod herb;
 mod shrub;
-mod palm;
 mod nodes;
 pub use nodes::graph_problem;
 pub mod families;

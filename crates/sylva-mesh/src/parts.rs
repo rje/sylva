@@ -145,30 +145,6 @@ pub fn crumb(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peaked: b
     shell(m, 3, n, [at - out * (r * 0.5), at + out * top + lean], 2, point, shade, |i, k| Vec2::new(k as f32 / n as f32, i as f32 * 0.4), |_| 0.05);
 }
 
-/// A soft, low flake: a ragged outline, a domed and lumpy top, its edge lying on the surface.
-pub fn flake(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, color: Vec3, rng: &mut LineageRng) {
-    let x = out.any_orthonormal_vector();
-    let z = out.cross(x);
-    let n = 10;
-    let (p1, p2, squash) = (rng.range(0.0, TAU), rng.range(0.0, TAU), rng.range(0.68, 1.0));
-    let rim: Vec<f32> = (0..n).map(|k| {
-        let a = k as f32 * TAU / n as f32;
-        r * (1.0 + 0.16 * (a * 2.0 + p1).sin() + 0.11 * (a * 3.0 + p2).sin() + rng.range(-0.12, 0.12))
-    }).collect();
-    let lumps: Vec<f32> = (0..n * 4).map(|_| rng.range(0.78, 1.18)).collect();
-    // Share of the radius and of the height, from the sunken foot to the crown.
-    let rows = [(0.90, -0.30), (1.0, 0.16), (0.86, 0.62), (0.48, 0.96)];
-    let point = |i: usize, k: usize| {
-        let a = k as f32 * TAU / n as f32;
-        let (s, h) = rows[i];
-        let lift = if h > 0.3 { h * lumps[i * n + k] } else { h };
-        at + (x * a.cos() + z * (a.sin() * squash)) * (rim[k] * s) + out * (tall * lift)
-    };
-    let shade = |i: usize, k: usize| color * ([0.62, 0.84, 0.98, 1.04][i] * (0.94 + 0.06 * lumps[i * n + k]));
-    let turn = rng.next_f32();
-    shell(m, 4, n, [at - out * (tall * 0.4), at + out * tall], 2, point, shade, |i, k| Vec2::new(turn + k as f32 / n as f32 * 0.3, turn + i as f32 * 0.08), |_| 0.05);
-}
-
 /// Where a tube bends more tightly than it is thick, its loops cross on the inside of the bend and the skin there turns inside
 /// out. Draws the points that cross in toward the middle, as a crease, and those before and after them a little less.
 /// `loops` holds `sides` points for each of `middle`, which stays where it is, and so does every loop far from a crossing.
@@ -437,7 +413,12 @@ impl Plant {
     }
 
     /// Measures the bounds and adds the axis that cameras, rigs and exporters use.
-    pub fn finish(mut self, radius: f32) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    pub fn finish(self, radius: f32) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+        self.finish_on(radius, None)
+    }
+
+    /// With the line of a trunk, if it has one: collision and sway then follow it.
+    pub fn finish_on(mut self, radius: f32, trunk: Option<&Stem>) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
         let (mut lo, mut hi) = (Vec3::INFINITY, Vec3::NEG_INFINITY);
         let mut grow = |p: Vec3| (lo, hi) = (lo.min(p), hi.max(p));
         self.body.positions.iter().for_each(|&p| grow(p));
@@ -452,19 +433,17 @@ impl Plant {
         if !self.canes.is_empty() {
             self.graph.limbs = self.limbs(h);
         }
-        self.graph.branches.push_branch(
-            self.lineage.child(0, 1),
-            None,
-            0.0,
-            0,
-            BranchRole::Trunk,
-            self.age,
-            1.0,
-            1.0,
-            &[Vec3::ZERO, Vec3::Y * (h * 0.5), Vec3::Y * h],
-            &[radius, radius * 0.6, radius * 0.3],
-            &[Vec3::Z; 3],
-        );
+        let (mut line, mut radii) = (vec![Vec3::ZERO, Vec3::Y * (h * 0.5), Vec3::Y * h], vec![radius, radius * 0.6, radius * 0.3]);
+        // A trunk stands on the ground, carries most of the height, and is not a thin stem beside it.
+        let stands = |t: &&Stem| t.line.len() > 6 && t.line[0].y < 0.05 * h && t.line[t.line.len() - 1].y > 0.4 * h && t.radius[0] > 0.5 * radius;
+        if let Some(t) = trunk.filter(stands) {
+            let above = t.line.iter().position(|p| p.y > 0.0).unwrap_or(1).max(1) - 1;
+            let pick = |k: usize| above + (t.line.len() - 1 - above) * k / 6;
+            line = (0..=6).map(|k| t.line[pick(k)].with_y(t.line[pick(k)].y.max(0.0))).collect();
+            radii = (0..=6).map(|k| t.radius[pick(k)]).collect();
+        }
+        let up = vec![Vec3::Z; line.len()];
+        self.graph.branches.push_branch(self.lineage.child(0, 1), None, 0.0, 0, BranchRole::Trunk, self.age, 1.0, 1.0, &line, &radii, &up);
         (self.graph, self.body, self.protos)
     }
 

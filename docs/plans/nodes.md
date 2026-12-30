@@ -319,6 +319,25 @@ Written by hand; no new operation. Meadow grass is one of the six main plants: i
 
 One thing is easy to get wrong: on a line, what was built upright needs `lean = 90` to go on along it, while a leaflet, built level, needs none.
 
+### Palms with one trunk
+
+Coconut, date, oil, sago and fan palm come from one set of blocks, filled in by a program, and were compared old beside new: whole plant, crown, trunk and leaf close up, spring, autumn and a young plant. No new operation was needed. Geometry is clean on 36 plants each.
+
+- **The trunk** is a sweep whose rows crowd at the leaf scars, displaced into rings; each ring takes its own part of the bark picture.
+- **A fan** is a copy of one pleat around its hub. **A feather** is a copy of one leaflet along both flanks of a line.
+- **What sits firmly on the trunk** (old leaf feet, fibre, fruit stalks) is merged and marked `still`. Without that every foot swayed by itself, and the sago palm stretched by 29%.
+- **The axis** that collision and sway use now follows the plant's trunk, where it has one.
+
+| | Triangles before | after | Geometry before | after |
+|---|---:|---:|---:|---:|
+| Coconut palm | 214K | 212K | 0.31 s | 0.44 s |
+| Date palm | 165K | 140K | 0.27 s | 0.44 s |
+| Fan palm | 174K | 184K | 0.26 s | 0.57 s |
+| Oil palm | 302K | 325K | 0.43 s | 0.68 s |
+| Sago palm | 96K | 99K | 0.32 s | 0.31 s |
+
+One run each. The faults in the wind are the old ones: leaflets of the fan palm stretch (26%, before 23%), fronds of the coconut palm come 8 pixels loose.
+
 ### Still open
 
 

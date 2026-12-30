@@ -325,7 +325,11 @@ pub(super) fn part(b: &Block) -> Res<Thing> {
     if let Some(last) = called.len().checked_sub(1) {
         out.called = Some(called[(b.number("pick", 0.0)?.max(0.0) as usize).min(last)].into());
     }
-    out.still |= b.number("still", 0.0)? > 0.0;
+    if b.number("still", 0.0)? > 0.0 {
+        // What it carries as well: merged with others, only the copies are left of it.
+        out.still = true;
+        out.copies.iter_mut().for_each(|c| c.still = true);
+    }
     Ok(out)
 }
 

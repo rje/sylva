@@ -256,8 +256,6 @@ pub struct SpeciesRecipe {
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub palm: Option<crate::PalmForm>,
     #[serde(default)]
     pub foliage: FoliageParams,
     #[serde(default)]
@@ -352,7 +350,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -388,6 +386,7 @@ impl SpeciesRecipe {
         let solver = match self.solver {
             GrowthSolver::Fern => "fern",
             GrowthSolver::Grass => "grass",
+            GrowthSolver::Palm => "palm",
             GrowthSolver::Fungi => "fungi",
             GrowthSolver::Succulent => "succulent",
             GrowthSolver::Herbaceous => "herbaceous",
@@ -410,7 +409,6 @@ impl SpeciesRecipe {
             _ if self.herb.is_some() => &["herb"],
             Vine => &["vine", "shrub"],
             Shrub => &["shrub"],
-            Palm => &["palm"],
             _ => &[],
         }
     }
@@ -421,7 +419,6 @@ impl SpeciesRecipe {
         let written = [
             ("herb", self.herb.is_some()),
             ("shrub", self.shrub.is_some()),
-            ("palm", self.palm.is_some()),
             ("conifer", self.conifer.is_some()),
             ("vine", !is_default(&self.vine)),
             ("crown", !crate::CrownParams::is_default(&self.crown)),
@@ -1233,10 +1230,8 @@ mod tests {
     #[test]
     fn a_recipe_that_no_builder_can_make_is_refused() {
         let with = |solver: &str| SpeciesRecipe::from_toml(&TOML.replacen("solver = \"palubicki_self_org\"", solver, 1));
-        for ok in ["solver = \"shrub\"", "solver = \"palm\""] {
-            assert!(with(ok).is_ok(), "{ok}");
-        }
-        for wrong in ["solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
+        assert!(with("solver = \"shrub\"").is_ok());
+        for wrong in ["solver = \"palm\"", "solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
             assert!(with(wrong).unwrap_err().to_string().contains("[nodes]"), "{wrong}");
         }
     }

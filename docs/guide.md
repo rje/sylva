@@ -127,7 +127,7 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Fern with divided fronds | `lady_fern`, `bracken_fern` (divided once more), `tree_fern` (on a trunk) | `[nodes]` | `form_nodes.rs` |
 | Fern with simple leaflets, in a funnel | `sword_fern` | `[nodes]` | `form_nodes.rs` |
 | Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) | `[nodes]` | the same |
-| Palm with one trunk | `coconut_palm`, `date_palm` (feathers), `fan_palm` | `[palm]` | `form_palm.rs` |
+| Palm with one trunk | `coconut_palm`, `date_palm` (feathers), `fan_palm` | `[nodes]` | `form_nodes.rs` |
 | ... in a clump, or with leaves divided twice | `areca_palm` | `[nodes]` | `form_nodes.rs` |
 | Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` | `[nodes]` | the same |
 | Grass with a dense spike, millet, timothy | `pearl_millet` | `[nodes]` | `form_nodes.rs` |
@@ -188,7 +188,7 @@ the leaves lie. They grow on a wall that Sylva makes itself, not on your geometr
 
 #### Herbs, flowers, reeds and everything else, as a graph: `[nodes]`
 
-Herbs, flowers, reeds, cereals, cacti, mushrooms, palms in a clump, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
+Herbs, flowers, reeds, cereals, cacti, mushrooms, palms, ferns, grasses, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
 A graph is a set of named blocks. `@name` in an input is a wire from that block, and the block called `out` is the plant. This is a whole plant, a tuft of leaves on a short stem:
 
 ```toml
@@ -240,7 +240,7 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 - Ferns with divided fronds: the group `frond` has a `pinna` (a side branch) with a `leaflet`; in `bracken_fern` a long pinna carries smaller ones of its own. `coil` is a frond still rolled up.
 - Grasses: `shoot` carries `blade`s that wear one of eight scanned pictures; `meadow_grass` also has a flowering `stem` with its joints and spikelets. A sword fern does not follow `height` exactly and lies flatter the larger
   it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal start from the graph of `common_oat` or `blue_grama`.
-- `[palm]`: `blade` = `feather` or `fan`, `leaves`, `blade_length`, `petiole_length`, `droop`, `dead_leaves`, `boot_share` (old leaf feet on the trunk), and `[palm.fruit]`.
+- Palms with one trunk: `trunk` with its leaf scars, `frond` (a feather of `leaflet`s or a fan of `pleat`s), `boot` (the foot of an old leaf), `rag` (fibre) and `cluster` (flowers, fruit). How many leaves, how long and how much of the trunk wears old feet stands in the values at the top and in `[individuals]`.
 
 ### Leaf outlines
 
@@ -432,7 +432,7 @@ versions of the old ones. Always give `--out`, or the next build overwrites the 
 | `snowy` | The plant in its winter look with snow on what faces up | all |
 
 **The stump and the felled tree of one seed and age belong together**: put both files at the same place and the tree lies next to its own stump. To fell a tree in a game, swap the living one for
-these two. They do not move in the wind. A recipe can hold the state too, as `state = "dead"` in its first lines. `[broadleaf.bark]`, `[conifer.bark]` and `[palm.bark]` take `wood_color` and `heart_color` for the cut face.
+these two. They do not move in the wind. A recipe can hold the state too, as `state = "dead"` in its first lines. `[broadleaf.bark]` and `[conifer.bark]`, and for a palm `[bark]`, take `wood_color` and `heart_color` for the cut face.
 
 Limits: a felled tree is laid down as it stood, so its crown is not crushed on the lower side and rests on its branches. Snow lies on the plant, not on the ground, and always in the same depth. The USD file
 of a plant in a state holds one season, its own.

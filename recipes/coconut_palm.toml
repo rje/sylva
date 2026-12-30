@@ -4,7 +4,6 @@ id = "coconut_palm"
 display_name = "Coconut Palm (Cocos nucifera)"
 family = "palm"                   # botanical family taxonomy id
 solver = "palm"                   # procedural morphological solver
-variant = "coconut"               # solver species sub-variant
 default_seed = 2026               # deterministic default RNG seed
 accent_color = [0.62, 0.52, 0.26] # blossom/fruit/cap accent linear RGB [0..1]
 
@@ -41,44 +40,6 @@ autumn_color = [0.084, 0.142, 0.029] # autumn albedo linear RGB [0..1]
 sss_color = [0.34, 0.50, 0.10]    # backlit translucency linear RGB [0..1]
 roughness = 0.4                   # PBR roughness [0.2..1.0]
 
-# How this palm differs from others: crates/sylva-core/src/form_palm.rs
-[palm]
-blade = "feather"
-leaves = 29.0
-petiole_length = 1.15
-blade_length = 3.6
-leaflet_pairs = 90.0
-leaflet_fold = -0.22              # like a roof
-droop = 0.85
-rise_deg = [80.0, -42.0]
-sag = 1.35
-stalk_width = [0.20, 0.062]
-stalk_color = [[0.165, 0.145, 0.045], [0.215, 0.215, 0.055]]
-crown_depth = 0.65
-dead_leaves = 2.0
-skirt_length = 0.25
-fibre = 34.0
-ring_spacing = 0.075
-taper = 0.80
-foot = 1.75                       # 0.4 to 0.5 m across at the ground
-foot_height = 0.55
-
-[palm.fruit]
-clusters = 7.0
-length = 1.2
-bare = 0.42
-rise_deg = 38.0
-sag = 1.7
-strands = 34.0
-strand_length = 0.36
-stalk_color = [0.36, 0.25, 0.06]
-count = 10.0                      # nuts in a bunch
-size = [0.235, 0.165]
-edges = 0.12
-colors = [[0.155, 0.215, 0.040], [0.30, 0.165, 0.065]]
-flower_seasons = ["spring", "summer", "autumn", "winter"]
-fruit_seasons = ["spring", "summer", "autumn", "winter"]
-
 # Each seed draws its own plant from these ranges, inside those of quality/species/coconut_palm.toml.
 [individuals]
 height = [11.0, 20.0]
@@ -91,3 +52,576 @@ leaf_length = [0.62, 0.95]
 leaf_width = [0.034, 0.049]
 cluster_count = [5, 9]
 inflorescence_length = [0.95, 1.45]
+
+[nodes]
+# A palm first grows its full crown and the full width of its trunk near the ground, and only then rises.
+leafy = "1 - (1 - min(1, 2 * age)) ^ 2"
+grown = "0.22 + 0.78 * leafy"
+risen = "min(1.3, max(0, (age - 0.15) / 0.85)) ^ 1.15"
+petiole = "petiole_length * grown"
+blade_l = "blade_length * grown"
+reach_ = "petiole + blade_l"
+# The youngest leaves stand above the trunk and count as height.
+crown_h = "0.65 * (0.15 + 0.85 * leafy)"
+top = "max(0.5, height - 0.9 * reach_ / grown) * risen + 0.6 * crown_h * max(0, 1 - risen) + 0.04"
+crown_d = "min(crown_h, 0.8 * top)"
+girth_r = "trunk_radius * (0.3 + 0.7 * (1 - (1 - min(1, 2.5 * age)) ^ 2))"
+deep = "0.06 + 0.3 * girth_r"
+whole = "top + deep"
+# Up to here the trunk is bare; above, it wears the stubs of old leaves.
+bare_h = "(top - crown_d) * (1 - 0)"
+# It leaves the ground at a slant and rights itself.
+bearing = "draw(0, 360)"
+slant = "0.2474 * draw(0.45, 1.45) / 0.4"
+wave_ = "whole * (0.006 + 0.2474 * draw(0.1, 0.4))"
+turns = "draw(5, 10)"
+phase = "draw(0, 6.28)"
+wobble = "wave_ * ((cos(phase) - cos(turns * t + phase)) / turns - t * sin(phase))"
+# Height above the ground, and how thick the trunk is there.
+up_ = "t * whole - deep"
+thick_ = "girth_r * (1 + 0.75 * exp(0 - (max(0, up_) / max(0.01, min(0.55, 0.3 * top))) ^ 1.3)) * (1 - 0.2 * max(0, up_) / top) * (1 - 0.72 * smooth((up_ - top + crown_d) / crown_d))"
+# Leaves of a palm without a trunk rest on the ground instead of hanging.
+hold = "top - 0.6 * crown_d"
+steepest = 80
+flattest = "mix(17.2, -42, clamp(hold / (0.9 * reach_)))"
+floor_ = "0.03 - max(0, hold)"
+leaves_n = "max(4, round(5 + (green_fronds - 5) * leafy))"
+turn_ = "draw(0, 360)"
+order = "(i + 0.5) / n"
+nth_ = "i - 5 * floor(i / 5)"
+straw = "rgb(0.239, 0.1547, 0.07382)"
+
+rings_n = "max(2, round(bare_h / 0.075))"
+rest_n = "2 + floor(max(0.1, whole - deep - bare_h * 1) / 0.1)"
+row = "round(t * (4 * rings_n + rest_n - 1))"
+step_ = "row - 4 * floor(row / 4)"
+nth = "(floor(row / 4) + mix(mix(0, 0.10, step_ > 0.5), mix(0.32, 0.44, step_ > 2.5), step_ > 1.5)) / rings_n"
+ring_at = "nth * (1.35 - 0.35 * nth)"
+# Back from a height: which ring, and where in it.
+ring_ = "rings_n * (1.35 - sqrt(max(0, 1.8225 - 1.4 * clamp(up_ / bare_h)))) / 0.7 + 0.02"
+ring_i = "floor(ring_)"
+ringed = "(up_ < bare_h) * (up_ > 0 - 0.001)"
+lip = { op = "ramp", by = "ring_ - ring_i", keys = [[0.02, 1], [0.12, -1], [0.34, -0.8], [0.46, 0.35], [1, 1]], join = "straight" }
+shade_ = { op = "ramp", by = "ring_ - ring_i", keys = [[0.02, 1.08], [0.12, 0.58], [0.34, 0.74], [0.46, 1], [1, 1.08]], join = "straight" }
+
+# --- Trunk --------------------------------------------------------------------------------------------------------------------
+[nodes.trunk_line]
+op = "line"
+start = [0, "0 - deep", 0]
+length = "whole"
+until = "top"
+steps = 96
+veer = "bearing"
+rise = "90 - 57.3 * slant * (1 - t) ^ 1.5"
+shift = ["wobble * cos(bearing / 57.3)", 0, "0 - wobble * sin(bearing / 57.3)"]
+thick = "thick_"
+
+# A ring for every leaf it has lost: four rows each. They followed one another faster and faster, so rings lie closer higher up.
+[nodes.trunk_skin]
+op = "sweep"
+line = "@trunk_line"
+radius = "thick_"
+sides = 30
+rings = "4 * rings_n + rest_n"
+pace = "mix((deep + bare_h * ring_at) / whole, (deep + bare_h) / whole + (1 - (deep + bare_h) / whole) * (row + 1 - 4 * rings_n) / rest_n, row > 4 * rings_n - 0.5) * (row > 0.5)"
+
+[nodes.trunk_rough]
+op = "displace"
+what = "@trunk_skin"
+by = "thick_ * (0.014 * sin(12.566 * a + phase + 0.9 * up_) + 0.011 * sin(18.85 * a + 2 * phase - 1.7 * up_) + 0.05 * exp(0 - max(0, up_) / 0.12) * sin(31.416 * a + 3 * phase) + 0.022 * lip * (0.5 + 0.8 * hash(ring_i, 5)) * ringed)"
+lift = "ringed * 0.075 * (1.35 - 0.7 * ring_ / rings_n) * (0.3 * hash(ring_i, 9) - 0.15 + 0.1 * hash(ring_i, 11) * cos(6.2832 * (a - hash(ring_i, 13))))"
+
+[nodes.trunk]
+op = "paint"
+what = "@trunk_rough"
+colour = "mix(mix(base, rgb(0.31, 0.24, 0.175), smooth(up_ / max(0.1, 0.5 * top))) * 1.25 * mix(1, shade_, ringed) * (1 + 0.09 * sin(2.3 * up_ + phase + 1.3 * sin(6.2832 * a)) + 0.07 * sin(5.9 * up_ + 2 * phase + 1.7 * cos(6.2832 * a))) * (1 - 0.35 * exp(0 - max(0, up_) / 0.15)), 1.5 * crevice, up_ > bare_h + 0.01)"
+uv = ["a * max(1, round(12.566 * girth_r)) + hash(max(0, floor(ring_ - 0.06)), 7)", "2 * up_"]
+
+# --- Crown: a spiral of leaves of all ages, from the spear in the middle to the old ones that hang ------------------------------
+[nodes.crown_at]
+op = "points"
+on = "@trunk_line"
+count = "leaves_n"
+at = { t = "1 - 0.95 * crown_d * order ^ 0.8 / whole", a = "(turn_ + i * 137.508 + rand(-7, 7)) / 360" }
+
+[nodes.crown]
+op = "copy"
+what = "@frond"
+at = "@crown_at"
+frame = "sky"
+sink = "0.2 * r"
+lean = "steepest * 0 - ((flattest - steepest) * (order ^ 0.85 - ((floor(5 * order) + 0.5) / 5) ^ 0.85) + rand(-4, 4))"
+roll = "rand(-10, 10)"
+size = "(0.80 + 0.20 * min(1, order / 0.15)) * rand(0.90, 1.07)"
+tint = "rand(-0.4, 0.4)"
+variants = 3
+with = { stage = "1 + floor(5 * order)" }
+
+[nodes.spears_at]
+op = "points"
+on = "@trunk_line"
+count = "1 + round(draw(0, 1))"
+at = { t = "1 - 0.02 / whole", a = "(turn_ - (i + 1) * 137.508) / 360" }
+
+[nodes.spears]
+op = "copy"
+what = "@frond"
+at = "@spears_at"
+frame = "sky"
+sink = "0.7 * r"
+lean = "2.9 + 5.7 * i"
+size = "0.80 - 0.12 * i"
+tint = 0.2
+variants = 3
+with = { stage = 0 }
+
+# Dry leaves hang against the trunk, once it is tall enough to hang from. Those above press the lower ones closer to it.
+[nodes.dry_at]
+op = "points"
+on = "@trunk_line"
+count = "round(2)"
+at = { t = "1 - (0.9 * crown_d + 0.25 * (i + rand(0, 1)) / n) / whole", a = "(turn_ + (leaves_n + i) * 137.508 + rand(-11, 11)) / 360" }
+where = "up_ > 0.8 * reach_"
+
+[nodes.dry_leaves]
+op = "copy"
+what = "@frond"
+at = "@dry_at"
+frame = "sky"
+sink = "0.15 * r"
+lean = "12.6 * i / n + rand(-5.7, 6.9)"
+roll = "rand(-17, 17)"
+size = "rand(0.80, 1)"
+tint = "rand(-0.7, 0.5) - 0.3 * i / n"
+variants = 3
+with = { stage = 6 }
+
+# Torn pieces of the brown cloth between leaf feet.
+[nodes.cloth_at]
+op = "points"
+on = "@trunk_line"
+count = "floor(34 * leafy)"
+at = { t = "1 - crown_d * rand(0.25, 1.8) / whole", a = "rand(0, 1)" }
+where = "up_ > 0.05"
+
+[nodes.cloth]
+op = "copy"
+what = "@rag"
+at = "@cloth_at"
+frame = "sky"
+sink = "0.1 * r"
+roll = "rand(-28, 28)"
+size = "rand(0.7, 1.25)"
+tint = "rand(-0.8, 0.8)"
+variants = 4
+
+# Clusters of flowers and fruit hang among the lower leaf feet.
+[nodes.clusters_at]
+op = "points"
+on = "@trunk_line"
+count = "round(cluster_count) * (age > 0.45) * (top - 0.85 * crown_d > inflorescence_length) * (spring + summer + autumn + winter > 0)"
+at = { t = "1 - crown_d * rand(0.55, 0.92) / whole", a = "(phase * 57.3 + (i + rand(-0.4, 0.4)) * 360 / n) / 360" }
+
+[nodes.clusters]
+op = "copy"
+what = "@cluster"
+at = "@clusters_at"
+frame = "sky"
+sink = "0.15 * r"
+lean = "rand(-12.6, 12.6)"
+size = "rand(0.88, 1.08)"
+tint = "rand(-0.4, 0.4)"
+variants = 1
+with = { ripe = "mix(mix(0, 0.5, nth_ > 0.5), mix(1, 0.15, nth_ > 2.5), nth_ > 1.5)", flower = "nth_ > 3.5" }
+
+# What sits firmly on the trunk goes along with it.
+[nodes.held]
+op = "merge"
+of = ["@cloth", "@clusters"]
+
+[nodes.firm]
+op = "part"
+what = "@held"
+still = true
+
+[nodes.out]
+op = "merge"
+of = ["@trunk", "@crown", "@spears", "@dry_leaves", "@firm"]
+
+# --- A leaf -------------------------------------------------------------------------------------------------------------------
+[nodes.frond]
+# Its stage: 0 is still folded into a spear, 1 to 5 are green, 6 is dry.
+dry = "stage > 5.5"
+rise_ = "mix(mix(steepest + (flattest - steepest) * max(0, (stage - 0.5) / 5) ^ 0.85, 87, stage < 0.5), -35.5, dry)"
+open_ = { op = "ramp", by = "stage", keys = [[0, 0.05], [1, 0.72], [2, 1], [5, 1], [6, 0.35]], join = "straight" }
+wither = "0.35 * (stage > 4.5) + 0.65 * dry"
+bright = "mix(mix(1.17 - 0.06 * stage, 1.25, stage < 0.5), 1, dry)"
+green = "mix(leaf * bright, straw, dry)"
+long = "petiole + blade_l"
+bare = "petiole / long"
+# The foot of the stalk clasps the trunk.
+far_ = "t * long / grown"
+clasp = "exp(0 - (far_ / 0.17) ^ 1.4)"
+narrows = "1 - 0.87 * clamp((t - bare) / (1 - bare))"
+half_w = "max(0.0012, grown * (0.031 + 0.069 * clasp) * narrows)"
+half_h = "max(0.0012, grown * (0.02325 + 0.01518 * clasp) * narrows)"
+
+pairs = "max(6, round(leaflet_pairs * (0.45 + 0.55 * leafy)))"
+flank = "1 - 2 * (i - 2 * floor(i / 2))"
+u_ = "clamp((t - bare) / (0.985 * (1 - bare)))"
+raise = "6.9 * open_"
+v_ = "u_"
+
+# It sinks under its own weight, the more the flatter it lies.
+[nodes.frond.axis]
+op = "line"
+length = "long"
+steps = 40
+rise = "rise_"
+shift = ["draw(-0.07, 0.07) * long * open_ * t * t", 0, 0]
+twist = "draw(-40, 40) * open_ * max(0, (t - bare) / (1 - bare)) ^ 2"
+toward = "0 - sky"
+pull = "2 * t * 1.35 * draw(0.8, 1.2) * mix(1, 1.5, dry)"
+low = "floor_"
+thick = "half_h"
+
+[nodes.frond.stalk]
+op = "sweep"
+line = "@axis"
+rings = 40
+pace = "t ^ 1.4"
+sides = 10
+section = ["half_w * cos(6.2832 * a) * (abs(cos(6.2832 * a)) + 0.001) ^ -0.2", "half_h * sin(6.2832 * a) * mix(1, 0.55, sin(6.2832 * a) > 0)"]
+
+[nodes.frond.stalk_]
+op = "paint"
+what = "@stalk"
+colour = "mix(mix(rgb(0.165, 0.145, 0.045), rgb(0.215, 0.215, 0.055), smooth(far_ / 0.55)) * min(bright, 1.1), 0.8 * straw, 0.8 * dry) * (1.35 + 0.1 * sin(6.2832 * a))"
+uv = ["a", "0.015 + 0.075 * t"]
+
+# Leaflets in two rows.
+[nodes.frond.leaflets_at]
+op = "points"
+on = "@axis"
+count = "2 * pairs"
+at = { t = "bare + 0.985 * (1 - bare) * clamp((floor(i / 2) + 0.5 + rand(-0.12, 0.12)) / pairs)", a = "flank * (0.25 - raise / 360)" }
+
+[nodes.frond.leaflets]
+op = "copy"
+what = "@leaflet"
+at = "@leaflets_at"
+fuse = true
+sink = "0.2 * r"
+lean = "mix(83, 57.3 * (0.45 + 0.60 * u_ ^ 2) + rand(-3, 3), open_)"
+spin = "-90 * flank"
+with = { reach = "leaf_length * grown * (0.60 + 0.40 * smooth(v_ / 0.28)) * (1 - 0.70 * v_ ^ 2.6) * rand(0.94, 1.06)", half_ = "0.5 * leaf_width * (0.5 + 0.5 * leafy) * (1 - 0.45 * v_ ^ 3) * mix(1, 0.7, dry)", limp = "1.615 * mix(0.15, 1, open_) * rand(0.75, 1.3) * (1 + dry)", tone = "rand(0.90, 1.10)", tip = "(wither < 0.9) * wither * rand(0.6, 1.4) * (0.4 + 0.8 * u_)" }
+
+[nodes.frond.out]
+op = "merge"
+of = ["@stalk_", "@leaflets"]
+
+[nodes.frond.leaflet]
+half = "half_ * (0.45 + 0.55 * smooth(t / 0.18)) * (1 - t ^ 2.4)"
+
+[nodes.frond.leaflet.line]
+op = "line"
+length = "reach"
+steps = 9
+rise = 90
+toward = "0 - sky"
+pull = "limp * (0.4 + 1.2 * t)"
+
+[nodes.frond.leaflet.blade]
+op = "sheet"
+line = "@line"
+left = "half"
+right = "half"
+fold = "mix(-12.41, -28.81, dry)"
+
+[nodes.frond.leaflet.out]
+op = "paint"
+what = "@blade"
+colour = "mix(green * tone * (0.86 + 0.20 * t) * (1 + 0.14 * (abs(q - 0.5) < 0.1)), straw, min(1, 1.6 * tip * t * t))"
+
+# --- A torn piece of brown cloth ----------------------------------------------------------------------------------------------
+[nodes.rag]
+high_ = "rand(0.3, 0.95)"
+from_ = "rand(-0.3, 0.3)"
+wide = "0.2 * grown"
+tall = "wide * draw(1.2, 1.8)"
+cloth_c = "rgb(0.25, 0.145, 0.07)"
+
+[nodes.rag.line]
+op = "line"
+length = "tall"
+steps = 6
+rise = 90
+shift = [0, 0, "0.42 * wide * sqrt(t)"]
+
+[nodes.rag.cloth]
+op = "sheet"
+line = "@line"
+left = "0.5 * wide * (0.7 + 0.4 * sin(3.1416 * t)) * rand(0.7, 1.1)"
+right = "0.5 * wide * (0.7 + 0.4 * sin(3.1416 * t)) * rand(0.7, 1.1)"
+fold = 19
+
+[nodes.rag.cloth_]
+op = "paint"
+what = "@cloth"
+to = "wood"
+colour = "cloth_c * (0.65 + 0.35 * t + 0.2 * q)"
+
+[nodes.rag.threads]
+op = "line"
+count = 70
+start = ["from_ * wide", "high_ * tall", "wide * (0.42 * sqrt(high_) - 0.34 * abs(from_))"]
+length = "wide * rand(0.6, 1.8)"
+steps = 7
+rise = "rand(-20, 70) - 80 * t + 45 * sin(rand(0, 6.28) + 7 * t)"
+veer = "rand(-80, 80) + 70 * sin(rand(0, 6.28) + 6 * t)"
+
+[nodes.rag.hairs]
+op = "sheet"
+line = "@threads"
+left = "0.0011 * (t < 0.99)"
+right = "0.0011 * (t < 0.99)"
+
+[nodes.rag.hairs_]
+op = "paint"
+what = "@hairs"
+to = "wood"
+colour = "cloth_c * rand(0.7, 1.7)"
+
+[nodes.rag.out]
+op = "merge"
+of = ["@cloth_", "@hairs_"]
+
+# --- A cluster: a stalk that bends under its load, the woody sheath it broke out of, and strands with flowers or fruit ---
+[nodes.cluster]
+long = "inflorescence_length * mix(0.62, 1, flower)"
+load = "mix(1, 0.8, flower)"
+girth = "0.010 + 0.006 * long"
+stalk_c = "mix(rgb(0.36, 0.25, 0.06), 0.8 * accent, flower)"
+
+[nodes.cluster.axis]
+op = "line"
+length = "long"
+steps = 20
+rise = "38 + 6.9 * flower"
+toward = "0 - sky"
+pull = "2 * t * 1.7 * load"
+thick = "1.2 * girth * (1 - 0.72 * t)"
+
+[nodes.cluster.stalk]
+op = "sweep"
+line = "@axis"
+sides = 7
+
+[nodes.cluster.stalk_]
+op = "paint"
+what = "@stalk"
+to = "flesh"
+colour = "stalk_c"
+
+[nodes.cluster.husk_line]
+op = "line"
+length = "0.6 * min(1.4, inflorescence_length * mix(0.62, 1, flower))"
+steps = 10
+rise = "38 + 25.8"
+toward = "0 - sky"
+pull = "1.02 * t"
+
+[nodes.cluster.husk]
+op = "sheet"
+line = "@husk_line"
+left = "0.042 * min(1.4, long) * (0.35 + 0.65 * sin(0.377 + 2.513 * t)) * (t < 0.99)"
+right = "0.042 * min(1.4, long) * (0.35 + 0.65 * sin(0.377 + 2.513 * t)) * (t < 0.99)"
+fold = -33
+
+[nodes.cluster.husk_]
+op = "paint"
+what = "@husk"
+to = "flesh"
+colour = "rgb(0.21, 0.115, 0.055) * (0.7 + 0.3 * t + 0.2 * q)"
+
+# Large fruits in a tight bunch, each on a short stalk of its own, spread so that they only touch.
+[nodes.cluster.nuts_at]
+op = "points"
+on = "@axis"
+count = "round(10 * draw(0.75, 1.15)) * (1 - flower)"
+at = { t = "mix(0.42, 1, (i + 0.5) / n)", a = "i * 0.381966" }
+
+[nodes.cluster.nuts]
+op = "copy"
+what = "@nut"
+at = "@nuts_at"
+fuse = true
+frame = "sky"
+size = "rand(0.90, 1.02)"
+with = { hue = "rand(-0.12, 0.12)" }
+
+[nodes.cluster.strands_at]
+op = "points"
+on = "@axis"
+count = "mix(14, 34, flower)"
+at = { t = "mix(0.42, 0.99, (i + 0.5) / n)", a = "i * 0.381966" }
+
+[nodes.cluster.strands]
+op = "copy"
+what = "@strand"
+at = "@strands_at"
+fuse = true
+sink = "0.5 * r"
+lean = 35
+with = { reach = "0.36 * rand(0.72, 1.12) * (1 - 0.3 * i / n)" }
+
+[nodes.cluster.out]
+op = "merge"
+of = ["@stalk_", "@husk_", "@nuts", "@strands"]
+
+[nodes.cluster.strand]
+w1 = "draw(0, 6.28)"
+w2 = "draw(0, 6.28)"
+
+[nodes.cluster.strand.axis]
+op = "line"
+length = "reach"
+steps = 6
+rise = "90 + 8 * sin(w1 + 5 * t)"
+veer = "90 * sin(w2)"
+toward = "0 - sky"
+pull = "mix(3, 1.6, flower)"
+thick = "0.00208 * (1 - 0.4 * t)"
+
+[nodes.cluster.strand.twig]
+op = "sweep"
+line = "@axis"
+sides = 4
+
+[nodes.cluster.strand.twig_]
+op = "paint"
+what = "@twig"
+to = "flesh"
+colour = "1.05 * stalk_c"
+
+# Flowers sit all round the strand, close enough to hide it.
+[nodes.cluster.strand.beads_at]
+op = "points"
+on = "@axis"
+count = "clamp(floor(reach / 0.0065), 2, 40) * flower"
+at = { t = "0.06 + 0.94 * (i + 0.5) / n", a = "rand(0, 1)" }
+
+[nodes.cluster.strand.beads]
+op = "copy"
+what = "@bead"
+at = "@beads_at"
+fuse = true
+variants = 4
+size = "0.00208 + rand(0.0014, 0.0032)"
+
+[nodes.cluster.strand.bead.line]
+op = "line"
+start = [0, -1, 0]
+length = 2
+steps = 2
+rise = 90
+
+[nodes.cluster.strand.bead.ball]
+op = "sweep"
+line = "@line"
+radius = "1 - abs(2 * t - 1)"
+sides = 4
+
+[nodes.cluster.strand.bead.out]
+op = "paint"
+what = "@ball"
+to = "flesh"
+colour = "accent * draw(0.80, 1.15)"
+
+[nodes.cluster.strand.out]
+op = "merge"
+of = ["@twig_", "@beads"]
+
+[nodes.cluster.nut]
+away = "0.1898 * draw(0.96, 1.05)"
+
+[nodes.cluster.nut.stalk_line]
+op = "curve"
+steps = 8
+through = [[0, 0, 0], [0, 0.03, "0.5 * away"], [0, -0.004, "0.85 * away"]]
+thick = 0.005775
+
+[nodes.cluster.nut.stalk]
+op = "sweep"
+line = "@stalk_line"
+sides = 5
+
+[nodes.cluster.nut.stalk_]
+op = "paint"
+what = "@stalk"
+to = "flesh"
+colour = "0.9 * stalk_c"
+
+[nodes.cluster.nut.cap_line]
+op = "line"
+length = 0.0165
+steps = 2
+rise = 90
+
+[nodes.cluster.nut.cap]
+op = "sweep"
+line = "@cap_line"
+radius = "0.0495 * (1 - t ^ 2)"
+sides = 9
+
+[nodes.cluster.nut.cap_]
+op = "paint"
+what = "@cap"
+to = "flesh"
+colour = "rgb(0.24, 0.15, 0.07) * (0.7 + 0.5 * hash(floor(9 * a)))"
+
+[nodes.cluster.nut.at]
+op = "points"
+at = { y = -0.004, z = "0.85 * away" }
+
+[nodes.cluster.nut.body]
+op = "copy"
+what = "@fruit"
+at = "@at"
+fuse = true
+lean = "0 - draw(6, 16)"
+spin = "draw(0, 360)"
+
+[nodes.cluster.nut.lid]
+op = "copy"
+what = "@cap_"
+at = "@at"
+fuse = true
+sink = 0.008
+lean = -11
+
+[nodes.cluster.nut.out]
+op = "merge"
+of = ["@stalk_", "@body", "@lid"]
+
+# An egg, broadest a little below its stalk, with three keels.
+[nodes.cluster.nut.fruit.line]
+op = "line"
+start = [0, -0.235, 0]
+length = 0.235
+steps = 2
+rise = 90
+
+[nodes.cluster.nut.fruit.skin]
+op = "sweep"
+line = "@line"
+rings = 16
+sides = 24
+pace = "0.5 - 0.5 * cos(3.1416 * t)"
+radius = "0.0825 * sqrt(max(0, 1 - (2 * t - 1) ^ 2)) * (1 + 0.1 * (2 * t - 1)) * (1 - 0.264 * (1 - t) ^ 2) * (1 + 0.12 * (1.6 * (1 - abs(sin(9.4248 * a))) - 0.58) * (1.4 - 0.8 * t))"
+
+[nodes.cluster.nut.fruit.out]
+op = "paint"
+what = "@skin"
+to = "flesh"
+colour = "mix(rgb(0.155, 0.215, 0.04), rgb(0.3, 0.165, 0.065), smooth(1.3 * ripe - 0.15 + hue)) * (0.94 + 0.08 * t + 0.10 * sin(12.57 * a + 3 * t))"

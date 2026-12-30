@@ -164,6 +164,12 @@ size = "mix(rand(0.32, 0.55), rand(0.65, 1.15), spring)"
 variants = 3
 with = { tall_ = "long * 0.165", girth_ = "1.15 * thick_" }
 
+# A coil is stiff. Bent along its line, its turns would slide on each other.
+[nodes.coils_]
+op = "part"
+what = "@coils"
+still = true
+
 # The trunk wears a coat of roots, the feet of old fronds toward the top, and wool round the growing point.
 [nodes.roots_at]
 op = "points"
@@ -223,7 +229,7 @@ still = true
 
 [nodes.out]
 op = "merge"
-of = ["@trunk", "@coat_", "@crown", "@skirt", "@coils"]
+of = ["@trunk", "@coat_", "@crown", "@skirt", "@coils_"]
 
 # --- One frond: a stalk that arches over, and a blade of side branches with their leaflets -------------------------------------
 [nodes.frond]

@@ -275,3 +275,20 @@ fn a_leaf_has_a_picture_of_its_own() {
     let red = |x: usize| set.leaf_albedo.data[(64 * 128 + x) * 4];
     assert!(red(20) < 5 && red(100) > 250 && (50..53).contains(&set.leaf_sss.data[0]));
 }
+
+#[test]
+fn the_axis_of_a_plant_follows_its_trunk() {
+    let mut recipe = SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
+    let text = "line = { op = \"line\", length = 5, steps = 20, rise = 70, thick = 0.1 }\nout = { op = \"sweep\", line = \"@line\" }";
+    recipe.nodes = Some(toml::from_str(text).unwrap());
+    recipe.growth.trunk_radius = 0.1;
+    let (graph, _, _) = build(&recipe, 1, 1.0, Season::Summer, false);
+    let axis = graph.branches.points(sylva_core::BranchId(0));
+    assert!(axis[axis.len() - 1].z > 1.5, "{axis:?}");
+}
+
+#[test]
+fn what_keeps_still_does_so_among_others() {
+    let t = thing("at = { op = \"points\", count = 3 }\nball = { op = \"solid\", inside = \"1 - length(x, y, z)\", low = [-1.2, -1.2, -1.2], high = [1.2, 1.2, 1.2], cell = 0.3 }\nballs = { op = \"copy\", what = \"@ball\", at = \"@at\" }\nfirm = { op = \"part\", what = \"@balls\", still = true }\nout = { op = \"merge\", of = [\"@firm\"] }").unwrap();
+    assert!(t.copies.len() == 3 && t.copies.iter().all(|c| c.still));
+}

@@ -265,7 +265,6 @@ mod tests {
             shrub: None,
             vine: Default::default(),
             nodes: None,
-            palm: None,
             conifer: None,
             variant: None,
             is_static: false,
