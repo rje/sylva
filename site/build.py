@@ -95,6 +95,8 @@ icon = Image.open(PICS / "raw/amanita_mushroom.png")
 icon.crop((int(icon.width * .24), 0, int(icon.width * .73), icon.height)).resize((96, 98), Image.LANCZOS).save(OUT / "img/icon.png")
 if (PICS / "share.jpg").exists():
     shutil.copy(PICS / "share.jpg", OUT / "img/share.jpg")
+else:
+    print("no share.jpg: links to the page will show no picture")
 
 
 def nav(up=""):
