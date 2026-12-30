@@ -1,19 +1,17 @@
+recipe_version = 6
 id = "cliff"
 display_name = "Cliff face"
 family = "rock"
-solver = "deadwood"
+solver = "prop"
 default_seed = 5
 static = true
 
 [growth]
 height = 14
 crown_radius = 9.0
-crown_base = 0.0
 trunk_radius = 9.0
-exposed_roots = 0
 
 [bark]
-style = "smooth_grey"
 base_color = [0.20, 0.18, 0.15]
 crevice_color = [0.10, 0.095, 0.085]
 upper_color = [0.36, 0.34, 0.31]

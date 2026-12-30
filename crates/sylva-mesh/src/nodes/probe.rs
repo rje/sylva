@@ -107,7 +107,7 @@ impl Probe for Near {
 
 /// Triangles by where they stand on a grid that is seen along a slanting ray.
 #[derive(Debug)]
-struct Inside {
+pub(super) struct Inside {
     /// Corners as places on the grid, and how far along the ray.
     tris: Vec<[Vec3; 3]>,
     cells: HashMap<glam::IVec2, Vec<u32>>,
@@ -120,13 +120,9 @@ impl Inside {
         Vec3::new(p.x - 0.013_71 * p.y, p.z + 0.031_13 * p.y, p.y)
     }
 
-    fn new(t: &Thing) -> Self {
-        let mut copies = Vec::new();
-        t.copies.iter().for_each(|c| c.spread(&mut copies));
-        let mut tris: Vec<[Vec3; 3]> = Vec::new();
-        let mut add = |s: &Skin| tris.extend(s.m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| Self::seen(s.m.positions[i as usize]))));
-        add(&t.meshed());
-        copies.iter().for_each(|c| add(&c.moved()));
+    pub(super) fn new(t: &Thing) -> Self {
+        let s = t.whole();
+        let tris: Vec<[Vec3; 3]> = s.m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| Self::seen(s.m.positions[i as usize]))).collect();
         let size = tris.iter().map(|[a, b, c]| (a.max(*b).max(*c) - a.min(*b).min(*c)).truncate().max_element()).sum::<f32>() / tris.len().max(1) as f32;
         let wide = size.max(1e-5);
         let mut cells: HashMap<glam::IVec2, Vec<u32>> = HashMap::new();
@@ -144,7 +140,14 @@ impl Inside {
 
 impl Probe for Inside {
     fn at(&self, p: &Place) -> f32 {
-        let p = Self::seen(place(p));
+        self.count(place(p)) as f32
+    }
+}
+
+impl Inside {
+    /// How many closed surfaces lie round a place.
+    pub(super) fn count(&self, p: Vec3) -> i32 {
+        let p = Self::seen(p);
         let q = p.truncate();
         let mut sum = 0i32;
         for &i in self.cells.get(&(q / self.wide).floor().as_ivec2()).map_or(&[][..], |l| l) {
@@ -160,6 +163,6 @@ impl Probe for Inside {
                 sum += if area < 0.0 { 1 } else { -1 };
             }
         }
-        sum as f32
+        sum
     }
 }

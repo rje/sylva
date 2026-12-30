@@ -25,7 +25,7 @@ pub enum NodeInput {
 
 /// The operations that make and change things, and their inputs. `@` marks an input that takes a thing, `=` one that takes a word;
 /// all others take values. Every block also takes `when`.
-pub const OPS: [(&str, &[&str]); 19] = [
+pub const OPS: [(&str, &[&str]); 23] = [
     ("line", &["length", "steps", "rise", "veer", "start", "shift", "thick", "count", "wide", "low", "twist", "toward", "pull", "until", "@from", "way", "high", "stop"]),
     ("curve", &["through", "thick", "steps"]),
     ("project", &["@on", "along", "round", "side", "steps", "count", "thick"]),
@@ -40,9 +40,13 @@ pub const OPS: [(&str, &[&str]); 19] = [
     ("solid", &["inside", "low", "high", "cell"]),
     ("displace", &["@what", "by", "along", "lift"]),
     ("wear", &["@what", "steps", "soft", "hollows"]),
+    ("blend", &["@of", "@cut", "@within", "soft", "cell"]),
+    ("fracture", &["@what", "size", "gap", "@at", "cell"]),
+    ("coat", &["@what", "deep", "where"]),
+    ("settle", &["@what", "@on", "sink", "tip", "grip", "cell"]),
     ("voronoi", &["size", "piece", "gap", "depth"]),
     ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart", "plumb"]),
-    ("merge", &["@of"]),
+    ("merge", &["@of", "fuse"]),
     ("part", &["@what", "=called", "pick", "still", "limbs"]),
     ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "open", "tint", "flat"]),
 ];

@@ -1,0 +1,68 @@
+recipe_version = 6
+id = "stone_pile"
+display_name = "Snowy pile of stones"
+family = "rock"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 1.0
+crown_radius = 0.6
+trunk_radius = 0.5
+
+[bark]
+base_color = [0.33, 0.30, 0.26]
+crevice_color = [0.1, 0.1, 0.1]
+upper_color = [0.5, 0.5, 0.5]
+roughness = 0.85
+
+[nodes]
+
+# Forty stones fall on a heap, and snow falls on the stones.
+[nodes.foot]
+op = "points"
+count = 40
+at = { x = "0.5 * sqrt(rand(0, 1)) * sin(2.4 * i)", y = "0.3 + 0.12 * i", z = "0.5 * sqrt(rand(0, 1)) * cos(2.4 * i)" }
+[nodes.stone]
+[nodes.stone.shape]
+op = "solid"
+low = [-0.3, -0.3, -0.3]
+high = [0.3, 0.3, 0.3]
+cell = 0.02
+inside = "0.32 * hull(x / 0.32, y / 0.2, z / 0.26, 14)"
+[nodes.stone.out]
+op = "wear"
+what = "@shape"
+steps = 5
+[nodes.many]
+op = "copy"
+what = "@stone"
+at = "@foot"
+variants = 9
+turn = "rand(0, 360)"
+lean = "rand(0, 180)"
+size = "rand(0.6, 1.5)"
+[nodes.pile]
+op = "settle"
+what = "@many"
+[nodes.one]
+op = "merge"
+of = "@pile"
+fuse = true
+[nodes.stones]
+op = "paint"
+what = "@one"
+colour = "base * (0.8 + 0.5 * noise(6 * x, 6 * y, 6 * z))"
+
+[nodes.layer]
+op = "coat"
+what = "@one"
+deep = "0.05 * (0.6 + 0.8 * noise(5 * x, 5 * y, 5 * z))"
+[nodes.snow]
+op = "paint"
+what = "@layer"
+colour = "rgb(0.86, 0.89, 0.94)"
+[nodes.out]
+op = "merge"
+of = ["@stones", "@snow"]

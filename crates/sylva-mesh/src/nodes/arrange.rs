@@ -444,6 +444,10 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
             out.sways = t.sways.clone();
         }
     }
+    if b.number("fuse", 0.0)? > 0.0 {
+        out.skin = out.whole().into_owned();
+        out.copies.clear();
+    }
     out.firm &= !out.skin.m.indices.is_empty();
     Ok(out)
 }

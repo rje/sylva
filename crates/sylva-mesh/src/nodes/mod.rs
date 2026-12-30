@@ -9,6 +9,7 @@ mod probe;
 mod grow;
 mod reach;
 mod tree;
+mod settle;
 mod shape;
 mod solid;
 
@@ -346,6 +347,10 @@ impl Block<'_> {
             "paint" => shape::paint,
             "solid" => solid::solid,
             "wear" => solid::wear,
+            "blend" => solid::blend,
+            "fracture" => solid::fracture,
+            "coat" => shape::coat,
+            "settle" => settle::settle,
             "points" => arrange::points,
             "voronoi" => arrange::voronoi,
             "copy" => arrange::copy,
@@ -588,6 +593,18 @@ impl Thing {
             Some(s) if self.skin.m.positions.is_empty() => std::borrow::Cow::Owned(s.skin(0.0)),
             _ => std::borrow::Cow::Borrowed(&self.skin),
         }
+    }
+
+    /// Its surface and those of all copies it carries, as one.
+    fn whole(&self) -> std::borrow::Cow<'_, Skin> {
+        if self.copies.is_empty() {
+            return self.meshed();
+        }
+        let mut copies = Vec::new();
+        self.copies.iter().for_each(|c| c.spread(&mut copies));
+        let mut out = self.meshed().into_owned();
+        copies.iter().for_each(|c| out.join(&c.moved()));
+        std::borrow::Cow::Owned(out)
     }
 }
 

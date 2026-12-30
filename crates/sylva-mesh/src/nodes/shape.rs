@@ -926,3 +926,41 @@ fn boxed(s: &mut Skin, tile: f32) {
     out.smooth();
     *s = out;
 }
+
+/// A layer on a surface: `deep` metres thick where `where` is 1, thinning out to where it is 0. Only the layer, closed on all sides.
+pub(super) fn coat(b: &Block) -> Res<Thing> {
+    let what = b.thing("what")?;
+    let skin = what.whole();
+    let (deep, keep) = (b.formula("deep", 0.05)?, b.has("where").then(|| b.formula("where", 1.0)).transpose()?);
+    // What corners at one place share, so that the layer does not tear along seams and edges.
+    let n = skin.weld.iter().max().map_or(0, |m| *m as usize + 1);
+    let (mut way, mut thick) = (vec![Vec3::ZERO; n], vec![0.0f32; n]);
+    for (i, w) in skin.weld.iter().enumerate() {
+        way[*w as usize] += skin.m.normals[i];
+        // Without a word on it, it lies on what faces up, like snow.
+        let share = keep.as_ref().map_or_else(|| sylva_core::formula::smooth((skin.m.normals[i].y - 0.35) / 0.4), |k| k.num(&skin.place[i]).clamp(0.0, 1.0));
+        thick[*w as usize] = thick[*w as usize].max(share * deep.num(&skin.place[i]).max(0.0));
+    }
+    let most = thick.iter().copied().fold(0.0, f32::max);
+    let mut out = Thing { still: what.still, ..Default::default() };
+    let mut new: HashMap<(u32, bool), u32> = HashMap::new();
+    for t in skin.m.indices.as_chunks::<3>().0 {
+        if t.iter().all(|i| thick[skin.weld[*i as usize] as usize] <= 1e-3 * most) {
+            continue;
+        }
+        let mut side = |top: bool| t.map(|i| {
+            *new.entry((i, top)).or_insert_with(|| {
+                let w = skin.weld[i as usize] as usize;
+                // Its rim and its underside are hidden just below the surface.
+                let high = if top && thick[w] > 1e-3 * most { thick[w] } else { -0.15 * most };
+                let i = i as usize;
+                out.skin.corner(skin.m.positions[i] + way[w].normalize_or(Vec3::Y) * high, skin.m.uvs[i], skin.m.mat_ids[i], skin.place[i], 2 * w as u32 + u32::from(top && thick[w] > 1e-3 * most))
+            })
+        });
+        let ([a, b, c], [d, e, f]) = (side(true), side(false));
+        out.skin.face([a, b, c]);
+        out.skin.face([d, f, e]);
+    }
+    out.skin.smooth();
+    Ok(out)
+}

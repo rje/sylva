@@ -594,6 +594,7 @@ fn build_manifest_json(
         sylva_core::GrowthSolver::Succulent => "succulent",
         sylva_core::GrowthSolver::Fungi => "fungi",
         sylva_core::GrowthSolver::Deadwood => "deadwood",
+        sylva_core::GrowthSolver::Prop => "prop",
     };
     let uses_alpha_cards = asset.lods.as_ref().is_some_and(|l| l.uses_alpha_cards);
     let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };

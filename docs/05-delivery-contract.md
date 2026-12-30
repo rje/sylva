@@ -155,7 +155,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `schema_version` | string | `"2.4"` |
 | `species_id` | string | Also the base of file names |
 | `display_name` | string | For people |
-| `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood` |
+| `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood`, `prop` |
 | `solver` | string | Growth model, such as `excurrent` |
 | `seed` | integer | Unsigned, 64 bits |
 | `season` | string | Season the plant was built in |

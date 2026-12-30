@@ -87,6 +87,62 @@ fn a_solid_is_closed_and_wears_at_its_edges() {
     assert!(volume(&old) > 0.42, "the rest stays");
 }
 
+const CUBE: &str = "a = { op = \"solid\", inside = \"0.4 - max(abs(x), abs(y), abs(z))\", low = [-0.6, -0.6, -0.6], high = [0.6, 0.6, 0.6], cell = 0.04 }\n";
+const ROD: &str = "l = { op = \"line\", start = \"rgb(0, -1, 0)\", length = 2, rise = 90, steps = 4, thick = 0.1 }\nrod = { op = \"sweep\", line = \"@l\", sides = 24 }\n";
+
+#[test]
+fn solids_and_surfaces_blend() {
+    let of = |inputs: &str| thing(&format!("{CUBE}{ROD}out = {{ op = \"blend\", {inputs}, cell = 0.02 }}")).unwrap().meshed().into_owned();
+    let (cube, rod) = (0.512, 0.0314);
+    let all = [of("of = [\"@a\", \"@rod\"]"), of("of = \"@a\", cut = \"@rod\""), of("of = \"@a\", within = \"@rod\""), of("of = [\"@a\", \"@rod\"], soft = 0.15")];
+    assert!(all.iter().all(closed));
+    let [both, holed, core, soft] = all.each_ref().map(volume);
+    assert!((both - cube - 2.0 * rod * 0.6).abs() < 0.015, "{both}");
+    assert!((holed - cube + 0.8 * rod).abs() < 0.015, "{holed}");
+    assert!((core - 0.8 * rod).abs() < 0.006, "{core}");
+    assert!(soft > both + 0.002, "a wide seam fills the corner");
+}
+
+#[test]
+fn what_breaks_keeps_its_volume() {
+    let t = thing(&format!("{CUBE}out = {{ op = \"fracture\", what = \"@a\", size = 0.4, cell = 0.02 }}")).unwrap();
+    assert!(t.copies.len() > 5 && t.copies.len() == t.points.len());
+    let pieces: Vec<Skin> = t.copies.iter().map(Copied::moved).collect();
+    assert!(pieces.iter().all(closed));
+    let sum: f32 = pieces.iter().map(volume).sum();
+    // The edges are round, a cell or two wide.
+    assert!((0.43..0.513).contains(&sum), "{sum} of 0.512");
+    let one = thing(&format!("{CUBE}b = {{ op = \"fracture\", what = \"@a\", size = 0.4, cell = 0.02 }}\nout = {{ op = \"merge\", of = \"@b\", fuse = true }}")).unwrap();
+    // Another block draws other pieces.
+    assert!(one.copies.is_empty() && (volume(&one.skin) - sum).abs() < 0.03);
+}
+
+#[test]
+fn what_falls_lies_flat_and_on_top_of_each_other() {
+    let t = thing(r#"
+brick = { op = "solid", inside = "min(0.3 - abs(x), 0.05 - abs(y), 0.15 - abs(z))", low = [-0.4, -0.1, -0.2], high = [0.4, 0.1, 0.2], cell = 0.02 }
+at = { op = "points", count = 3, at = { x = "0.02 * i", y = "1 + i", z = 0 } }
+two = { op = "copy", what = "@brick", at = "@at", lean = 25, turn = 40 }
+out = { op = "settle", what = "@two" }
+"#).unwrap();
+    let tall = |c: &Copied| c.moved().m.positions.iter().fold((f32::INFINITY, f32::NEG_INFINITY), |(a, b), p| (a.min(p.y), b.max(p.y)));
+    let mut all: Vec<(f32, f32)> = t.copies.iter().map(tall).collect();
+    all.sort_by(|a, b| a.0.total_cmp(&b.0));
+    assert!(all[0].0.abs() < 0.01, "{all:?}");
+    assert!(all.iter().all(|(low, high)| high - low < 0.2), "each lies on its broad side: {all:?}");
+    assert!(all.last().unwrap().1 < 0.42, "{all:?}");
+}
+
+#[test]
+fn a_coat_is_closed_and_lies_on_top() {
+    let t = thing(&format!("{CUBE}out = {{ op = \"coat\", what = \"@a\", deep = 0.1 }}")).unwrap();
+    assert!(closed(&t.skin));
+    let v = volume(&t.skin);
+    // The top is 0.8 by 0.8 metres; the layer reaches a little below it.
+    assert!((0.05..0.1).contains(&v), "{v}");
+    assert!(t.skin.m.positions.iter().all(|p| p.y > 0.3 && p.y < 0.52));
+}
+
 #[test]
 fn packed_pieces_fill_the_face_and_do_not_overlap() {
     let t = thing("out = { op = \"voronoi\", size = [3, 1.2], piece = [0.3, 0.15], gap = 0 }").unwrap();

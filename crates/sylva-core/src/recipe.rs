@@ -123,6 +123,8 @@ pub enum GrowthSolver {
     Succulent,
     Fungi,
     Deadwood,
+    /// Not a plant: stones, walls and other things.
+    Prop,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
