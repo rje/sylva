@@ -4,7 +4,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 
 ## Main plants
 - **English oak, Norway spruce, wind:** when the detail level changes, some leaves move by up to 1.5 pixels (oak) and 1.1 (spruce) in the most extreme pose (limit 1). Skipped test: `wind_faults_planted_in_real_plants_are_caught`.
-- **Common reed, wind:** blades stretch by 5.88% in the most extreme pose (limit 5%).
+- **Common reed, wind:** blades stretch by 5.3% in the most extreme pose (limit 5%).
 - **Norway spruce, light:** lit from behind, the light stored in its needles is up to 31% off (limit 25%). Skipped test: `stored_light_matches_rays_where_a_camera_looks`.
 - **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers. Against the sun some of their cards flash pale grey as a whole.
 - **Norway spruce, close up:** needles within a few centimetres of the camera show that they are made of a few flat faces, and the bark of thin twigs is stretched along them. **Saguaro, close up:** where one rib stands in front of the next with bark on the one and green skin on the other, the edge reads as a seam. Gate 20 is red for these two.
@@ -17,7 +17,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **World tree, detail levels:** LOD1 covers 0.84 of the full plant (limit 0.88) and is a little dark (0.89, limit 0.90).
 - **Giant sequoia:** one limb bends a little tighter than it is thick (0.97 of its radius), in 3 of 36 plants. **Coast redwood:** the impostor has a colour or brightness just outside the limit (luma 0.90).
 - **Silk floss tree** stands still in the wind.
-- **Tufts in the wind:** `lavender` stretches by up to 12% at the limit and changes by up to 17 pixels between levels, though 18 of 24 plants keep every limit (1.1: 1 of 24); `acai_palm` stretches by up to 36% (1.1: 23%); cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
+- **Tufts in the wind:** `lavender` stretches by up to 8% at the limit (1.1: 4%) and changes by up to 17 pixels between levels, though 18 of 24 plants keep every limit (1.1: 1 of 24); `acai_palm` stretches by up to 14% (1.1: 23%); farthest away, the feet of `nipa_palm` slide by 26 mm in that pose (1.1: 0.3); stems of `common_poppy` that touch can part by 137 pixels (1.1: 5); cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
 - **Geometry.** The 278 plants that became graphs on 29 December 2026 were checked that day, 36 plants each: 270 are clean (about a hundred of them were checked before the last small changes). The others:
   `forest_floor_debris`: leaves lie on leaves, and the check looks for what holds each one only at its foot; to the eye it is fine. `spore_shrub` (417, in 3 of 36): stalks that end short of what carries them.
@@ -32,7 +32,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
   in `red_mangrove` (17) one stilt root bends tighter than it is thick. Wind, six trees, one plant each: some twigs of `italian_cypress` part by 31 pixels and of `norway_spruce` by 10 in the most extreme pose, `red_mangrove` stretches by 15%. Impostors of `norway_spruce` (0.87) and `italian_cypress` (0.72) are dark from high above.
 - **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `silver_birch` LOD3 1.20 from the side under a high sun, and thin from above
   (coverage 0.84). Impostors: `bracken_fern` 0.83 and `fan_palm` 0.88, each in 2 of 5 views; `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
-- **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 26% and those of the `coconut_palm` by 7% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose, some of the oil palm 4. The `date_palm` shifts by 3.6 pixels where LOD3 takes over.
+- **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 12% and those of the `coconut_palm` by 6% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose, some of the oil palm 4. The `date_palm` shifts by 3.6 pixels where LOD3 takes over.
   `pampas_grass` shifts by 22 pixels there. `lady_fern` stretches by 7%, `bracken_fern` by 9%, `tree_fern` by 13%. Palms, ferns and grasses were measured on 29 December 2026 as graphs, one plant each; `tree_fern` and `sago_palm` hardly move.
 - **Ferns in the wind, on all 24 seeds** (30 December 2026): in the most extreme pose some short edge of `bracken_fern` stretches to 2.6 times over its length (3.1 times in 1.1) and its feet slide by 2 cm in the soil, as in 1.1; a frond of `sword_fern` stretches by 5.6% at its far levels (limit 5%; 59% in 1.1). The figures for one plant each, above, are kinder than that.
 - **The wind check itself** compares stems that merely touch or cross, in `rosemary`, `rhododendron`, `grey_willow` and `banana_plant`, and reports tens of pixels there. What part of that is real is not known.

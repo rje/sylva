@@ -1144,6 +1144,8 @@ fn cuts(way: &Way, q: &CardQuad, metres: f32) -> (usize, bool) {
 /// A card along a stem lies on it like a ribbon: folded as the stem is, and only as wide as what grows on it. Flat, its far corners
 /// would be so far from the stem that they stretch when it bends.
 fn ribbon(way: &Way, points: &[Vec3], q: &CardQuad, (cuts, sideways): (usize, bool), most: usize) -> Strips {
+    /// Of the 5 % that gate 15 allows.
+    const MOST: f32 = 0.042;
     let (long, wide) = if sideways { (q.ax / q.grown, q.ay / q.grown) } else { (q.ay / q.grown, q.ax / q.grown) };
     if !follows(way, q, long) {
         return Strips::flat(cuts, sideways);
@@ -1171,19 +1173,38 @@ fn ribbon(way: &Way, points: &[Vec3], q: &CardQuad, (cuts, sideways): (usize, bo
             (r.lo, r.hi) = (-1.0, 1.0);
         }
     }
-    // Where the stem turns sharply, the middle of a long strip lies off it, and its edges stretch.
+    // How much the edges of a strip stretch when the stem bends: as far as its ends turn apart, about the part of the stem between them.
+    // Where the stem turns sharply that lies off the middle of a long strip. And a stem that rises and droops is level with the card
+    // twice, so from one line to the next the card may change sides and leave out the arch.
     let strain = |w: &[Rung]| {
         let at = |r: &Rung, x: f32| q.center + long * r.t + wide * (x * q.grown) + q.normal * r.lift;
-        let (on, _) = way.level(q.center + long * (0.5 * (w[0].t + w[1].t)), long.normalize());
-        let turn = w[0].held.zip(w[1].held).map_or(0.0, |(a, b)| (a.g - b.g).abs() * sylva_core::wind::LIMB_LIMIT);
-        let edge = |a: Vec3, b: Vec3| turn * (0.5 * (a + b)).distance(on) / a.distance(b).max(1e-6);
-        edge(at(&w[0], w[0].lo), at(&w[1], w[1].lo)).max(edge(at(&w[0], w[0].hi), at(&w[1], w[1].hi)))
+        let (a, b) = w[0].held.zip(w[1].held).map_or((0.0, 0.0), |(a, b)| (a.g, b.g));
+        let on = way.on(0.5 * (a + b));
+        let edge = |a: Vec3, b: Vec3| (0.5 * (a + b)).distance(on) / a.distance(b).max(1e-6);
+        (a - b).abs() * sylva_core::wind::LIMB_LIMIT * edge(at(&w[0], w[0].lo), at(&w[1], w[1].lo)).max(edge(at(&w[0], w[0].hi), at(&w[1], w[1].hi)))
     };
-    let worst = strips.0.windows(2).map(strain).fold(1e-6, f32::max);
-    if cuts < most && worst > 0.036 {
+    let worst = |s: &Strips| s.0.windows(2).map(strain).fold(1e-6, f32::max);
+    if cuts < most && worst(&strips) > 0.036 {
         return ribbon(way, points, q, (cuts + 1, sideways), most);
     }
-    strips.2 = (0.042 / worst).max(1.0);
+    // What still stretches too much is shared with the lines beside it. They then hold together, but move a little less like the stem.
+    // A broad tuft on a short stem can do that well. A long frond would be seen to change its place from one level to the next.
+    let gives = if (hi - lo) * wide.length() > 0.8 * long.length() { 0.03 } else { 0.08 };
+    for _ in 0..40 {
+        if worst(&strips) <= gives {
+            break;
+        }
+        for k in 0..cuts {
+            let much = 1.0 - gives / strain(&strips.0[k..k + 2]).max(gives);
+            let [a, b] = [k, k + 1].map(|k| strips.0[k].held.map_or(0.0, |h| h.g));
+            // A foot stays on what carries it.
+            let share = if a < 0.02 { 0.0 } else if b < 0.02 { 1.0 } else { 0.5 };
+            let set = |r: &mut Rung, g: f32| r.held = Some(Address::new(0, g, 0.0));
+            set(&mut strips.0[k], a + (b - a) * much * share);
+            set(&mut strips.0[k + 1], b - (b - a) * much * (1.0 - share));
+        }
+    }
+    strips.2 = (MOST / worst(&strips)).max(1.0);
     strips
 }
 

@@ -600,6 +600,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
     let mut parts: HashMap<*const Thing, sylva_core::ProtoId> = HashMap::new();
     let all = spread(&out.copies);
     let bending = limbs::bend(&all);
+    let own = out.sways.as_ref().filter(|_| !limbs::stub(&out));
     for c in &all {
         let id = *parts.entry(Arc::as_ptr(&c.piece)).or_insert_with(|| {
             let whole = c.piece.meshed();
@@ -617,11 +618,11 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
         });
         plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
     }
-    if !all.is_empty() && (out.firm || out.sways.is_none() && !bending.is_empty() && !plant.body.is_empty()) {
+    if !all.is_empty() && (out.firm || own.is_none() && !bending.is_empty() && !plant.body.is_empty()) {
         // The body stands like a wall, or lies there like a cushion. What grows on it sways from where it stands.
         plant.graph.limbs = Some(sylva_core::Limbs { body: vec![None; plant.body.positions.len()], organs: vec![(None, 0.0, sylva_core::Hold::Twig); all.len()], ..Default::default() });
     }
-    Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()))
+    Ok(plant.finish_on(recipe.growth.trunk_radius, own))
 }
 
 impl Copied {

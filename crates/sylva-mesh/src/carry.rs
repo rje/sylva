@@ -91,6 +91,16 @@ impl<'a> Way<'a> {
         (best.1, Address::new(0, self.arc.at(best.2 / (line.len().max(2) - 1) as f32), 0.0))
     }
 
+    /// The point of the stem at this share of its length.
+    pub fn on(&self, g: f32) -> Vec3 {
+        let line = self.stem.map_or(&[][..], |s| &s.line);
+        let last = line.len().max(2) - 1;
+        let share = |k: usize| self.arc.at(k as f32 / last as f32);
+        let k = (1..last).find(|&k| share(k) >= g).unwrap_or(last);
+        let (from, to) = (share(k - 1), share(k));
+        line.get(k - 1).zip(line.get(k)).map_or(Vec3::ZERO, |(a, b)| a.lerp(*b, ((g - from) / (to - from).max(1e-6)).clamp(0.0, 1.0)))
+    }
+
     /// Along a stem: the place on its line. Otherwise the way from the foot, as a share of the longest.
     pub fn at(&self, p: Vec3) -> Address {
         match self.stem {

@@ -453,6 +453,15 @@ fn pumpkins_rest_on_the_soil() {
     assert!(seen > 8, "{seen}");
 }
 
+/// Short bases that hold the stems of a clump together would tip over in the wind and take them along.
+#[test]
+fn a_stub_is_no_trunk() {
+    for id in ["common_reed", "foxglove", "garden_tulip"] {
+        let limbs = shipped(id, 0, 1.0).0.limbs;
+        assert!(limbs.is_none_or(|l| l.branches.is_empty() && l.organs.iter().all(|o| o.0.is_none())), "{id}: stems hang on the stub");
+    }
+}
+
 /// The wall behind a climber stands still and can be left out; shoots stand on the stems.
 #[test]
 fn climbers_grow_on_a_wall_that_can_go() {

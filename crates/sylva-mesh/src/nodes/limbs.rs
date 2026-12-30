@@ -8,6 +8,9 @@ use sylva_core::{BranchId, BranchRole, Hold, Limbs};
 /// The most copies that bend each in its own way, the longest kinds first. More of them, such as the leaves of a tree, go with their limb.
 const BENDING: usize = 500;
 
+/// What is shorter than this share of the plant is not seen to bend.
+pub(super) const SHORT: f32 = 0.05;
+
 /// A copy where it stands, and the one that carries it.
 struct Item {
     copy: Copied,
@@ -26,9 +29,15 @@ fn list(copies: &[Copied], by: Option<(usize, Copied)>, out: &mut Vec<Item>, tak
     }
 }
 
+/// A stub that stems stand on, at least seven times as tall as itself, is no trunk. It would tip over in the wind and take them along.
+pub(super) fn stub(t: &Thing) -> bool {
+    let long = |t: &Thing| t.sways.as_ref().map_or(0.0, |s| s.line.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>());
+    long(t) * 7.0 < t.copies.iter().filter(|c| !c.still).map(|c| c.size.y * long(&c.piece)).fold(0.0, f32::max)
+}
+
 /// A tuft that bends as a fan is no rod that others could hang on.
 fn bears(t: &Thing) -> bool {
-    t.sways.as_ref().is_some_and(|s| !s.fan) && !t.still && !t.copies.is_empty() && !t.skin.m.indices.is_empty()
+    t.sways.as_ref().is_some_and(|s| !s.fan) && !t.still && !t.copies.is_empty() && !t.skin.m.indices.is_empty() && !stub(t)
 }
 
 /// Whether anything that sways carries something.
@@ -50,7 +59,7 @@ fn bending(items: &[Item], carries: &[bool]) -> std::collections::HashSet<String
             None => kind.2 = false,
         }
     }
-    let mut kinds: Vec<_> = kinds.into_iter().filter(|(_, (reach, _, all))| *all && *reach > 0.05 * tall).collect();
+    let mut kinds: Vec<_> = kinds.into_iter().filter(|(_, (reach, _, all))| *all && *reach > SHORT * tall).collect();
     kinds.sort_by(|a, b| b.1.0.total_cmp(&a.1.0).then(a.0.cmp(b.0)));
     let mut room = BENDING;
     kinds.retain(|(_, (_, n, _))| *n <= room && { room -= n; true });
@@ -104,7 +113,7 @@ pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
         let key = Arc::as_ptr(&c.piece);
         let skin = c.piece.meshed();
         // Bare wood that is there only once is a limb as well.
-        let bare = !skin.m.indices.is_empty() && !c.piece.still && skin.m.mat_ids.iter().all(|k| *k == 0);
+        let bare = !skin.m.indices.is_empty() && !c.piece.still && !stub(&c.piece) && skin.m.mat_ids.iter().all(|k| *k == 0);
         if let Some(s) = c.piece.sways.as_ref().filter(|_| used[&key] == 1 && (bare || bears(&c.piece)) && !c.still) {
             let last = s.line.len() - 1;
             let count = last.min(24);

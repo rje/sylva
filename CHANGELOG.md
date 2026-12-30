@@ -4,6 +4,13 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.2.4 (30 December 2026)
+
+- **Reeds, tulips and other clumps move in the wind again.** The short base that holds their stems together counted as a trunk since they became graphs, and carried them as stiff rods. The tips of the common reed travelled 0.6 pixels, now 91 (1.1: 80); foxglove, cattail, leek, elephant ear and dozens more were the same.
+- **Cards along a stem stretch less in extreme wind.** The açaí palm by at most 14% over 24 plants (36% in 1.2.3, 23% in 1.1), the fan palm by 12% (26%), lavender by 8% (12%; 4% in 1.1).
+
+Shapes and textures are the same as in 1.2.3; the wind data of these plants and the far cards of palms and tufts differ.
+
 ## 1.2.3 (30 December 2026)
 
 - **What a detail level leaves out stays out farther away.** A level that was just over its budget dropped a few parts, and the next one, made of cheaper cards, drew them again: fronds of the açaí palm vanished and came back. Its levels now move alike in the wind to within 1.4 pixels over 24 plants (75 in 1.2.2, 1.9 in 1.1).
