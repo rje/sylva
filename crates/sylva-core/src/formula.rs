@@ -255,6 +255,9 @@ impl Formula {
 #[derive(Clone, Debug)]
 pub struct Field {
     steps: Vec<Step>,
+    /// How far each step moves on along `u` and `v`, by the metre, apart from what comes back after each tile. Not a number where that
+    /// cannot be told from the formula.
+    runs: Vec<glam::Vec2>,
     out: Vec<u32>,
 }
 
@@ -265,7 +268,8 @@ enum Step {
     Op(Op, [u32; 3], u8),
     /// `min` and `max` of more than three.
     Many(Op, Vec<u32>),
-    Pattern(Pattern, u32, [u32; 4], u8),
+    /// Last, how far each coordinate runs by the metre.
+    Pattern(Pattern, u32, [u32; 4], u8, [f32; 4]),
     Rand(u32, [u32; 2]),
     Keys(u32, Vec<(f32, u32)>, Join),
     Rows(u32, u32, Box<Field>),
@@ -288,7 +292,7 @@ impl Field {
 
     /// Several formulas that share what they have in common.
     pub fn several(all: &[Formula]) -> Self {
-        let mut field = Self { steps: vec![], out: vec![] };
+        let mut field = Self { steps: vec![], runs: vec![], out: vec![] };
         let (mut shared, mut same) = (HashMap::default(), HashMap::default());
         field.out = all.iter().map(|f| field.lay(f, &mut shared, &mut same)).collect();
         field
@@ -313,7 +317,8 @@ impl Field {
             }
             Pattern(p, seed, a) => {
                 let ids: Vec<u32> = a.iter().map(|f| self.lay(f, shared, same)).collect();
-                Step::Pattern(*p, *seed, std::array::from_fn(|k| ids.get(k).copied().unwrap_or(0)), ids.len().min(4) as u8)
+                let far = std::array::from_fn(|k| ids.get(k).map_or(0.0, |k| self.runs[*k as usize].abs().max_element()));
+                Step::Pattern(*p, *seed, std::array::from_fn(|k| ids.get(k).copied().unwrap_or(0)), ids.len().min(4) as u8, far)
             }
             Rand(site, a) | Draw(site, a) => Step::Rand(*site, [self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)]),
             Keys(at, keys, join) => Step::Keys(self.lay(at, shared, same), keys.iter().map(|k| (k.0, self.lay(&k.1, shared, same))).collect(), *join),
@@ -335,18 +340,41 @@ impl Field {
             Step::Is(v) => Some(Alike::Is(v.to_array().map(f32::to_bits))),
             Step::Var(i) => Some(Alike::Var(*i)),
             Step::Op(o, ids, n) => Some(Alike::Op(*o, *ids, *n)),
-            Step::Pattern(p, seed, ids, n) => Some(Alike::Pattern(*p, *seed, *ids, *n)),
+            Step::Pattern(p, seed, ids, n, _) => Some(Alike::Pattern(*p, *seed, *ids, *n)),
             _ => None,
         };
         if let Some(&k) = key.as_ref().and_then(|k| same.get(k)) {
             return k;
         }
+        self.runs.push(self.run_of(&step));
         self.steps.push(step);
         let k = self.steps.len() as u32 - 1;
         if let Some(key) = key {
             same.insert(key, k);
         }
         k
+    }
+
+    /// How far a step moves on along `u` and `v` by the metre.
+    fn run_of(&self, step: &Step) -> glam::Vec2 {
+        use glam::Vec2;
+        let of = |k: u32| self.runs[k as usize];
+        let is = |k: u32| if let Step::Is(v) = self.steps[k as usize] { Some(v.x) } else { None };
+        match step {
+            Step::Var(U) => Vec2::X,
+            Step::Var(V) => Vec2::Y,
+            // Patterns come back after each tile, and so do waves that fit.
+            Step::Is(_) | Step::Var(_) | Step::Pattern(..) | Step::Seen(..) | Step::Op(Op::Wave | Op::Sin | Op::Cos | Op::Fract, ..) => Vec2::ZERO,
+            Step::Op(Op::Add, [a, b, _], _) => of(*a) + of(*b),
+            Step::Op(Op::Sub, [a, b, _], _) => of(*a) - of(*b),
+            Step::Op(Op::Neg, [a, ..], _) => -of(*a),
+            Step::Op(Op::Mul, [a, b, _], _) if is(*a).is_some() => of(*b) * is(*a).unwrap(),
+            Step::Op(Op::Mul, [a, b, _], _) if is(*b).is_some() => of(*a) * is(*b).unwrap(),
+            Step::Op(Op::Div, [a, b, _], _) if is(*b).is_some_and(|b| b != 0.0) => of(*a) / is(*b).unwrap(),
+            Step::Op(_, ids, n) if ids[..*n as usize].iter().all(|k| of(*k) == Vec2::ZERO) => Vec2::ZERO,
+            Step::Many(_, ids) if ids.iter().all(|k| of(*k) == Vec2::ZERO) => Vec2::ZERO,
+            _ => Vec2::NAN,
+        }
     }
 
     /// Whether it depends on this variable.
@@ -421,7 +449,7 @@ impl Step {
             Step::Var(i) => places.iter().all(|p| p.of[*i] == first.of[*i]) && grid(),
             Step::Op(_, ids, n) => ids[..*n as usize].iter().all(|k| level[*k as usize]),
             Step::Many(_, ids) => ids.iter().all(|k| level[*k as usize]),
-            Step::Pattern(_, _, ids, n) => ids[..*n as usize].iter().all(|k| level[*k as usize]) && grid(),
+            Step::Pattern(_, _, ids, n, _) => ids[..*n as usize].iter().all(|k| level[*k as usize]) && grid(),
             Step::Keys(at, keys, _) => level[*at as usize] && keys.iter().all(|k| level[k.1 as usize]),
             Step::Seen(_, at) => level[*at as usize],
             Step::Rand(..) | Step::Rows(..) | Step::Edge(..) | Step::Ask(_) => false,
@@ -449,8 +477,8 @@ impl Step {
                 }
                 each!(Add Sub Mul Div Pow Neg Less More And Or Min Max Clamp Mix Smooth Abs Sin Cos Wave Floor Fract Round Sqrt Exp Atan2 Length Rgb)
             }
-            Step::Pattern(kind, seed, ids, count) => {
-                if *count == 2 && matches!(kind, Pattern::Noise | Pattern::Ridged) && flat_row(*kind, *seed, of(ids[0]), of(ids[1]), places, out) {
+            Step::Pattern(kind, seed, ids, count, far) => {
+                if *count == 2 && matches!(kind, Pattern::Noise | Pattern::Ridged) && flat_row(*kind, *seed, of(ids[0]), of(ids[1]), far, places, out) {
                     return;
                 }
                 if matches!(kind, Pattern::Noise | Pattern::Ridged | Pattern::Ring) && solid_row(*kind, *seed, std::array::from_fn(|k| (k < *count as usize).then(|| of(ids[k]))), places, out) {
@@ -459,7 +487,7 @@ impl Step {
                 let mut held = Held::none();
                 for (i, o) in out.iter_mut().enumerate() {
                     let a = ids.map(|k| done[k as usize * n + i]);
-                    *o = pattern(*kind, *seed, &a[..*count as usize], &places[i], &mut held);
+                    *o = pattern(*kind, *seed, &a[..*count as usize], far, &places[i], &mut held);
                 }
             }
             Step::Seen(q, at) => q.row(of(*at), out),
@@ -475,7 +503,7 @@ impl Step {
             Step::Var(i) => (Vec3::splat(p.of[*i]), p.change(*i)),
             Step::Op(o, a, n) => op(*o, &a.map(v)[..*n as usize]),
             Step::Many(o, a) => op(*o, &a.iter().map(|k| v(*k)).collect::<Vec<_>>()),
-            Step::Pattern(k, seed, a, n) => pattern(*k, *seed, &a.map(v)[..*n as usize], p, &mut Held::none()),
+            Step::Pattern(k, seed, a, n, far) => pattern(*k, *seed, &a.map(v)[..*n as usize], far, p, &mut Held::none()),
             Step::Rand(site, a) => {
                 let f = unit(splitmix64(p.element ^ 0x5EED) ^ (u64::from(*site) << 20));
                 (v(a[0]).0.lerp(v(a[1]).0, f), 0.0)
@@ -685,9 +713,9 @@ fn slopes(square: Vec3, turn: IVec3, seed: u32) -> [glam::Vec2; 4] {
 }
 
 /// In a picture that repeats, a pattern does so after as many whole cells as fit; its scale gives way a little. This is how many, and by
-/// how much, for a coordinate that changes by `wide` from one sample to the next.
-fn fitted(wide: f32, p: &Place) -> (i32, f32) {
-    let far = if p.wrap > 0.0 && p.cell > 0.0 { wide / p.cell * p.wrap } else { 0.0 };
+/// how much, for a coordinate that runs `run` cells by the metre, or if that is not known changes by `wide` from one sample to the next.
+fn fitted(run: f32, wide: f32, p: &Place) -> (i32, f32) {
+    let far = if p.wrap <= 0.0 || p.cell <= 0.0 { 0.0 } else if run.is_nan() { wide / p.cell * p.wrap } else { run * p.wrap };
     if far > 0.01 { (far.round().max(1.0) as i32, far.round().max(1.0) / far) } else { (0, 1.0) }
 }
 
@@ -697,12 +725,12 @@ fn seen(wide: f32, fine: f32) -> f32 {
 }
 
 /// The same as [`pattern`] for flat noise in a row of a picture, many places at a time. Not where the scale changes along the row.
-fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], places: &[Place], out: &mut [Known]) -> bool {
+fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], far: &[f32; 4], places: &[Place], out: &mut [Known]) -> bool {
     let (n, p, across, up) = (out.len(), &places[0], x[0].1, y[0].1);
     if p.wrap <= 0.0 || n > ROW || x.iter().any(|v| v.1 != across) || y.iter().any(|v| v.1 != up) {
         return false;
     }
-    let ((tx, sx), (ty, sy)) = (fitted(across, p), fitted(up, p));
+    let ((tx, sx), (ty, sy)) = (fitted(far[0], across, p), fitted(far[1], up, p));
     let (turns, w) = (IVec3::new(tx, ty, 0), across.max(up));
     let ridged = kind == Pattern::Ridged;
     let (mut sum, mut weight, mut all, mut fine) = ([0.0f32; ROW], [1.0f32; ROW], 0.0, 1.0);
@@ -866,7 +894,7 @@ fn solid_row(kind: Pattern, seed: u32, a: [Option<&[Known]>; 4], places: &[Place
     true
 }
 
-fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place, held: &mut Held) -> Known {
+fn pattern(kind: Pattern, seed: u32, a: &[Known], far: &[f32; 4], p: &Place, held: &mut Held) -> Known {
     let c = |k: usize| a.get(k).map_or(0.0, |v| v.0.x);
     let part = |k: usize| a.get(k).map_or(0.0, |v| v.1);
     // How far the pattern's own coordinates move from one sample to the next.
@@ -874,7 +902,7 @@ fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place, held: &mut Held) ->
     let (mut at, mut turns) = (Vec3::new(c(0), c(1), c(2)), IVec3::ZERO);
     if p.wrap > 0.0 && p.cell > 0.0 {
         for k in 0..3 {
-            let (turn, scale) = fitted(part(k), p);
+            let (turn, scale) = fitted(far[k], part(k), p);
             turns[k] = turn;
             at[k] *= scale;
         }
@@ -1201,7 +1229,9 @@ mod tests {
 
     #[test]
     fn flat_patterns_repeat_with_the_picture() {
-        for text in ["noise(7 * u, 3 * v)", "ridged(7 * u, 3 * v)", "cells(7 * u, 3 * v).y", "cells(7 * u, 3 * v, 0, 2.33).y", "cells(7 * u, 3 * v).z", "flakes(7 * u, 3 * v).x"] {
+        for text in ["noise(7 * u, 3 * v)", "ridged(7 * u, 3 * v)", "cells(7 * u, 3 * v).y", "cells(7 * u, 3 * v, 0, 2.33).y", "cells(7 * u, 3 * v).z", "flakes(7 * u, 3 * v).x",
+            // Bent by another pattern, even far more finely, it still comes back after the same way.
+            "cells(3 * (u + 0.2 * noise(2 * u, v)), 2 * (v + 0.4 * (noise(19 * u, 2 * v) - 0.5))).y", "ridged(9 * (u + 0.1 * noise(5 * u, 5 * v)), 2 * v)"] {
             let look = |u: f32, v: f32| at(text, &Place { wrap: 1.0, cell: 0.001, ..Default::default() }.with(U, u).with(V, v));
             let seen: Vec<f32> = (0..50).map(|k| look(0.013 + k as f32 * 0.019, 0.37)).collect();
             assert!(seen.iter().any(|v| (v - seen[0]).abs() > 0.05), "{text} is flat");

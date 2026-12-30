@@ -428,4 +428,6 @@ The work to build them, in processor instructions for one plant each: 4,012 bill
 
 Built twice, 10 of 532 plants differed: pieces shared by groups that run side by side took the sky of whichever came first. The way of the sky, rounded to fourteen, is now part of what they share. `upright` counts as asking for the sky.
 
+The bark picture of 50 plants, redwoods among them, had a hard seam at the upper edge of each tile. A pattern repeats after a whole number of cells, and that number was guessed from how fast its coordinate changes; bending the coordinate with noise made the guess far too high. Now it is read from the formula: how far the coordinate runs over one tile, without what comes back. No check looked for seams. A picture of the redwood beside the old one showed them.
+
 Still open: `prickly_pear` stores five times what it did (634,000 triangles), one pad for each way and size; `forest_moss_cushion`, `crystal_tree` and `hardy_fuchsia` take four times the work or more, though all are quick.
