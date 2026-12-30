@@ -736,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-core"
-version = "1.2.4"
+version = "1.2.5"
 dependencies = [
  "glam",
  "image",
@@ -747,7 +747,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-growth"
-version = "1.2.4"
+version = "1.2.5"
 dependencies = [
  "glam",
  "sylva-core",
@@ -755,7 +755,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-mesh"
-version = "1.2.4"
+version = "1.2.5"
 dependencies = [
  "glam",
  "image",
@@ -767,7 +767,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-py"
-version = "1.2.4"
+version = "1.2.5"
 dependencies = [
  "anyhow",
  "pyo3",
@@ -780,7 +780,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-species"
-version = "1.2.4"
+version = "1.2.5"
 dependencies = [
  "anyhow",
  "sylva-core",
@@ -789,7 +789,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-usd"
-version = "1.2.4"
+version = "1.2.5"
 dependencies = [
  "anyhow",
  "glam",

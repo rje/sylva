@@ -87,8 +87,11 @@ wall_high = "height + 0.05"
 courses = "max(1, round(wall_high / 0.25))"
 per_course = "floor(1 + 2 * wall_wide / 0.49)"
 course = "floor(i / per_course)"
-joint_a = "clamp(-wall_wide + 0.49 * (i - course * per_course + 0.5 * (i - course * per_course > 0.5) * (hash(i, 7) - 0.5) - 0.8 * (i - course * per_course > 0.5) * hash(course, 3)), -wall_wide, wall_wide)"
-joint_b = "mix(clamp(-wall_wide + 0.49 * (i + 1 - course * per_course + 0.5 * (hash(i + 1, 7) - 0.5) - 0.8 * hash(course, 3)), -wall_wide, wall_wide), wall_wide, i - course * per_course > per_course - 1.5)"
+stone = "i - course * per_course"
+shove = "0.8 * hash(course, 3)"
+# One stone ends where the next begins, so both sides are the same formula, for i and for i + 1.
+joint_a = "mix(clamp(-wall_wide + 0.49 * (stone - 0.25 + 0.5 * fract(0.618034 * i) - shove), -wall_wide, wall_wide), -wall_wide, stone < 0.5)"
+joint_b = "mix(clamp(-wall_wide + 0.49 * (stone + 0.75 + 0.5 * fract(0.618034 * (i + 1)) - shove), -wall_wide, wall_wide), wall_wide, stone > per_course - 1.5)"
 
 [nodes.trunks]
 op = "line"
@@ -740,7 +743,7 @@ start = [0, -0.5, 0]
 op = "sweep"
 line = "@post"
 sides = 4
-section = ["0.5 * (1 - 2 * (abs(a - 0.5) < 0.24))", "0.5 * (1 - 2 * (a > 0.49))"]
+section = ["0.5 - (abs(a - 0.375) < 0.2)", "0.5 - (abs(a - 0.625) < 0.2)"]
 
 [nodes.block.out]
 op = "paint"

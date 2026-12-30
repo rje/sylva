@@ -465,14 +465,21 @@ fn a_stub_is_no_trunk() {
 /// The wall behind a climber stands still and can be left out; shoots stand on the stems.
 #[test]
 fn climbers_grow_on_a_wall_that_can_go() {
-    for id in ["english_ivy", "wisteria_vine"] {
+    for id in ["english_ivy", "wisteria_vine", "honeysuckle", "rangoon_creeper"] {
         let text = std::fs::read_to_string(format!("{}/../../recipes/{id}.toml", env!("CARGO_MANIFEST_DIR"))).unwrap();
         let build = |support: &str| {
             let recipe = SpeciesRecipe::from_toml(&text.replace("support = 1", support)).unwrap();
-            super::build(&recipe, 3, 1.0, Season::Spring, true)
+            super::build(&recipe, 3, 1.0, Season::Spring, false)
         };
         let (with, without) = (build("support = 1"), build("support = 0"));
         let low = |body: &MeshData| body.positions.iter().map(|p| p.z).fold(0.0, f32::min);
+        // The stones lie in front of a slab. More of them than slab means that some lie in each other and flicker.
+        let front = |z: f32| -> f32 {
+            let faces = with.1.indices.chunks(3).map(|t| [0, 1, 2].map(|k| with.1.positions[t[k] as usize]));
+            faces.filter(|t| t.iter().all(|p| (p.z - z).abs() < 1e-3)).map(|[a, b, c]| 0.5 * (b - a).cross(c - a).z).filter(|area| *area > 0.004).sum()
+        };
+        let share = front(0.0) / front(-0.008);
+        assert!((0.88..0.97).contains(&share), "{id}: stones cover {share} of their wall");
         assert!(low(&with.1) < -0.2 && low(&without.1) > -0.15, "{id}: {} {}", low(&with.1), low(&without.1));
         assert!(with.0.limbs.as_ref().is_some_and(|l| l.body.iter().all(Option::is_none)), "{id}: the wall sways");
         for foot in without.0.organs.position.iter().step_by(23) {

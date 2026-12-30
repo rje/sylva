@@ -4,6 +4,12 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.2.5 (30 December 2026)
+
+- **The wall behind the four climbers no longer flickers.** Since 1.2.0 neighbouring stones lay up to 30 cm in each other with their faces at the same depth, which Sylva's own pictures do not show but Blender did, as dark noisy stones; any engine would have the same. Stones now end where the next begins, and each is a full box: its back and one side had been cut off at a slant.
+
+English ivy, honeysuckle, Rangoon creeper and wisteria differ in their wall; all other plants are the same as in 1.2.4.
+
 ## 1.2.4 (30 December 2026)
 
 - **Reeds, tulips and other clumps move in the wind again.** The short base that holds their stems together counted as a trunk since they became graphs, and carried them as stiff rods. The tips of the common reed travelled 0.6 pixels, now 91 (1.1: 80); foxglove, cattail, leek, elephant ear and dozens more were the same.
