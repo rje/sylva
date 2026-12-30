@@ -767,7 +767,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                         _ => look.deep(),
                     };
                     // Deeper furrows than this would turn thin wood inside out.
-                    let limit = limit.clamp(0.0, 0.4 * rad);
+                    let limit = limit.min(0.4 * rad).max(0.0);
                     let spot = Spot { at: p + radial * rad, out: radial, turn: ang, along: place.along, t, radius: r_rads[ri], level: order, fork: fork_scar_w.max(0.3 * collar_sw) };
                     let cell = TAU * rad / sides as f32;
                     let (relief, colour) = look.at(&spot, cell);
