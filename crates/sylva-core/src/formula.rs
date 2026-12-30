@@ -459,6 +459,8 @@ fn op(o: Op, a: &[Known]) -> Known {
         Op::Round => (v(0).round(), 0.0),
         Op::Sqrt => (all(v(0).x.max(0.0).sqrt()), 0.5 * w(0) / v(0).x.max(1e-4).sqrt()),
         Op::Exp => (all(v(0).x.exp()), w(0) * v(0).x.exp()),
+        // Of one place or direction, or of the numbers given.
+        Op::Length if a.len() == 1 => (all(v(0).length()), widest),
         Op::Length => (all(a.iter().map(|k| k.0.x * k.0.x).sum::<f32>().sqrt()), widest),
         Op::Rgb => (Vec3::new(v(0).x, v(1).x, v(2).x), widest),
         Op::Part(k) => (all(v(0)[k as usize]), w(0)),
@@ -750,7 +752,7 @@ mod tests {
     #[test]
     fn sums_come_out_right() {
         let p = Place::default().with(T, 0.5);
-        for (text, want) in [("1 + 2 * 3", 7.0), ("-2 ^ 2", -4.0), ("(1 - 3) ^ 2", 4.0), ("(1 - 3) ^ 3", -8.0), ("(1 - 3) ^ 0.5", 0.0), ("(1 - t) * wide", 1.0), ("t > 0.2 and t < 0.4", 0.0), ("rgb(1, 2, 3).y", 2.0), ("8 / 2 / 2", 2.0), ("smooth(0, 1, t)", 0.5), ("rows(1, 2, 1 + 2 * k)", 0.25)] {
+        for (text, want) in [("1 + 2 * 3", 7.0), ("-2 ^ 2", -4.0), ("(1 - 3) ^ 2", 4.0), ("(1 - 3) ^ 3", -8.0), ("(1 - 3) ^ 0.5", 0.0), ("(1 - t) * wide", 1.0), ("t > 0.2 and t < 0.4", 0.0), ("rgb(1, 2, 3).y", 2.0), ("8 / 2 / 2", 2.0), ("smooth(0, 1, t)", 0.5), ("rows(1, 2, 1 + 2 * k)", 0.25), ("length(3, 4)", 5.0), ("length(rgb(2, 3, 6))", 7.0)] {
             assert!((at(text, &p) - want).abs() < 1e-6, "{text} gave {}", at(text, &p));
         }
         for text in ["1 +", "foo(2)", "2 3", "(1", "min(1)", ""] {

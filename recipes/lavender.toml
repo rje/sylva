@@ -43,26 +43,319 @@ sss_color = [0.42, 0.50, 0.32]    # backlit translucency linear RGB [0..1]
 roughness = 0.86                  # matte velvety sage/lavender (kills glossy spheres)
 
 # A grey-green cushion on a woody base, with hundreds of thin bare flower stalks.
-[herb]
-stems = 300.0
-shoots = 230.0
-shoot_length = 0.18
-seasons = ["leafy", "bloom", "ripe", "leafy"]
-winter_color = [0.27, 0.31, 0.27]
-dry_color = [0.26, 0.20, 0.13]
+[nodes]
+bloom = "summer * (1 - dead)"
+spent = "max(dead, autumn)"
+dry = "max(dead, 0.85 * autumn)"
+green = "mix(leaf, rgb(0.27, 0.31, 0.27), winter * (1 - dead))"
+stem_c = "mix(rgb(0.15, 0.205, 0.085), rgb(0.26, 0.20, 0.13), dry)"
+grown = "0.35 + 0.65 * min(age, 1)"
+tall = "height * (0.15 + 0.85 * min(age, 1.1))"
+crowd = "min(age, 1.3) ^ 1.4"
+wide = "crown_radius * grown"
+# Old plants fall open in the middle.
+open_ = "0.9 * max(0, age - 1)"
 
-[herb.leaf]
-kind = "narrow"
-count = 26.0                      # leaves on a shoot
+# Every shoot and stalk grows from one of eleven branches and leans out to its side of the plant.
+aside = "rand(-0.4, 0.4)"
+along_ = "rgb(way.x, 0, way.z) / length(rgb(way.x, 0, way.z))"
+fan_way = "along_ * cos(aside) + rgb(along_.z, 0, 0 - along_.x) * sin(aside)"
 
-[herb.spike]
-length = 0.05
-spacing = 0.0070
-gap = 0.012                       # below the second whorl (m)
-flowers = 9.0
-calyx_length = 0.0070
-calyx_color = [0.10, 0.062, 0.25]
-open = 0.25
+# Leafy shoots fill a low dome: where the tip of each lies, and the way there from its foot.
+l_open = "mix(cos(open_), cos(1.45), (i + rand(0, 1)) / n)"
+l_side = "sqrt(max(0, 1 - l_open ^ 2))"
+l_lean = "sqrt(2 * (1 - l_open)) * (1 + (1 - l_open) / 12)"
+l_far = "0.15 + 0.85 * min(1, l_lean / 1.45)"
+l_tip = "(fan_way * l_side + rgb(0, l_open, 0)) * rand(0.72, 1.02) / sqrt((l_side / (0.74 * wide)) ^ 2 + (l_open / (0.52 * tall)) ^ 2)"
+l_way = "l_tip - rgb(x, y, z)"
+
+# Flower stalks reach a wider and higher one.
+h_open = "mix(cos(open_), cos(1.32), (i + rand(0, 1)) / n)"
+h_side = "sqrt(max(0, 1 - h_open ^ 2))"
+h_lean = "sqrt(2 * (1 - h_open)) * (1 + (1 - h_open) / 12)"
+h_far = "0.15 + 0.85 * min(1, h_lean / 1.32)"
+h_tip = "(fan_way * h_side + rgb(0, h_open, 0)) * rand(0.8, 1.03) / sqrt((h_side / wide) ^ 2 + (h_open / tall) ^ 2)"
+h_way = "h_tip - rgb(x, y, z)"
+
+[nodes.branches_line]
+op = "line"
+count = 11
+length = "wide * (0.25 + 0.17 * rand(0, 1))"
+steps = 5
+rise = "57.3 * (0.25 + 0.45 * rand(0, 1) + 0.5 * t)"
+veer = "57.29578 * (0.571199 * i + rand(-0.2, 0.2))"
+start = [0, -0.015, 0]
+thick = "trunk_radius * grown * (1 - 0.55 * t)"
+
+[nodes.branches_skin]
+op = "sweep"
+line = "@branches_line"
+sides = 7
+
+[nodes.branches]
+op = "part"
+what = "@branches_bark"
+called = "branches"
+still = true
+
+[nodes.branches_bark]
+op = "paint"
+what = "@branches_skin"
+colour = "base * mix(1, 0.8, t)"
+
+[nodes.shoots_at]
+op = "points"
+on = "@branches_line"
+count = "round(shoot_count * crowd / 11)"
+at = { t = "l_far" }
+
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@shoots_at"
+frame = "l_way"
+turn = "rand(-29, 29)"
+size = "clamp(length(l_way) / (0.18 * grown), 0.4, 1.35)"
+tint = "rand(-0.7, 0.7)"
+variants = 6
+
+[nodes.stalks_at]
+op = "points"
+on = "@branches_line"
+count = "round(stem_count * crowd * max(bloom, spent) / 11)"
+at = { t = "h_far" }
+
+[nodes.stalks]
+op = "copy"
+what = "@stalk"
+at = "@stalks_at"
+frame = "h_way"
+turn = "rand(-29, 29)"
+size = "clamp(length(h_way) / (0.92 * tall), 0.4, 1.35)"
+tint = "rand(-0.7, 0.7)"
+variants = 6
+
+[nodes.out]
+op = "merge"
+of = ["@branches", "@shoots", "@stalks"]
+
+# --- A shoot with narrow leaves in crossed pairs, crowded toward its tip, and tufts of small ones in their axils ---------------
+[nodes.shoot]
+long = "0.18 * grown"
+turned = "draw(0, 360)"
+pair = "floor(i / 2)"
+pair_t = "0.20 + 0.80 * (pair / (13 - 1)) ^ 0.85"
+grade = "(0.75 + 0.5 * pair_t) * (1 - 2.4 * max(0, pair_t - 0.8))"
+pair4 = "floor(i / 4)"
+pair4_t = "0.20 + 0.80 * (pair4 / (13 - 1)) ^ 0.85"
+
+[nodes.shoot.axis]
+op = "line"
+length = "long"
+steps = 6
+rise = 90
+shift = ["draw(-0.05, 0.05) * long * t * t", 0, "0.12 * long * t * t"]
+thick = "0.0016 - 0.0008 * t"
+
+[nodes.shoot.tube]
+op = "sweep"
+line = "@axis"
+sides = 5
+
+[nodes.shoot.wood]
+op = "paint"
+what = "@tube"
+colour = "mix(base, 0.9 * green, t)"
+
+[nodes.shoot.leaves_at]
+op = "points"
+on = "@axis"
+count = "2 * 13"
+at = { t = "pair_t" }
+
+# Lower leaves spread, the youngest stand up around the tip.
+[nodes.shoot.leaves]
+op = "copy"
+what = "@needle"
+at = "@leaves_at"
+frame = "way"
+turn = "turned + 90 * pair + 180 * i + rand(-11.5, 11.5)"
+fuse = true
+with = { steep = "57.3 * (0.45 + 0.95 * t ^ 2 + rand(-0.15, 0.15))", reach = "leaf_length * grade * rand(0.85, 1.1)", broad = "leaf_width * (0.7 + 0.3 * grade)", tone = "rand(0.85, 1.12)" }
+
+[nodes.shoot.tufts_at]
+op = "points"
+on = "@axis"
+count = "4 * 13"
+at = { t = "pair4_t" }
+where = "t < 0.85"
+
+[nodes.shoot.tufts]
+op = "copy"
+what = "@needle"
+at = "@tufts_at"
+frame = "way"
+turn = "turned + 90 * pair4 + 180 * i + mix(-28.6, 28.6, i - 4 * pair4 > 1.5) + rand(-23, 23)"
+fuse = true
+with = { steep = "rand(40, 69)", reach = "leaf_length * rand(0.27, 0.46)", broad = "0.55 * leaf_width", tone = "rand(0.95, 1.2)" }
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@wood", "@leaves", "@tufts"]
+
+# A blunt, narrow leaf, rolled at the edges.
+[nodes.needle]
+half_ = { op = "ramp", by = "t", join = "straight", keys = [[0, 0.55], [0.25, 0.9], [0.5, 1], [0.8, 0.85], [1, 0.3]] }
+
+[nodes.needle.line]
+op = "line"
+length = "reach"
+steps = 4
+rise = "steep - 57.3 * draw(0.1, 0.6) * t"
+
+[nodes.needle.face]
+op = "sheet"
+line = "@line"
+left = "0.5 * broad * half_"
+right = "0.5 * broad * half_"
+fold = -21.8
+
+[nodes.needle.out]
+op = "paint"
+what = "@face"
+to = "leaf"
+colour = "green * tone * (0.85 + 0.2 * t + 0.24 * abs(q - 0.5))"
+uv = ["q", "t"]
+
+# --- A bare stalk with a spike of flowers in whorls ----------------------------------------------------------------------------
+[nodes.stalk]
+long = "0.92 * tall"
+spike = "max(spike_length * draw(0.8, 1.15) * grown, 0.018)"
+whorls = "max(1, round((spike - 0.012) / 0.007))"
+# The lowest whorl stands apart from the others, which crowd toward the tip.
+rise_ = "(i > 0.5) * (0.012 + (spike - 0.012) * (max(0, i - 1) / max(1, whorls - 1)) ^ 0.85)"
+
+[nodes.stalk.axis]
+op = "line"
+length = "long"
+steps = 9
+rise = 90
+shift = ["draw(-0.06, 0.06) * long * t * t", 0, "draw(0.03, 0.08) * long * t * t"]
+thick = "tall * (0.0023 - 0.00063 * t)"
+
+[nodes.stalk.tube]
+op = "sweep"
+line = "@axis"
+sides = 4
+
+[nodes.stalk.wood]
+op = "paint"
+what = "@tube"
+colour = "stem_c * mix(0.9, 1.08, t)"
+
+[nodes.stalk.whorls_at]
+op = "points"
+on = "@axis"
+count = "whorls + 1"
+at = { t = "1 - (spike - rise_) / long" }
+
+# Each whorl is turned by a quarter against the one below.
+[nodes.stalk.whorls_]
+op = "copy"
+what = "@whorl"
+at = "@whorls_at"
+frame = "way"
+turn = "90 * i"
+fuse = true
+with = { up_ = "i / whorls", few = "mix(1, 0.7, i < 0.5)", last_ = "i > whorls - 0.5" }
+
+[nodes.stalk.out]
+op = "merge"
+of = ["@wood", "@whorls_"]
+
+# Two groups of flowers on opposite sides.
+[nodes.whorl]
+flowers_n = "max(2, round(9 * (1 - 0.35 * up_) * few))"
+fan = "(floor(i / 2) + 0.5) / floor((flowers_n + 1) / 2) - 0.5"
+
+[nodes.whorl.at]
+op = "points"
+count = "flowers_n"
+
+[nodes.whorl.out]
+op = "copy"
+what = "@flower"
+at = "@at"
+turn = "180 * i + 126 * fan + rand(-7, 7)"
+lean = "57.3 * (1.05 - 0.65 * up_ - 0.25 * last_ + rand(-0.15, 0.15))"
+size = "0.007 * rand(0.85, 1.1) * (1 - 0.2 * up_)"
+fuse = true
+variants = 4
+with = { open_flower = "(rand(0, 1) < 0.25) * bloom" }
+
+# --- A flower, one high: a ribbed tube, and in some an open corolla ------------------------------------------------------------
+[nodes.flower]
+bright = "draw(0.8, 1.2)"
+calyx_c = "mix(rgb(0.10, 0.062, 0.25), rgb(0.26, 0.20, 0.13), 0.85 * dry)"
+shade_ = { op = "ramp", by = "y", join = "straight", keys = [[0, 0.8], [0.55, 1], [0.93, 0.9], [1, 1.5]] }
+
+[nodes.flower.outline]
+op = "curve"
+through = [[0, 0, 0.11], [0, 0.55, 0.215], [0, 0.93, 0.155], [0, 1, 0]]
+
+[nodes.flower.turned]
+op = "revolve"
+line = "@outline"
+sides = 5
+open = true
+
+[nodes.flower.tube]
+op = "paint"
+what = "@turned"
+to = "flesh"
+colour = "calyx_c * bright * shade_"
+uv = ["0.4 * a + draw(0, 1)", "0.4 * t + draw(0, 1)"]
+
+[nodes.flower.lobes_at]
+op = "points"
+count = "5 * open_flower"
+at = { y = 0.95 }
+
+# Two large lobes toward the top of the spike, three smaller ones below.
+[nodes.flower.lobes]
+op = "copy"
+what = "@lobe"
+at = "@lobes_at"
+turn = "180 + mix(mix(24, -24, i > 0.5), mix(mix(126, -126, i > 2.5), 180, i > 3.5), i > 1.5)"
+fuse = true
+with = { tone = "bright", lobe_l = "mix(0.62, mix(0.46, 0.52, i > 3.5), i > 1.5)", lobe_w = "mix(0.49, mix(0.37, 0.40, i > 3.5), i > 1.5)" }
+
+[nodes.flower.out]
+op = "merge"
+of = ["@tube", "@lobes"]
+
+[nodes.lobe]
+broad_ = { op = "ramp", by = "t", join = "straight", keys = [[0, 0.45], [0.4, 0.95], [0.7, 1], [1, 0.35]] }
+
+[nodes.lobe.line]
+op = "line"
+length = "lobe_l"
+steps = 3
+rise = "draw(29, 52) - draw(34, 69) * t"
+
+[nodes.lobe.face]
+op = "sheet"
+line = "@line"
+left = "0.5 * lobe_w * broad_"
+right = "0.5 * lobe_w * broad_"
+fold = 8.5
+
+[nodes.lobe.out]
+op = "paint"
+what = "@face"
+to = "flesh"
+colour = "accent * tone * (0.75 + 0.35 * t)"
+uv = ["q", "t"]
 
 # Each seed draws its own plant from these ranges.
 [individuals]

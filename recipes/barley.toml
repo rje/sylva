@@ -43,26 +43,401 @@ autumn_color = [0.52, 0.40, 0.19] # autumn albedo linear RGB [0..1]
 sss_color = [0.82, 0.64, 0.20]    # backlit translucency linear RGB [0..1]
 roughness = 0.52                  # PBR roughness [0.2..1.0]
 
-# A tuft of straws, each with a slim ear that hides behind bristles twice its length: green in spring, ripe and hanging over in summer,
-# stubble in autumn and a young crop in winter.
-[herb]
-stems = 17.0
-shoots = 26.0
-lean = 0.24
-seasons = ["bloom", "ripe", "cut", "leafy"]
-winter_color = [0.08, 0.17, 0.05]
-dry_color = [0.56, 0.41, 0.18]
+# A tuft of straws, each with an ear: green in spring, ripe in summer, stubble in autumn and a young crop in winter.
+[nodes]
+# A late sowing lags behind: still in leaf when the others flower, and in flower when they are ripe.
+young = "(age < 0.45) * (1 - dead)"
+half = "(age < 0.65) * (1 - young) * (1 - dead)"
+leafy = "(1 - dead) * max(winter, young)"
+cut = "(1 - dead) * autumn * (1 - young)"
+ripe = "max(dead, summer * (1 - young - half))"
+dry = "max(max(dead, cut), 0.85 * ripe)"
+green = "mix(mix(leaf, rgb(0.08, 0.17, 0.05), winter * (1 - dead)), rgb(0.075, 0.15, 0.06), (1 - winter) * max(young, half * (spring + summer)))"
+stem_c = "mix(rgb(0.13, 0.21, 0.08), rgb(0.56, 0.41, 0.18), dry)"
+ear_c = "mix(mix(green, rgb(0.22, 0.29, 0.09), 0.7), accent, ripe)"
+grown = "0.35 + 0.65 * min(age, 1)"
+tall = "height * (0.15 + 0.85 * min(age, 1.1))"
+crowd = "min(age, 1.3) ^ 1.4"
+az = "i * 137.508 + rand(-17, 17)"
+off = "sqrt((i + 0.5) / n)"
+away = "crown_radius * grown * off * rand(0.85, 1.1)"
+# Ripe ears nod with the wind, more or less the same way.
+lee = "draw(0, 360)"
+# A place in the tuft; those at its rim lean outward.
+tilt = "1.7 + 13.75 * off ^ 2 + rand(-2.3, 2.9)"
 
-[herb.leaf]
-kind = "grass"
+[nodes.straws_at]
+op = "points"
+count = "stem_count * crowd * (1 - leafy) * (1 - cut)"
+at = { x = "away * sin(az / 57.3)", y = -0.004, z = "away * cos(az / 57.3)" }
 
-[herb.ear]
-length = 0.078
-spikelets = 23
-florets = 3.0
-scale = [0.0105, 0.0036]          # length and width of a scale (m)
-awn = 0.133
-nod = 2.6
+[nodes.straws]
+op = "copy"
+what = "@straw"
+at = "@straws_at"
+turn = "az"
+lean = "tilt"
+spin = "mix(rand(0, 360), lee - az + rand(-69, 69), ripe)"
+size = "rand(0.84, 1)"
+tint = "rand(-0.6, 0.6)"
+variants = 6
+
+[nodes.shoots_at]
+op = "points"
+count = "26 * crowd * leafy"
+at = { x = "away * sin(az / 57.3)", y = -0.004, z = "away * cos(az / 57.3)" }
+
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@shoots_at"
+turn = "az"
+lean = "tilt"
+spin = "rand(0, 360)"
+size = "rand(0.84, 1)"
+tint = "rand(-0.6, 0.6)"
+variants = 6
+
+[nodes.stubs_at]
+op = "points"
+count = "stem_count * crowd * cut"
+at = { x = "away * sin(az / 57.3)", y = -0.004, z = "away * cos(az / 57.3)" }
+
+[nodes.stubs]
+op = "copy"
+what = "@stub"
+at = "@stubs_at"
+turn = "az"
+lean = "tilt"
+size = "rand(0.75, 1.1)"
+tint = "rand(-0.6, 0.6)"
+variants = 6
+
+[nodes.out]
+op = "merge"
+of = ["@straws", "@shoots", "@stubs"]
+
+# --- A straw: joints with a sheath and a blade each, and an ear on a long bare neck --------------------------------------------
+[nodes.straw]
+nod = "57.3 * mix(draw(0, 0.25), 2.6 * draw(0.2, 1), ripe)"
+# It sets off in a slightly new direction at each joint.
+w0 = "draw(0, 6.28)"
+w1 = "draw(0, 6.28)"
+w2 = "draw(0, 6.28)"
+w3 = "draw(0, 6.28)"
+k0 = "draw(0.005, 0.03) * max(0, t - 0.06)"
+k1 = "draw(0.005, 0.03) * max(0, t - 0.17)"
+k2 = "draw(0.005, 0.03) * max(0, t - 0.31)"
+k3 = "draw(0.005, 0.03) * max(0, t - 0.49)"
+thin = "trunk_radius * (1 - 0.5 * t)"
+ear_l = "spike_length * draw(0.88, 1.1) * grown"
+up_ = "i / (n - 1)"
+round_ = "draw(0, 360)"
+# Where the four joints are, and how long the sheaths above them.
+joint_t = { op = "ramp", by = "i", join = "straight", keys = [[0, 0.06], [1, 0.17], [2, 0.31], [3, 0.49]] }
+sheath_share = { op = "ramp", by = "i", join = "straight", keys = [[0, 0.08], [1, 0.11], [2, 0.15], [3, 0.18]] }
+
+# Nearly all of the nod is in the neck.
+[nodes.straw.axis]
+op = "line"
+length = "tall"
+steps = 32
+rise = "88.8 - nod * t ^ 9"
+shift = ["tall * (k0 * sin(w0) + k1 * sin(w1) + k2 * sin(w2) + k3 * sin(w3))", 0, "tall * (k0 * cos(w0) + k1 * cos(w1) + k2 * cos(w2) + k3 * cos(w3))"]
+thick = "thin"
+
+[nodes.straw.tube]
+op = "sweep"
+line = "@axis"
+sides = 6
+
+[nodes.straw.stalk]
+op = "paint"
+what = "@tube"
+colour = "stem_c * mix(0.85, 1.1, t)"
+
+[nodes.straw.joints_at]
+op = "points"
+on = "@axis"
+count = 4
+at = { t = "joint_t" }
+
+[nodes.straw.joints]
+op = "copy"
+what = "@joint"
+at = "@joints_at"
+fuse = true
+lean = 90
+with = { r_ = "thin", sheath_l = "tall * sheath_share", around = "round_ + 180 * i + rand(-23, 23)", reach = "leaf_length * grown * rand(0.8, 1.1) * mix(mix(0.8, 1.05, i > 0.5), 0.75, i > 2.5)", gone = "(i < 0.5) * (dry > 0)" }
+
+[nodes.straw.spikelets_at]
+op = "points"
+on = "@axis"
+count = 23
+at = { t = "1 - ear_l * (1 - 0.93 * up_) / tall", a = "0.17 + 0.5 * i + 0.25 * (up_ > 0.999)" }
+
+# Spikelets sit in two ranks; the one at the tip stands across them.
+[nodes.straw.spikelets]
+op = "copy"
+what = "@spikelet"
+at = "@spikelets_at"
+fuse = true
+with = { u_ = "up_", bare_ = "i < 2.5", big = "grown * min(1, 0.45 + 0.2 * i) * (1 - 0.25 * smooth((up_ - 0.6) / 0.4))" }
+
+[nodes.straw.out]
+op = "merge"
+of = ["@stalk", "@joints", "@spikelets"]
+
+# A joint, swollen and darker, with a sheath above it and a blade at the sheath's end.
+[nodes.joint.knot_line]
+op = "line"
+start = [0, -0.004, 0]
+length = 0.008
+steps = 4
+rise = 90
+thick = "r_ * (0.98 + 0.42 * smooth((0.5 - abs(t - 0.5)) / 0.3))"
+
+[nodes.joint.knot]
+op = "sweep"
+line = "@knot_line"
+sides = 7
+
+[nodes.joint.knot_]
+op = "paint"
+what = "@knot"
+colour = "0.65 * stem_c"
+
+[nodes.joint.sheath_line]
+op = "line"
+start = [0, 0.002, 0]
+length = "sheath_l"
+steps = 2
+rise = 90
+thick = "r_ * (1.35 - 0.15 * t ^ 2)"
+
+[nodes.joint.sheath]
+op = "sweep"
+line = "@sheath_line"
+sides = 7
+
+[nodes.joint.sheath_]
+op = "paint"
+what = "@sheath"
+colour = "mix(green, stem_c, mix(0.6, 0.3, t))"
+
+# The lowest blade of a ripe straw has gone.
+[nodes.joint.blade_at]
+op = "points"
+count = "1 - gone"
+at = { y = "sheath_l" }
+
+[nodes.joint.blade_]
+op = "copy"
+what = "@blade"
+at = "@blade_at"
+fuse = true
+turn = "around"
+with = { steep = "60 - 20 * dry + rand(-8.6, 8.6)", over = "rand(52, 109) + 69 * dry", wide = "leaf_width * (1 - 0.4 * dry)", tone = "green * rand(0.85, 1.15)" }
+
+[nodes.joint.out]
+op = "merge"
+of = ["@knot_", "@sheath_", "@blade_"]
+
+# --- A blade; it wears one of eight scanned pictures ---------------------------------------------------------------------------
+[nodes.blade]
+half_ = "0.5 * wide * (0.72 + 0.28 * min(1, t / 0.15)) * (1 - t ^ 2.4)"
+column = "floor(draw(0, 7.99))"
+
+[nodes.blade.line]
+op = "line"
+length = "reach"
+steps = 10
+rise = "steep - over * t ^ 1.5"
+shift = ["draw(-0.10, 0.10) * reach * t * t", 0, 0]
+twist = "draw(-63, 63) * (1 + 2 * dry) * t * t"
+
+[nodes.blade.face]
+op = "sheet"
+line = "@line"
+left = "half_"
+right = "half_"
+fold = "17.7 + 33 * dry"
+
+[nodes.blade.out]
+op = "paint"
+what = "@face"
+to = "leaf"
+colour = "tone * (0.78 + 0.30 * t + 0.10 * abs(q - 0.5))"
+uv = ["(column + 0.05 + 0.9 * q) / 8", "0.002 + 0.996 * t"]
+
+# --- A spikelet: two empty husks at the foot, then the florets, each a little higher and nearer the middle --------------------
+[nodes.spikelet]
+long_ = "0.0105 * big"
+wide_ = "0.0036 * big"
+flank = "1 - 2 * (i - 2 * floor(i / 2))"
+empty = "i < 1.5"
+nth = "max(0, i - 2)"
+part_ = "mix(1 - 0.05 * nth, 0.74, empty)"
+splay = "mix(max(0, 0.30 - 0.09 * nth), 0.42, empty)"
+raised = "(0.10 + 0.10 * nth) * (1 - empty)"
+way_ = "rgb(flank * splay, 0.30 - 0.05 * raised, 1)"
+# The husk that carries a bristle, and where its tip is.
+awn_flank = "1 - 2 * (i - 2 * floor(i / 2))"
+awn_part = "1 - 0.05 * i"
+awn_way0 = "rgb(awn_flank * (0.30 - 0.09 * i), 0.295 - 0.005 * i, 1)"
+awn_way = "awn_way0 / length(awn_way0)"
+lie = "rgb(0.08 * awn_flank, 0.115 + 0.015 * i, 0.10 + 0.10 * i) * long_ + awn_way * 0.93 * awn_part * long_"
+bristle = "awn_length * grown * (0.55 + 0.5 * u_)"
+
+[nodes.spikelet.husks_at]
+op = "points"
+count = "2 + round(3)"
+at = { x = "flank * mix(0.08, 0.13, empty) * long_", y = "(0.10 + 0.15 * raised) * long_", z = "raised * long_" }
+
+[nodes.spikelet.husks]
+op = "copy"
+what = "@husk"
+at = "@husks_at"
+fuse = true
+frame = "way_"
+size = "rgb(0.9 * wide_, long_, 0.9 * wide_) * part_"
+variants = 5
+
+[nodes.spikelet.awns_at]
+op = "points"
+count = "min(3, round(3)) * (1 - bare_)"
+at = { x = "lie.x", y = "lie.y", z = "lie.z" }
+
+
+[nodes.spikelet.awns]
+op = "copy"
+what = "@awn"
+at = "@awns_at"
+fuse = true
+frame = "awn_way + rgb(rand(-0.1, 0.1), rand(-0.08, 0.12), 0.6)"
+size = "rgb(1, bristle * rand(0.6, 1.05), 1)"
+
+[nodes.spikelet.out]
+op = "merge"
+of = ["@husks", "@awns"]
+
+[nodes.husk]
+shade_ = { op = "ramp", by = "y", join = "straight", keys = [[0, 0.62], [0.34, 0.95], [0.62, 1], [0.88, 1.12], [1, 1.2]] }
+
+[nodes.husk.outline]
+op = "curve"
+through = [[0, 0, 0.275], [0, 0.34, 0.5], [0, 0.62, 0.45], [0, 0.88, 0.21], [0, 1, 0]]
+
+[nodes.husk.turned]
+op = "revolve"
+line = "@outline"
+sides = 6
+open = true
+
+[nodes.husk.out]
+op = "paint"
+what = "@turned"
+to = "flesh"
+colour = "ear_c * shade_ * draw(0.88, 1.1)"
+uv = ["0.4 * a + draw(0, 1)", "0.4 * t + draw(0, 1)"]
+
+# A bristle, one long.
+[nodes.awn.line]
+op = "line"
+steps = 2
+rise = 90
+thick = "0.00024 * (1 - t ^ 1.4)"
+
+[nodes.awn.tube]
+op = "sweep"
+line = "@line"
+sides = 3
+
+[nodes.awn.out]
+op = "paint"
+what = "@tube"
+to = "flesh"
+colour = "ear_c * (1.05 + 0.2 * t)"
+
+# --- A leafy shoot: rolled sheaths, with blades in two ranks -------------------------------------------------------------------
+[nodes.shoot]
+long = "0.8 * leaf_length * grown"
+rolled = "long * draw(0.22, 0.34)"
+
+[nodes.shoot.line]
+op = "line"
+length = "rolled"
+steps = 3
+rise = 90
+thick = "0.16 * leaf_width * (1.3 - 0.7 * t)"
+
+[nodes.shoot.tube]
+op = "sweep"
+line = "@line"
+sides = 5
+
+[nodes.shoot.sheath]
+op = "paint"
+what = "@tube"
+colour = "mix(1.2 * green + 0.04, green, t)"
+
+[nodes.shoot.blades_at]
+op = "points"
+count = 4
+at = { y = "rolled * (0.42 + 0.183 * i)" }
+
+# The youngest blade is the highest and the straightest.
+[nodes.shoot.blades]
+op = "copy"
+what = "@blade"
+at = "@blades_at"
+fuse = true
+turn = "180 * i + rand(-26, 26)"
+with = { steep = "48.7 + 9.55 * i + rand(-8, 8)", over = "(91.7 - 17.2 * i) * rand(0.6, 1.25)", reach = "long * rand(0.6, 1)", wide = "leaf_width * rand(0.5, 0.75)", tone = "green * rand(0.85, 1.15)" }
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@sheath", "@blades"]
+
+# --- Stubble: a cut straw in what is left of its sheath ------------------------------------------------------------------------
+[nodes.stub.line]
+op = "line"
+length = "tall * draw(0.14, 0.20)"
+steps = 2
+rise = 88.8
+thick = "trunk_radius * (1 - 0.1 * t)"
+
+[nodes.stub.tube]
+op = "sweep"
+line = "@line"
+sides = 7
+
+[nodes.stub.stalk]
+op = "paint"
+what = "@tube"
+colour = "stem_c * mix(0.8, 1.1, t)"
+
+[nodes.stub.sleeve_line]
+op = "line"
+start = [0, "0.07 * tall", 0]
+length = "0.07 * tall"
+steps = 2
+rise = 88.8
+thick = "trunk_radius * (1.17 + 0.12 * t)"
+
+[nodes.stub.sleeve]
+op = "sweep"
+line = "@sleeve_line"
+sides = 7
+
+[nodes.stub.sleeve_]
+op = "paint"
+what = "@sleeve"
+colour = "stem_c * mix(0.85, 0.95, t)"
+
+[nodes.stub.out]
+op = "merge"
+of = ["@stalk", "@sleeve_"]
 
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]

@@ -25,7 +25,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `growth` | [GrowthParams](#growthparams) |  |  |
 | `bark` | [BarkParams](#barkparams) |  |  |
 | `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
-| `herb` | [HerbForm](#herbform) |  | Herbs with upright stems, each ending in a head, a spike or an ear. |
 | `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
 | `broadleaf` | [BroadleafForm](#broadleafform) |  | How a broadleaf tree differs from an oak. |
 | `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
@@ -37,7 +36,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `static` | true or false |  | Never moves: exported without bones, wind and seasonal tint. |
 | `wind` | [WindParams](#windparams) |  | Suggested motion for engines with a simple wind shader, passed on in the manifest. |
 | `lod` | [LodParams](#lodparams) |  |  |
-| `accent_color` | 3 numbers |  | Colour of what stands out, as the builder understands it: the plumes of a tussock, the spines and teeth of a rosette, the ripe ears of a herb, the open flowers of a climber. Builders whose tables name their own colours do not read it. |
+| `accent_color` | 3 numbers |  | Colour of what stands out, as the builder understands it: in a graph `accent`, on a climber the open flowers. Builders whose tables name their own colours do not read it. |
 | `accent_scan` | text |  | Name of a built-in scan for the accent material, laid out for the plant that uses it. |
 | `accent_roughness` | number | `0.72` | Roughness of flowers, fruit, spines and mushroom flesh. |
 | `variation` | number | `1.0` | How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand. |
@@ -170,25 +169,6 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 | `blend` | 4 numbers |  | Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres. |
 | `second_order` | true or false | `false` | Whether second-order branches near the trunk are sculpted into the boughs they grow on. |
 | `upper` | [CollarUpper](#collarupper) |  | A second sculpted piece round the boughs higher up. |
-
-### HerbForm
-
-Herbs with upright stems, each ending in a head, a spike or an ear.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `stems` | number | `5.0` | `stem_count`: flowering stems of a grown plant. |
-| `shoots` | number | `0.0` | `shoot_count`: leafy shoots without flowers. Grasses have them only while they are leafy. |
-| `shoot_length` | number | `0.15` | Length of a leafy shoot in metres. |
-| `lean` | number | `0.25` | Lean of the outermost stems of a tuft in radians. |
-| `bristles` | number | `0.0` | Stiff hairs per square centimetre of stem. |
-| `seasons` | [[HerbStage](#herbstage); 4] | `["leafy", "bloom", "ripe", "dead"]` | Spring, summer, autumn and winter. |
-| `winter_color` | 3 numbers |  | Leaves in winter, if they differ from the summer's. |
-| `dry_color` | 3 numbers | `[0.36, 0.26, 0.12]` | Stems and flowers once dry. |
-| `leaf` | [HerbLeaf](#herbleaf) |  | Leaves; their length and width are in `[foliage]`. |
-| `head` | [HerbHead](#herbhead) |  | A head: a disc of tiny florets with rays around it and green bracts behind |
-| `spike` | [HerbSpike](#herbspike) |  | A spike of flowers in whorls |
-| `ear` | [HerbEar](#herbear) |  | An ear: spikelets in two ranks |
 
 ### CrownParams
 
@@ -438,73 +418,6 @@ A second sculpted piece round the boughs above the base.
 | `boughs` | whole number |  | The most boughs it takes in, counted from the lowest. |
 | `blend` | 3 numbers | `[1.85, 0.11, 0.24]` | Width of the blend between bough and trunk: share of the bough's radius, least and most in metres. |
 | `cell` | number | `0.028` | Size of the sculpting grid's cells in metres. |
-
-### HerbStage
-
-What the plant is doing in a season.
-
-- `"leafy"`: Leaves, no flowers.
-- `"bud"`: Flowers still closed.
-- `"bloom"`
-- `"ripe"`: Spent or ripe; the flowers have lost their colour and the stems are drying.
-- `"dead"`: Standing dead.
-- `"cut"`: Mown down to stubs.
-
-### HerbLeaf
-
-Leaves; their length and width are in `[foliage]`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `kind` | [HerbLeafKind](#herbleafkind) | `"broad"` |  |
-| `count` | number | `14.0` | `leaf_count`: leaves on a stem, or on a leafy shoot if `narrow`. Grasses have one at each of four joints. |
-| `stalk` | number | `0.04` | `petiole_length`: stalk of the largest leaf in metres. |
-| `heart` | number | `0.3` | Shape of the base of a broad leaf, from tapered (0) to heart-shaped (1). |
-| `teeth` | whole number | `14` | Teeth along each side of a broad leaf. |
-
-### HerbHead
-
-A head: a disc of tiny florets with rays around it and green bracts behind. The rays take `accent_color`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `diameter` | number | `0.05` | `head_diameter`: from ray tip to ray tip in metres. |
-| `ray_length` | number | `0.017` | `ray_length` in metres. |
-| `rays` | number | `22.0` | `ray_count`. |
-| `florets` | whole number | `300` | After `rays`. |
-| `bract_length` | number | `0.008` | `bract_length` in metres. |
-| `bracts` | whole number | `30` | After `bract_length`. |
-| `disc_color` | 3 numbers | `[0.70, 0.40, 0.02]` | Open florets. |
-| `eye_color` | 3 numbers | `[0.42, 0.36, 0.03]` | Florets that are still closed, in the middle. |
-| `anther_color` | 3 numbers | `[0.62, 0.33, 0.02]` | The dark or yellow column that stands in an open floret. |
-| `tilt` | 3 numbers | `[0.1, 0.35, 0.3]` | Angle in radians between the stem and the way the head faces: in bud, in bloom and when ripe. |
-
-### HerbSpike
-
-A spike of flowers in whorls. The open flowers take `accent_color`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `length` | number | `0.05` | `spike_length` in metres. |
-| `spacing` | number | `0.008` | Distance between two whorls in metres. |
-| `gap` | number | `0.016` | Bare stem between the lowest whorl and the next in metres. |
-| `flowers` | number | `10.0` | Flowers in a full whorl. |
-| `calyx_length` | number | `0.006` | Length of the tube each flower sits in, in metres. |
-| `calyx_color` | 3 numbers | `[0.10, 0.062, 0.25]` | After `calyx_length`. |
-| `open` | number | `0.25` | Share of the flowers open at one time. |
-
-### HerbEar
-
-An ear: spikelets in two ranks. It takes `accent_color` when ripe.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `length` | number | `0.08` | `spike_length`: without the awns, in metres. |
-| `spikelets` | whole number | `18` | After `length`. |
-| `florets` | number | `4.0` | `florets_per_spikelet`. |
-| `scale` | 2 numbers | `[0.011, 0.0044]` | Length and width of a spikelet's scale in metres. |
-| `awn` | number | `0.04` | `awn_length` in metres; 0 for none. |
-| `nod` | number | `1.6` | How far a ripe ear may nod, in radians. |
 
 ### CrownHabit
 
@@ -806,12 +719,6 @@ Flowers or fruits that a shrub bears in some seasons. Lengths in metres.
 - `"auto"`: For plants of 2.5 m and up.
 - `"always"`
 - `"never"`
-
-### HerbLeafKind
-
-- `"broad"`: Toothed blades on stalks, in a spiral up the stem.
-- `"narrow"`: Narrow, blunt and rolled at the edges, in crossed pairs on leafy shoots: a low cushion on a woody base that lives for years, with bare flower stalks fanning out of it.
-- `"grass"`: Grass blades, each on a sheath that starts at a joint of the stem.
 
 ### ConeForm
 

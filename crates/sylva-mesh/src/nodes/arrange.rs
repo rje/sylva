@@ -13,7 +13,8 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
     let count = b.number("count", 1.0)?.round().max(0.0) as usize;
     let place = |i: usize, n: usize| Place { element: splitmix64(i as u64 + 1), ..Default::default() }.with(I, i as f32).with(N, n as f32);
     match &on {
-        Some(on) if !on.lines.is_empty() && !(on.skin.grid.len() == 1 && b.part("at", "a", -1.0)?.num(&Place::default()) != -1.0) => {
+        // A swept skin still knows its line. Without a place to stand at, points spread over what can be seen.
+        Some(on) if !on.lines.is_empty() && !(on.skin.grid.len() == 1 && (!(b.has("at") || b.has("spacing") || b.has("from")) || b.part("at", "a", -1.0)?.num(&Place::default()) != -1.0)) => {
             let (t, a, from) = (b.part("at", "t", 1.0)?, b.part("at", "a", 0.0)?, b.formula("from", 0.0)?);
             let spacing = b.has("spacing").then(|| b.formula("spacing", 0.1)).transpose()?;
             for (w, l) in on.lines.iter().enumerate() {
@@ -103,7 +104,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
     Ok(Thing { points: out, ..Default::default() })
 }
 
-/// Evenly over a surface, no two closer than the spacing.
+/// Evenly over a surface, no two closer than the spacing; or, with only a count, that many anywhere on it.
 fn spread(b: &Block, skin: &Skin, out: &mut Vec<Point>) -> Res<()> {
     let spacing = b.formula("spacing", 0.1)?;
     let tris = skin.m.indices.as_chunks::<3>().0;
@@ -114,7 +115,8 @@ fn spread(b: &Block, skin: &Skin, out: &mut Vec<Point>) -> Res<()> {
         sum
     }).collect();
     let least = skin.place.iter().map(|p| spacing.num(p)).fold(f32::INFINITY, f32::min).max(1e-5);
-    let tries = ((sum / (least * least)) * 8.0).min(400_000.0) as usize;
+    let wanted = if b.has("spacing") || !b.has("count") { None } else { Some(b.number("count", 1.0)?.round().clamp(0.0, 100_000.0)) };
+    let tries = wanted.unwrap_or(((sum / (least * least)) * 8.0).min(400_000.0)) as usize;
     let mut rng = sylva_core::LineageRng::new(b.seed);
     let mut cells: HashMap<glam::IVec3, Vec<usize>> = HashMap::new();
     for _ in 0..tries {
@@ -128,6 +130,11 @@ fn spread(b: &Block, skin: &Skin, out: &mut Vec<Point>) -> Res<()> {
             p.of[k] = (0..3).map(|j| skin.place[t[j]].of[k] * w[j]).sum();
         }
         let p = Place { element: own, ..p }.at(at).facing(way).with(I, out.len() as f32);
+        if let Some(n) = wanted {
+            let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
+            out.push(Point { at, out: way, up, place: p.with(N, n), outline: None });
+            continue;
+        }
         let gap = spacing.num(&p).max(least);
         let c = (at / least).floor().as_ivec3();
         let far = (gap / least).ceil().min(6.0) as i32;
@@ -341,7 +348,8 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
         out.copies.extend(t.copies.iter().cloned());
         out.points.extend(t.points.iter().cloned());
         out.lines.extend(t.lines.iter().cloned());
-        if out.sways.is_none() {
+        // What is told to keep still does not make the others sway along its line.
+        if out.sways.is_none() && !t.still {
             out.sways = t.sways.clone();
         }
     }

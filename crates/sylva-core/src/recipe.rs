@@ -239,8 +239,6 @@ pub struct SpeciesRecipe {
     /// Where roots and boughs grow out of the trunk of a tree.
     #[serde(default, skip_serializing_if = "CollarParams::is_default")]
     pub collar: CollarParams,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub herb: Option<crate::HerbForm>,
     /// Shape of an `excurrent` tree's crown.
     #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
     pub crown: crate::CrownParams,
@@ -269,8 +267,7 @@ pub struct SpeciesRecipe {
     pub wind: WindParams,
     #[serde(default, skip_serializing_if = "is_default")]
     pub lod: LodParams,
-    /// Colour of what stands out, as the builder understands it: the plumes of a tussock, the spines and teeth of a rosette, the ripe
-    /// ears of a herb, the open flowers of a climber. Builders whose tables name their own colours do not read it.
+    /// Colour of what stands out, as the builder understands it: in a graph `accent`, on a climber the open flowers. Builders whose tables name their own colours do not read it.
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Name of a built-in scan for the accent material, laid out for the plant that uses it.
@@ -350,7 +347,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -380,7 +377,7 @@ impl SpeciesRecipe {
                 return Some("[patch] needs a size from 0.1 to 50 metres, a spacing above 0 and 1 to 32 plants".into());
             }
         }
-        if self.nodes.is_some() || self.herb.is_some() {
+        if self.nodes.is_some() {
             return None;
         }
         let solver = match self.solver {
@@ -406,7 +403,6 @@ impl SpeciesRecipe {
             ConiferWhorled => &["conifer", "collar"],
             PalubickiSelfOrg => &["collar"],
             _ if self.nodes.is_some() => &["nodes"],
-            _ if self.herb.is_some() => &["herb"],
             Vine => &["vine", "shrub"],
             Shrub => &["shrub"],
             _ => &[],
@@ -417,7 +413,6 @@ impl SpeciesRecipe {
     pub fn idle_tables(&self) -> Vec<&'static str> {
         let read = self.read_tables();
         let written = [
-            ("herb", self.herb.is_some()),
             ("shrub", self.shrub.is_some()),
             ("conifer", self.conifer.is_some()),
             ("vine", !is_default(&self.vine)),

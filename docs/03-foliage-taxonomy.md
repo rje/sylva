@@ -1,17 +1,15 @@
 # Families
 
-Which builder makes which plants. `family` in a recipe is a label for people. For trees `solver` chooses the code. For all others a table does, whatever the solver: first `[nodes]`, then
-`[herb]`; without them `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
+Which builder makes which plants. `family` in a recipe is a label for people. For trees `solver` chooses the code. For all others a graph, `[nodes]`, does, whatever the solver; without one `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
 
 | `solver` or table | Makes | Built-in examples |
 |---|---|---|
-| `[nodes]` | A graph of general operations: 291 plants, among them herbs, flowers, reeds, cereals, cacti, succulents, palms, ferns, grasses, climbers, water plants, deadwood, fungi, fantasy | oxeye daisy, foxglove, common reed, saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
+| `[nodes]` | A graph of general operations: 295 plants, among them herbs, flowers, reeds, cereals, cacti, succulents, palms, ferns, grasses, climbers, water plants, deadwood, fungi, fantasy | oxeye daisy, foxglove, common reed, saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
 | `decurrent` | Trees whose trunk dissolves into a crown | oak, birch, willow, olive, maple |
 | `excurrent` | Trees with one leader | spruce, pine, cypress |
 | `shrub` | Mounds, canes, creeping stems, low carpets, clipped hedges | common hazel, dog rose, golden pothos, bilberry, boxwood |
 | `vine` | Climbers on a wall | ivy, wisteria |
 | `grass` | Meadow grass, tussocks and canes | meadow grass, pampas, bamboo |
-| `[herb]` | An older builder for three crops | sunflower, lavender, wheat |
 | `succulent` | Rosettes | agave, echeveria |
 | `fungi` | Mushrooms and moss cushions | chanterelle, moss |
 

@@ -7,7 +7,7 @@ use glam::{IVec3, Quat, Vec2, Vec3};
 use std::collections::HashMap;
 use std::sync::Arc;
 use sylva_core::wind::{Address, WindTable};
-use sylva_core::{BoneId, BranchId, BranchRole, BranchTable, GeneratedAsset, GrowthSolver, HerbStage, MeshData, PlantGraph, PlantState, PrototypeMesh, SawCut, SkeletonRig, SpeciesRecipe, Standing};
+use sylva_core::{BoneId, BranchId, BranchRole, BranchTable, GeneratedAsset, GrowthSolver, MeshData, PlantGraph, PlantState, PrototypeMesh, SawCut, SkeletonRig, SpeciesRecipe, Standing};
 
 const SNOW: Vec3 = Vec3::new(0.80, 0.84, 0.90);
 const STRAW: Vec3 = Vec3::new(0.36, 0.26, 0.13);
@@ -16,7 +16,6 @@ const STRAW: Vec3 = Vec3::new(0.36, 0.26, 0.13);
 pub(crate) fn recipe(r: &SpeciesRecipe) -> Option<SpeciesRecipe> {
     (r.state == PlantState::Dead && !is_woody(r)).then(|| {
         let mut r = r.clone();
-        r.herb.iter_mut().for_each(|h| h.seasons = [HerbStage::Dead; 4]);
         // The leaf texture is painted in these colours. A tint alone cannot turn deep green into straw.
         let f = &mut r.foliage;
         let brown = (STRAW * (light(Vec3::from_array(f.summer_color)) / 0.1).clamp(0.6, 1.2)).to_array();

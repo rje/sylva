@@ -292,3 +292,12 @@ fn what_keeps_still_does_so_among_others() {
     let t = thing("at = { op = \"points\", count = 3 }\nball = { op = \"solid\", inside = \"1 - length(x, y, z)\", low = [-1.2, -1.2, -1.2], high = [1.2, 1.2, 1.2], cell = 0.3 }\nballs = { op = \"copy\", what = \"@ball\", at = \"@at\" }\nfirm = { op = \"part\", what = \"@balls\", still = true }\nout = { op = \"merge\", of = [\"@firm\"] }").unwrap();
     assert!(t.copies.len() == 3 && t.copies.iter().all(|c| c.still));
 }
+
+#[test]
+fn a_count_alone_scatters_over_the_skin() {
+    let t = thing("bow = { op = \"line\", length = 2, rise = 90, steps = 4 }\npole = { op = \"sweep\", line = \"@bow\", radius = 0.1 }\nout = { op = \"points\", on = \"@pole\", count = 200 }").unwrap();
+    assert_eq!(t.points.len(), 200);
+    let low = t.points.iter().filter(|p| p.at.y < 1.0).count();
+    assert!((70..130).contains(&low), "{low} of 200 on the lower half");
+    assert!(t.points.iter().any(|p| p.out.x > 0.5) && t.points.iter().any(|p| p.out.x < -0.5));
+}

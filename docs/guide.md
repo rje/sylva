@@ -119,7 +119,7 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Stems that creep over the ground | `golden_pothos`, `pumpkin_vine` | `[shrub.canes]`, `trail = true` | the same |
 | Climber on a wall | `english_ivy` (clings), `wisteria_vine` (winds, flower chains) | `[vine]` | `form_vine.rs` |
 | Herb or flower | `oxeye_daisy` (one flower on a stem), `foxglove` (a spire) | `[nodes]` | `form_nodes.rs` |
-| Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail` | `[nodes]` | the same |
+| Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail`, `wheat_clump` | `[nodes]` | the same |
 | Huge leaves on thick stalks | `taro`, `lobster_claw_heliconia` | `[nodes]` | the same |
 | Mat with flowers on short stems | `white_clover`, `wood_anemone` | `[nodes]` | the same |
 | Low grass; big tussock | `meadow_grass`; `pampas_grass` | `[nodes]` | `form_nodes.rs` |
@@ -240,6 +240,7 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 - Ferns with divided fronds: the group `frond` has a `pinna` (a side branch) with a `leaflet`; in `bracken_fern` a long pinna carries smaller ones of its own. `coil` is a frond still rolled up.
 - Grasses: `shoot` carries `blade`s that wear one of eight scanned pictures; `meadow_grass` also has a flowering `stem` with its joints and spikelets. A sword fern does not follow `height` exactly and lies flatter the larger
   it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal start from the graph of `common_oat` or `blue_grama`.
+- Cereals with awned ears: `wheat_clump` and `barley` (`straw`, `blade`, `spikelet`, `awn`). A low bushy cushion with flower stalks: `lavender`. One big head full of florets: `sunflower`.
 - Palms with one trunk: `trunk` with its leaf scars, `frond` (a feather of `leaflet`s or a fan of `pleat`s), `boot` (the foot of an old leaf), `rag` (fibre) and `cluster` (flowers, fruit). How many leaves, how long and how much of the trunk wears old feet stands in the values at the top and in `[individuals]`.
 
 ### Leaf outlines

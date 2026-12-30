@@ -338,6 +338,24 @@ Coconut, date, oil, sago and fan palm come from one set of blocks, filled in by 
 
 One run each. The faults in the wind are the old ones: leaflets of the fan palm stretch (26%, before 23%), fronds of the coconut palm come 8 pixels loose.
 
+### Wheat, barley, lavender, sunflower
+
+The last four herbs with a builder of their own. Compared old beside new in all seasons, at a younger age and close by. Geometry is clean on 36 plants each. Four things came out on the way:
+
+- **`length()` of a direction** measured only its first part. Fixed.
+- **`points` on a skin with only a `count`** ignored the count, and on a swept skin put every point at the end of its line. Now they scatter over it.
+- **`hash()` gives other numbers in another formula**, as `rand()` does. Two blocks that need the same number take it from one named value, or better, one stands on the other: the lavender's shoots are points on its branches.
+- **A part that keeps still** no longer lends its line to what it is merged with. Lavender's whole foot swung along its first branch.
+
+| | Triangles before | after | Geometry before | after |
+|---|---:|---:|---:|---:|
+| Sunflower | 53K | 53K | 0.11 s | 0.12 s |
+| Lavender | 18K | 18K | 0.03 s | 0.05 s |
+| Wheat | 36K | 37K | 0.11 s | 0.11 s |
+| Barley | 37K | 32K | 0.21 s | 0.10 s |
+
+One run each.
+
 ### Still open
 
 

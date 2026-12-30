@@ -5,7 +5,6 @@ mod carry;
 pub mod collar_sdf;
 mod parts;
 mod vines;
-mod herb;
 mod shrub;
 mod nodes;
 pub use nodes::graph_problem;
