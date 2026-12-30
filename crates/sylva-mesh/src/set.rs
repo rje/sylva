@@ -3,7 +3,7 @@
 
 use glam::{IVec3, Vec2, Vec3};
 use rayon::prelude::*;
-use std::collections::HashMap;
+use sylva_core::quick::HashMap;
 use sylva_core::{GeneratedAsset, SpeciesRecipe};
 
 /// Where a piece found the bark: how far out, and between which corners.
@@ -29,7 +29,7 @@ pub(crate) fn add(asset: &mut GeneratedAsset, recipe: &SpeciesRecipe) {
         all[all.len() / 2].clamp(0.03, 0.4)
     };
     let cube = |p: Vec3| (p / size).floor().as_ivec3();
-    let mut near: HashMap<IVec3, Vec<u32>> = HashMap::new();
+    let mut near: HashMap<IVec3, Vec<u32>> = HashMap::default();
     for (i, p) in pieces.iter().enumerate() {
         let (from, to) = span(i);
         let steps = ((to - from) / (0.25 * size)).ceil().max(1.0) as usize;
@@ -43,7 +43,7 @@ pub(crate) fn add(asset: &mut GeneratedAsset, recipe: &SpeciesRecipe) {
     let m = &mut asset.skeleton_mesh;
     let better = |a: Hit, b: Hit| if (b.off, b.tri) < (a.off, a.tri) { b } else { a };
     let found: HashMap<u32, Hit> = m.indices.as_chunks::<3>().0.par_chunks(4096).map(|tris| {
-        let mut found: HashMap<u32, Hit> = HashMap::new();
+        let mut found: HashMap<u32, Hit> = HashMap::default();
         for tri in tris {
             let [a, b, c] = tri.map(|i| m.positions[i as usize]);
             let (lo, hi) = (cube(a.min(b).min(c)), cube(a.max(b).max(c)));
@@ -61,7 +61,7 @@ pub(crate) fn add(asset: &mut GeneratedAsset, recipe: &SpeciesRecipe) {
             }
         }
         found
-    }).reduce(HashMap::new, |mut a, b| {
+    }).reduce(HashMap::default, |mut a, b| {
         b.into_iter().for_each(|(i, hit)| _ = a.entry(i).and_modify(|h| *h = better(*h, hit)).or_insert(hit));
         a
     });

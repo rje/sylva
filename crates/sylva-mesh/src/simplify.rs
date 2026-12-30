@@ -7,7 +7,8 @@
 
 use glam::{DVec3, Vec3};
 use std::cmp::Ordering;
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::BinaryHeap;
+use sylva_core::quick::HashMap;
 use sylva_core::MeshData;
 
 #[derive(Clone, Copy, Default)]
@@ -144,7 +145,7 @@ impl Kinds {
             (lo, hi) = (lo.min(*p), hi.max(*p));
         }
         let cell = ((hi - lo).max_element() / 5.0).max(1e-6);
-        let mut ids: HashMap<(u8, i32, [i32; 3]), u32> = HashMap::new();
+        let mut ids: HashMap<(u8, i32, [i32; 3]), u32> = HashMap::default();
         let mut out = Self { of: vec![u32::MAX; n], had: Vec::new() };
         // Hidden pieces, such as the gills under a cap, have nothing to cover for and would poke out.
         for p in (0..n).filter(|&p| removable[p] && w.piece_open[p] > 0.25) {
@@ -296,7 +297,7 @@ fn find(p: &mut [u32], mut x: u32) -> u32 {
 
 impl<'a> Work<'a> {
     fn new(mesh: &'a MeshData) -> Self {
-        let mut ids: HashMap<(i64, i64, i64, u8), u32> = HashMap::with_capacity(mesh.positions.len());
+        let mut ids: HashMap<(i64, i64, i64, u8), u32> = HashMap::with_capacity_and_hasher(mesh.positions.len(), Default::default());
         let mut pos = Vec::new();
         let point: Vec<u32> = mesh
             .positions
@@ -818,7 +819,7 @@ mod tests {
             assert!(m.indices.len() / 3 <= budget && m.indices.len() / 3 > budget / 2);
             // Every edge between welded positions is used exactly twice.
             let key = |i: u32| m.positions[i as usize].to_array().map(|v| (v * 1.0e4).round() as i32);
-            let mut edges: HashMap<_, u32> = HashMap::new();
+            let mut edges: HashMap<_, u32> = HashMap::default();
             for t in m.indices.as_chunks::<3>().0 {
                 for k in 0..3 {
                     let (a, b) = (key(t[k]), key(t[(k + 1) % 3]));

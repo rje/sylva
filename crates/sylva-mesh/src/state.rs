@@ -4,7 +4,7 @@
 
 use crate::bark_mesh::build_proxy_mesh;
 use glam::{IVec3, Quat, Vec2, Vec3};
-use std::collections::HashMap;
+use sylva_core::quick::HashMap;
 use std::sync::Arc;
 use sylva_core::wind::{Address, WindTable};
 use sylva_core::{BoneId, BranchId, BranchRole, BranchTable, GeneratedAsset, GrowthSolver, MeshData, PlantGraph, PlantState, PrototypeMesh, SawCut, SkeletonRig, SpeciesRecipe, Standing};
@@ -393,7 +393,7 @@ fn saw(m: &MeshData, Standing { graph, cut }: &Standing, r: &SpeciesRecipe, fine
     }).collect();
     let mut out = MeshData::default();
     let mut kept = vec![u32::MAX; m.positions.len()];
-    let mut split: HashMap<(u32, u32), u32> = HashMap::new();
+    let mut split: HashMap<(u32, u32), u32> = HashMap::default();
     let mut edges: Vec<[Vec3; 2]> = Vec::new();
     for t in m.indices.as_chunks::<3>().0 {
         let within = t.map(|i| inside[i as usize] > 0.0);
@@ -466,7 +466,7 @@ fn saw(m: &MeshData, Standing { graph, cut }: &Standing, r: &SpeciesRecipe, fine
 /// such as the foot of a limb inside its trunk, is left out.
 fn outlines(edges: &[[Vec3; 2]], out_of: Vec3) -> Vec<Vec<Vec3>> {
     let key = |p: Vec3| -> IVec3 { (p * 5e3).round().as_ivec3() };
-    let mut next: HashMap<IVec3, Vec<usize>> = HashMap::new();
+    let mut next: HashMap<IVec3, Vec<usize>> = HashMap::default();
     for (i, e) in edges.iter().enumerate() {
         if key(e[0]) != key(e[1]) {
             next.entry(key(e[0])).or_default().push(i);
@@ -681,7 +681,7 @@ fn drape(p: &PrototypeMesh, up: Vec3) -> MeshData {
         }
     }
     let mut out = MeshData::default();
-    let mut corners: HashMap<(usize, i32), u32> = HashMap::new();
+    let mut corners: HashMap<(usize, i32), u32> = HashMap::default();
     let like = meshes.into_iter().find(|m| !m.is_empty()).unwrap_or(meshes[1]);
     for i in (0..height.len()).filter(|&i| holds[i].is_some()) {
         let (x, y) = (i % nx, i / nx);

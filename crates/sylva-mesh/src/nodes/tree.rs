@@ -78,11 +78,12 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
         let mut look = sylva_core::WoodLook { says, wide, soft: soft.as_ref().map(Field::new), high: high.each_ref().map(|f| f.as_ref().map(Field::new)), deep: 0.0, sides: *sides };
         graph.wood = Some(Arc::new(look.clone()));
         let asked = crate::look::Look::of(&graph, recipe);
-        look.deep = (0..400).map(|k| {
+        let spots: Vec<_> = (0..400).map(|k| {
             let (turn, y) = (k as f32 * 2.399_963, k as f32 * 0.01);
             let out = Vec3::new(turn.cos(), 0.0, turn.sin());
-            asked.at(&crate::look::Spot { at: out * foot + Vec3::Y * y, out, turn, along: y, t: y / top, radius: foot, level: 0, fork: 0.0 }, 0.0).0.abs()
-        }).fold(0.0, f32::max);
+            crate::look::Spot { at: out * foot + Vec3::Y * y, out, turn, along: y, t: y / top, radius: foot, level: 0, fork: 0.0, cell: 0.0 }
+        }).collect();
+        look.deep = asked.at(&spots).into_iter().map(|l| l.0.abs()).fold(0.0, f32::max);
         graph.wood = Some(Arc::new(look));
     }
 

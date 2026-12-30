@@ -3,7 +3,7 @@
 
 use glam::Vec3;
 use std::f32::consts::TAU;
-use sylva_core::formula::{A, LEVEL, NX, Place, Q, R, T, U, V, X};
+use sylva_core::formula::{A, LEVEL, NX, Place, Q, R, ROW, T, U, V, X};
 use sylva_core::{PlantGraph, SpeciesRecipe, WoodLook};
 
 /// A place on a limb.
@@ -22,6 +22,8 @@ pub struct Spot {
     pub level: u8,
     /// How near the foot of another limb is, 0 to 1.
     pub fork: f32,
+    /// Metres to the next place. Patterns leave out what is finer.
+    pub cell: f32,
 }
 
 pub struct Look<'a> {
@@ -44,17 +46,27 @@ impl<'a> Look<'a> {
 
     /// How wide the trunk is where its line, `r` thick, passes the height `y`, on the side toward `turn` radians from X.
     pub fn wide(&self, y: f32, r: f32, turn: f32) -> f32 {
-        let Some(f) = self.says.and_then(|l| l.wide.as_ref()) else { return r };
-        let out = Vec3::new(turn.cos(), 0.0, turn.sin());
-        let a = (turn / TAU).rem_euclid(1.0);
-        let at = (out * r).with_y(y);
-        f.num(&Place::default().at(at).facing(out).with(A, a).with(U, a * TAU * r).with(V, y).with(R, r)).max(0.002)
+        self.wides(&[(y, r, turn)])[0]
+    }
+
+    /// The same at many places.
+    pub fn wides(&self, at: &[(f32, f32, f32)]) -> Vec<f32> {
+        let Some(f) = self.says.and_then(|l| l.wide.as_ref()) else { return at.iter().map(|a| a.1).collect() };
+        let place = |&(y, r, turn): &(f32, f32, f32)| {
+            let out = Vec3::new(turn.cos(), 0.0, turn.sin());
+            let a = (turn / TAU).rem_euclid(1.0);
+            Place::default().at((out * r).with_y(y)).facing(out).with(A, a).with(U, a * TAU * r).with(V, y).with(R, r)
+        };
+        at.chunks(ROW).flat_map(|at| f.row::<1>(&at.iter().map(place).collect::<Vec<_>>())).map(|[w]| w.x.max(0.002)).collect()
     }
 
     /// The same as a mean of all sides.
     pub fn round(&self, y: f32, r: f32) -> f32 {
         const N: usize = 48;
-        if self.uneven() { (0..N).map(|k| self.wide(y, r, k as f32 * TAU / N as f32)).sum::<f32>() / N as f32 } else { self.wide(y, r, 0.0) }
+        if !self.uneven() {
+            return self.wide(y, r, 0.0);
+        }
+        self.wides(&std::array::from_fn::<_, N, _>(|k| (y, r, k as f32 * TAU / N as f32))).iter().sum::<f32>() / N as f32
     }
 
     /// Whether some sides of the trunk are wider than others.
@@ -79,27 +91,31 @@ impl<'a> Look<'a> {
         self.says.map_or(0, |l| l.sides)
     }
 
-    /// Relief in metres and colour. `cell` is the distance between places.
-    pub fn at(&self, s: &Spot, cell: f32) -> (f32, Vec3) {
-        let Some(l) = self.says else { return (0.0, self.plain) };
-        let a = (s.turn / TAU).rem_euclid(1.0);
-        let place = Place { cell, chart: [TAU * s.radius, TAU * s.radius], ..Default::default() }.at(s.at).facing(s.out);
-        let place = place.with(A, a).with(U, a * TAU * s.radius).with(V, s.along).with(T, s.t).with(R, s.radius).with(LEVEL, f32::from(s.level)).with(Q, s.fork);
-        let [relief, colour] = l.says.all::<2>(&place);
-        (relief.x, colour.clamp(Vec3::ZERO, Vec3::ONE))
+    /// Relief in metres and colour at each place. Many places at once are much quicker than one by one.
+    pub fn at(&self, spots: &[Spot]) -> Vec<(f32, Vec3)> {
+        let Some(l) = self.says else { return vec![(0.0, self.plain); spots.len()] };
+        let place = |s: &Spot| {
+            let a = (s.turn / TAU).rem_euclid(1.0);
+            let place = Place { cell: s.cell, chart: [TAU * s.radius, TAU * s.radius], ..Default::default() }.at(s.at).facing(s.out);
+            place.with(A, a).with(U, a * TAU * s.radius).with(V, s.along).with(T, s.t).with(R, s.radius).with(LEVEL, f32::from(s.level)).with(Q, s.fork)
+        };
+        let rows = spots.chunks(ROW).flat_map(|s| l.says.row::<2>(&s.iter().map(place).collect::<Vec<_>>()));
+        rows.map(|[relief, colour]| (relief.x, colour.clamp(Vec3::ZERO, Vec3::ONE))).collect()
     }
 
-    /// The colour from afar: the mean of a patch as wide as the sides of a coarse mesh and `tall` metres high.
-    pub fn about(&self, s: &Spot, sides: usize, tall: f32) -> Vec3 {
+    /// The colour from afar: the mean of a patch round each place, as wide as the sides of a coarse mesh and `tall` metres high.
+    pub fn about(&self, spots: &[Spot], sides: usize, tall: f32) -> Vec<Vec3> {
         const N: usize = 12;
         let around = |k: usize| (k % 4) as f32 / 4.0 - 0.375 + (k / 4) as f32 / 12.0 - 1.0 / 12.0;
-        let side = s.out.cross(Vec3::Y).normalize_or(Vec3::X);
-        let apart = TAU * s.radius / (4 * sides.max(3)) as f32;
-        let sum = (0..N).map(|k| {
-            let (turn, up) = (around(k) * TAU / sides.max(3) as f32, ((k * 5 % N) as f32 / N as f32 - 0.46) * tall);
-            let out = (s.out * turn.cos() - side * turn.sin()).normalize_or(s.out);
-            self.at(&Spot { at: s.at + (out - s.out) * s.radius + Vec3::Y * up, out, turn: s.turn + turn, along: s.along + up, ..*s }, apart).1
-        });
-        sum.sum::<Vec3>() / N as f32
+        let patch: Vec<Spot> = spots.iter().flat_map(|s| {
+            let side = s.out.cross(Vec3::Y).normalize_or(Vec3::X);
+            let cell = TAU * s.radius / (4 * sides.max(3)) as f32;
+            (0..N).map(move |k| {
+                let (turn, up) = (around(k) * TAU / sides.max(3) as f32, ((k * 5 % N) as f32 / N as f32 - 0.46) * tall);
+                let out = (s.out * turn.cos() - side * turn.sin()).normalize_or(s.out);
+                Spot { at: s.at + (out - s.out) * s.radius + Vec3::Y * up, out, turn: s.turn + turn, along: s.along + up, cell, ..*s }
+            })
+        }).collect();
+        self.at(&patch).chunks(N).map(|p| p.iter().map(|p| p.1).sum::<Vec3>() / N as f32).collect()
     }
 }

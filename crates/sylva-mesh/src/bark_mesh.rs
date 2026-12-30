@@ -623,6 +623,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             // Whether it has come clear of its parent, and its share of its own thickness there.
             let (mut clear, mut seat) = (false, 1.0f32);
             let mut seated_rings = 0;
+            // What the graph says about the bark is asked for the whole limb at once: most limbs are thin, with few places to a ring.
+            let (mut rings, mut ring, mut spots, mut stems) = (Vec::with_capacity(r_pts.len()), Vec::new(), Vec::new(), Vec::new());
             for (ri, &p) in r_pts.iter().enumerate() {
                 let t = ri as f32 / (r_pts.len() - 1).max(1) as f32;
                 let (_tan, r_vec, s_vec) = frames[ri];
@@ -669,10 +671,13 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     * if is_root { 0.0 } else { 1.0 };
                 let held = wind.body(bid, p);
 
-                for si in 0..=sides {
-                    let u_coord = si as f32 / sides as f32;
-                    // The last point of a ring is its first one again, to the last bit: high up in a big tree a rounding error is a gap.
-                    let ang = (si % sides) as f32 / sides as f32 * TAU;
+                let widths = if is_trunk { look.wides(&(0..sides).map(|si| {
+                    let ang = si as f32 / sides as f32 * TAU;
+                    let radial = r_vec * ang.cos() + s_vec * ang.sin();
+                    (p.y, r_rads[ri], radial.z.atan2(radial.x))
+                }).collect::<Vec<_>>()) } else { vec![] };
+                for si in 0..sides {
+                    let ang = si as f32 / sides as f32 * TAU;
                     let radial = r_vec * ang.cos() + s_vec * ang.sin();
 
                     let mut local_r = rad;
@@ -727,8 +732,27 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     }
 
                     if is_trunk {
-                        local_r *= look.wide(p.y, r_rads[ri], radial.z.atan2(radial.x)) / r_rads[ri].max(1e-6);
+                        local_r *= widths[si] / r_rads[ri].max(1e-6);
                     }
+                    spots.push(Spot { at: p + radial * rad, out: radial, turn: ang, along: place.along, t, radius: r_rads[ri], level: order, fork: fork_scar_w.max(0.3 * collar_sw), cell: TAU * rad / sides as f32 });
+                    ring.push((radial, local_r, collar_sw));
+                }
+                // At its foot a limb has the colour of the stem it comes from.
+                let shared = of_parent(r_s[ri]);
+                if shared > 0.0 {
+                    let (radius, level) = (graph.branches.parent[i].map_or(rad, |b| graph.branches.sample(b, graph.branches.parent_t[i]).2), order.saturating_sub(1));
+                    stems.extend(spots[ri * sides..].iter().map(|s| Spot { radius, level, ..*s }));
+                }
+                rings.push((p, t, rad, origin_shift, place, wind_w, held, shared));
+            }
+            let looks = if draft { look.about(&spots, sides, 0.3).into_iter().map(|c| (0.0, c)).collect() } else { look.at(&spots) };
+            let mut stems = look.at(&stems).into_iter().map(|l| l.1);
+            for (ri, (p, t, rad, origin_shift, place, wind_w, held, shared)) in rings.into_iter().enumerate() {
+                let stem: Vec<Vec3> = if shared > 0.0 { stems.by_ref().take(sides).collect() } else { vec![] };
+                for si in 0..=sides {
+                    let u_coord = si as f32 / sides as f32;
+                    // The last point of a ring is its first one again, to the last bit: high up in a big tree a rounding error is a gap.
+                    let ((radial, mut local_r, collar_sw), (relief, colour)) = (ring[ri * sides + si % sides], looks[ri * sides + si % sides]);
                     // Where a tube carries on from a sculpted fork it starts with the fork's own relief.
                     let limit = match &sdf_union {
                         Some(sdf) if sdf_trimmed && !draft => sdf.relief + (look.deep() - sdf.relief) * sylva_core::formula::smooth((r_s[ri] - 0.10) / 0.60),
@@ -736,10 +760,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     };
                     // Deeper furrows than this would turn thin wood inside out.
                     let limit = limit.min(0.4 * rad).max(0.0);
-                    let spot = Spot { at: p + radial * rad, out: radial, turn: ang, along: place.along, t, radius: r_rads[ri], level: order, fork: fork_scar_w.max(0.3 * collar_sw) };
-                    let cell = TAU * rad / sides as f32;
-                    let (relief, colour) = look.at(&spot, cell);
-                    local_r = (local_r + if draft { 0.0 } else { relief.clamp(-limit, limit) }).max(0.002);
+                    local_r = (local_r + relief.clamp(-limit, limit)).max(0.002);
 
                     let pos = p + origin_shift + radial * local_r;
                     m.positions.push(pos);
@@ -752,13 +773,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     m.normals.push(n_vert);
                     m.uvs.push(wrap.ring_uv(place, u_coord, pos));
 
-                    let mut col = if draft { look.about(&spot, sides, 0.3) } else { colour };
-                    // At its foot a limb has the colour of the stem it comes from.
-                    let shared = of_parent(r_s[ri]);
-                    if shared > 0.0 {
-                        let (radius, level) = (graph.branches.parent[i].map_or(rad, |b| graph.branches.sample(b, graph.branches.parent_t[i]).2), order.saturating_sub(1));
-                        col = col.lerp(look.at(&Spot { radius, level, ..spot }, cell).1, shared * 0.92);
-                    }
+                    let col = if shared > 0.0 { colour.lerp(stem[si % sides], shared * 0.92) } else { colour };
                     // Smooth 2-influence `UsdSkel` skinning (`w0 >= 0.5`, `w1 = 1 - w0`) preventing wind collar tearing!
                     let (v_b0, v_b1, v_w0) = if is_trunk {
                         let f = t * spine_n.saturating_sub(1) as f32;
@@ -1157,13 +1172,18 @@ pub fn build_lod_bark_mesh(
             };
             let (_, rv, sv) = frames[ri];
             let held = wind.body(bid, p);
-            for si in 0..=sides {
+            let out_at = |si: usize| {
+                let ang = si as f32 / sides as f32 * TAU;
+                (ang, (rv * ang.cos() + sv * ang.sin()).normalize_or(Vec3::X))
+            };
+            // These rings are too far apart for single plates or ridges, so they take the average of top and crack.
+            let spots: Vec<Spot> = (0..=sides).map(|si| {
+                let (turn, n) = out_at(si);
+                Spot { at: p_pos + n * rad, out: n, turn, along: placed[ri].2.along, t, radius: rad, level: order, fork: 0.0, cell: 0.0 }
+            }).collect();
+            for (si, col) in look.about(&spots, sides, 0.4).into_iter().enumerate() {
                 let u = si as f32 / sides as f32;
-                let ang = u * TAU;
-                let n = (rv * ang.cos() + sv * ang.sin()).normalize_or(Vec3::X);
-                // These rings are too far apart for single plates or ridges, so they take the average of top and crack.
-                let spot = Spot { at: p_pos + n * rad, out: n, turn: ang, along: placed[ri].2.along, t, radius: rad, level: order, fork: 0.0 };
-                let col = look.about(&spot, sides, 0.4);
+                let (_, n) = out_at(si);
                 let mut vp = p_pos + n * rad;
                 if graph.branches.wall[bid.0 as usize] && n.y < -0.05 {
                     // The foot of a wall is in the soil, whatever the height of its crest.
@@ -1255,7 +1275,7 @@ pub fn build_proxy_mesh(graph: &PlantGraph, _recipe: &SpeciesRecipe) -> MeshData
         [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1],
     ];
     // 1 geodesic subdivision (80 crisp isotropic triangles, 0 pole degeneracy!)
-    let mut mid_cache: std::collections::HashMap<(u32, u32), u32> = std::collections::HashMap::new();
+    let mut mid_cache: sylva_core::quick::HashMap<(u32, u32), u32> = Default::default();
     let mut next_tris = Vec::with_capacity(tris.len() * 4);
     let mut midpoint = |a: u32, b: u32, verts: &mut Vec<Vec3>| -> u32 {
         let key = if a < b { (a, b) } else { (b, a) };

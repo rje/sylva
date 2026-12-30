@@ -7,7 +7,7 @@ use crate::light::Stage;
 use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, OrthoView, Piece};
 use glam::{Mat3, Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
-use std::collections::HashMap;
+use sylva_core::quick::HashMap;
 use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
 
 /// Depth of the layer that is baked, as a share of the plant's radius.
@@ -174,7 +174,7 @@ pub(crate) fn lay_out(m: &MeshData, size: usize) -> Option<(MeshData, Vec<([u32;
         let j = out.indices[k] as usize;
         (out.colors[j], out.mat_ids[j]) = (m.colors[i], m.mat_ids[i]);
     }
-    let mut beside: HashMap<(u32, u32), u32> = HashMap::new();
+    let mut beside: HashMap<(u32, u32), u32> = HashMap::default();
     let tris = out.indices.as_chunks::<3>().0;
     let edges = |t: &[u32; 3]| [0, 1, 2].map(|k| (t[k].min(t[(k + 1) % 3]), t[k].max(t[(k + 1) % 3])));
     tris.iter().flat_map(edges).for_each(|e| *beside.entry(e).or_default() += 1);
@@ -207,7 +207,7 @@ fn face_normal(m: &MeshData, t: u32) -> Vec3 {
 fn cut(m: &MeshData, shell: usize, density: f32) -> Vec<Chart> {
     let n = m.indices.len() / 3;
     let key = |p: Vec3| p.to_array().map(|v| (v * 1e5).round() as i64);
-    let mut edges: HashMap<[[i64; 3]; 2], Vec<u32>> = HashMap::new();
+    let mut edges: HashMap<[[i64; 3]; 2], Vec<u32>> = HashMap::default();
     for t in 0..n as u32 {
         let p = corners(m, t).map(|i| key(m.positions[i]));
         for k in 0..3 {
@@ -312,7 +312,7 @@ fn unwrap<'a>(m: &MeshData, charts: impl Iterator<Item = &'a Chart>, size: usize
     let mut out = MeshData::default();
     let n = m.positions.len();
     for c in charts {
-        let mut at: HashMap<usize, u32> = HashMap::new();
+        let mut at: HashMap<usize, u32> = HashMap::default();
         for i in c.tris.iter().flat_map(|&t| corners(m, t)) {
             let id = *at.entry(i).or_insert_with(|| {
                 let d = m.positions[i] - c.view.center;

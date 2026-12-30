@@ -6,6 +6,7 @@ pub mod form_view;
 pub mod formula;
 pub mod ir;
 pub mod mesh;
+pub mod quick;
 pub mod rng;
 pub mod recipe;
 pub mod texture;

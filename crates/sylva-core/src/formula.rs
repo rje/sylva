@@ -352,7 +352,7 @@ impl Field {
         let mut room = ROOM.with_borrow_mut(|r| r.pop()).unwrap_or_default();
         room.clear();
         for s in &self.steps {
-            let v = s.run(&room, p);
+            let v = s.run(&|k| room[k as usize], p);
             room.push(v);
         }
         let out = std::array::from_fn(|k| room[self.out[k] as usize].0);
@@ -371,9 +371,16 @@ impl Field {
         let mut room = ROOM.with_borrow_mut(|r| r.pop()).unwrap_or_default();
         room.clear();
         room.resize(self.steps.len() * n, (Vec3::ZERO, 0.0));
+        let mut level = vec![false; self.steps.len()];
         for (k, s) in self.steps.iter().enumerate() {
             let (done, now) = room.split_at_mut(k * n);
-            s.run_row(done, places, &mut now[..n]);
+            level[k] = s.level(&level, places);
+            if level[k] {
+                let one = s.run(&|j| done[j as usize * n], &places[0]);
+                now[..n].fill(one);
+            } else {
+                s.run_row(done, places, &mut now[..n]);
+            }
         }
         let out = (0..n).map(|i| std::array::from_fn(|k| room[self.out[k] as usize * n + i].0)).collect();
         ROOM.with_borrow_mut(|r| r.push(room));
@@ -382,6 +389,21 @@ impl Field {
 }
 
 impl Step {
+    /// Whether it gives the same at all these places, going by which of the steps before it do.
+    fn level(&self, level: &[bool], places: &[Place]) -> bool {
+        let first = &places[0];
+        let grid = || places.iter().all(|p| p.cell == first.cell && p.wrap == first.wrap && p.chart == first.chart);
+        match self {
+            Step::Is(_) => true,
+            Step::Var(i) => places.iter().all(|p| p.of[*i] == first.of[*i]) && grid(),
+            Step::Op(_, ids, n) => ids[..*n as usize].iter().all(|k| level[*k as usize]),
+            Step::Many(_, ids) => ids.iter().all(|k| level[*k as usize]),
+            Step::Pattern(_, _, ids, n) => ids[..*n as usize].iter().all(|k| level[*k as usize]) && grid(),
+            Step::Keys(at, keys, _) => level[*at as usize] && keys.iter().all(|k| level[k.1 as usize]),
+            Step::Rand(..) | Step::Rows(..) | Step::Edge(..) | Step::Ask(_) => false,
+        }
+    }
+
     fn run_row(&self, done: &[Known], places: &[Place], out: &mut [Known]) {
         let n = places.len();
         let of = |k: u32| &done[k as usize * n..(k as usize + 1) * n];
@@ -407,26 +429,22 @@ impl Step {
                 if *count == 2 && matches!(kind, Pattern::Noise | Pattern::Ridged) && flat_row(*kind, *seed, of(ids[0]), of(ids[1]), places, out) {
                     return;
                 }
+                if matches!(kind, Pattern::Noise | Pattern::Ridged | Pattern::Ring) && solid_row(*kind, *seed, std::array::from_fn(|k| (k < *count as usize).then(|| of(ids[k]))), places, out) {
+                    return;
+                }
                 let mut held = Held::none();
                 for (i, o) in out.iter_mut().enumerate() {
                     let a = ids.map(|k| done[k as usize * n + i]);
                     *o = pattern(*kind, *seed, &a[..*count as usize], &places[i], &mut held);
                 }
             }
-            // The rest is rare: one place at a time.
-            _ => {
-                let known = done.len() / n.max(1);
-                let mut own = vec![(Vec3::ZERO, 0.0); known];
-                for (i, o) in out.iter_mut().enumerate() {
-                    own.iter_mut().enumerate().for_each(|(k, v)| *v = done[k * n + i]);
-                    *o = self.run(&own, &places[i]);
-                }
-            }
+            Step::Var(i) => out.iter_mut().zip(places).for_each(|(o, p)| *o = (Vec3::splat(p.of[*i]), p.change(*i))),
+            _ => out.iter_mut().enumerate().for_each(|(i, o)| *o = self.run(&|k| done[k as usize * n + i], &places[i])),
         }
     }
 
-    fn run(&self, done: &[Known], p: &Place) -> Known {
-        let v = |k: u32| done[k as usize];
+    #[inline(always)]
+    fn run(&self, v: &impl Fn(u32) -> Known, p: &Place) -> Known {
         match self {
             Step::Is(v) => (*v, 0.0),
             Step::Var(i) => (Vec3::splat(p.of[*i]), p.change(*i)),
@@ -705,6 +723,115 @@ fn flat_row(kind: Pattern, seed: u32, x: &[Known], y: &[Known], places: &[Place]
     }
     for (o, sum) in out.iter_mut().zip(sum) {
         *o = (Vec3::splat(if ridged { sum / all } else { (0.5 + 0.42 * sum).clamp(0.0, 1.0) }), w.min(1.0));
+    }
+    true
+}
+
+type Row = [f32; ROW];
+
+/// [`lumps`] at many places at once. `turn` is after how many lumps each direction repeats, 0 for never.
+fn lumps_row(at: &[Row; 3], turn: &[Row; 3], seed: u32, n: usize, out: &mut Row) {
+    // Whole groups of eight, which is what the machine works on at once.
+    let n = n.next_multiple_of(8).min(ROW);
+    let (mut f, mut d, mut s, mut c) = ([[0.0f32; ROW]; 3], [[0.0f32; ROW]; 3], [[0.0f32; ROW]; 3], [[[0i32; ROW]; 2]; 3]);
+    for k in 0..3 {
+        for i in 0..n {
+            f[k][i] = at[k][i].floor();
+            let x = at[k][i] - f[k][i];
+            d[k][i] = x;
+            s[k][i] = x * x * x * (x * (x * 6.0 - 15.0) + 10.0);
+        }
+        for e in 0..2 {
+            for i in 0..n {
+                c[k][e][i] = f[k][i] as i32 + e as i32;
+            }
+            if turn[k].iter().any(|t| *t > 0.0) {
+                for i in 0..n {
+                    if turn[k][i] > 0.0 {
+                        c[k][e][i] = c[k][e][i].rem_euclid(turn[k][i] as i32);
+                    }
+                }
+            }
+        }
+    }
+    let mut corner = [[0.0f32; ROW]; 8];
+    for (e, corner) in corner.iter_mut().enumerate() {
+        let (ex, ey, ez) = (e & 1, e >> 1 & 1, e >> 2);
+        let (cx, cy, cz) = (&c[0][ex], &c[1][ey], &c[2][ez]);
+        for i in 0..n {
+            let h = (hash(cx[i], cy[i], cz[i], seed) * 11.999) as i32;
+            let (x, y, z) = (d[0][i] - ex as f32, d[1][i] - ey as f32, d[2][i] - ez as f32);
+            let (a, b) = (if h < 8 { x } else { y }, if h < 4 { y } else { z });
+            corner[i] = (if h & 1 == 0 { a } else { -a }) + (if h & 2 == 0 { b } else { -b });
+        }
+    }
+    let mix = |a: f32, b: f32, t: f32| a + (b - a) * t;
+    for i in 0..n {
+        let face = |z: usize| mix(mix(corner[z][i], corner[z + 1][i], s[0][i]), mix(corner[z + 2][i], corner[z + 3][i], s[0][i]), s[1][i]);
+        out[i] = mix(face(0), face(4), s[2][i]);
+    }
+}
+
+/// The same as [`pattern`] for noise in space, many places at a time.
+fn solid_row(kind: Pattern, seed: u32, a: [Option<&[Known]>; 4], places: &[Place], out: &mut [Known]) -> bool {
+    let n = out.len();
+    if n > ROW || places.iter().any(|p| p.wrap > 0.0) {
+        return false;
+    }
+    let (ring, ridged) = (kind == Pattern::Ring, kind == Pattern::Ridged);
+    let (mut c, mut w, mut turn) = ([[0.0f32; ROW]; 3], [0.0f32; ROW], [0.0f32; ROW]);
+    for (k, from) in a.iter().take(3).enumerate() {
+        for (i, v) in from.iter().flat_map(|f| f.iter()).enumerate() {
+            c[k][i] = v.0.x;
+            if !(ring && k == 2) {
+                w[i] = w[i].max(v.1);
+            }
+        }
+    }
+    if ring {
+        for i in 0..n {
+            turn[i] = c[2][i].round().max(1.0);
+            w[i] *= turn[i];
+            c[0][i] = c[0][i].rem_euclid(1.0) * turn[i];
+            c[2][i] = 0.5;
+        }
+    }
+    let (mut sum, mut weight, mut all, mut fine) = ([0.0f32; ROW], [1.0f32; ROW], 0.0, 1.0);
+    for o in 0..5u32 {
+        let mut s = [0.0f32; ROW];
+        for i in 0..n {
+            s[i] = seen(w[i], fine);
+        }
+        let some = s.iter().any(|s| *s > 0.0);
+        if !some && !ridged {
+            break;
+        }
+        let mut lump = [0.0f32; ROW];
+        if some {
+            let mut at = [[0.0f32; ROW]; 3];
+            for k in 0..3 {
+                let off = o as f32 * if ring && k != 1 { 0.0 } else { 1.0 } * 0.37;
+                for i in 0..n {
+                    at[k][i] = c[k][i] * fine + off;
+                }
+            }
+            let turns = [turn.map(|t| t * fine), [0.0; ROW], [0.0; ROW]];
+            lumps_row(&at, &turns, seed.wrapping_add(o * if ridged { 131 } else { 97 }), n, &mut lump);
+        }
+        for i in 0..n {
+            if ridged {
+                let r = 1.0 - (1.6 * lump[i]).abs().min(1.0);
+                sum[i] += (s[i] * r * r + (1.0 - s[i]) * 0.45) * weight[i] / fine;
+                weight[i] = if s[i] > 0.0 { (r * 1.6).clamp(0.2, 1.0) } else { weight[i] };
+            } else {
+                sum[i] += s[i] * lump[i] / fine;
+            }
+        }
+        all += 1.0 / fine;
+        fine *= 2.0;
+    }
+    for (i, o) in out.iter_mut().enumerate() {
+        *o = (Vec3::splat(if ridged { sum[i] / all } else { (0.5 + 0.42 * sum[i]).clamp(0.0, 1.0) }), w[i].min(1.0));
     }
     true
 }
@@ -1027,12 +1154,17 @@ mod tests {
 
     #[test]
     fn a_row_gives_what_single_places_give() {
-        let texts = ["noise(9 * u, 4 * v) ^ 0.7", "mix(rgb(1, 2, 3), flakes(6 * u, 5 * v), u > 0.4)", "cells(5 * u, 3 * v, 0, 2.5).y + cells(4 * u, 4 * v).z", "max(ridged(8 * u, 2 * v), abs(sin(9 * u))) / (1 + v)"];
-        let places: Vec<Place> = (0..ROW).map(|k| Place { wrap: 1.0, cell: 0.001, ..Default::default() }.with(U, k as f32 / ROW as f32).with(V, 0.31)).collect();
-        for text in texts {
-            let f = Field::new(&Formula::parse(text).unwrap().bind(&None).unwrap());
-            for (p, [got]) in places.iter().zip(f.row::<1>(&places)) {
-                assert!(got.distance(f.at(p)) < 1e-6, "{text}: {got} is not {}", f.at(p));
+        let texts = ["noise(9 * u, 4 * v) ^ 0.7", "mix(rgb(1, 2, 3), flakes(6 * u, 5 * v), u > 0.4)", "cells(5 * u, 3 * v, 0, 2.5).y + cells(4 * u, 4 * v).z", "max(ridged(8 * u, 2 * v), abs(sin(9 * u))) / (1 + v)",
+            "noise(9 * u, 4 * v, 3 * u) + exp(-v)", "ridged(20 * u - 7, 4 * v, 0.3)", "ring(u, 5 * v, 7) * ring(2 * u, 9 * u, 40)", "min(u, v, 0.2, 1 - u) + v"];
+        for (wrap, cell) in [(1.0, 0.001), (0.0, 0.0), (0.0, 0.02)] {
+            for n in [1, 13, ROW] {
+                let places: Vec<Place> = (0..n).map(|k| Place { wrap, cell, chart: [1.0; 2], ..Default::default() }.with(U, k as f32 / ROW as f32).with(V, 0.31)).collect();
+                for text in texts {
+                    let f = Field::new(&Formula::parse(text).unwrap().bind(&None).unwrap());
+                    for (p, [got]) in places.iter().zip(f.row::<1>(&places)) {
+                        assert!(got.distance(f.at(p)) < 1e-6, "{text}: {got} is not {}", f.at(p));
+                    }
+                }
             }
         }
     }

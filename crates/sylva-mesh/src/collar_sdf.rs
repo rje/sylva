@@ -8,7 +8,7 @@ use crate::look::{Look, Spot};
 use crate::wrap::BranchWrap;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
-use std::collections::HashMap;
+use sylva_core::quick::HashMap;
 use std::f32::consts::PI;
 use sylva_core::wind::WindTable;
 use sylva_core::{BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
@@ -195,7 +195,7 @@ fn most(o: [u32; 3]) -> u32 {
 fn worn(indices: &[u32], owner: &[u32]) -> Vec<u32> {
     let all = indices.as_chunks::<3>().0;
     let mut whose: Vec<u32> = all.iter().map(|t| most(t.map(|v| owner[v as usize]))).collect();
-    let mut first: HashMap<(u32, u32), usize> = HashMap::new();
+    let mut first: HashMap<(u32, u32), usize> = HashMap::default();
     let mut beside: Vec<[Option<usize>; 3]> = vec![[None; 3]; all.len()];
     // Only triangles that touch a second limb's bark can matter.
     let mixed: Vec<bool> = {
@@ -234,7 +234,7 @@ fn worn(indices: &[u32], owner: &[u32]) -> Vec<u32> {
 /// Bark changes from one limb's to another's along edges of the mesh, which run in a zigzag. Slides their ends over the surface, by
 /// `reach` at most, until the line runs straight. Says which vertices have moved.
 fn straighten(points: &mut [Vec3], normals: &[Vec3], indices: &[u32], whose: &[u32], reach: f32) -> Vec<bool> {
-    let mut sides: HashMap<(u32, u32), u32> = HashMap::new();
+    let mut sides: HashMap<(u32, u32), u32> = HashMap::default();
     let mut next: Vec<Vec<u32>> = vec![Vec::new(); points.len()];
     for (t, &whose) in indices.as_chunks::<3>().0.iter().zip(whose) {
         for (a, b) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])] {
@@ -640,7 +640,7 @@ fn voxelize_caps(
         })
         .collect();
 
-    let shade = |vi: usize| -> Shaded {
+    let measure = |vi: usize| {
         let p = m.positions[vi];
         let n = m.normals[vi];
         // Centerline-relative azimuth matching `bark_mesh.rs` even on leaning trunks (ZERO horizontal UV seam!)
@@ -672,11 +672,10 @@ fn voxelize_caps(
         let girth = own.2.ra + (own.2.rb - own.2.ra) * own.1;
         let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0);
         // Hollows and folds of the trunk, which is a round capsule up to here. They run out over its roots and limbs.
-        let flute = if uneven {
+        let mean = if uneven {
             let k = (p.y / STEP).clamp(0.0, (rounds.len() - 1) as f32);
             let (lo, f) = (k.floor() as usize, k.fract());
-            let mean = rounds[lo] + (rounds[(lo + 1).min(rounds.len() - 1)] - rounds[lo]) * f;
-            (look.wide(p.y, line_r, ang_raw) - mean) * (1.0 - n.y * n.y)
+            rounds[lo] + (rounds[(lo + 1).min(rounds.len() - 1)] - rounds[lo]) * f
         } else {
             0.0
         };
@@ -695,9 +694,7 @@ fn voxelize_caps(
         }
         // Round the trunk places face away from its middle, as they do further up, where it is a tube.
         let out = if own.2.is_trunk { Vec3::new(p.x - tc.x, 0.0, p.z - tc.z).normalize_or(Vec3::X).with_y(n.y) } else { n };
-        let spot = Spot { at: p, out, turn: theta, along: v, t: h_frac, radius: girth, level: graph.branches.order[own.2.branch as usize], fork };
-        let (relief, col) = look.at(&spot, dx);
-        let position = p + n * (relief.clamp(-0.85 * dx, 0.85 * dx) * calm + flute);
+        let spot = Spot { at: p, out, turn: theta, along: v, t: h_frac, radius: girth, level: graph.branches.order[own.2.branch as usize], fork, cell: dx };
         let owner = own.2.wall.map_or(own.2.branch, |root| {
             let (a, b) = (own.2.a, own.2.b);
             let right = (p - a).dot(Vec3::new(a.z - b.z, 0.0, b.x - a.x)) > 0.0;
@@ -711,9 +708,20 @@ fn voxelize_caps(
         } else {
             (best.bone0, best.bone1, (1.0 - best_t * 0.45).clamp(0.55, 1.0))
         };
-        Shaded { position, uv, color: col, wind, bones, owner }
+        (spot, (p.y, line_r, ang_raw), mean, calm, Shaded { position: p, uv, color: Vec3::ONE, wind, bones, owner })
     };
-    let shaded: Vec<Shaded> = (0..vcount).into_par_iter().map(shade).collect();
+    let shade = |from: usize| {
+        let all: Vec<_> = (from..(from + sylva_core::formula::ROW).min(vcount)).map(measure).collect();
+        let looks = look.at(&all.iter().map(|m| m.0).collect::<Vec<_>>());
+        let wides = if uneven { look.wides(&all.iter().map(|m| m.1).collect::<Vec<_>>()) } else { vec![0.0; all.len()] };
+        let finish = |(k, (_, _, mean, calm, s)): (usize, (Spot, (f32, f32, f32), f32, f32, Shaded))| {
+            let (n, (relief, color)) = (m.normals[from + k], looks[k]);
+            let flute = (wides[k] - mean) * (1.0 - n.y * n.y);
+            Shaded { position: s.position + n * (relief.clamp(-0.85 * dx, 0.85 * dx) * calm + flute), color, ..s }
+        };
+        all.into_iter().enumerate().map(finish).collect::<Vec<_>>()
+    };
+    let shaded: Vec<Shaded> = (0..vcount).into_par_iter().step_by(sylva_core::formula::ROW).flat_map_iter(shade).collect();
     // Wraps are measured on the smooth surface, before relief moves it.
     let mut smooth = m.positions.clone();
     // Relief finer than the mesh would stand out as single facets, so each point goes halfway to what those around it do.
@@ -740,7 +748,7 @@ fn voxelize_caps(
     unfold(&mut m, &adj);
 
     // One wrap per triangle: corners that belong to another limb, or to the far side of the seam, get a copy.
-    let mut copies: HashMap<(u32, u32, bool), u32> = HashMap::new();
+    let mut copies: HashMap<(u32, u32, bool), u32> = HashMap::default();
     for (tri, branch) in m.indices.as_chunks_mut::<3>().0.iter_mut().zip(whose) {
         let o = tri.map(|v| owner[v as usize]);
         let wrap = &wraps[if branch & FLANK == 0 { branch as usize } else { 0 }];
@@ -1060,7 +1068,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     wall.set(None);
 
     // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15`
-    let mut unioned_bough_stubs: HashMap<usize, f32> = HashMap::new();
+    let mut unioned_bough_stubs: HashMap<usize, f32> = HashMap::default();
     for i in 1..graph.branches.len() {
         if graph.branches.parent[i] != Some(BranchId(0)) {
             // Limbs of the second order too, where the graph gives them a seam.

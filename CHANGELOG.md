@@ -28,7 +28,9 @@ The same version, recipe and seed give the same files (since 0.9.2 detail levels
 - **Hydrangeas show their florets.** Most of them were hidden inside the bare core of the flower head. Boxwood hedge, monstera and the rest look as before in kind; the monstera has deeper cuts and no more holes beside the midrib.
 - **Walls and stems told to keep still do so.** The wall behind ivy or wisteria used to sway a little with the plant. To leave the wall out, write `support = 0` in `[nodes]`.
 - **Fixed in graphs:** `sweep` ignored `panels = 2` written without brackets. The two sides of a thin sheet made by `sweep` crossed where it is bent, and its edges were shaded round. A cross-section of its own (`section`) did not know how thick its line is. `length()` of a direction measured only its first part; `points` on a skin with nothing but a `count` ignored it, or put all of them in one place. Now they scatter over the skin.
+- **A misspelt name in `[individuals]` is reported again.** With graphs the warning never came.
 - **Collision and sway follow a leaning trunk** in graphs too; before, the axis of such a plant stood upright. What a graph marks as `still` now stays so when it is merged with other things.
+- **Trees draw faster than before their bark was a graph**, 2 to 20% less work on nine trees, with the same result to the last pixel. Formulas now run on many places at once.
 - **Plants with a very large body are made up to six times faster**, such as the tree euphorbia: 20 s instead of two minutes. The others come out the same, by comparison of nine species.
 - **These plants look the same in kind, but every seed gives another plant than before.** The variants `saguaro`, `amanita` and `rosette` (fern) are gone;
   a recipe of your own that uses one needs the `[nodes]` part of the matching recipe.

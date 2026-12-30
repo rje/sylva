@@ -3,7 +3,7 @@
 use crate::cards::eigen_sym;
 use glam::{IVec3, Mat3, Vec3};
 use rayon::prelude::*;
-use std::collections::HashMap;
+use sylva_core::quick::HashMap;
 use sylva_core::wind::{Address, LEAF_STROKE, LIMB_LIMIT, Part, Stem, WindTable, arc_share, arc_span};
 use sylva_core::{BranchId, Hold, MeshData, PlantGraph, PrototypeMesh};
 
@@ -117,7 +117,7 @@ struct Near {
 
 impl Near {
     fn new(cell: f32) -> Self {
-        Self { cell, cells: HashMap::new(), lo: IVec3::MAX, hi: IVec3::MIN }
+        Self { cell, cells: HashMap::default(), lo: IVec3::MAX, hi: IVec3::MIN }
     }
 
     fn at(&self, p: Vec3) -> IVec3 {
@@ -224,7 +224,7 @@ fn pieces(m: &MeshData) -> Vec<u32> {
         let (a, b) = (root(&mut up, a), root(&mut up, b));
         up[a.max(b) as usize] = a.min(b);
     };
-    let mut seen = HashMap::new();
+    let mut seen = HashMap::default();
     for (i, p) in m.positions.iter().enumerate() {
         join(i as u32, *seen.entry((*p * 1e5).round().as_ivec3()).or_insert(i as u32));
     }
@@ -247,7 +247,7 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
     near.add_mesh(&p.wood, &out[0], &way, (way.reach / 500.0).max(5e-4));
     let mut loose: Vec<Piece> = Vec::new();
     for mesh in [1, 2] {
-        let mut slot: HashMap<u32, usize> = HashMap::new();
+        let mut slot: HashMap<u32, usize> = HashMap::default();
         let own = pieces(meshes[mesh]);
         for (i, k) in own.iter().enumerate() {
             let at = *slot.entry(*k).or_insert_with(|| {
