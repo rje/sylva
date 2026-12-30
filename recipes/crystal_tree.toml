@@ -376,7 +376,7 @@ op = "merge"
 of = ["@painted", "@levels", "@slopes", "@crusts", "@plates"]
 
 [nodes.level_]
-long = "0.86 * draw(0.856, 1.144)"
+long = "1.5 * draw(0.856, 1.144)"
 half = "0.075 * draw(0.91, 1.09)"
 shape = 1
 girth = "half * shape"
@@ -388,7 +388,7 @@ slope_size = "0.78 * rand(0.964, 1.036)"
 level_n = "(round(mix(mix(1, 1, level_deep > 0.5), draw(-0.49, 1.49), level_deep > 1.5))) * ((level_deep < max(1, round(3 * (0.25 + 0.75 * age))) - 0.5))"
 level_old = "rand(0, 1)"
 level_first = { op = "random", low = 0, high = 1, per = "group" }
-level_size = "0.8 * rand(0.964, 1.036)"
+level_size = "0.86 * rand(0.964, 1.036)"
 crust_old = "old"
 crust_size = 0.55
 twig_n = "(round(draw(1.51, 3.49)))"
