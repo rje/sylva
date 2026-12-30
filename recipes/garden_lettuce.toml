@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden Lettuce (Lactuca sativa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_lettuce.toml.
-recipe_version = 3
+recipe_version = 4
 id = "garden_lettuce"
 display_name = "Garden Lettuce (Lactuca sativa)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.4, 0.5, 0.25]
 crevice_color = [0.22, 0.275, 0.1375]
 upper_color = [0.4, 0.5, 0.25]

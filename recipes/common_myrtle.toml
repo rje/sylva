@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Common Myrtle (Myrtus communis) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "common_myrtle"
 display_name = "Common Myrtle (Myrtus communis)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "cypress_fibrous"
 base_color = [0.23, 0.14, 0.09]   # old wood
 crevice_color = [0.12, 0.075, 0.05]
 upper_color = [0.28, 0.17, 0.11]

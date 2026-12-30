@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Martagon Lily (Lilium martagon) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/martagon_lily.toml.
-recipe_version = 3
+recipe_version = 4
 id = "martagon_lily"
 display_name = "Martagon Lily (Lilium martagon)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.14, 0.15, 0.065]
 crevice_color = [0.077, 0.0825, 0.0358]
 upper_color = [0.14, 0.15, 0.065]

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Border Forsythia (Forsythia x intermedia) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "forsythia"
 display_name = "Border Forsythia (Forsythia x intermedia)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.29, 0.21, 0.12]   # old wood
 crevice_color = [0.17, 0.12, 0.07]
 upper_color = [0.36, 0.26, 0.14]

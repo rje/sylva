@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Tinder Fungus (Fomes fomentarius) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/tinder_fungus.toml. The parts and what grows on them are in [assembly].
-recipe_version = 3
+recipe_version = 4
 id = "tinder_fungus"
 display_name = "Tinder Fungus (Fomes fomentarius)"
 family = "fungi"
@@ -26,7 +26,6 @@ gust = 0.0
 impostor = "never"
 
 [bark]
-style = "birch_lenticel"
 base_color = [0.62, 0.58, 0.52]
 crevice_color = [0.279, 0.261, 0.234]
 upper_color = [0.62, 0.58, 0.52]

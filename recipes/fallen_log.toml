@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Mossy Fallen Log (Deadwood)
 # Sizes come from the sources in quality/species/fallen_log.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "fallen_log"
 display_name = "Mossy Fallen Log (Deadwood)"
 family = "deadwood"
@@ -21,12 +21,10 @@ rate = 0
 gust = 0
 
 [bark]
-style = "furrowed_oak"
 base_color = [0.165, 0.135, 0.105]
 crevice_color = [0.055, 0.042, 0.032]
 upper_color = [0.165, 0.135, 0.105]
 roughness = 0.85
-displacement_freq = 14.0
 
 [foliage]
 scan = "oak_leaves"

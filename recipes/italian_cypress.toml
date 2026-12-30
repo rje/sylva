@@ -1,7 +1,7 @@
 # Italian Cypress (Cupressus sempervirens) — fastigiate columnar conifer recipe
 # All colors are linear RGB [0..1]; lengths/radii are meters; angles are degrees.
 # Sizes and look follow quality/species/italian_cypress.toml.
-recipe_version = 3
+recipe_version = 4
 id = "italian_cypress"
 display_name = "Italian Cypress (Cupressus sempervirens)"
 family = "conifer"
@@ -25,14 +25,10 @@ rate = 0.45                       # swings per second
 gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
-style = "cypress_fibrous"          # long thin fibrous strips
 base_color = [0.27, 0.235, 0.20]   # grey-brown outer fiber ridges (linear RGB)
 crevice_color = [0.085, 0.050, 0.032] # red-brown gaps between the strips (linear RGB)
 upper_color = [0.24, 0.195, 0.16]  # upper bole tint (linear RGB)
 roughness = 0.90                   # matte dry bark roughness [0.2..1.0]
-displacement_amp = 0.010           # macro vertex bark relief (m)
-displacement_freq = 12.0           # circumferential furrow frequency
-base_moss = 0.05                   # basal moss blend [0..1]
 
 [collar]
 acute = true                       # slim branch collars at every angle
@@ -147,10 +143,28 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(1
 op = "merge"
 of = ["@stem", "@limbs", "@arms", "@roots"]
 
+# The stem swells in long, low waves.
 [nodes.bark]
+swell = "0.5 * (ring(a, 0.2835 * v, 16) - 0.5)"
+high = "y / tall"
+upward = "smooth(0.26, 0.82, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.05 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0215 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.tufts_at]
 op = "points"

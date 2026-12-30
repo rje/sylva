@@ -1,7 +1,7 @@
 # Bearded Iris (Iris germanica). Fans of stiff grey-green sword leaves, and branched stems with big violet flowers: three domed upright petals over three hanging ones, each with a yellow beard.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/bearded_iris.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "bearded_iris"
 display_name = "Bearded Iris (Iris germanica)"
 family = "grass"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.17, 0.25, 0.12]
 crevice_color = [0.1, 0.14, 0.07]
 upper_color = [0.17, 0.25, 0.12]

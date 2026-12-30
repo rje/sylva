@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Bear's Breeches (Acanthus mollis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/bear_breeches.toml.
-recipe_version = 3
+recipe_version = 4
 id = "bear_breeches"
 display_name = "Bear's Breeches (Acanthus mollis)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.16, 0.2, 0.09]
 crevice_color = [0.088, 0.11, 0.0495]
 upper_color = [0.16, 0.2, 0.09]

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Pampas Grass (Cortaderia selloana) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "pampas_grass"
 display_name = "Pampas Grass (Cortaderia selloana)"
 family = "grass"                  # botanical family taxonomy id
@@ -22,7 +22,6 @@ gust = 0.55                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "green_culm"              # procedural bark micro-texture style
 base_color = [0.44, 0.35, 0.17]   # lower albedo linear RGB [0..1]
 crevice_color = [0.14, 0.13, 0.07] # fissure/crevice linear RGB [0..1]
 upper_color = [0.44, 0.35, 0.17]  # upper albedo linear RGB [0..1]

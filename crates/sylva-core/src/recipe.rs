@@ -126,33 +126,6 @@ pub enum GrowthSolver {
     Deadwood,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(rename_all = "snake_case")]
-pub enum BarkStyle {
-    #[default]
-    FurrowedOak,
-    BirchLenticel,
-    WillowRidged,
-    ScotsPinePlated,
-    SpruceScaly,
-    PalmRinged,
-    SmoothGrey,
-    WeatheredGrey,
-    GreenCulm,
-    FibrousFern,
-    CypressFibrous,
-    /// Long ridges that run into one another, parted by furrows.
-    Ridged,
-    /// Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
-    SucculentSkin,
-    /// Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
-    Mottled,
-    /// Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
-    Ribboned,
-    /// Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
-    Blocky,
-}
-
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SpeciesRecipe {
@@ -494,8 +467,6 @@ fn default_flare_lobes() -> u32 { 6 }
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct BarkParams {
-    /// How the wood itself is shaped: ridges, flakes, plates and corky feet of thick trunks. The graph paints the picture.
-    pub style: BarkStyle,
     /// A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub scan: Option<String>,
@@ -505,26 +476,11 @@ pub struct BarkParams {
     pub crevice_color: [f32; 3],
     /// Upper-trunk color (e.g. coppery red upper Scots Pine or crisp white Silver Birch).
     pub upper_color: [f32; 3],
-    /// Height fraction where color transitions from `base_color` to `upper_color`.
-    #[serde(default = "default_upper_start")]
-    pub upper_transition_t: f32,
     #[serde(default = "default_roughness")]
     pub roughness: f32,
-    /// Vertex displacement depth in meters for macro bark relief.
-    #[serde(default = "default_disp")]
-    pub displacement_amp: f32,
-    /// Circumferential/longitudinal furrow frequency.
-    #[serde(default = "default_disp_freq")]
-    pub displacement_freq: f32,
     /// Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.
     #[serde(default = "default_bark_tile", skip_serializing_if = "is_default_bark_tile")]
     pub tile: f32,
-    /// How much the bark weathers to grey, in streaks many metres long [0..1].
-    #[serde(default = "default_weather", skip_serializing_if = "is_default_weather")]
-    pub weather: f32,
-    /// Subtle base moss tint strength.
-    #[serde(default = "default_moss")]
-    pub base_moss: f32,
     /// Young wood, on the cut face of a stump.
     #[serde(default = "default_wood", skip_serializing_if = "is_default_wood")]
     pub wood_color: [f32; 3],
@@ -575,14 +531,7 @@ impl Default for Peel {
     }
 }
 
-fn default_upper_start() -> f32 { 0.4 }
 fn default_roughness() -> f32 { 0.88 }
-fn default_disp() -> f32 { 0.018 }
-fn default_disp_freq() -> f32 { 10.0 }
-fn default_weather() -> f32 { 0.5 }
-fn is_default_weather(x: &f32) -> bool {
-    *x == 0.5
-}
 
 fn default_bark_tile() -> f32 {
     1.0
@@ -592,7 +541,6 @@ fn is_default_bark_tile(x: &f32) -> bool {
     *x == 1.0
 }
 
-fn default_moss() -> f32 { 0.18 }
 fn default_wood() -> [f32; 3] { [0.56, 0.39, 0.22] }
 fn default_heart() -> [f32; 3] { [0.40, 0.235, 0.115] }
 fn is_default_wood(c: &[f32; 3]) -> bool { *c == default_wood() }

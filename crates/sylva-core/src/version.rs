@@ -9,7 +9,7 @@ type Step = fn(&mut Table);
 
 /// To rename, move or remove a field: change it in the code and in `recipes/`, and add a step here that does the same to a recipe's
 /// tables. A new field with a default needs no step.
-const STEPS: &[Step] = &[drop_growth_settings, drop_picture_settings];
+const STEPS: &[Step] = &[drop_growth_settings, drop_picture_settings, drop_relief_settings];
 
 /// Every plant is a graph now, which says itself how trunks and twigs grow.
 fn drop_growth_settings(recipe: &mut Table) {
@@ -39,6 +39,13 @@ fn drop_picture_settings(recipe: &mut Table) {
     }
     if let Some(foliage) = recipe.get_mut("foliage").and_then(toml::Value::as_table_mut) {
         ["leaf_shape", "veins", "side_veins"].iter().for_each(|n| drop(foliage.remove(*n)));
+    }
+}
+
+/// The graph says how bark stands out and how its colour changes over the tree.
+fn drop_relief_settings(recipe: &mut Table) {
+    if let Some(bark) = recipe.get_mut("bark").and_then(toml::Value::as_table_mut) {
+        ["style", "displacement_amp", "displacement_freq", "weather", "upper_transition_t", "base_moss"].iter().for_each(|n| drop(bark.remove(*n)));
     }
 }
 
@@ -91,6 +98,13 @@ mod tests {
         let mut t: Table = toml::from_str("bark = { style = \"ridged\", blocks = 9, ridges = { across = 12, weather = 0.2 } }\nfoliage = { leaf_shape = \"oak_lobed\", veins = \"net\", leaf_length = 0.1 }").unwrap();
         drop_picture_settings(&mut t);
         assert_eq!(t, toml::from_str("bark = { style = \"ridged\", weather = 0.2 }\nfoliage = { leaf_length = 0.1 }").unwrap());
+    }
+
+    #[test]
+    fn relief_settings_go() {
+        let mut t: Table = toml::from_str("bark = { style = \"ridged\", displacement_amp = 0.1, weather = 0.2, base_moss = 0.1, tile = 2.0 }").unwrap();
+        drop_relief_settings(&mut t);
+        assert_eq!(t, toml::from_str("bark = { tile = 2.0 }").unwrap());
     }
 
     #[test]

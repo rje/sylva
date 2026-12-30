@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Singing Reeds (fantasy: Sylva original) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "singing_reeds"
 display_name = "Singing Reeds (fantasy: Sylva original)"
 family = "grass"
@@ -24,7 +24,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.46, 0.33, 0.1]
 crevice_color = [0.253, 0.1815, 0.055]
 upper_color = [0.46, 0.33, 0.1]

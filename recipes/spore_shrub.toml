@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Spore Shrub (invented)
 # Sizes come from the sources in quality/species/spore_shrub.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "spore_shrub"
 display_name = "Spore Shrub (invented)"
 family = "fungi"
@@ -20,7 +20,6 @@ rate = 1.2
 gust = 0.2
 
 [bark]
-style = "smooth_grey"
 base_color = [0.2, 0.22, 0.17]
 crevice_color = [0.1, 0.11, 0.09]
 upper_color = [0.2, 0.22, 0.17]

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Ember Tree (invented)
 # Sizes come from the sources in quality/species/ember_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "ember_tree"
 display_name = "Ember Tree (invented)"
 family = "succulent"
@@ -20,12 +20,10 @@ rate = 0.5
 gust = 0.35
 
 [bark]
-style = "scots_pine_plated"
 base_color = [0.019, 0.018, 0.0175]
 crevice_color = [0.009, 0.0085, 0.008]
 upper_color = [0.019, 0.018, 0.0175]
 roughness = 0.95
-displacement_freq = 9.0
 
 [foliage]
 deciduous = false

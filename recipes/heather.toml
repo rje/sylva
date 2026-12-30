@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Heather (Calluna vulgaris) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "heather"
 display_name = "Heather (Calluna vulgaris)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "weathered_grey"
 base_color = [0.17, 0.12, 0.09]   # old wood
 crevice_color = [0.09, 0.065, 0.05]
 upper_color = [0.24, 0.16, 0.1]

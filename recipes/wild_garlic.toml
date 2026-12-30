@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Wild Garlic (Allium ursinum) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "wild_garlic"
 display_name = "Wild Garlic (Allium ursinum)"
 family = "grass"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.17, 0.27, 0.09]
 crevice_color = [0.0935, 0.1485, 0.0495]
 upper_color = [0.17, 0.27, 0.09]

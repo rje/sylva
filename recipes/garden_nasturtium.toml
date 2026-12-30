@@ -1,7 +1,7 @@
 # Garden nasturtium (Tropaeolum majus). A loose heap of round shield-shaped leaves, each held by its middle on a long thin stalk, with pale veins that run from one point, and wide orange flowers with a spur among them.
 # Sizes come from the sources in quality/species/garden_nasturtium.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "garden_nasturtium"
 display_name = "Garden nasturtium (Tropaeolum majus)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.9
 gust = 0.4
 
 [bark]
-style = "smooth_grey"
 base_color = [0.27, 0.24, 0.19]
 crevice_color = [0.135, 0.12, 0.095]
 upper_color = [0.27, 0.24, 0.19]

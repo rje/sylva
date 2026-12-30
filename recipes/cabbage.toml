@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Cabbage (Brassica oleracea var. capitata) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cabbage"
 display_name = "Cabbage (Brassica oleracea var. capitata)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.2
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.34, 0.4, 0.27]
 crevice_color = [0.187, 0.22, 0.1485]
 upper_color = [0.34, 0.4, 0.27]

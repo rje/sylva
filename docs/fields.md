@@ -109,18 +109,12 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
-| `style` | [BarkStyle](#barkstyle) |  | How the wood itself is shaped: ridges, flakes, plates and corky feet of thick trunks. The graph paints the picture. |
 | `scan` | text |  | A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints. |
 | `base_color` | 3 numbers |  | Base lower-trunk linear-ish RGB albedo (0..1). |
 | `crevice_color` | 3 numbers |  | Secondary crevice / fissure RGB albedo. |
 | `upper_color` | 3 numbers |  | Upper-trunk color (e.g. coppery red upper Scots Pine or crisp white Silver Birch). |
-| `upper_transition_t` | number | `0.4` | Height fraction where color transitions from `base_color` to `upper_color`. |
-| `roughness` | number | `0.88` | After `upper_transition_t`. |
-| `displacement_amp` | number | `0.018` | Vertex displacement depth in meters for macro bark relief. |
-| `displacement_freq` | number | `10.0` | Circumferential/longitudinal furrow frequency. |
+| `roughness` | number | `0.88` | After `upper_color`. |
 | `tile` | number | `1.0` | Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show. |
-| `weather` | number | `0.5` | How much the bark weathers to grey, in streaks many metres long [0..1]. |
-| `base_moss` | number | `0.18` | Subtle base moss tint strength. |
 | `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
 | `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
 | `peel` | list of [Peel](#peel) |  | Bark that comes off the wood in curls, strips or plates. |
@@ -182,25 +176,6 @@ Suggested motion for engines with a simple wind shader, passed on in the manifes
 - `"prune_plane"`
 - `"guide_spline"`
 - `"force_volume"`
-
-### BarkStyle
-
-- `"furrowed_oak"`
-- `"birch_lenticel"`
-- `"willow_ridged"`
-- `"scots_pine_plated"`
-- `"spruce_scaly"`
-- `"palm_ringed"`
-- `"smooth_grey"`
-- `"weathered_grey"`
-- `"green_culm"`
-- `"fibrous_fern"`
-- `"cypress_fibrous"`
-- `"ridged"`: Long ridges that run into one another, parted by furrows.
-- `"succulent_skin"`: Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
-- `"mottled"`: Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
-- `"ribboned"`: Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
-- `"blocky"`: Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
 
 ### Peel
 

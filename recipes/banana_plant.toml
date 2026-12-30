@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Cavendish Banana (Musa acuminata)
 # Sizes come from the sources in quality/species/banana_plant.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "banana_plant"
 display_name = "Cavendish Banana (Musa acuminata)"
 family = "herbaceous"
@@ -20,7 +20,6 @@ rate = 0.45
 gust = 0.4
 
 [bark]
-style = "green_culm"
 base_color = [0.22, 0.25, 0.09]
 crevice_color = [0.1, 0.07, 0.04]
 upper_color = [0.22, 0.25, 0.09]

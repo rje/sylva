@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden Dahlia (Dahlia pinnata) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_dahlia.toml.
-recipe_version = 3
+recipe_version = 4
 id = "garden_dahlia"
 display_name = "Garden Dahlia (Dahlia pinnata)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.085, 0.05, 0.035]
 crevice_color = [0.0468, 0.0275, 0.0193]
 upper_color = [0.085, 0.05, 0.035]

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Snake's Head Fritillary (Fritillaria meleagris) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/snakes_head_fritillary.toml.
-recipe_version = 3
+recipe_version = 4
 id = "snakes_head_fritillary"
 display_name = "Snake's Head Fritillary (Fritillaria meleagris)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.2, 0.075]
 crevice_color = [0.0715, 0.11, 0.0413]
 upper_color = [0.12, 0.15, 0.07]

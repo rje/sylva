@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Swiss Cheese Plant (Monstera deliciosa) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "monstera"
 display_name = "Swiss Cheese Plant (Monstera deliciosa)"
 family = "vine"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.16, 0.06]   # old wood
 crevice_color = [0.09, 0.08, 0.04]
 upper_color = [0.12, 0.2, 0.055]

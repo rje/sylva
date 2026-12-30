@@ -326,6 +326,15 @@ impl Field {
         k
     }
 
+    /// Whether it depends on this variable.
+    pub fn asks(&self, var: usize) -> bool {
+        self.steps.iter().any(|s| match s {
+            Step::Var(v) => *v == var,
+            Step::Rows(_, _, f) => f.asks(var),
+            _ => false,
+        })
+    }
+
     /// The number at a place.
     pub fn num(&self, p: &Place) -> f32 {
         self.at(p).x
@@ -752,6 +761,8 @@ fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place, held: &mut Held) ->
             // Without a third coordinate the cells are flat.
             let tall = if a.len() > 3 { c(3).max(1e-3) } else { 1.0 };
             let f = Vec3::new(at.x, at.y, 0.0).floor();
+            // Round a limb they start over after a turn.
+            let turns = if a.len() > 3 && turns.x == 0 { turns.with_x(c(2).round().max(0.0) as i32) } else { turns };
             let own = held.nine(f, turns, |i, j| [hash(i, j, 0, seed), hash(i, j, 0, seed ^ 0x5A17), hash(i, j, 0, seed ^ 0x71F1), 0.0, 0.0, 0.0]);
             let near: [glam::Vec2; 9] = std::array::from_fn(|k| glam::Vec2::new(f.x + (k % 3) as f32 - 0.95 + 0.9 * own[k][0] - at.x, f.y + (k / 3) as f32 - 0.95 + 0.9 * own[k][1] - at.y));
             let number = |k: usize| own[k][2];

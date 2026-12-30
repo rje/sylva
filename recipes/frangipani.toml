@@ -1,6 +1,6 @@
 # Frangipani (Plumeria rubra). Sizes come from the sources in quality/species/frangipani.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "frangipani"
 display_name = "Frangipani (Plumeria rubra)"
 family = "broadleaf"
@@ -20,7 +20,6 @@ rate = 0.5
 gust = 0.3
 
 [bark]
-style = "smooth_grey"
 base_color = [0.34, 0.32, 0.28]
 crevice_color = [0.19, 0.175, 0.15]
 upper_color = [0.34, 0.32, 0.28]

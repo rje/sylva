@@ -444,3 +444,28 @@ fn a_recipe_without_pictures_gets_plain_ones() {
         assert!(colour.data.as_chunks::<4>().0.iter().any(|p| p[..3] != colour.data[..3]), "leaves {leaves}: one flat colour");
     }
 }
+
+#[test]
+fn the_graph_says_how_bark_stands_out_and_what_colour_it_has() {
+    let grown = |bark: &str| {
+        let text = format!(
+            r#"tall = {{ op = "line", length = 4, rise = 90, thick = 0.3 }}
+skin = {{ op = "sweep", line = "@tall", join = true }}
+{bark}"#
+        );
+        let mut recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/european_beech.toml")).unwrap();
+        recipe.nodes = Some(toml::from_str(&text).unwrap());
+        recipe.collar = Default::default();
+        crate::plant(&recipe, 1, 1.0, Season::Summer, crate::MeshOptions::HERO.without_lods()).skeleton_mesh
+    };
+    let wide = |m: &MeshData| {
+        let r = m.positions.iter().filter(|p| (2.0..3.0).contains(&p.y)).map(|p| p.x.hypot(p.z)).collect::<Vec<_>>();
+        r.iter().sum::<f32>() / r.len() as f32
+    };
+    let plain = grown("out = { op = \"merge\", of = \"@skin\" }");
+    let shaped = grown("raised = { op = \"displace\", what = \"@skin\", by = \"0.04 * (y > 1.5)\" }\nout = { op = \"paint\", what = \"@raised\", colour = \"rgb(0.1, 0.5, 0.2)\" }");
+    let more = wide(&shaped) - wide(&plain);
+    assert!((more - 0.04).abs() < 0.004, "{more}");
+    let c = shaped.colors[shaped.colors.len() / 2];
+    assert!(c.distance(Vec3::new(0.1, 0.5, 0.2)) < 0.02, "{c}");
+}

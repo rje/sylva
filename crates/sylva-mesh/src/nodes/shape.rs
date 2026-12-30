@@ -5,7 +5,7 @@ use crate::bark_mesh::compute_rmf_frames;
 use crate::parts::uncross;
 use rayon::prelude::*;
 use std::f32::consts::{FRAC_PI_2, TAU};
-use sylva_core::formula::{A, BAND, I, K, N, P, PANEL, Q, R, SIDE, T, U, V};
+use sylva_core::formula::{A, BAND, Op, I, K, N, P, PANEL, Q, R, SIDE, T, U, V};
 
 /// How far along each point is.
 pub(super) fn run_of(at: &[Vec3]) -> Vec<f32> {
@@ -328,7 +328,7 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
                 l.thick = (0..=n).map(|k| radius.num(&l.place.with(T, k as f32 / n as f32).with(R, l.thick[k]).at(l.at[k]))).collect();
             }
         }
-        return Ok(Thing { lines: wood.clone(), wood, ..Default::default() });
+        return Ok(Thing { lines: wood.clone(), wood, bark: (None, None, b.number("sides", 0.0)? as usize), ..Default::default() });
     }
     let angle = b.formula("angle", 0.0)?;
     let section = b.has("section").then(|| Ok::<_, String>([b.item("section", 0, 0.0)?, b.item("section", 1, 0.0)?])).transpose()?;
@@ -793,6 +793,16 @@ pub(super) fn bend(b: &Block) -> Res<Thing> {
 
 pub(super) fn displace(b: &Block) -> Res<Thing> {
     let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    if !out.wood.is_empty() {
+        // The skin of a tree is made last, so it takes the formula along.
+        if b.has("lift") || b.has("along") {
+            return Err("the bark of a tree goes only in or out: use `by` alone".into());
+        }
+        if let Some(by) = b.inputs.get("by").map(|n| b.bound("by", n)).transpose()? {
+            out.bark.0 = Some(match out.bark.0.take() { Some(f) => Formula::Op(Op::Add, vec![f, by]), None => by });
+        }
+        return Ok(out);
+    }
     if out.skin.m.positions.is_empty() {
         out.skin = out.meshed().into_owned();
         out.solid = None;
@@ -820,6 +830,12 @@ pub(super) fn displace(b: &Block) -> Res<Thing> {
 
 pub(super) fn paint(b: &Block) -> Res<Thing> {
     let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    if !out.wood.is_empty() {
+        if let Some(colour) = b.inputs.get("colour").map(|n| b.bound("colour", n)).transpose()? {
+            out.bark.1 = Some(colour);
+        }
+        return Ok(out);
+    }
     if out.skin.m.positions.is_empty() {
         out.skin = out.meshed().into_owned();
         out.solid = None;

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Herb Paris (Paris quadrifolia) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/herb_paris.toml.
-recipe_version = 3
+recipe_version = 4
 id = "herb_paris"
 display_name = "Herb Paris (Paris quadrifolia)"
 family = "herbaceous"
@@ -26,7 +26,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.16, 0.23, 0.08]
 crevice_color = [0.088, 0.1265, 0.044]
 upper_color = [0.16, 0.23, 0.08]

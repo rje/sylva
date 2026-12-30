@@ -1,7 +1,7 @@
 # Queen of the Andes (Puya raimondii). A ball of hundreds of stiff spiny sword leaves on a short trunk in dead leaves, and one gigantic club-shaped flower spike above it.
 # Sizes come from the sources in quality/species/queen_of_the_andes.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "queen_of_the_andes"
 display_name = "Queen of the Andes (Puya raimondii)"
 family = "palm"
@@ -21,7 +21,6 @@ rate = 0.35
 gust = 0.2
 
 [bark]
-style = "fibrous_fern"
 base_color = [0.16, 0.13, 0.1]
 crevice_color = [0.07, 0.055, 0.04]
 upper_color = [0.16, 0.13, 0.1]

@@ -1,7 +1,7 @@
 # Nipa Palm (Nypa fruticans). No trunk: stiff giant feathers rise from old leaf stubs in the mud, with balls of brown nuts between them.
 # Sizes come from the sources in quality/species/nipa_palm.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "nipa_palm"
 display_name = "Nipa Palm (Nypa fruticans)"
 family = "palm"
@@ -20,7 +20,6 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.2, 0.16, 0.12]
 crevice_color = [0.1, 0.08, 0.06]
 upper_color = [0.2, 0.16, 0.12]

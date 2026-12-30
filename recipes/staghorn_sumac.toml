@@ -1,7 +1,7 @@
 # Staghorn Sumac (Rhus typhina). Open, leaning, forked stems with velvety shoots like antlers, a flat umbrella of long feathery leaves, and upright crimson fruit cones.
 # Sizes come from the sources in quality/species/staghorn_sumac.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "staghorn_sumac"
 display_name = "Staghorn Sumac (Rhus typhina)"
 family = "shrub"
@@ -21,7 +21,6 @@ rate = 0.7
 gust = 0.3
 
 [bark]
-style = "smooth_grey"
 base_color = [0.17, 0.145, 0.12]
 crevice_color = [0.09, 0.075, 0.06]
 upper_color = [0.20, 0.13, 0.085]

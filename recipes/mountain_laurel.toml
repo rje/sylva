@@ -1,7 +1,7 @@
 # Mountain Laurel (Kalmia latifolia). Crooked-stemmed evergreen bush with tufts of glossy narrow leaves under domes of shallow, five-sided, pale pink bowl flowers with ten dark dots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/mountain_laurel.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "mountain_laurel"
 display_name = "Mountain Laurel (Kalmia latifolia)"
 family = "shrub"                  # botanical family taxonomy id
@@ -25,7 +25,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"             # procedural bark micro-texture style
 base_color = [0.27, 0.2, 0.15]   # old wood linear RGB [0..1]
 crevice_color = [0.15, 0.11, 0.08] # fissure/crevice linear RGB [0..1]
 upper_color = [0.29, 0.21, 0.15]  # upper albedo linear RGB [0..1]

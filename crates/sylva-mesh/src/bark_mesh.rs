@@ -3,12 +3,12 @@
 //! longitudinal bark UVs, procedural macro bark displacement, and parallel `rayon` assembly.
 
 use crate::wrap::{BranchWrap, Wrapped};
-use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking, plate_color, plate_depth, streaked, thick_plates};
+use crate::look::{Look, Spot};
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
 use sylva_core::wind::WindTable;
-use sylva_core::{BarkStyle, BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
+use sylva_core::{BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
 
 /// Compute twist-free Rotation-Minimizing Frames along a polyline using the
 /// double-reflection method of Wang et al. (2008).
@@ -296,7 +296,6 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
         }
     }
 
-    let seed = (graph.species_seed & 0xFFFF_FFFF) as u32;
     let total_h = graph.height().max(1.0);
     let spine_n = graph
         .skeleton
@@ -306,6 +305,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
         .count()
         .max(1);
 
+    let look = Look::of(graph, recipe);
     let wraps: Vec<BranchWrap> = (0..bcount).into_par_iter().map(|i| BranchWrap::new(graph, BranchId(i as u32), recipe.bark.tile)).collect();
     let sdf_union = if !draft {
         crate::collar_sdf::build_hero_collar_sdf(graph, recipe, &wraps, wind)
@@ -320,7 +320,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
         .into_par_iter()
         .map(|i| {
             let id = BranchId(i as u32);
-            let furrow = recipe.bark.displacement_amp * 2.15;
+            let furrow = look.deep();
             if is_parent[i] && graph.branches.points(id).len() > 1 { vec![Core::planned(graph, id, furrow)] } else { Vec::new() }
         })
         .collect();
@@ -459,7 +459,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                 let order_i = graph.branches.order.get(i).copied().unwrap_or(1);
                 match role {
                     // Thick plates need a few sides each; the thin top of the trunk has none.
-                    BranchRole::Trunk if recipe.bark.style == BarkStyle::ScotsPinePlated && rads[0] > r_max * 0.6 => (3, 56),
+                    BranchRole::Trunk if look.sides() > 24 && rads[0] > r_max * 0.6 => (3, look.sides()),
                     BranchRole::Trunk => (3, 24),
                     BranchRole::Bough => (4, 14),
                     BranchRole::Root => (3, 12),
@@ -622,22 +622,6 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let ring_stride = sides + 1;
             let base_v = m.positions.len();
 
-            let bark_base = Vec3::from_array(recipe.bark.base_color);
-            let bark_crev = Vec3::from_array(recipe.bark.crevice_color);
-            let bark_upper = Vec3::from_array(recipe.bark.upper_color);
-            let upper_t = recipe.bark.upper_transition_t;
-    let trunk_r0 = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.05).max(0.05);
-            let disp_amp = if draft {
-                0.0
-            } else {
-                recipe.bark.displacement_amp * match role {
-                    BranchRole::Trunk => 1.0,
-                    BranchRole::Bough | BranchRole::Root => 0.72,
-                    BranchRole::Branch => 0.42,
-                    _ => 0.0,
-                }
-            };
-
             let trunk_top_y = raw_pts.last().copied().unwrap_or(Vec3::Y).y.max(0.5);
             let path = |p: &[Vec3]| p.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>().max(1e-3);
             let own_length = path(raw_pts);
@@ -777,51 +761,17 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                             1.0 + recipe.growth.root_flare * 0.22 * (-f_world * 9.0).exp()
                         };
                     }
-                    // Palm leaf-scar ring banding
-                    if is_trunk && recipe.bark.style == BarkStyle::PalmRinged {
-                        let ring = ((r_s[ri] * 14.0).sin() * 0.5 + 0.5).powf(2.2);
-                        local_r *= 1.0 + 0.12 * ring;
-                    }
-                    // Bamboo culm node ridges
-                    if recipe.bark.style == BarkStyle::GreenCulm {
-                        let node = (r_s[ri] * 6.5).sin().abs().powf(14.0);
-                        local_r *= 1.0 + 0.18 * node;
-                    }
-
-                    // Seamless centerline-relative bark macro-displacement (ZERO horizontal UV or groove seam across SDF splice!)
-                    let world_ang = radial.z.atan2(radial.x);
-                    // A thinner stem has the same number of ridges, each narrower, so they stand out less. Where a tube
-                    // carries on from a sculpted fork it starts with the fork's own relief.
-                    let girth = (r_rads[ri] / trunk_r0).min(1.0);
-                    let own = disp_amp * 2.15;
-                    let eff_disp_amp = girth
-                        * match &sdf_union {
-                            Some(sdf) if sdf_trimmed && !draft => {
-                                let t = ((r_s[ri] - 0.10) / 0.60).clamp(0.0, 1.0);
-                                sdf.relief + (own - sdf.relief) * t * t * (3.0 - 2.0 * t)
-                            }
-                            _ => own,
-                        };
-                    let disp = if eff_disp_amp > 0.0 && rad >= 0.04 {
-                        bark_cyl_displacement(
-                            ang,
-                            place.along * 1.35,
-                            recipe.bark.displacement_freq,
-                            recipe.bark.style,
-                            if sdf_trimmed { seed } else { seed.wrapping_add(i as u32 * 13) },
-                        ) * ((rad - 0.04) / 0.04).clamp(0.0, 1.0)
-                    } else {
-                        0.0
+                    // Where a tube carries on from a sculpted fork it starts with the fork's own relief.
+                    let limit = match &sdf_union {
+                        Some(sdf) if sdf_trimmed && !draft => sdf.relief + (look.deep() - sdf.relief) * sylva_core::formula::smooth((r_s[ri] - 0.10) / 0.60),
+                        _ => look.deep(),
                     };
-                    let plate = thick_plates(recipe.bark.style, world_ang, p.y, trunk_r0).filter(|_| is_trunk);
-                    // A draft has too few sides for single plates, so it takes the average of plate and crack.
-                    let plate = if draft { plate.map(|_| (0.75, 0.5)) } else { plate };
-                    let orange = flaking(recipe.bark.style, world_ang, p.y, h_frac, upper_t);
-                    let plate_relief = match (plate, orange) {
-                        (Some((ridge, _)), Some(orange)) if !draft => (1.0 - orange) * (ridge - 0.5) * plate_depth(rad),
-                        _ => 0.0,
-                    };
-                    local_r = (local_r + disp * eff_disp_amp + plate_relief).max(0.002);
+                    // Deeper furrows than this would turn thin wood inside out.
+                    let limit = limit.clamp(0.0, 0.4 * rad);
+                    let spot = Spot { at: p + radial * rad, out: radial, turn: ang, along: place.along, t, radius: r_rads[ri], level: order, fork: fork_scar_w.max(0.3 * collar_sw) };
+                    let cell = TAU * rad / sides as f32;
+                    let (relief, colour) = look.at(&spot, cell);
+                    local_r = (local_r + if draft { 0.0 } else { relief.clamp(-limit, limit) }).max(0.002);
 
                     let pos = p + origin_shift + radial * local_r;
                     m.positions.push(pos);
@@ -834,70 +784,12 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     m.normals.push(n_vert);
                     m.uvs.push(wrap.ring_uv(place, u_coord, pos));
 
-                    // Wide S-curve multi-frequency upper bark transition (ZERO sharp horizontal band on Scots Pine!)
-                    let noise_t = (world_ang * 3.0 + p.y * 1.1).sin() * 0.10
-                        + (world_ang * 7.0 - p.y * 2.3).cos() * 0.055
-                        + (world_ang * 13.0 + p.y * 0.7).sin() * 0.03;
-                    let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
-                    let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
-                    let upper_blend = orange.unwrap_or(upper_blend);
-                    // Per-vertex species bark coloration (dark crevices, white/copper upper, basal moss)
-                    let lower = plate.map_or(bark_base, |(ridge, id)| plate_color(bark_base, bark_crev, ridge, id));
-                    let mut col = lower.lerp(bark_upper, upper_blend);
-                    // Smooth collar bark blend into parent stem at non-SDF junctions (eliminates sharp color cut!)
+                    let mut col = if draft { look.about(&spot, sides, 0.3) } else { colour };
+                    // At its foot a limb has the colour of the stem it comes from.
                     let shared = of_parent(r_s[ri]);
                     if shared > 0.0 {
-                        let cb_w = shared * 0.92;
-                        let p_h_frac = (pts[0].y / total_h).clamp(0.0, 1.0);
-                        let p_noise_t = (world_ang * 3.0 + pts[0].y * 1.1).sin() * 0.10
-                            + (world_ang * 7.0 - pts[0].y * 2.3).cos() * 0.055
-                            + (world_ang * 13.0 + pts[0].y * 0.7).sin() * 0.03;
-                        let pu_raw = (((p_h_frac + p_noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
-                        let p_upper_b = pu_raw * pu_raw * (3.0 - 2.0 * pu_raw);
-                        let p_upper_b = flaking(recipe.bark.style, world_ang, pts[0].y, p_h_frac, upper_t).unwrap_or(p_upper_b);
-                        let mut p_col = bark_base.lerp(bark_upper, p_upper_b);
-                        if let Some((share, ridge)) = corky_base(recipe.bark.style, world_ang, pts[0].y, trunk_r0) {
-                            p_col = p_col.lerp(corky_color(ridge), share * 0.96);
-                        }
-                        col = col.lerp(p_col, cb_w);
-                    }
-                    // Deep dark-grey diamond-fissured corky bark on Birch base + dark charcoal collar eyebrow scars + reddish-brown twigs!
-                    // (Applied AFTER cb_w so parent-white blending NEVER erases the iconic dark birch fork collar!)
-                    if recipe.bark.style == BarkStyle::BirchLenticel {
-                        if let Some((share, ridge)) = corky_base(recipe.bark.style, world_ang, p.y, trunk_r0) {
-                            col = col.lerp(corky_color(ridge), share * 0.96);
-                        }
-                        if fork_scar_w > 0.04 {
-                            // Classic dark birch knot-scar chevron below/around primary bough junctions
-                            col = col.lerp(Vec3::new(0.048, 0.043, 0.038), (fork_scar_w * 0.82).clamp(0.0, 0.78));
-                        }
-                        if collar_sw > 0.05 {
-                            col = col.lerp(Vec3::new(0.15, 0.14, 0.13), (collar_sw * 0.24).clamp(0.0, 0.20));
-                        }
-                        // Radius-based seamless papery white -> dark reddish-brown twig transition (zero seam!)
-                        if !is_trunk && !is_root {
-                            let twig_f = ((0.036 - rad) / 0.022).clamp(0.0, 1.0);
-                            let smooth = twig_f * twig_f * (3.0 - 2.0 * twig_f);
-                            col = col.lerp(Vec3::new(0.14, 0.08, 0.06), smooth);
-                        }
-                    }
-                    // Subtle cavity darkening from displacement (relaxed near collar root to avoid dark fork ring!)
-                    let cav = (disp * 0.5 + 0.5).clamp(0.0, 1.0);
-                    let cav_blend = (0.35 + 0.65 * cav).max(collar_sw * 0.92);
-                    col = bark_crev.lerp(col, cav_blend);
-                    col = streaked(&recipe.bark, world_ang, p.y, col);
-                    // Subtle moss tint on lower upward-facing bark & roots
-                    if (h_frac < 0.20 || is_root) && recipe.bark.base_moss > 0.01 {
-                        let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
-                        let moss_up = (radial.y * 0.5 + 0.5).powf(1.5);
-                        // At its foot a limb carries as much as the stem it comes from.
-                        let moss_up = moss_up + (0.354 - moss_up) * shared;
-                        let moss_amt = recipe.bark.base_moss * moss_h * (0.35 + 0.65 * moss_up);
-                        col = col.lerp(Vec3::new(0.14, 0.22, 0.08), moss_amt.clamp(0.0, 0.55));
-                    }
-                    // Subtle inner-crown darkening
-                    if order >= 2 {
-                        col *= 0.88;
+                        let (radius, level) = (graph.branches.parent[i].map_or(rad, |b| graph.branches.sample(b, graph.branches.parent_t[i]).2), order.saturating_sub(1));
+                        col = col.lerp(look.at(&Spot { radius, level, ..spot }, cell).1, shared * 0.92);
                     }
                     // Smooth 2-influence `UsdSkel` skinning (`w0 >= 0.5`, `w1 = 1 - w0`) preventing wind collar tearing!
                     let (v_b0, v_b1, v_w0) = if is_trunk {
@@ -1084,7 +976,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                 } else {
                     m.positions[base_v..base_v + sides].iter().sum::<Vec3>() / sides as f32
                 };
-                let b_col = m.colors.get(base_v).copied().unwrap_or(bark_crev);
+                let b_col = m.colors.get(base_v).copied().unwrap_or(Vec3::from_array(recipe.bark.crevice_color));
                 let b_b0 = m.bone_ids.get(base_v).copied().unwrap_or(0);
                 let b_b1 = m.bone_ids2.get(base_v).copied().unwrap_or(b_b0);
                 let b_w0 = m.bone_weights2.get(base_v).copied().unwrap_or(1.0);
@@ -1124,7 +1016,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let last_ring_start = base_v + (r_pts.len() - 1) * ring_stride;
             let tip_p = *r_pts.last().unwrap();
             let tip_n = frames.last().unwrap().0;
-            let tip_col = m.colors.get(last_ring_start).copied().unwrap_or(bark_base) * 0.72;
+            let tip_col = m.colors.get(last_ring_start).copied().unwrap_or(Vec3::from_array(recipe.bark.base_color)) * 0.72;
             let tip_b0 = m.bone_ids.get(last_ring_start).copied().unwrap_or(0);
             let tip_b1 = m.bone_ids2.get(last_ring_start).copied().unwrap_or(tip_b0);
             let tip_w0 = m.bone_weights2.get(last_ring_start).copied().unwrap_or(1.0);
@@ -1196,10 +1088,7 @@ pub fn build_lod_bark_mesh(
 ) -> (MeshData, Vec<bool>) {
     let total_h = graph.height().max(1.0);
     let spine_n = graph.skeleton.names.iter().filter(|n| n.starts_with("Trunk_")).count().max(1);
-    let bark_base = Vec3::from_array(recipe.bark.base_color);
-    let bark_upper = Vec3::from_array(recipe.bark.upper_color);
-    let upper_t = recipe.bark.upper_transition_t;
-    let trunk_r0 = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.05).max(0.05);
+    let look = Look::of(graph, recipe);
 
     let mut kept = vec![false; graph.branches.len()];
     let mut out = MeshData::default();
@@ -1304,32 +1193,9 @@ pub fn build_lod_bark_mesh(
                 let u = si as f32 / sides as f32;
                 let ang = u * TAU;
                 let n = (rv * ang.cos() + sv * ang.sin()).normalize_or(Vec3::X);
-                let world_ang = (p_pos.z + n.z).atan2(p_pos.x + n.x);
-                let noise_t = (world_ang * 3.0 + p_pos.y * 1.1).sin() * 0.10
-                    + (world_ang * 7.0 - p_pos.y * 2.3).cos() * 0.055
-                    + (world_ang * 13.0 + p_pos.y * 0.7).sin() * 0.03;
-                let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
-                let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
-                let upper_blend = flaking(recipe.bark.style, world_ang, p_pos.y, h_frac, upper_t).unwrap_or(upper_blend);
                 // These rings are too far apart for single plates or ridges, so they take the average of top and crack.
-                let plate = thick_plates(recipe.bark.style, world_ang, p_pos.y, trunk_r0).filter(|_| is_trunk);
-                let lower = plate.map_or(bark_base, |_| plate_color(bark_base, Vec3::from_array(recipe.bark.crevice_color), 0.75, 0.5));
-                let mut col = lower.lerp(bark_upper, upper_blend);
-                if let Some((share, _)) = corky_base(recipe.bark.style, world_ang, p_pos.y, trunk_r0) {
-                    col = col.lerp(corky_color(0.68), share * 0.96);
-                }
-                col = streaked(&recipe.bark, world_ang, p_pos.y, col);
-                if (h_frac < 0.20 || is_root) && recipe.bark.base_moss > 0.01 {
-                    let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
-                    let moss_up = (n.y * 0.5 + 0.5).powf(1.5);
-                    let moss_amt = recipe.bark.base_moss * moss_h * (0.35 + 0.65 * moss_up);
-                    col = col.lerp(Vec3::new(0.14, 0.22, 0.08), moss_amt.clamp(0.0, 0.55));
-                }
-                let bark_crev = Vec3::from_array(recipe.bark.crevice_color);
-                col = bark_crev.lerp(col, 0.68);
-                if order >= 2 {
-                    col *= 0.88;
-                }
+                let spot = Spot { at: p_pos + n * rad, out: n, turn: ang, along: placed[ri].2.along, t, radius: rad, level: order, fork: 0.0 };
+                let col = look.about(&spot, sides, 0.4);
                 let mut vp = p_pos + n * rad;
                 if is_root && recipe.collar.planks.is_some() && n.y < -0.05 {
                     // The foot of a wall is in the soil, whatever the height of its crest.

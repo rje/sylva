@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Sea Thrift (Armeria maritima) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/sea_thrift.toml.
-recipe_version = 3
+recipe_version = 4
 id = "sea_thrift"
 display_name = "Sea Thrift (Armeria maritima)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.19, 0.075]
 crevice_color = [0.0715, 0.1045, 0.0413]
 upper_color = [0.13, 0.19, 0.075]

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Maize (Zea mays) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "maize"
 display_name = "Maize (Zea mays)"
 family = "grass"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.16, 0.25, 0.07]
 crevice_color = [0.088, 0.1375, 0.0385]
 upper_color = [0.16, 0.25, 0.07]

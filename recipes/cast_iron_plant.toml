@@ -1,7 +1,7 @@
 # Cast-iron Plant (Aspidistra elatior). A thicket of broad dark ribbed leaves, each on its own stiff stalk straight from the ground.
 # Sizes come from the sources in quality/species/cast_iron_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cast_iron_plant"
 display_name = "Cast-iron Plant (Aspidistra elatior)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.12, 0.2, 0.06]
 crevice_color = [0.06, 0.1, 0.03]
 upper_color = [0.12, 0.2, 0.06]

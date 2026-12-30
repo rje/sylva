@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Field Horsetail (Equisetum arvense) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/field_horsetail.toml.
-recipe_version = 3
+recipe_version = 4
 id = "field_horsetail"
 display_name = "Field Horsetail (Equisetum arvense)"
 family = "herbaceous"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.105, 0.195, 0.055]
 crevice_color = [0.0578, 0.1073, 0.0303]
 upper_color = [0.105, 0.195, 0.055]

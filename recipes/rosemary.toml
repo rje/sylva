@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Rosemary (Salvia rosmarinus) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "rosemary"
 display_name = "Rosemary (Salvia rosmarinus)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "weathered_grey"
 base_color = [0.22, 0.16, 0.11]   # old wood
 crevice_color = [0.12, 0.09, 0.06]
 upper_color = [0.3, 0.27, 0.19]

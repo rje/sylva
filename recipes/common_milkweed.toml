@@ -1,7 +1,7 @@
 # Common Milkweed (Asclepias syriaca). Thick single stems with pairs of large oval leaves and round balls of dusty pink, crown-shaped flowers from the upper leaf corners; warty horn-shaped pods in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/common_milkweed.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "common_milkweed"
 display_name = "Common Milkweed (Asclepias syriaca)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.45
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.15, 0.2, 0.09]
 crevice_color = [0.09, 0.12, 0.05]
 upper_color = [0.17, 0.23, 0.11]

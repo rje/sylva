@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Black Spruce (Picea mariana) (conifer family)
 # Sizes come from the sources in quality/species/black_spruce.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "black_spruce"
 display_name = "Black Spruce (Picea mariana)"
 family = "conifer"                # botanical family taxonomy id
@@ -26,15 +26,10 @@ gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
 scan = "spruce_bark"
-style = "spruce_scaly"            # procedural bark micro-texture style
 base_color = [0.185, 0.132, 0.108]  # lower albedo linear RGB [0..1]
 crevice_color = [0.09, 0.05, 0.04] # fissure/crevice linear RGB [0..1]
 upper_color = [0.080, 0.064, 0.052]  # upper bole and boughs linear RGB [0..1]
-upper_transition_t = 0.45         # normalized height of base->upper blend [0..1]
 roughness = 0.89                  # PBR roughness [0.2..1.0]
-displacement_amp = 0.002          # macro vertex displacement depth (m)
-displacement_freq = 11.0          # circumferential furrow frequency
-base_moss = 0.18                  # basal moss blend [0..1]
 
 [foliage]
 deciduous = false                 # true drops foliage in winter variant
@@ -176,10 +171,29 @@ called = "dead"
 op = "merge"
 of = ["@stem", "@limbs", "@roots", "@stubs"]
 
+# Low scales in uneven rows.
 [nodes.bark]
+scale = "0.5 + 0.5 * wave(11 * a + 0.34 * ring(a, 0.3402 * v, 10))"
+swell = "1.1 * scale + 0.6 * ring(a, 1.361 * v, 27) - 0.85"
+high = "y / tall"
+upward = "smooth(0.31, 0.87, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.18 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0043 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.sprays_at]
 op = "points"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Crystal Tree (invented)
 # Sizes come from the sources in quality/species/crystal_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "crystal_tree"
 display_name = "Crystal Tree (invented)"
 family = "broadleaf"
@@ -21,7 +21,6 @@ rate = 0
 gust = 0
 
 [bark]
-style = "smooth_grey"
 base_color = [0.09, 0.11, 0.14]
 crevice_color = [0.05, 0.06, 0.08]
 upper_color = [0.09, 0.11, 0.14]

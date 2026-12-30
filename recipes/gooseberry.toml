@@ -1,6 +1,6 @@
 # Gooseberry (Ribes uva-crispa). Low dense thorny bush; small lobed leaves; single hanging berries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "gooseberry"
 display_name = "Gooseberry (Ribes uva-crispa)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.2, 0.17, 0.13]
 crevice_color = [0.11, 0.09, 0.06]
 upper_color = [0.27, 0.24, 0.17]

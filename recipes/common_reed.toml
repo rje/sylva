@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Common Reed (Phragmites australis) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "common_reed"
 display_name = "Common Reed (Phragmites australis)"
 family = "grass"
@@ -23,7 +23,6 @@ gust = 0.5
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.15, 0.19, 0.07]
 crevice_color = [0.0825, 0.1045, 0.0385]
 upper_color = [0.15, 0.19, 0.07]

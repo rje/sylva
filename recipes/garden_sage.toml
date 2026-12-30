@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden Sage (Salvia officinalis) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_sage.toml.
-recipe_version = 3
+recipe_version = 4
 id = "garden_sage"
 display_name = "Garden Sage (Salvia officinalis)"
 family = "shrub"
@@ -25,7 +25,6 @@ gust = 0.28
 impostor = "never"
 
 [bark]
-style = "weathered_grey"
 base_color = [0.32, 0.25, 0.18]
 crevice_color = [0.144, 0.1125, 0.081]
 upper_color = [0.352, 0.275, 0.198]

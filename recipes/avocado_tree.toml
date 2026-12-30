@@ -1,7 +1,7 @@
 # Avocado (Persea americana). Dense dark dome of hanging leaf rosettes on a short forking trunk, green pear-shaped fruit on long stalks.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/avocado_tree.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "avocado_tree"
 display_name = "Avocado (Persea americana)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "willow_ridged"
 base_color = [0.2, 0.17, 0.135]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.08, 0.065, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.25, 0.22, 0.175] # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.85
-displacement_amp = 0.006          # relief of the mesh (m)
-displacement_freq = 8.0
-base_moss = 0.06                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
@@ -174,10 +169,30 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(0
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Ridges lean into one another, with narrow furrows between them.
 [nodes.bark]
+ridge = "abs(wave(8 * a + 0.57 * ring(a, 0.5103 * v, 11)))"
+swell = "1.5 * ridge + 0.5 * ring(a, 0.8505 * v, 28) - 0.9"
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.06 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0129 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.00972 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

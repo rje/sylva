@@ -1,7 +1,7 @@
 # Giant Sequoia (Sequoiadendron giganteum). A colossal cinnamon-red column with a flared foot, bare far up, under a billowing crown of cord-like shoots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 3
+recipe_version = 4
 id = "giant_sequoia"
 display_name = "Giant Sequoia (Sequoiadendron giganteum)"
 family = "conifer"
@@ -24,17 +24,11 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "ridged"
-weather = 0.4
 base_color = [0.34, 0.138, 0.07]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.08, 0.032, 0.018]# cracks
 upper_color = [0.36, 0.18, 0.105] # upper trunk and limbs
-upper_transition_t = 0.6          # height share of the lower->upper change
 roughness = 0.92
-displacement_amp = 0.12           # relief of the mesh (m)
-displacement_freq = 34.0
 tile = 4.0                        # width of bark that one repeat of the texture covers (m)
-base_moss = 0.0                   # moss at the foot [0..1]
 
 [collar]
 top = { fixed = 7.0 }             # height of the sculpted base (m)
@@ -161,10 +155,32 @@ thick = "mix(min(0.004 * share * n ^ 0.5, 0.72 * foot * (1 - y / tall) ^ 0.74 + 
 op = "merge"
 of = ["@branches"]
 
+# Ridges a hand or two wide lean into one another, parted by narrower furrows. Its colour runs in streaks many metres long.
 [nodes.bark]
+lean = "0.54 * (ring(a, 0.22 * v, 37) - 0.5) + 0.21 * (ring(a, 0.61 * v, 97) - 0.5)"
+ridge = "abs(wave(17 * a + 2 * lean)) ^ 0.6"
+swell = "2 * (ridge - 0.72) * (0.55 + 0.45 * ring(a, 0.3 * v, 60))"
+high = "y / tall"
+upward = "smooth(0.46, 1.02, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+light = "0.66 + 0.42 * ring(a, 0.11 * y, 31) + 0.26 * ring(a, 0.045 * y, 9)"
+worn = "0.336 * clamp(2.6 * (ring(a, 0.07 * y, 20) - 0.42))"
+grey = "1.12 * (0.3 * shaded.x + 0.59 * shaded.y + 0.11 * shaded.z)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.258 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, grey, worn) * (1 + 0.8 * (light - 1)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends_at]
 op = "points"

@@ -1,7 +1,7 @@
 # Antarctic Beech, or ñire (Nothofagus antarctica). Small crooked open tree, herringbone sprays of tiny crinkled leaves, flame colours in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/antarctic_beech.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "antarctic_beech"
 display_name = "Antarctic Beech (Nothofagus antarctica)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "scots_pine_plated"
 base_color = [0.17, 0.145, 0.12] # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.24, 0.21, 0.18] # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.85
-displacement_amp = 0.006          # relief of the mesh (m)
-displacement_freq = 8.0
-base_moss = 0.15                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
@@ -207,10 +202,34 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(0
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Thick plates below give way to thin flakes within a short, ragged stretch.
 [nodes.bark]
+swell = "0.42 * (ring(a, 0.4536 * v, 7) - 0.5)"
+high = "y / tall"
+around = "max(5, round(6.2832 * foot / 0.13))"
+plate = "cells(around * a + 0.16 * wave(3 * a + 0.81 * y) + 0.12 * wave(7 * a - 1.75 * y) + 0.08 * wave(4 * a + 3.66 * y), y * around / (16.3 * foot) + 0.14 * wave(5 * a - 0.59 * y) + 0.09 * wave(11 * a + 0.97 * y), around, 2.6)"
+top = "1 - (1 - clamp(plate.y / 0.26)) ^ 2"
+upward = "smooth(0.43, 0.57, high + 0.15 * (ring(a, 2 * y, 8) - 0.5))"
+fresh = "0.8 * clamp((plate.z - 0.62) / 0.25)"
+plated = "mix(0.8 * crevice, base * mix(1, rgb(1.28, 0.95, 0.78), fresh) * (0.84 + 0.34 * fract(7 * plate.z)), 0.12 + 0.88 * top)"
+shaded = "mix(crevice, mix(mix(base, plated, level < 0.5), upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.15 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+sides = 56
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0129 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.085 * foot * (level < 0.5) * (1 - upward) * (top - 0.5)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

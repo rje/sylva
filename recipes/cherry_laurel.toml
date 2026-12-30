@@ -1,7 +1,7 @@
 # Cherry Laurel (Prunus laurocerasus). Dense wide evergreen shrub with large thick glossy leaves in two rows, upright white flower candles and strings of black cherries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cherry_laurel.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "cherry_laurel"
 display_name = "Cherry Laurel (Prunus laurocerasus)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.15, 0.135, 0.115]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.08, 0.07, 0.058] # cracks, linear RGB [0..1]
 upper_color = [0.17, 0.17, 0.12] # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.85
-displacement_amp = 0.004          # relief of the mesh (m)
-displacement_freq = 8.0
-base_moss = 0.05                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
@@ -183,10 +178,28 @@ thick = "min(tip_r * (foot / tip_r) ^ p, foot) * mix(1, 1 * (1 + 0.135 * exp(-ma
 shoulder = "0.4 * (level < 1.5)"
 ease = "0.62 * (level < 0.5) + 0.2 * (level > 0.5) * (level < 1.5)"
 
+# Smooth.
 [nodes.bark]
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
+moss = "0.05 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@branches"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.00648 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

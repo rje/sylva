@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Garden Privet (Ligustrum ovalifolium) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "garden_privet"
 display_name = "Garden Privet (Ligustrum ovalifolium)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.26, 0.23, 0.19]   # old wood
 crevice_color = [0.14, 0.12, 0.1]
 upper_color = [0.28, 0.2, 0.13]

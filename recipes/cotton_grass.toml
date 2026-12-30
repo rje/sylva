@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Common Cottongrass (Eriophorum angustifolium) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cotton_grass"
 display_name = "Common Cottongrass (Eriophorum angustifolium)"
 family = "grass"
@@ -24,7 +24,6 @@ gust = 0.6
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.16, 0.2, 0.07]
 crevice_color = [0.088, 0.11, 0.0385]
 upper_color = [0.16, 0.2, 0.07]

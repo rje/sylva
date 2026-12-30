@@ -375,6 +375,9 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
         out.copies.extend(t.copies.iter().cloned());
         out.points.extend(t.points.iter().cloned());
         out.lines.extend(t.lines.iter().cloned());
+        if out.wood.is_empty() {
+            out.bark = t.bark.clone();
+        }
         out.wood.extend(t.wood.iter().cloned());
         // What is told to keep still does not make the others sway along its line.
         if out.sways.is_none() && !t.still {

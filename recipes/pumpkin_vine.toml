@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Pumpkin Vine (Cucurbita pepo) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "pumpkin_vine"
 display_name = "Pumpkin Vine (Cucurbita pepo)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.2, 0.06]   # old wood
 crevice_color = [0.09, 0.12, 0.05]
 upper_color = [0.16, 0.25, 0.08]

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Ostrich Fern (Matteuccia struthiopteris) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/ostrich_fern.toml.
-recipe_version = 3
+recipe_version = 4
 id = "ostrich_fern"
 display_name = "Ostrich Fern (Matteuccia struthiopteris)"
 family = "fern"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.1, 0.085, 0.035]
 crevice_color = [0.055, 0.0468, 0.0193]
 upper_color = [0.1, 0.085, 0.035]

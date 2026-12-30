@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Golden Barrel Cactus (Echinocactus grusonii)
 # Sizes come from the sources in quality/species/golden_barrel_cactus.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "golden_barrel_cactus"
 display_name = "Golden Barrel Cactus (Echinocactus grusonii)"
 family = "succulent"
@@ -20,7 +20,6 @@ rate = 0
 gust = 0
 
 [bark]
-style = "succulent_skin"
 base_color = [0.085, 0.155, 0.05]
 crevice_color = [0.045, 0.085, 0.03]
 upper_color = [0.085, 0.155, 0.05]

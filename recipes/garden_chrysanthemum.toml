@@ -1,7 +1,7 @@
 # Garden Chrysanthemum (Chrysanthemum x morifolium). A bushy autumn mound of leafy branched stems with grey-green lobed leaves, covered in full, many-petalled golden flower heads.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/garden_chrysanthemum.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "garden_chrysanthemum"
 display_name = "Garden Chrysanthemum (Chrysanthemum x morifolium)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.45
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.14, 0.17, 0.07]
 crevice_color = [0.08, 0.09, 0.04]
 upper_color = [0.14, 0.18, 0.07]

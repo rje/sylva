@@ -1,7 +1,7 @@
 # Sylva Species Recipe — New Zealand Flax (Phormium tenax) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/new_zealand_flax.toml.
-recipe_version = 3
+recipe_version = 4
 id = "new_zealand_flax"
 display_name = "New Zealand Flax (Phormium tenax)"
 family = "grass"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.1, 0.075, 0.055]
 crevice_color = [0.055, 0.0413, 0.0303]
 upper_color = [0.1, 0.075, 0.055]

@@ -1,7 +1,7 @@
 # Common Hop (Humulus lupulus), a female plant in late summer: thin rough stems wind up a pole, the part named post; lobed toothed leaves in pairs, and bunches of pale green papery cones from the upper joints.
 # Sizes come from the sources in quality/species/common_hop.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "common_hop"
 display_name = "Common Hop (Humulus lupulus)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.8
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.24, 0.18, 0.11]
 crevice_color = [0.12, 0.09, 0.055]
 upper_color = [0.24, 0.18, 0.11]

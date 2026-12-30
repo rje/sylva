@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Porcini (Boletus edulis) (fungi family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/porcini.toml.
-recipe_version = 3
+recipe_version = 4
 id = "porcini"
 display_name = "Porcini (Boletus edulis)"
 family = "fungi"
@@ -26,7 +26,6 @@ gust = 0.0
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.62, 0.54, 0.40]
 crevice_color = [0.45, 0.36, 0.24]
 upper_color = [0.62, 0.54, 0.40]

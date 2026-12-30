@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Smooth Cordgrass (Spartina alterniflora) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/smooth_cordgrass.toml.
-recipe_version = 3
+recipe_version = 4
 id = "smooth_cordgrass"
 display_name = "Smooth Cordgrass (Spartina alterniflora)"
 family = "grass"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.15, 0.21, 0.08]
 crevice_color = [0.0825, 0.1155, 0.044]
 upper_color = [0.15, 0.21, 0.08]

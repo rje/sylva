@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Rhododendron Shrub (Rhododendron ponticum) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "rhododendron"
 display_name = "Rhododendron Shrub (Rhododendron ponticum)"
 family = "shrub"                  # botanical family taxonomy id
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"             # procedural bark micro-texture style
 base_color = [0.17, 0.13, 0.10]   # old wood linear RGB [0..1]
 crevice_color = [0.10, 0.07, 0.05] # fissure/crevice linear RGB [0..1]
 upper_color = [0.26, 0.20, 0.15]  # upper albedo linear RGB [0..1]

@@ -1,7 +1,7 @@
 # Sweet Potato (Ipomoea batatas). Long purple-tinged stems that creep over the soil from one root, under a low cover of heart-shaped to three-cornered leaves on upright stalks, with a few pale lilac funnel flowers that are dark purple inside.
 # Sizes come from the sources in quality/species/sweet_potato.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "sweet_potato"
 display_name = "Sweet Potato (Ipomoea batatas)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.8
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.16, 0.12, 0.08]
 crevice_color = [0.08, 0.06, 0.04]
 upper_color = [0.16, 0.12, 0.08]

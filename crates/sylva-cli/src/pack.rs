@@ -455,12 +455,10 @@ mod tests {
         [lod]
         impostor = "never"
         [bark]
-        style = "weathered_grey"
         base_color = [0.3, 0.3, 0.3]
         crevice_color = [0.1, 0.1, 0.1]
         upper_color = [0.3, 0.3, 0.3]
         roughness = 0.9
-        displacement_freq = 9.0
         [foliage]
         leaf_length = 0.1
         leaf_width = 0.05

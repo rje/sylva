@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Common Dandelion (Taraxacum officinale) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "common_dandelion"
 display_name = "Common Dandelion (Taraxacum officinale)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.21, 0.24, 0.1]
 crevice_color = [0.1155, 0.132, 0.055]
 upper_color = [0.21, 0.24, 0.1]

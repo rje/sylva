@@ -1,7 +1,7 @@
 # Cashew (Anacardium occidentale). A low, very wide dome on a short crooked trunk, rosettes of round-ended leathery leaves with pale veins, and red and yellow cashew apples that each carry one grey-green kidney-shaped nut below.
 # Sizes come from the sources in quality/species/cashew_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cashew_tree"
 display_name = "Cashew (Anacardium occidentale)"
 family = "broadleaf"
@@ -21,7 +21,6 @@ rate = 0.45
 gust = 0.3
 
 [bark]
-style = "smooth_grey"
 base_color = [0.26, 0.23, 0.18]
 crevice_color = [0.13, 0.115, 0.09]
 upper_color = [0.26, 0.23, 0.18]

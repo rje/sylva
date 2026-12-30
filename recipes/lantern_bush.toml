@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Lantern Bush (invented) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "lantern_bush"
 display_name = "Lantern Bush (invented)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "green_culm"
 base_color = [0.028, 0.018, 0.034]   # old wood
 crevice_color = [0.02, 0.012, 0.022]
 upper_color = [0.03, 0.018, 0.036]

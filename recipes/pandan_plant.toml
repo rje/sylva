@@ -1,7 +1,7 @@
 # Fragrant Pandan (Pandanus amaryllifolius). A clump of short leaning stems on thin prop roots, each with a spiral fountain of long, soft, bright green, keeled leaves without big spines.
 # Sizes come from the sources in quality/species/pandan_plant.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "pandan_plant"
 display_name = "Fragrant Pandan (Pandanus amaryllifolius)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.8
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.3, 0.27, 0.17]
 crevice_color = [0.156, 0.14, 0.088]
 upper_color = [0.3, 0.27, 0.17]

@@ -1,7 +1,7 @@
 # Jackfruit (Artocarpus heterophyllus). Straight thick trunk under a dense dark crown, with huge warty yellow-green fruit hanging from trunk and limbs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/jackfruit_tree.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "jackfruit_tree"
 display_name = "Jackfruit (Artocarpus heterophyllus)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "spruce_scaly"
 base_color = [0.23, 0.195, 0.16]
 crevice_color = [0.1, 0.08, 0.065]
 upper_color = [0.27, 0.235, 0.2]
-upper_transition_t = 0.5
 roughness = 0.85
-displacement_amp = 0.006
-displacement_freq = 8
-base_moss = 0.12                  # moss at the foot [0..1]
 
 [collar]
 second_order = true
@@ -172,10 +167,30 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(1
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Low scales in uneven rows.
 [nodes.bark]
+scale = "0.5 + 0.5 * wave(9 * a + 0.34 * ring(a, 0.3402 * v, 7))"
+swell = "1.1 * scale + 0.6 * ring(a, 1.361 * v, 19) - 0.85"
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.12 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0129 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.00972 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

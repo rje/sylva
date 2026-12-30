@@ -1,7 +1,7 @@
 # Watermelon (Citrullus lanatus). Thin hairy vines run flat over the ground from one root, under grey-green leaves that are cut twice into rounded lobes; striped fruits lie between them.
 # Sizes come from the sources in quality/species/watermelon_vine.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "watermelon_vine"
 display_name = "Watermelon (Citrullus lanatus)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.8
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.15, 0.21, 0.09]
 crevice_color = [0.075, 0.105, 0.045]
 upper_color = [0.15, 0.21, 0.09]

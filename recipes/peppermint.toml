@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Peppermint (Mentha x piperita) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/peppermint.toml.
-recipe_version = 3
+recipe_version = 4
 id = "peppermint"
 display_name = "Peppermint (Mentha x piperita)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.135, 0.115, 0.058]
 crevice_color = [0.0743, 0.0633, 0.0319]
 upper_color = [0.135, 0.115, 0.058]

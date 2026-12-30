@@ -1,6 +1,6 @@
 # African Oil Palm (Elaeis guineensis). Sizes come from the sources in quality/species/african_oil_palm.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "african_oil_palm"
 display_name = "African Oil Palm (Elaeis guineensis)"
 family = "palm"                   # botanical family taxonomy id
@@ -19,7 +19,6 @@ rate = 0.55                       # swings per second
 gust = 0.45                       # strength of gusts [0..1]
 
 [bark]
-style = "palm_ringed"             # procedural bark micro-texture style
 base_color = [0.17, 0.145, 0.115] # lower albedo linear RGB [0..1]
 crevice_color = [0.07, 0.05, 0.035] # fissure/crevice linear RGB [0..1]
 upper_color = [0.17, 0.125, 0.085] # upper albedo linear RGB [0..1]

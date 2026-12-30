@@ -4,14 +4,14 @@
 //! Replaces overlapping cylinder intersections in the hero closeup zone with a
 //! single smooth, watertight, manifold, Taubin-smoothed organic surface.
 
-use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking, plate_color, plate_depth, thick_plates};
+use crate::look::{Look, Spot};
 use crate::wrap::BranchWrap;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::f32::consts::PI;
 use sylva_core::wind::WindTable;
-use sylva_core::{BarkStyle, BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
+use sylva_core::{BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
 
 pub struct SdfUnionResult {
     pub mesh: MeshData,
@@ -612,16 +612,11 @@ fn voxelize_caps(
     };
     m.recompute_normals();
 
-    let bark_base = Vec3::from_array(recipe.bark.base_color);
-    let bark_crev = Vec3::from_array(recipe.bark.crevice_color);
-    let bark_upper = Vec3::from_array(recipe.bark.upper_color);
-    let upper_t = recipe.bark.upper_transition_t;
-    let disp_amp = (recipe.bark.displacement_amp * 2.25).min(dx * 0.85);
-    let seed = (graph.species_seed & 0xFFFF_FFFF) as u32;
+    let look = Look::of(graph, recipe);
     let t0_pts = graph.branches.points(BranchId(0));
     let trunk_top_y_ref = t0_pts.last().map(|p| p.y).unwrap_or(total_h).max(0.5);
     let mut bough_origins: Vec<(Vec3, f32)> = Vec::new();
-    if recipe.bark.style == BarkStyle::BirchLenticel {
+    if look.forks {
         for bi in 1..graph.branches.len() {
             if matches!(graph.branches.role[bi], BranchRole::Bough | BranchRole::Branch)
                 && graph.branches.order[bi] <= 2
@@ -640,7 +635,6 @@ fn voxelize_caps(
         let (tc, _, _) = graph.branches.sample(BranchId(0), (p.y / trunk_top_y_ref).clamp(0.0, 1.0));
         let ang_raw = (p.z - tc.z).atan2(p.x - tc.x);
         let _ = (y_fade_top, y_fade_bot);
-        let r_xz = ((p.x - tc.x).powi(2) + (p.z - tc.z).powi(2)).sqrt();
 
         // The limb this point belongs to, and how far off the next one is.
         let mut own = (f32::INFINITY, 0.0f32, &caps[0]);
@@ -663,31 +657,8 @@ fn voxelize_caps(
         let place = wraps[own.2.branch as usize].project(p);
         // Relief follows the bark's own wrap, and flattens where two wraps meet.
         let (theta, v) = (place.angle, place.along);
-        // A thinner limb has the same number of ridges, each narrower, so they stand out less.
         let girth = own.2.ra + (own.2.rb - own.2.ra) * own.1;
-        let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0) * if own.2.is_root { 1.0 } else { (girth / trunk_r0).clamp(0.0, 1.0) };
-        // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
-        let ridged = !matches!(recipe.bark.style, BarkStyle::ScotsPinePlated | BarkStyle::CypressFibrous | BarkStyle::Ridged);
-        let root_ridge = if ridged && p.y < 1.35 && r_xz > trunk_r0 * 0.80 && (own.2.is_root || own.2.is_trunk) {
-            let crag = (theta * 11.0 + v * 2.5).sin() * 0.55 + (theta * 5.0 - v * 3.5).cos() * 0.45;
-            crag * disp_amp * 0.72 * (1.0 - (p.y / 1.35).clamp(0.0, 1.0))
-        } else {
-            0.0
-        };
-        let disp = if disp_amp > 0.0 && (p.y > 0.01 || !ridged) {
-            bark_cyl_displacement(
-                theta,
-                v * 1.35,
-                recipe.bark.displacement_freq,
-                recipe.bark.style,
-                seed,
-            )
-        } else {
-            0.0
-        };
-        // Ridges of a corky base stand out by up to a twelfth of the trunk's radius, as far as the cells can carry it.
-        let corky = corky_base(recipe.bark.style, ang_raw, p.y, trunk_r0);
-        let corky_relief = corky.map_or(0.0, |(share, ridge)| share * (ridge - 0.35) * (trunk_r0 * 0.085).min(dx * 0.85));
+        let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0);
         // Twisted gnarled axial fluted hollows on the lower trunk
         let flute = if let Some(f) = &recipe.collar.flutes && p.y < f.top {
             let fade = (1.0 - (p.y / f.top).clamp(0.0, 1.0)).powf(f.fade);
@@ -697,76 +668,30 @@ fn voxelize_caps(
             0.0
         };
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);
-        let noise_t = (ang_raw * 3.0 + p.y * 1.1).sin() * 0.10
-            + (ang_raw * 7.0 - p.y * 2.3).cos() * 0.055
-            + (ang_raw * 13.0 + p.y * 0.7).sin() * 0.03;
-        let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
-        let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
-        let upper_blend = flaking(recipe.bark.style, ang_raw, p.y, h_frac, upper_t).unwrap_or(upper_blend);
-        // Plates on a root follow the root, on the trunk the trunk.
-        let (plate_ang, plate_y, plate_r) = if own.2.is_root { (theta, v, trunk_r0 * 0.4) } else { (ang_raw, p.y, trunk_r0) };
-        let plate = thick_plates(recipe.bark.style, plate_ang, plate_y, plate_r);
-        let plate_relief = plate.map_or(0.0, |(ridge, _)| (1.0 - upper_blend) * (ridge - 0.5) * plate_depth(plate_r).min(dx * 0.85));
-        let position = p + n * ((disp * disp_amp + corky_relief + plate_relief + root_ridge) * calm + flute);
+        // How near the foot of a limb is; more so below it.
+        let mut fork = 0.0f32;
+        for &(bp, br) in &bough_origins {
+            let dp = p - bp;
+            let horiz = dp.x.hypot(dp.z);
+            let v_shift = dp.y + horiz * 0.42;
+            let d_fork = horiz.hypot(if v_shift < 0.0 { v_shift * 0.82 } else { v_shift * 1.45 });
+            let scar_r = (trunk_r0 * 1.25 + br * 3.0 + 0.18).clamp(0.28, 0.62);
+            if d_fork < scar_r && (-0.30..=0.14).contains(&dp.y) {
+                fork = fork.max((1.0 - d_fork / scar_r).powf(1.55));
+            }
+        }
+        // Round the trunk places face away from its middle, as they do further up, where it is a tube.
+        let out = if own.2.is_trunk { Vec3::new(p.x - tc.x, 0.0, p.z - tc.z).normalize_or(Vec3::X).with_y(n.y) } else { n };
+        let spot = Spot { at: p, out, turn: theta, along: v, t: h_frac, radius: girth, level: graph.branches.order[own.2.branch as usize], fork };
+        let (relief, col) = look.at(&spot, dx);
+        let position = p + n * (relief.clamp(-0.85 * dx, 0.85 * dx) * calm + flute);
         let owner = own.2.wall.map_or(own.2.branch, |root| {
             let (a, b) = (own.2.a, own.2.b);
             let right = (p - a).dot(Vec3::new(a.z - b.z, 0.0, b.x - a.x)) > 0.0;
             FLANK | root << 1 | u32::from(right)
         });
         let uv = if own.2.wall.is_some() { uv_for(graph, wraps, owner, p) } else { Vec2::new(place.u, place.v) };
-        let lower = plate.map_or(bark_base, |(ridge, id)| plate_color(bark_base, bark_crev, ridge, id));
-        let mut col = lower.lerp(bark_upper, upper_blend);
-        if recipe.bark.style == BarkStyle::BirchLenticel {
-            if let Some((share, ridge)) = corky {
-                col = col.lerp(corky_color(ridge), share * 0.96);
-            }
-            // Iconic dark charcoal birch "eyebrow / mustache" collar scarring beneath/flanking every primary/secondary fork!
-            for &(bp, br) in &bough_origins {
-                let dp = p - bp;
-                let dy = dp.y;
-                // Downward-shifted V-shaped knot-scar envelope (classic inverted chevron right under fork!)
-                let horiz = dp.x.hypot(dp.z);
-                let v_shift = dy + horiz * 0.42;
-                let dy_eff = if v_shift < 0.0 { v_shift * 0.82 } else { v_shift * 1.45 };
-                let d_fork = (horiz * horiz + dy_eff * dy_eff).sqrt();
-                let scar_r = (trunk_r0 * 1.25 + br * 3.0 + 0.18).clamp(0.28, 0.62);
-                if d_fork < scar_r && (-0.30..=0.14).contains(&dy) {
-                    let sw = (1.0 - d_fork / scar_r).powf(1.55);
-                    col = col.lerp(Vec3::new(0.042, 0.038, 0.034), (sw * 0.86).clamp(0.0, 0.86));
-                }
-            }
-        }
-        // Damp soil-contact AO darkening right at root-to-ground junction (`y < 0.28m`, eliminates pale clay toes!)
-        if p.y < 0.28 {
-            let ao_g = 0.56 + 0.44 * (p.y / 0.28).clamp(0.0, 1.0);
-            col *= ao_g;
-        }
-        let cav = (disp * 0.5 + 0.5).clamp(0.0, 1.0);
-        col = crate::noise::streaked(&recipe.bark, ang_raw, p.y, bark_crev.lerp(col, 0.35 + 0.65 * cav));
-        if h_frac < 0.20 && recipe.bark.base_moss > 0.01 {
-            let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
-            let moss_up = (n.y * 0.5 + 0.5).powf(1.5);
-            let moss_amt = recipe.bark.base_moss * moss_h * (0.35 + 0.65 * moss_up);
-            col = col.lerp(Vec3::new(0.14, 0.22, 0.08), moss_amt.clamp(0.0, 0.55));
-        }
-
         let (_, best_t, best) = own;
-        // Dark fissured birch collar scarring right around branch forks (`best_b0 > 0` on fork SDF!)
-        if recipe.bark.style == BarkStyle::BirchLenticel && y_fade_bot.is_some() {
-            let mut min_bough_d = f32::INFINITY;
-            for c in caps {
-                if !c.is_trunk && !c.is_root {
-                    let (dc, tc) = cap_dist(p, c);
-                    if tc < 0.35 {
-                        min_bough_d = min_bough_d.min(dc.abs());
-                    }
-                }
-            }
-            if min_bough_d < 0.12 {
-                let scar = (1.0 - min_bough_d / 0.12).powf(1.6) * 0.72;
-                col = col.lerp(Vec3::new(0.06, 0.05, 0.04), scar);
-            }
-        }
         let wind = if best.is_root { 0.0 } else { (h_frac * 0.55).clamp(0.0, 0.65) };
         let bones = if best.bone0 == best.bone1 {
             (best.bone0, best.bone0, 1.0)
@@ -1516,6 +1441,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         trunk_cut_y,
         fork_y_range,
         unioned_bough_stubs,
-        relief: (recipe.bark.displacement_amp * 2.25).min(dx_hint * 0.85),
+        relief: Look::of(graph, recipe).deep().min(dx_hint * 0.85),
     })
 }

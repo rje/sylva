@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Cowslip (Primula veris) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/cowslip.toml.
-recipe_version = 3
+recipe_version = 4
 id = "cowslip"
 display_name = "Cowslip (Primula veris)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.35
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.24, 0.32, 0.14]
 crevice_color = [0.132, 0.176, 0.077]
 upper_color = [0.28, 0.36, 0.17]

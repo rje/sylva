@@ -1,7 +1,7 @@
 # Jade Plant (Crassula ovata). A little old tree of swollen grey-brown stems, with plump shining leaves in crossed pairs at the ends of all its forks.
 # Sizes come from the sources in quality/species/jade_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "jade_plant"
 display_name = "Jade Plant (Crassula ovata)"
 family = "succulent"
@@ -23,7 +23,6 @@ gust = 0
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.26, 0.21, 0.15]
 crevice_color = [0.13, 0.105, 0.075]
 upper_color = [0.26, 0.21, 0.15]

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Tiger Lily (Lilium lancifolium) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/tiger_lily.toml.
-recipe_version = 3
+recipe_version = 4
 id = "tiger_lily"
 display_name = "Tiger Lily (Lilium lancifolium)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.085, 0.045, 0.045]
 crevice_color = [0.045, 0.025, 0.025]
 upper_color = [0.085, 0.055, 0.045]

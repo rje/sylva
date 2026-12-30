@@ -1,7 +1,7 @@
 # Blue Passionflower (Passiflora caerulea). A climber with thin winding stems, coiled tendrils and five-fingered leaves, set with flat white flowers that carry a wheel of blue, white and purple threads. It winds up a wooden post, the part named post.
 # Sizes come from the sources in quality/species/blue_passionflower.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "blue_passionflower"
 display_name = "Blue Passionflower (Passiflora caerulea)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.7
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.21, 0.16, 0.105]
 crevice_color = [0.1, 0.075, 0.05]
 upper_color = [0.21, 0.16, 0.105]

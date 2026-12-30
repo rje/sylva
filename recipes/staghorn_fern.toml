@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Staghorn Fern (Platycerium bifurcatum)
 # Sizes come from the sources in quality/species/staghorn_fern.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "staghorn_fern"
 display_name = "Staghorn Fern (Platycerium bifurcatum)"
 family = "fern"
@@ -20,12 +20,10 @@ rate = 0.6
 gust = 0.3
 
 [bark]
-style = "furrowed_oak"
 base_color = [0.15, 0.125, 0.1]
 crevice_color = [0.06, 0.05, 0.04]
 upper_color = [0.15, 0.125, 0.1]
 roughness = 0.85
-displacement_freq = 12.0
 
 [foliage]
 deciduous = false

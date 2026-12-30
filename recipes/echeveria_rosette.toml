@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Echeveria Rosette (Echeveria elegans) (succulent family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "echeveria_rosette"
 display_name = "Echeveria Rosette (Echeveria elegans)"
 family = "succulent"              # botanical family taxonomy id
@@ -19,7 +19,6 @@ rate = 0.0                        # swings per second
 gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
-style = "smooth_grey"             # procedural bark micro-texture style
 base_color = [0.25, 0.18, 0.12]   # lower albedo linear RGB [0..1]
 crevice_color = [0.14, 0.10, 0.07] # fissure/crevice linear RGB [0..1]
 upper_color = [0.30, 0.23, 0.16]  # upper albedo linear RGB [0..1]

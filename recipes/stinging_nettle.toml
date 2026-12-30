@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Stinging Nettle (Urtica dioica) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "stinging_nettle"
 display_name = "Stinging Nettle (Urtica dioica)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.45
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.12, 0.16, 0.055]
 crevice_color = [0.066, 0.088, 0.0303]
 upper_color = [0.12, 0.16, 0.055]

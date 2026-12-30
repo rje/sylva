@@ -1,7 +1,7 @@
 # Queensland Bottle Tree (Brachychiton rupestris). A swollen grey trunk that narrows to a neck, and above it a dense round crown of narrow leaves on thin limbs.
 # Sizes come from the sources in quality/species/queensland_bottle_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "queensland_bottle_tree"
 display_name = "Queensland Bottle Tree (Brachychiton rupestris)"
 family = "broadleaf"
@@ -21,7 +21,6 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "willow_ridged"
 base_color = [0.25, 0.245, 0.215]
 crevice_color = [0.10, 0.09, 0.075]
 upper_color = [0.27, 0.265, 0.21]

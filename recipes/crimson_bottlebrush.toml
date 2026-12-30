@@ -1,7 +1,7 @@
 # Crimson Bottlebrush (Melaleuca citrina). A stiff open evergreen shrub; crimson brushes of stamens near the shoot ends, woody capsules in sleeves on old wood.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/crimson_bottlebrush.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "crimson_bottlebrush"
 display_name = "Crimson Bottlebrush (Melaleuca citrina)"
 family = "shrub"
@@ -25,7 +25,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "cypress_fibrous"
 base_color = [0.2, 0.165, 0.13]   # old wood
 crevice_color = [0.09, 0.07, 0.055]
 upper_color = [0.24, 0.19, 0.145]

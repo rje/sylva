@@ -1,7 +1,7 @@
 # Screw Pine (Pandanus utilis). Smooth ringed trunk on a cone of straight props, rings of candelabra branches, each end a spiral tuft of sword leaves.
 # Sizes come from the sources in quality/species/screw_pine.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "screw_pine"
 display_name = "Screw Pine (Pandanus utilis)"
 family = "palm"
@@ -20,7 +20,6 @@ rate = 0.45
 gust = 0.3
 
 [bark]
-style = "smooth_grey"
 base_color = [0.36, 0.31, 0.23]
 crevice_color = [0.18, 0.155, 0.115]
 upper_color = [0.36, 0.31, 0.23]

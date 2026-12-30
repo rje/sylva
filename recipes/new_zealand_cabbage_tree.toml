@@ -1,7 +1,7 @@
 # New Zealand Cabbage Tree (Cordyline australis). A bare corky trunk that forks into upright arms, a round pompon of sword leaves at every end, creamy flower plumes between them.
 # Sizes come from the sources in quality/species/new_zealand_cabbage_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "new_zealand_cabbage_tree"
 display_name = "New Zealand Cabbage Tree (Cordyline australis)"
 family = "palm"
@@ -21,7 +21,6 @@ rate = 0.5
 gust = 0.35
 
 [bark]
-style = "weathered_grey"
 base_color = [0.33, 0.29, 0.235]
 crevice_color = [0.15, 0.125, 0.095]
 upper_color = [0.33, 0.29, 0.235]

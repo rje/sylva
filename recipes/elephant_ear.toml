@@ -1,6 +1,6 @@
 # Elephant Ear (Alocasia macrorrhizos). Thick ringed stem with a crown of long stalks, each holding a huge arrow-shaped leaf that points up and out.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "elephant_ear"
 display_name = "Elephant Ear (Alocasia macrorrhizos)"
 family = "herbaceous"
@@ -24,7 +24,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "palm_ringed"
 base_color = [0.2, 0.16, 0.1]
 crevice_color = [0.09, 0.07, 0.045]
 upper_color = [0.2, 0.2, 0.1]

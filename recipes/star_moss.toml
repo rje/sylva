@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Star Moss (invented)
 # Sizes come from the sources in quality/species/star_moss.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "star_moss"
 display_name = "Star Moss (invented)"
 family = "fungi"
@@ -23,7 +23,6 @@ gust = 0
 impostor = "never"
 
 [bark]
-style = "fibrous_fern"
 base_color = [0.012, 0.036, 0.036]
 crevice_color = [0.006, 0.02, 0.02]
 upper_color = [0.012, 0.036, 0.036]

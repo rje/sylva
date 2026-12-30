@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Soft Rush (Juncus effusus) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "soft_rush"
 display_name = "Soft Rush (Juncus effusus)"
 family = "grass"
@@ -23,7 +23,6 @@ gust = 0.5
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.22, 0.05]
 crevice_color = [0.0715, 0.121, 0.0275]
 upper_color = [0.13, 0.22, 0.05]

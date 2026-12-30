@@ -1,6 +1,6 @@
 # Spekboom (Portulacaria afra). Dense untidy bush of red-brown rods with pairs of small round fleshy leaves; clouds of pink flowers after rain.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/spekboom.toml.
-recipe_version = 3
+recipe_version = 4
 id = "spekboom"
 display_name = "Spekboom (Portulacaria afra)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.215, 0.19, 0.165]  # old wood
 crevice_color = [0.12, 0.095, 0.08]
 upper_color = [0.16, 0.075, 0.05]

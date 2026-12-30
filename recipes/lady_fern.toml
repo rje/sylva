@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Lady Fern (Athyrium filix-femina) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/lady_fern.toml.
-recipe_version = 3
+recipe_version = 4
 id = "lady_fern"
 display_name = "Lady Fern (Athyrium filix-femina)"
 family = "fern"
@@ -24,7 +24,6 @@ gust = 0.35
 impostor = "never"
 
 [bark]
-style = "fibrous_fern"
 base_color = [0.11, 0.070, 0.035]
 crevice_color = [0.050, 0.030, 0.016]
 upper_color = [0.20, 0.115, 0.050]

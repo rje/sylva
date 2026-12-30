@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Weeping Willow (Salix babylonica) (broadleaf family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "weeping_willow"
 display_name = "Weeping Willow (Salix babylonica)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -22,15 +22,10 @@ rate = 0.45                       # swings per second
 gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
-style = "willow_ridged"           # procedural bark micro-texture style
 base_color = [0.24, 0.20, 0.15]   # lower albedo linear RGB [0..1]
 crevice_color = [0.08, 0.07, 0.05] # fissure/crevice linear RGB [0..1]
 upper_color = [0.27, 0.23, 0.17]  # upper albedo linear RGB [0..1]
-upper_transition_t = 0.50         # normalized height of base->upper blend [0..1]
 roughness = 0.90                  # PBR roughness [0.2..1.0]
-displacement_amp = 0.022          # macro vertex displacement depth (m)
-displacement_freq = 14.0          # circumferential furrow frequency
-base_moss = 0.26                  # basal moss blend [0..1]
 
 [collar]
 top = { fixed = 3.8 }             # height of the sculpted base (m)
@@ -177,10 +172,30 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(1
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Ridges lean into one another, with narrow furrows between them.
 [nodes.bark]
+ridge = "abs(wave(14 * a + 0.57 * ring(a, 0.5103 * v, 18)))"
+swell = "1.5 * ridge + 0.5 * ring(a, 0.8505 * v, 49) - 0.9"
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.26 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0473 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.03564 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

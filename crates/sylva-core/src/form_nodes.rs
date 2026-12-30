@@ -174,7 +174,7 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
 
 /// What every graph is given, besides the names in `[individuals]`. `sky` is the way up and `north` a level direction, seen
 /// from inside the group that asks. `dead` is 1 for a plant that died.
-pub const GIVEN: [&str; 15] = ["sky", "north", "height", "trunk_radius", "crown_radius", "age", "dead", "spring", "summer", "autumn", "winter", "base", "crevice", "leaf", "accent"];
+pub const GIVEN: [&str; 16] = ["sky", "north", "height", "trunk_radius", "crown_radius", "age", "dead", "spring", "summer", "autumn", "winter", "base", "crevice", "upper_bark", "leaf", "accent"];
 
 /// A formula from however it is written.
 pub fn read(input: &NodeInput) -> Res<Formula> {

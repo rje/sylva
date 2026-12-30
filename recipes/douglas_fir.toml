@@ -1,7 +1,7 @@
 # Douglas Fir (Pseudotsuga menziesii). A huge straight column of thick furrowed bark with a short narrow crown high up and hanging cones.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 3
+recipe_version = 4
 id = "douglas_fir"
 display_name = "Douglas Fir (Pseudotsuga menziesii)"
 family = "conifer"
@@ -24,16 +24,11 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "furrowed_oak"
 base_color = [0.2, 0.155, 0.12]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.045, 0.03] # cracks, linear RGB [0..1]
 upper_color = [0.21, 0.18, 0.155] # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.6          # height share of the lower->upper change
 roughness = 0.9
-displacement_amp = 0.032          # relief of the mesh (m)
-displacement_freq = 10.0
 tile = 1.8                        # width of bark that one repeat of the texture covers (m)
-base_moss = 0.2                   # moss at the foot [0..1]
 
 [collar]
 flare_decay = 40.3                # how fast the swelling of the foot dies away upwards
@@ -179,10 +174,30 @@ called = "dead"
 op = "merge"
 of = ["@stem", "@limbs", "@roots", "@stubs"]
 
+# Furrows run up it, wander and part.
 [nodes.bark]
+furrow = "0.5 + 0.5 * wave(10 * a + 0.3 * ring(a, 0.3969 * v, 11))"
+swell = "1.36 * furrow ^ 0.75 + 0.64 * ring(a, 1.021 * v, 31) - 1"
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.46, 1.02, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0688 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.05184 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.sprays_at]
 op = "points"

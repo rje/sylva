@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Desert Marigold (Baileya multiradiata) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/desert_marigold.toml.
-recipe_version = 3
+recipe_version = 4
 id = "desert_marigold"
 display_name = "Desert Marigold (Baileya multiradiata)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.33, 0.37, 0.26]
 crevice_color = [0.1815, 0.2035, 0.143]
 upper_color = [0.33, 0.37, 0.26]

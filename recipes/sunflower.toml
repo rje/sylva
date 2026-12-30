@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Sunflower (Helianthus annuus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "sunflower"
 display_name = "Sunflower (Helianthus annuus)"
 family = "herbaceous"             # botanical family taxonomy id
@@ -23,7 +23,6 @@ gust = 0.55                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "green_culm"              # procedural bark micro-texture style
 base_color = [0.14, 0.21, 0.055]  # lower albedo linear RGB [0..1]
 crevice_color = [0.07, 0.11, 0.03] # fissure/crevice linear RGB [0..1]
 upper_color = [0.16, 0.25, 0.06]  # upper albedo linear RGB [0..1]

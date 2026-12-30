@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Mexican Fan Palm (Washingtonia robusta) (palm family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "fan_palm"
 display_name = "Mexican Fan Palm (Washingtonia robusta)"
 family = "palm"                   # botanical family taxonomy id
@@ -19,7 +19,6 @@ rate = 0.55                       # swings per second
 gust = 0.45                       # strength of gusts [0..1]
 
 [bark]
-style = "palm_ringed"             # bare palm wood; rings and leaf bases are in the mesh
 base_color = [0.235, 0.195, 0.160] # lower weathered grey-brown albedo linear RGB [0..1]
 crevice_color = [0.090, 0.068, 0.052] # vertical fissure shadow linear RGB [0..1]
 upper_color = [0.25, 0.170, 0.115] # upper albedo linear RGB [0..1]

@@ -1,7 +1,7 @@
 # Butterfly Bush (Buddleja davidii). Long arching shoots, each ending in a lilac cone of tiny flowers; narrow grey-green leaves, white beneath.
 # Sizes come from the sources in quality/species/butterfly_bush.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "butterfly_bush"
 display_name = "Butterfly Bush (Buddleja davidii)"
 family = "shrub"
@@ -25,7 +25,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "weathered_grey"
 base_color = [0.29, 0.24, 0.18]   # old wood
 crevice_color = [0.16, 0.13, 0.1]
 upper_color = [0.3, 0.27, 0.19]

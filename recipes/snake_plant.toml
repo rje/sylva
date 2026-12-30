@@ -1,7 +1,7 @@
 # Snake Plant (Dracaena trifasciata). Stiff sword leaves straight out of the ground with pale cross bands; yellow edges as in the common garden form 'Laurentii'.
 # Sizes come from the sources in quality/species/snake_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "snake_plant"
 display_name = "Snake Plant (Dracaena trifasciata)"
 family = "succulent"
@@ -23,7 +23,6 @@ gust = 0
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.24, 0.24, 0.13]
 crevice_color = [0.12, 0.12, 0.065]
 upper_color = [0.24, 0.24, 0.13]

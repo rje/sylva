@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden Lupin (Lupinus polyphyllus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_lupin.toml.
-recipe_version = 3
+recipe_version = 4
 id = "garden_lupin"
 display_name = "Garden Lupin (Lupinus polyphyllus)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.17, 0.2, 0.08]
 crevice_color = [0.0935, 0.11, 0.044]
 upper_color = [0.17, 0.2, 0.08]

@@ -1,6 +1,6 @@
 # Quiver Tree (Aloidendron dichotomum). Sizes come from the sources in quality/species/quiver_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "quiver_tree"
 display_name = "Quiver Tree (Aloidendron dichotomum)"
 family = "succulent"
@@ -20,7 +20,6 @@ rate = 0.4
 gust = 0.2
 
 [bark]
-style = "mottled"
 base_color = [0.42, 0.32, 0.17]
 crevice_color = [0.26, 0.17, 0.075]
 upper_color = [0.55, 0.52, 0.44]

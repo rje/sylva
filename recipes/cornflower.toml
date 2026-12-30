@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Cornflower (Centaurea cyanus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cornflower"
 display_name = "Cornflower (Centaurea cyanus)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.5
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.22, 0.26, 0.17]
 crevice_color = [0.121, 0.143, 0.0935]
 upper_color = [0.22, 0.26, 0.17]

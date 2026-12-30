@@ -1,7 +1,7 @@
 # Sweet Mock Orange (Philadelphus coronarius). Arching vase of many canes with oval pointed leaves in pairs and loose bunches of scented white four-petalled flowers.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/sweet_mock_orange.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "sweet_mock_orange"
 display_name = "Sweet Mock Orange (Philadelphus coronarius)"
 family = "shrub"
@@ -25,7 +25,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.27, 0.21, 0.155]   # old wood
 crevice_color = [0.16, 0.11, 0.075]
 upper_color = [0.3, 0.17, 0.1]

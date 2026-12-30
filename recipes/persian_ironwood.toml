@@ -1,7 +1,7 @@
 # Persian ironwood (Parrotia persica). Low and wide, several trunks from one foot with bark in a grey, green and cream patchwork; lopsided wavy leaves in level sprays that turn orange and crimson; tiny red flower tufts on bare twigs in winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persian_ironwood.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "persian_ironwood"
 display_name = "Persian Ironwood (Parrotia persica)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "mottled"
 base_color = [0.36, 0.335, 0.285]
 crevice_color = [0.2, 0.17, 0.135]
 upper_color = [0.52, 0.47, 0.35]
-upper_transition_t = 0.75
 roughness = 0.75
-displacement_amp = 0.002
-displacement_freq = 8
-base_moss = 0.08
 
 [collar]
 second_order = true
@@ -211,10 +206,22 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(0
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Smooth.
 [nodes.bark]
+high = "y / tall"
+upward = "smooth(0.61, 1.17, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
+moss = "0.08 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.out]
+op = "paint"
+what = "@skin"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

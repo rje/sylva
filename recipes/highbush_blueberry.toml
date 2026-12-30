@@ -1,7 +1,7 @@
 # Highbush Blueberry (Vaccinium corymbosum). Upright bush of several stems; oval leaves; bunches of blue berries with a grey bloom; white urns in spring; scarlet in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/highbush_blueberry.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "highbush_blueberry"
 display_name = "Highbush Blueberry (Vaccinium corymbosum)"
 family = "shrub"
@@ -25,7 +25,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.27, 0.2, 0.14]
 crevice_color = [0.15, 0.1, 0.07]
 upper_color = [0.26, 0.16, 0.09]

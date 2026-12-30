@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Grey Reindeer Lichen (Cladonia rangiferina)
 # Sizes come from the sources in quality/species/reindeer_lichen.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "reindeer_lichen"
 display_name = "Grey Reindeer Lichen (Cladonia rangiferina)"
 family = "fungi"
@@ -23,7 +23,6 @@ gust = 0
 impostor = "never"
 
 [bark]
-style = "fibrous_fern"
 base_color = [0.14, 0.135, 0.11]
 crevice_color = [0.07, 0.065, 0.05]
 upper_color = [0.14, 0.135, 0.11]

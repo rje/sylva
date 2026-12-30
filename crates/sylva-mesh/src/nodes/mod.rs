@@ -26,8 +26,9 @@ use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Seas
 pub(crate) struct Thing {
     points: Vec<Point>,
     lines: Vec<Line>,
-    /// Lines that get one common bark.
+    /// Lines that get one common bark, and how far it stands out, its colour, and how many sides the trunk has.
     wood: Vec<Line>,
+    bark: (Option<Formula>, Option<Formula>, usize),
     skin: Skin,
     solid: Option<Arc<solid::Solid>>,
     copies: Vec<Copied>,
@@ -445,7 +446,7 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
     given.extend(numbers.map(|(k, v)| (k.to_string(), Vec3::splat(v))));
     let is = |s| Vec3::splat(f32::from(u8::from(season == s)));
     given.extend([("spring", Season::Spring), ("summer", Season::Summer), ("autumn", Season::Autumn), ("winter", Season::Winter)].map(|(k, s)| (k.to_string(), is(s))));
-    let colours = [("base", Vec3::from_array(recipe.bark.base_color)), ("crevice", Vec3::from_array(recipe.bark.crevice_color)), ("leaf", recipe.foliage.color_for_season(season)), ("accent", Vec3::from_array(recipe.accent_color.unwrap_or([0.5; 3])))];
+    let colours = [("base", Vec3::from_array(recipe.bark.base_color)), ("crevice", Vec3::from_array(recipe.bark.crevice_color)), ("upper_bark", Vec3::from_array(recipe.bark.upper_color)), ("leaf", recipe.foliage.color_for_season(season)), ("accent", Vec3::from_array(recipe.accent_color.unwrap_or([0.5; 3])))];
     given.extend(colours.map(|(k, v)| (k.to_string(), v)));
     given.extend([("sky".to_string(), Vec3::Y), ("north".to_string(), Vec3::NEG_Z)]);
     given

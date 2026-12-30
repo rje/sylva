@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Boxwood Topiary Hedge (Buxus sempervirens) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "boxwood_hedge"
 display_name = "Boxwood Topiary Hedge (Buxus sempervirens)"
 family = "shrub"                  # botanical family taxonomy id
@@ -22,7 +22,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"             # procedural bark micro-texture style
 base_color = [0.20, 0.16, 0.11]   # old wood linear RGB [0..1]
 crevice_color = [0.10, 0.08, 0.06] # fissure/crevice linear RGB [0..1]
 upper_color = [0.28, 0.23, 0.17]  # upper albedo linear RGB [0..1]

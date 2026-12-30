@@ -1,7 +1,7 @@
 # Common Witch Hazel (Hamamelis virginiana). Open vase of crooked grey stems in level layers, broad wavy leaves, yellow ribbon flowers on bare twigs in late autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/witch_hazel.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "witch_hazel"
 display_name = "Common Witch Hazel (Hamamelis virginiana)"
 family = "shrub"
@@ -25,7 +25,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.26, 0.235, 0.205]   # old wood
 crevice_color = [0.15, 0.13, 0.11]
 upper_color = [0.3, 0.265, 0.22]

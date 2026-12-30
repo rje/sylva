@@ -1,0 +1,73 @@
+//! What a tree's graph says about its bark, asked place by place: how far it stands out from the plain limb, and its colour.
+//! The fine picture that repeats all over the bark comes on top of this and is made in `textures`.
+
+use glam::Vec3;
+use std::f32::consts::TAU;
+use sylva_core::formula::{A, LEVEL, Place, Q, R, T, U, V};
+use sylva_core::{PlantGraph, SpeciesRecipe, WoodLook};
+
+/// A place on a limb.
+#[derive(Clone, Copy)]
+pub struct Spot {
+    /// Where it is, on the plain limb.
+    pub at: Vec3,
+    pub out: Vec3,
+    /// Round the limb, in radians, and metres along it from where its bark starts.
+    pub turn: f32,
+    pub along: f32,
+    /// As a share of the limb's length.
+    pub t: f32,
+    pub radius: f32,
+    /// 0 on the trunk.
+    pub level: u8,
+    /// How near the foot of another limb is, 0 to 1.
+    pub fork: f32,
+}
+
+pub struct Look<'a> {
+    says: Option<&'a WoodLook>,
+    plain: Vec3,
+    /// Whether it asks how near a fork is, which takes long to find out.
+    pub forks: bool,
+}
+
+impl<'a> Look<'a> {
+    pub fn of(graph: &'a PlantGraph, recipe: &SpeciesRecipe) -> Self {
+        let says = graph.wood.as_deref();
+        Self { says, plain: Vec3::from_array(recipe.bark.base_color), forks: says.is_some_and(|l| l.says.asks(Q)) }
+    }
+
+    /// How far relief goes, in metres.
+    pub fn deep(&self) -> f32 {
+        self.says.map_or(0.0, |l| l.deep)
+    }
+
+    /// How many sides the trunk is to have at least.
+    pub fn sides(&self) -> usize {
+        self.says.map_or(0, |l| l.sides)
+    }
+
+    /// Relief in metres and colour. `cell` is the distance between places.
+    pub fn at(&self, s: &Spot, cell: f32) -> (f32, Vec3) {
+        let Some(l) = self.says else { return (0.0, self.plain) };
+        let a = (s.turn / TAU).rem_euclid(1.0);
+        let place = Place { cell, chart: [TAU * s.radius, TAU * s.radius], ..Default::default() }.at(s.at).facing(s.out);
+        let place = place.with(A, a).with(U, a * TAU * s.radius).with(V, s.along).with(T, s.t).with(R, s.radius).with(LEVEL, f32::from(s.level)).with(Q, s.fork);
+        let [relief, colour] = l.says.all::<2>(&place);
+        (relief.x, colour.clamp(Vec3::ZERO, Vec3::ONE))
+    }
+
+    /// The colour from afar: the mean of a patch as wide as the sides of a coarse mesh and `tall` metres high.
+    pub fn about(&self, s: &Spot, sides: usize, tall: f32) -> Vec3 {
+        const N: usize = 12;
+        let around = |k: usize| (k % 4) as f32 / 4.0 - 0.375 + (k / 4) as f32 / 12.0 - 1.0 / 12.0;
+        let side = s.out.cross(Vec3::Y).normalize_or(Vec3::X);
+        let apart = TAU * s.radius / (4 * sides.max(3)) as f32;
+        let sum = (0..N).map(|k| {
+            let (turn, up) = (around(k) * TAU / sides.max(3) as f32, ((k * 5 % N) as f32 / N as f32 - 0.46) * tall);
+            let out = (s.out * turn.cos() - side * turn.sin()).normalize_or(s.out);
+            self.at(&Spot { at: s.at + (out - s.out) * s.radius + Vec3::Y * up, out, turn: s.turn + turn, along: s.along + up, ..*s }, apart).1
+        });
+        sum.sum::<Vec3>() / N as f32
+    }
+}

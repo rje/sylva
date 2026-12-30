@@ -1,7 +1,7 @@
 # Walking Palm (Socratea exorrhiza). A slim pale ringed trunk that stands clear of the ground on a tall open cone of prickly stilt roots, a smooth blue-green shaft, and a few arching leaves with wedge-shaped, ragged-ended leaflets.
 # Sizes come from the sources in quality/species/walking_palm.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "walking_palm"
 display_name = "Walking Palm (Socratea exorrhiza)"
 family = "palm"
@@ -21,7 +21,6 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.3, 0.27, 0.22]
 crevice_color = [0.15, 0.135, 0.11]
 upper_color = [0.3, 0.27, 0.22]

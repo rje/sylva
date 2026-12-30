@@ -219,7 +219,7 @@ mod tests {
             assert_eq!(keep_comments(text, &r).as_deref(), Some(*text), "{id}");
             r.growth.height *= 1.1;
             r.default_seed += 1;
-            r.bark.base_moss = 0.123;
+            r.bark.roughness = 0.123;
             r.foliage.summer_color = [0.1, 0.2, 0.3];
             let saved = keep_comments(text, &r).unwrap_or_else(|| panic!("{id} lost its comments"));
             assert_eq!(SpeciesRecipe::from_toml(&saved).unwrap().to_toml().unwrap(), r.to_toml().unwrap(), "{id}");

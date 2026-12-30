@@ -1435,28 +1435,6 @@ fn draw_studio_ui(
                     let cr = ui.add(slider(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2));
                     record_shape(state, &cr, &before_shape, &mut act);
                     ui.end_row();
-                    ui.label("Bark Style");
-                    let prev_bs = state.recipe.bark.style;
-                    let mut picked_bs = prev_bs;
-                    egui::ComboBox::from_id_salt("bark_style_cb")
-                        .width(125.0)
-                        .selected_text(human_bark_style(prev_bs))
-                        .show_ui(ui, |ui| {
-                            use sylva_core::BarkStyle as BS;
-                            for bs in [BS::FurrowedOak, BS::BirchLenticel, BS::WillowRidged, BS::ScotsPinePlated, BS::SpruceScaly, BS::PalmRinged, BS::SmoothGrey, BS::WeatheredGrey, BS::GreenCulm, BS::FibrousFern, BS::CypressFibrous, BS::Ridged] {
-                                ui.selectable_value(&mut picked_bs, bs, human_bark_style(bs));
-                            }
-                        });
-                    if picked_bs != prev_bs {
-                        state.undo_stack.push(before_shape.clone());
-                        if state.undo_stack.len() > 40 { state.undo_stack.remove(0); }
-                        state.redo_stack.clear();
-                        state.recipe.bark.style = picked_bs;
-                        state.refresh_dirty();
-                        state.mark_carousel_dirty();
-                        act.changed_hero = true;
-                    }
-                    ui.end_row();
                     ui.label("Bark Base");
                     let mut bc = [lin_to_srgb(state.recipe.bark.base_color[0]), lin_to_srgb(state.recipe.bark.base_color[1]), lin_to_srgb(state.recipe.bark.base_color[2])];
                     let bc_resp = ui.color_edit_button_srgb(&mut bc);
@@ -1490,10 +1468,6 @@ fn draw_studio_ui(
                         state.commit_drag_snapshot();
                         act.changed_hero = true;
                     }
-                    ui.end_row();
-                    ui.label("Base Moss");
-                    let mr = ui.add(slider(&mut state.recipe.bark.base_moss, 0.0..=1.0).fixed_decimals(2));
-                    record_shape(state, &mr, &before_shape, &mut act);
                     ui.end_row();
                 });
             });
@@ -1962,28 +1936,6 @@ fn draw_text_window(ctx: &egui::Context, state: &mut StudioState, act: &mut UiAc
     });
     if open {
         state.fields.text = Some(text);
-    }
-}
-
-fn human_bark_style(s: sylva_core::BarkStyle) -> &'static str {
-    use sylva_core::BarkStyle as BS;
-    match s {
-        BS::FurrowedOak => "Furrowed Oak",
-        BS::BirchLenticel => "Birch Lenticel",
-        BS::WillowRidged => "Willow Ridged",
-        BS::ScotsPinePlated => "Scots Pine Plated",
-        BS::SpruceScaly => "Spruce Scaly",
-        BS::PalmRinged => "Palm Ringed",
-        BS::SmoothGrey => "Smooth Grey",
-        BS::WeatheredGrey => "Weathered Grey",
-        BS::GreenCulm => "Green Culm",
-        BS::FibrousFern => "Fibrous Fern",
-        BS::CypressFibrous => "Cypress Fibrous",
-        BS::Ridged => "Ridged",
-        BS::SucculentSkin => "Succulent Skin",
-        BS::Mottled => "Mottled",
-        BS::Ribboned => "Ribboned",
-        BS::Blocky => "Blocky",
     }
 }
 

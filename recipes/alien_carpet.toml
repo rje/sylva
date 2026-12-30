@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Alien Carpet (invented)
 # Sizes come from the sources in quality/species/alien_carpet.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "alien_carpet"
 display_name = "Alien Carpet (invented)"
 family = "fungi"
@@ -24,7 +24,6 @@ gust = 0
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.085, 0.04, 0.04]
 crevice_color = [0.1, 0.09, 0.07]
 upper_color = [0.085, 0.04, 0.04]

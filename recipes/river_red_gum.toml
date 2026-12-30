@@ -1,7 +1,7 @@
 # River Red Gum (Eucalyptus camaldulensis). A short massive trunk patched white, grey and tan, few heavy crooked limbs, a wide broken crown of hanging grey-green leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/river_red_gum.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "river_red_gum"
 display_name = "River Red Gum (Eucalyptus camaldulensis)"
 family = "broadleaf"
@@ -23,16 +23,11 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "ribboned"
 base_color = [0.46, 0.435, 0.385]    # lower trunk, linear RGB [0..1]
 crevice_color = [0.27, 0.235, 0.195] # cracks, linear RGB [0..1]
 upper_color = [0.56, 0.535, 0.475]  # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.25          # height share of the lower->upper change
 roughness = 0.7
-displacement_amp = 0.006          # relief of the mesh (m)
-displacement_freq = 8.0
 tile = 2.2                        # width of bark that one repeat of the texture covers (m)
-base_moss = 0.02                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
@@ -178,10 +173,28 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(1
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Smooth.
 [nodes.bark]
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.11, 0.67, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
+moss = "0.02 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.00972 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

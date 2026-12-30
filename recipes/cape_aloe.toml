@@ -1,7 +1,7 @@
 # Cape Aloe (Aloe ferox). One stout stem in a coat of dry leaves, a rosette of big thorny blue-green leaves, a candelabrum of red spikes in winter.
 # Sizes come from the sources in quality/species/cape_aloe.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cape_aloe"
 display_name = "Cape Aloe (Aloe ferox)"
 family = "succulent"
@@ -21,7 +21,6 @@ rate = 0.4
 gust = 0.2
 
 [bark]
-style = "fibrous_fern"
 base_color = [0.12, 0.09, 0.065]
 crevice_color = [0.06, 0.045, 0.035]
 upper_color = [0.14, 0.1, 0.07]

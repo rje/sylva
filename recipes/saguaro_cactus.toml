@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Saguaro Cactus (Carnegiea gigantea) (succulent family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "saguaro_cactus"
 display_name = "Saguaro Cactus (Carnegiea gigantea)"
 family = "succulent"              # botanical family taxonomy id
@@ -20,7 +20,6 @@ gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
 scan = "saguaro_skin"
-style = "succulent_skin"              # procedural bark micro-texture style
 base_color = [0.140, 0.185, 0.080]   # lower albedo linear RGB [0..1]
 crevice_color = [0.175, 0.138, 0.098] # fissure/crevice linear RGB [0..1]
 upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]

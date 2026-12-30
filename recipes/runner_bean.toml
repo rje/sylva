@@ -1,7 +1,7 @@
 # Runner Bean (Phaseolus coccineus). Thin stems that wind up a garden pole, the part named post, under leaves of three broad leaflets, with scarlet flower spikes that stand out and long flat pods that hang.
 # Sizes come from the sources in quality/species/runner_bean.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "runner_bean"
 display_name = "Runner Bean (Phaseolus coccineus)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.8
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.24, 0.18, 0.11]
 crevice_color = [0.12, 0.09, 0.055]
 upper_color = [0.24, 0.18, 0.11]

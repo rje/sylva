@@ -1,6 +1,6 @@
 # Sizes come from the sources in quality/species/grass_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "grass_tree"
 display_name = "Austral Grass Tree (Xanthorrhoea australis)"
 family = "palm"
@@ -20,7 +20,6 @@ rate = 0.7
 gust = 0.3
 
 [bark]
-style = "weathered_grey"
 base_color = [0.045, 0.036, 0.03]
 crevice_color = [0.018, 0.0144, 0.012]
 upper_color = [0.045, 0.036, 0.03]

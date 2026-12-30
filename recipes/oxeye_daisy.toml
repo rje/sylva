@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Oxeye Daisy (Leucanthemum vulgare) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "oxeye_daisy"
 display_name = "Oxeye Daisy (Leucanthemum vulgare)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.45
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.19, 0.055]
 crevice_color = [0.0715, 0.1045, 0.0303]
 upper_color = [0.13, 0.19, 0.055]

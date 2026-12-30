@@ -1,7 +1,7 @@
 # Cassava (Manihot esculenta). Thin knobbly stems that fork in threes; hand-shaped leaves hang like half-closed umbrellas from long straight red stalks.
 # Sizes come from the sources in quality/species/cassava.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "cassava"
 display_name = "Cassava (Manihot esculenta)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.32, 0.28, 0.21]
 crevice_color = [0.16, 0.14, 0.105]
 upper_color = [0.32, 0.28, 0.21]

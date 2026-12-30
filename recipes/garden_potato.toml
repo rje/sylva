@@ -1,7 +1,7 @@
 # Potato (Solanum tuberosum). Low dense bush of soft stems; divided leaves with tiny leaflets between large ones; wheel-shaped flowers with a yellow cone.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 3
+recipe_version = 4
 id = "garden_potato"
 display_name = "Potato (Solanum tuberosum)"
 family = "herbaceous"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.15, 0.2, 0.075]
 crevice_color = [0.09, 0.09, 0.05]
 upper_color = [0.15, 0.2, 0.075]

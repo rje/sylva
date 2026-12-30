@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Canary Islands Dragon Tree (Dracaena draco)
 # Sizes come from the sources in quality/species/dragon_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "dragon_tree"
 display_name = "Canary Islands Dragon Tree (Dracaena draco)"
 family = "palm"
@@ -20,7 +20,6 @@ rate = 0.4
 gust = 0.25
 
 [bark]
-style = "smooth_grey"
 base_color = [0.3, 0.28, 0.24]
 crevice_color = [0.15, 0.13, 0.11]
 upper_color = [0.3, 0.28, 0.24]

@@ -1,6 +1,6 @@
 # Papaya (Carica papaya). Sizes come from the sources in quality/species/papaya.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "papaya"
 display_name = "Papaya (Carica papaya)"
 family = "herbaceous"
@@ -19,7 +19,6 @@ rate = 0.7
 gust = 0.35
 
 [bark]
-style = "smooth_grey"
 base_color = [0.36, 0.33, 0.27]
 crevice_color = [0.18, 0.16, 0.13]
 upper_color = [0.30, 0.32, 0.2]

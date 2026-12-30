@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Marram Grass (Ammophila arenaria) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "marram_grass"
 display_name = "Marram Grass (Ammophila arenaria)"
 family = "grass"
@@ -23,7 +23,6 @@ gust = 0.6
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.27, 0.27, 0.13]
 crevice_color = [0.1485, 0.1485, 0.0715]
 upper_color = [0.27, 0.27, 0.13]

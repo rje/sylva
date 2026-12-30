@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Lemongrass (Cymbopogon citratus) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/lemongrass.toml.
-recipe_version = 3
+recipe_version = 4
 id = "lemongrass"
 display_name = "Lemongrass (Cymbopogon citratus)"
 family = "grass"
@@ -25,7 +25,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.34, 0.36, 0.2]
 crevice_color = [0.187, 0.198, 0.11]
 upper_color = [0.34, 0.36, 0.2]

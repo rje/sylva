@@ -237,12 +237,6 @@
           "maxItems": 3,
           "minItems": 3
         },
-        "base_moss": {
-          "description": "Subtle base moss tint strength.",
-          "type": "number",
-          "format": "float",
-          "default": 0.18000000715255737
-        },
         "crevice_color": {
           "description": "Secondary crevice / fissure RGB albedo.",
           "type": "array",
@@ -252,18 +246,6 @@
           },
           "maxItems": 3,
           "minItems": 3
-        },
-        "displacement_amp": {
-          "description": "Vertex displacement depth in meters for macro bark relief.",
-          "type": "number",
-          "format": "float",
-          "default": 0.017999999225139618
-        },
-        "displacement_freq": {
-          "description": "Circumferential/longitudinal furrow frequency.",
-          "type": "number",
-          "format": "float",
-          "default": 10.0
         },
         "heart_color": {
           "description": "The old wood inside it. The same colour for trees whose heartwood does not show.",
@@ -294,14 +276,6 @@
             "null"
           ]
         },
-        "style": {
-          "description": "How the wood itself is shaped: ridges, flakes, plates and corky feet of thick trunks. The graph paints the picture.",
-          "allOf": [
-            {
-              "$ref": "#/definitions/BarkStyle"
-            }
-          ]
-        },
         "tile": {
           "description": "Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.",
           "type": "number",
@@ -317,17 +291,6 @@
           "maxItems": 3,
           "minItems": 3
         },
-        "upper_transition_t": {
-          "description": "Height fraction where color transitions from `base_color` to `upper_color`.",
-          "type": "number",
-          "format": "float",
-          "default": 0.4000000059604645
-        },
-        "weather": {
-          "description": "How much the bark weathers to grey, in streaks many metres long [0..1].",
-          "type": "number",
-          "format": "float"
-        },
         "wood_color": {
           "description": "Young wood, on the cut face of a stump.",
           "type": "array",
@@ -341,55 +304,9 @@
       },
       "additionalProperties": false,
       "required": [
-        "style",
         "base_color",
         "crevice_color",
         "upper_color"
-      ]
-    },
-    "BarkStyle": {
-      "oneOf": [
-        {
-          "type": "string",
-          "enum": [
-            "furrowed_oak",
-            "birch_lenticel",
-            "willow_ridged",
-            "scots_pine_plated",
-            "spruce_scaly",
-            "palm_ringed",
-            "smooth_grey",
-            "weathered_grey",
-            "green_culm",
-            "fibrous_fern",
-            "cypress_fibrous"
-          ]
-        },
-        {
-          "description": "Long ridges that run into one another, parted by furrows.",
-          "type": "string",
-          "const": "ridged"
-        },
-        {
-          "description": "Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.",
-          "type": "string",
-          "const": "succulent_skin"
-        },
-        {
-          "description": "Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).",
-          "type": "string",
-          "const": "mottled"
-        },
-        {
-          "description": "Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).",
-          "type": "string",
-          "const": "ribboned"
-        },
-        {
-          "description": "Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).",
-          "type": "string",
-          "const": "blocky"
-        }
       ]
     },
     "CollarFlutes": {

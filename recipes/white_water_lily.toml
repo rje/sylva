@@ -1,7 +1,7 @@
 # Sylva Species Recipe — White Water Lily (Nymphaea alba)
 # Sizes come from the sources in quality/species/white_water_lily.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "white_water_lily"
 display_name = "White Water Lily (Nymphaea alba)"
 family = "herbaceous"
@@ -23,7 +23,6 @@ gust = 0.25
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.085, 0.062, 0.038]
 crevice_color = [0.03, 0.02, 0.015]
 upper_color = [0.085, 0.062, 0.038]

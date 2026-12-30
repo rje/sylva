@@ -2,7 +2,7 @@
 # `accent_color` is the cap, `[bark]` base_color the stem.
 # Units: lengths/heights/radii in meters; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/chanterelle_cluster.toml.
-recipe_version = 3
+recipe_version = 4
 id = "chanterelle_cluster"
 display_name = "Golden Chanterelle (Cantharellus cibarius)"
 family = "fungi"                  # botanical family taxonomy id
@@ -25,7 +25,6 @@ gust = 0.0                        # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"             # procedural bark micro-texture style
 base_color = [0.70, 0.29, 0.022]  # stem linear RGB [0..1]
 crevice_color = [0.46, 0.24, 0.03] # fissure/crevice linear RGB [0..1]
 upper_color = [0.74, 0.31, 0.024]  # upper albedo linear RGB [0..1]

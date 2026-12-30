@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Garden Croton (Codiaeum variegatum) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "garden_croton"
 display_name = "Garden Croton (Codiaeum variegatum)"
 family = "shrub"
@@ -23,7 +23,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.27, 0.23, 0.18]   # old wood
 crevice_color = [0.13, 0.11, 0.09]
 upper_color = [0.28, 0.27, 0.15]

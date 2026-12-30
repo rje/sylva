@@ -1,7 +1,7 @@
 # River Birch (Betula nigra). Several stems from one foot in salmon and cinnamon bark, airy crown with fine drooping twigs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 3
+recipe_version = 4
 id = "river_birch"
 display_name = "River Birch (Betula nigra)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "birch_lenticel"
 base_color = [0.42, 0.255, 0.185] # lower trunk, linear RGB [0..1]
 crevice_color = [0.12, 0.07, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.56, 0.4, 0.31]   # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.35         # height share of the lower->upper change
 roughness = 0.85
-displacement_amp = 0.012          # relief of the mesh (m)
-displacement_freq = 8.0
-base_moss = 0.05                  # moss at the foot [0..1]
 
 [[bark.peel]]                       # shaggy curls of paper
 per_m2 = 60.0
@@ -220,10 +215,35 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(0
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Smooth and pale, but black and cracked into diamonds at the foot, in tongues; dark where limbs leave, brown on thin wood.
 [nodes.bark]
+swell = "0.42 * (ring(a, 0.4536 * v, 7) - 0.5)"
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.21, 0.77, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+cork = "smooth(0, 0.35, 1.15 + 3.6 * (ring(a, 1.2 * y, 7) - 0.5) - y / (6 * foot))"
+sway = "0.08 * wave(2 * a + 0.53 * y) + 0.056 * wave(5 * a - 1.26 * y)"
+gap = "min(abs(wave(4 * a + 0.207 * y / foot + sway)), abs(wave(4 * a - 0.207 * y / foot + 0.6 * sway)))"
+diamond = "1 - (1 - clamp((gap - 0.12) / 0.55)) ^ 2"
+barked = "mix(mix(base, upper_bark, upward), mix(rgb(0.012, 0.011, 0.01), rgb(0.075, 0.066, 0.058), diamond), 0.96 * cork)"
+scarred = "mix(barked, rgb(0.045, 0.04, 0.036), 0.82 * q)"
+shaded = "mix(crevice, mix(rgb(0.14, 0.08, 0.06), scarred, max(level < 0.5, smooth(0.014, 0.036, r))), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.05 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.0258 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.01944 * crag * (level < 1.5) * smooth(0.04, 0.08, r) + 0.085 * foot * cork * (diamond - 0.35)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

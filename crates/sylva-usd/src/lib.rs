@@ -3238,7 +3238,7 @@ mod tests {
     use super::*;
     use glam::{Quat, Vec2, Vec3};
     use sylva_core::{
-        BarkParams, BarkStyle, FoliageParams, GrowthParams, GrowthSolver, ImageBuf,
+        BarkParams, FoliageParams, GrowthParams, GrowthSolver, ImageBuf,
         PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, SkeletonRig, TextureSet,
     };
 
@@ -3362,11 +3362,10 @@ mod tests {
                 height: 10.0, crown_radius: 4.0, trunk_radius: 0.4,
                 root_flare: 0.4, flare_lobes: 6,
             },
-            bark: BarkParams { scan: None, tile: 1.0, weather: 0.5, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
-                style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
+            bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
+                base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
-                upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
-                displacement_freq: 10.0, base_moss: 0.2,
+                roughness: 0.9,
             },
             foliage: FoliageParams { scan: None,
                 deciduous: true,
@@ -3514,11 +3513,10 @@ mod tests {
                 height: 10.0, crown_radius: 4.0, trunk_radius: 0.4,
                 root_flare: 0.4, flare_lobes: 6,
             },
-            bark: BarkParams { scan: None, tile: 1.0, weather: 0.5, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
-                style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
+            bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
+                base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
-                upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
-                displacement_freq: 10.0, base_moss: 0.2,
+                roughness: 0.9,
             },
             foliage: FoliageParams { scan: None,
                 deciduous: true,

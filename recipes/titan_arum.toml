@@ -1,7 +1,7 @@
 # Titan Arum or corpse flower (Amorphophallus titanum). In summer one giant flower head straight from the soil: a tall dull yellow club in a ribbed, frilled, vase-shaped hood that is green outside and dark red within. In the other seasons one leaf like a small tree on a blotched stalk.
 # Sizes come from the sources in quality/species/titan_arum.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "titan_arum"
 display_name = "Titan Arum (Amorphophallus titanum)"
 family = "herbaceous"
@@ -21,7 +21,6 @@ rate = 0.4
 gust = 0.3
 
 [bark]
-style = "smooth_grey"
 base_color = [0.17, 0.27, 0.1]
 crevice_color = [0.088, 0.14, 0.052]
 upper_color = [0.17, 0.27, 0.1]

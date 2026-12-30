@@ -1,6 +1,6 @@
 # Sizes come from the sources in quality/species/teddy_bear_cholla.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "teddy_bear_cholla"
 display_name = "Teddy Bear Cholla (Cylindropuntia bigelovii)"
 family = "succulent"
@@ -19,7 +19,6 @@ rate = 0
 gust = 0
 
 [bark]
-style = "mottled"
 base_color = [0.03, 0.02, 0.014]
 crevice_color = [0.025, 0.018, 0.013]
 upper_color = [0.07, 0.045, 0.03]

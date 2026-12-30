@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Autumn Crocus (Colchicum autumnale) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/autumn_crocus.toml.
-recipe_version = 3
+recipe_version = 4
 id = "autumn_crocus"
 display_name = "Autumn Crocus (Colchicum autumnale)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.62, 0.55, 0.62]
 crevice_color = [0.341, 0.3025, 0.341]
 upper_color = [0.66, 0.52, 0.66]

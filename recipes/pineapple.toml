@@ -1,6 +1,6 @@
 # Pineapple (Ananas comosus). A rosette of stiff sword leaves; in its middle, on a short stout stalk, the fruit with its tuft of leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "pineapple"
 display_name = "Pineapple (Ananas comosus)"
 family = "succulent"
@@ -22,7 +22,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.12, 0.09, 0.05]
 crevice_color = [0.1, 0.09, 0.07]
 upper_color = [0.12, 0.09, 0.05]

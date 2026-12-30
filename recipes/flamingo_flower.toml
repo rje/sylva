@@ -1,7 +1,7 @@
 # Flamingo Flower (Anthurium andraeanum). Dark glossy heart-shaped leaves on long thin stalks, lacquer-red hearts with a yellow finger above them.
 # Sizes come from the sources in quality/species/flamingo_flower.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "flamingo_flower"
 display_name = "Flamingo Flower (Anthurium andraeanum)"
 family = "herbaceous"
@@ -25,7 +25,6 @@ gust = 0.25
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.13, 0.21, 0.06]
 crevice_color = [0.065, 0.105, 0.03]
 upper_color = [0.13, 0.21, 0.06]

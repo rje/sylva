@@ -1,7 +1,7 @@
 # Poinsettia (Euphorbia pulcherrima), a garden shrub. Upright stems, large dark drooping leaves on red stalks, and in winter a flat star of scarlet bracts at every end.
 # Sizes come from the sources in quality/species/poinsettia.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "poinsettia"
 display_name = "Poinsettia (Euphorbia pulcherrima)"
 family = "herbaceous"
@@ -24,7 +24,6 @@ gust = 0.3
 impostor = "never"
 
 [bark]
-style = "smooth_grey"
 base_color = [0.3, 0.26, 0.19]
 crevice_color = [0.15, 0.13, 0.095]
 upper_color = [0.3, 0.26, 0.19]

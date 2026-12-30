@@ -1,7 +1,7 @@
 # Areca Palm (Dypsis lutescens). A clump of thin ringed stems of all heights, each with a smooth yellow-green shaft and a few arching leaves on yellow stalks.
 # Sizes come from the sources in quality/species/areca_palm.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "areca_palm"
 display_name = "Areca Palm (Dypsis lutescens)"
 family = "palm"
@@ -20,7 +20,6 @@ rate = 0.55
 gust = 0.4
 
 [bark]
-style = "smooth_grey"
 base_color = [0.27, 0.27, 0.17]
 crevice_color = [0.135, 0.135, 0.085]
 upper_color = [0.27, 0.27, 0.17]

@@ -9,6 +9,7 @@ pub use nodes::graph_problem;
 pub mod families;
 pub mod impostor;
 pub mod lod;
+pub(crate) mod look;
 pub mod noise;
 pub mod light;
 pub mod raster;

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Blue Agave (Agave tequilana) (succulent family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "agave"
 display_name = "Blue Agave (Agave tequilana)"
 family = "succulent"              # botanical family taxonomy id
@@ -19,7 +19,6 @@ rate = 0.0                        # swings per second
 gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
-style = "smooth_grey"             # procedural bark micro-texture style
 base_color = [0.22, 0.25, 0.20]   # lower albedo linear RGB [0..1]
 crevice_color = [0.18, 0.13, 0.08] # fissure/crevice linear RGB [0..1]
 upper_color = [0.38, 0.33, 0.22]  # upper albedo linear RGB [0..1]

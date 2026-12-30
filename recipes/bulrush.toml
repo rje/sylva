@@ -1,7 +1,7 @@
 # Common Club-rush or Bulrush (Schoenoplectus lacustris). Tall bare round stems, each with a small red-brown tuft just below its tip.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 3
+recipe_version = 4
 id = "bulrush"
 display_name = "Bulrush (Schoenoplectus lacustris)"
 family = "grass"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.06, 0.125, 0.04]
 crevice_color = [0.04, 0.08, 0.025]
 upper_color = [0.06, 0.125, 0.04]

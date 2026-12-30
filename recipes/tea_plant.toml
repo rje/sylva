@@ -1,7 +1,7 @@
 # Tea Plant (Camellia sinensis). A low, dense, many-stemmed bush kept broad and flat-topped by plucking; glossy ribbed toothed leaves, and nodding white flowers full of yellow stamens in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/tea_plant.toml.
 
-recipe_version = 3
+recipe_version = 4
 id = "tea_plant"
 display_name = "Tea Plant (Camellia sinensis)"
 family = "shrub"
@@ -26,7 +26,6 @@ gust = 0.28                       # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "smooth_grey"
 base_color = [0.3, 0.27, 0.22]   # old wood
 crevice_color = [0.18, 0.16, 0.13]
 upper_color = [0.36, 0.28, 0.2]

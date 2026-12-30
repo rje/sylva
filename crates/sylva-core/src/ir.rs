@@ -374,6 +374,17 @@ pub struct Standing {
     pub cut: SawCut,
 }
 
+/// What the graph of a tree says about its bark.
+#[derive(Clone, Debug)]
+pub struct WoodLook {
+    /// Two formulas: how far it stands out from the plain limb, in metres, and its colour.
+    pub says: crate::formula::Field,
+    /// How far that goes on the trunk, in metres.
+    pub deep: f32,
+    /// How many sides the trunk has at least; 0 leaves it to the mesher.
+    pub sides: usize,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct PlantGraph {
     pub species_id: String,
@@ -381,6 +392,7 @@ pub struct PlantGraph {
     pub bounds_min: Vec3,
     pub bounds_max: Vec3,
     pub branches: BranchTable,
+    pub wood: Option<std::sync::Arc<WoodLook>>,
     pub limbs: Option<Limbs>,
     pub organs: OrganInstanceTable,
     pub prototypes: Vec<PrototypeSpec>,

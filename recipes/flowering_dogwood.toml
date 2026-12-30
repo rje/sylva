@@ -1,7 +1,7 @@
 # Flowering Dogwood (Cornus florida). A low, wide tree in level layers, white in April with four broad bracts round each button of flowers.
 # Sizes come from the sources in quality/species/flowering_dogwood.toml.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "flowering_dogwood"
 display_name = "Flowering Dogwood (Cornus florida)"
 family = "broadleaf"
@@ -23,15 +23,10 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "blocky"
 base_color = [0.21, 0.175, 0.15] # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.2, 0.17, 0.145] # upper trunk and limbs, linear RGB [0..1]
-upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.88
-displacement_amp = 0.003          # relief of the mesh (m)
-displacement_freq = 8.0
-base_moss = 0.03                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
@@ -178,10 +173,29 @@ shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(1
 op = "merge"
 of = ["@branches", "@roots"]
 
+# Only slow swellings; the blocks are in the picture.
 [nodes.bark]
+swell = "0.42 * (ring(a, 0.4536 * v, 7) - 0.5)"
+crag = "clamp(1 - y / 1.35) * (0.55 * wave(11 * a + 0.4 * v) + 0.45 * wave(5 * a - 0.56 * v))"
+high = "y / tall"
+upward = "smooth(0.36, 0.92, high + 0.5 * (ring(a, 0.4 * y, 5) - 0.5))"
+shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 0.5 * swell))"
+moss = "0.03 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
+
+[nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
+
+[nodes.bark.shaped]
+op = "displace"
+what = "@skin"
+by = "0.00645 * swell * min(1, r / foot) * max(0, 1 - 0.29 * level) * smooth(0.04, 0.08, r) + 0.00486 * crag * (level < 1.5) * smooth(0.04, 0.08, r)"
+
+[nodes.bark.out]
+op = "paint"
+what = "@shaped"
+colour = "mix(shaded, rgb(0.14, 0.22, 0.08), min(0.55, moss)) * (0.56 + 0.44 * clamp(y / 0.28)) * (1 - 0.12 * (level > 1.5))"
 
 [nodes.ends]
 op = "points"

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Torch Ginger (Etlingera elatior) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 3
+recipe_version = 4
 id = "torch_ginger"
 display_name = "Torch Ginger (Etlingera elatior)"
 family = "herbaceous"
@@ -24,7 +24,6 @@ gust = 0.4
 impostor = "never"
 
 [bark]
-style = "green_culm"
 base_color = [0.15, 0.21, 0.075]
 crevice_color = [0.0825, 0.1155, 0.0413]
 upper_color = [0.15, 0.21, 0.075]
