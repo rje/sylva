@@ -102,11 +102,11 @@ unknown field `hieght`, expected one of `height`, `crown_radius`, ...
 <tbody>
 <tr>
 <td><code>[growth] height</code>, <code>crown_radius</code>, <code>trunk_radius</code></td>
-<td>Size of the grown plant. Not every builder reads all three: see the map</td>
+<td>Size of the grown plant</td>
 </tr>
 <tr>
-<td><code>[foliage] leaf_length</code>, <code>leaf_width</code>, <code>twig_length</code></td>
-<td>Size of a leaf, and of the leafy shoot that is built once and placed many times</td>
+<td><code>[foliage] leaf_length</code>, <code>leaf_width</code></td>
+<td>Size of a leaf</td>
 </tr>
 <tr>
 <td><code>[foliage] summer_color</code>, <code>spring_color</code>, <code>autumn_color</code>, <code>sss_color</code></td>
@@ -114,10 +114,10 @@ unknown field `hieght`, expected one of `height`, `crown_radius`, ...
 </tr>
 <tr>
 <td><code>[foliage] deciduous</code></td>
-<td><code>true</code>: bare in winter. For shrubs <code>[shrub] leafy</code> decides</td>
+<td><code>true</code>: leaves take their autumn colour. When they fall, <code>leafy</code> in <code>[nodes]</code> says</td>
 </tr>
 <tr>
-<td><code>[bark] style</code>, <code>base_color</code>, <code>crevice_color</code>, <code>upper_color</code></td>
+<td><code>[bark] base_color</code>, <code>crevice_color</code>, <code>upper_color</code></td>
 <td>The bark. On soft plants <code>upper_color</code> is the colour of the stems</td>
 </tr>
 <tr>
@@ -126,7 +126,7 @@ unknown field `hieght`, expected one of `height`, `crown_radius`, ...
 </tr>
 </tbody>
 </table></div>
-<p>The builder's own table, such as <code>[broadleaf.crown]</code> or <code>[forb]</code>, sets the form.</p>
+<p>The graph in <code>[nodes]</code> sets the form.</p>
 <p>Useful while working:</p>
 <pre><code>sylva watch downy_oak.toml --view leaf_0.5m      # one view, larger; also plant, bark_0.5m, fork_3m, above ...
 sylva watch downy_oak.toml --season autumn --seed 7
@@ -145,293 +145,255 @@ sylva watch downy_oak.toml --view plant --size 1400   # for grasses and small fl
 <p>A recipe may say <code>recipe_version</code>; without it, it counts as version 1. When a later Sylva renames or moves a field, it raises the version and upgrades older recipes
 as it reads them, so yours go on working. A recipe from a newer Sylva than yours is refused with a message that says so.</p>
 <h3 id="which-plant-to-start-from">Which plant to start from</h3>
-<p><strong>First look whether it is there already</strong>, perhaps under another name: <code>sylva list-species</code> prints name, group, table and full name with the Latin one. The table is the one that shapes the plant, so
-the same list shows every example for a table: <code>sylva list-species | grep assembly</code>. A near relative of your plant is the best start, better than the general advice below.</p>
+<p><strong>First look whether it is there already</strong>, perhaps under another name: <code>sylva list-species</code> prints name, group and full name with the Latin one.
+A near relative of your plant is the best start, better than the general advice below.</p>
 <p>Look at a candidate with <code>sylva render &lt;name&gt;</code>, and read its recipe: <code>recipes/&lt;name&gt;.toml</code>. Fields that a recipe leaves out have defaults. <a href="fields.html">fields.md</a>
-lists every field with its type, its default and what it does; Sylva Studio shows them all too. The last column below names the source file.</p>
+lists every field with its type, its default and what it does; Sylva Studio shows them all too, and draws the graph. Every plant is built by its graph, in <code>[nodes]</code>.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Your plant</th>
 <th>Start from</th>
-<th>Its table</th>
-<th>All fields</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Broadleaf tree with a round crown</td>
 <td><code>european_beech</code>, <code>common_ash</code> (leaves of leaflets)</td>
-<td><code>[broadleaf]</code></td>
-<td><code>form_broadleaf.rs</code>, <code>form_leaf.rs</code></td>
 </tr>
 <tr>
 <td>... with hanging twigs</td>
 <td><code>silver_birch</code>, <code>weeping_willow</code></td>
-<td><code>[broadleaf]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>... on stilt roots or legs, or with pillar roots</td>
 <td><code>red_mangrove</code>, <code>twisted_hollow_tree</code>, <code>banyan_fig</code></td>
-<td><code>[broadleaf.crown]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Conifer with rings of boughs</td>
-<td><code>silver_fir</code>, <code>norway_spruce</code> (scanned bark)</td>
-<td><code>[conifer]</code>, <code>[crown]</code></td>
-<td><code>form_crown.rs</code></td>
+<td><code>silver_fir</code>, <code>norway_spruce</code> (scanned bark), <code>european_larch</code> (tufts of needles)</td>
 </tr>
 <tr>
 <td>Pine with cushions of foliage; slim column</td>
 <td><code>scots_pine</code>; <code>italian_cypress</code></td>
-<td><code>[conifer]</code>, <code>[crown]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Shrub, a mound of foliage</td>
 <td><code>common_hazel</code>, <code>european_holly</code> (evergreen)</td>
-<td><code>[shrub]</code></td>
-<td><code>form_shrub.rs</code></td>
 </tr>
 <tr>
 <td>Arching, prickly or upright canes</td>
 <td><code>dog_rose</code>, <code>forsythia</code>, <code>ocotillo</code></td>
-<td><code>[shrub.canes]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Carpet of low woody stems</td>
 <td><code>bilberry</code></td>
-<td><code>[shrub]</code>, <code>habit = "patch"</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Stems that creep over the ground</td>
 <td><code>golden_pothos</code>, <code>pumpkin_vine</code></td>
-<td><code>[shrub.canes]</code>, <code>trail = true</code></td>
-<td>the same</td>
+</tr>
+<tr>
+<td>Clipped hedge</td>
+<td><code>boxwood_hedge</code></td>
 </tr>
 <tr>
 <td>Climber on a wall</td>
 <td><code>english_ivy</code> (clings), <code>wisteria_vine</code> (winds, flower chains)</td>
-<td><code>[vine]</code></td>
-<td><code>form_vine.rs</code></td>
 </tr>
 <tr>
 <td>Herb or flower</td>
 <td><code>oxeye_daisy</code> (one flower on a stem), <code>foxglove</code> (a spire)</td>
-<td><code>[forb]</code></td>
-<td><code>form_forb.rs</code></td>
 </tr>
 <tr>
 <td>Reed, rush, cattail, cereal</td>
-<td><code>common_reed</code>, <code>broadleaf_cattail</code></td>
-<td><code>[forb]</code></td>
-<td>the same</td>
+<td><code>common_reed</code>, <code>broadleaf_cattail</code>, <code>wheat_clump</code></td>
 </tr>
 <tr>
 <td>Huge leaves on thick stalks</td>
 <td><code>taro</code>, <code>lobster_claw_heliconia</code></td>
-<td><code>[forb]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Mat with flowers on short stems</td>
 <td><code>white_clover</code>, <code>wood_anemone</code></td>
-<td><code>[forb]</code></td>
-<td>the same</td>
 </tr>
 <tr>
-<td>Low grass; big tussock; bamboo</td>
-<td><code>meadow_grass</code>; <code>pampas_grass</code>; <code>giant_bamboo</code></td>
-<td>none; <code>[tussock]</code>; <code>[cane]</code></td>
-<td><code>form_tussock.rs</code>, <code>form_cane.rs</code></td>
+<td>Low grass; big tussock</td>
+<td><code>meadow_grass</code>; <code>pampas_grass</code></td>
+</tr>
+<tr>
+<td>Bamboo; moss cushion</td>
+<td><code>giant_bamboo</code>; <code>forest_moss_cushion</code></td>
 </tr>
 <tr>
 <td>Fern with divided fronds</td>
-<td><code>bracken_fern</code> (single fronds), <code>tree_fern</code> (on a trunk)</td>
-<td><code>[fern]</code></td>
-<td><code>form_fern.rs</code></td>
+<td><code>lady_fern</code>, <code>bracken_fern</code> (divided once more), <code>tree_fern</code> (on a trunk)</td>
 </tr>
 <tr>
 <td>Fern with simple leaflets, in a funnel</td>
 <td><code>sword_fern</code></td>
-<td>none: sizes and colours only</td>
-<td></td>
 </tr>
 <tr>
 <td>Fern with undivided fronds</td>
 <td><code>harts_tongue_fern</code>, <code>staghorn_fern</code> (forked)</td>
-<td><code>[forb]</code>; <code>[assembly]</code></td>
-<td><code>form_forb.rs</code>; <code>form_assembly.rs</code></td>
 </tr>
 <tr>
 <td>Palm with one trunk</td>
 <td><code>coconut_palm</code>, <code>date_palm</code> (feathers), <code>fan_palm</code></td>
-<td><code>[palm]</code></td>
-<td><code>form_palm.rs</code></td>
 </tr>
 <tr>
 <td>... in a clump, or with leaves divided twice</td>
 <td><code>areca_palm</code></td>
-<td><code>[assembly]</code></td>
-<td><code>form_assembly.rs</code></td>
 </tr>
 <tr>
 <td>Pea, bean, vetch: thin branched stems, leaves of leaflets, pods</td>
 <td><code>garden_pea</code></td>
-<td><code>[assembly]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Grass with a dense spike, millet, timothy</td>
 <td><code>pearl_millet</code></td>
-<td><code>[forb]</code></td>
-<td><code>form_forb.rs</code></td>
 </tr>
 <tr>
 <td>Rosette of thick leaves</td>
-<td><code>agave</code>, <code>echeveria_rosette</code>; <code>aloe_vera</code> as an assembly</td>
-<td><code>[rosette]</code>; <code>[assembly]</code></td>
-<td><code>form_rosette.rs</code>; <code>form_assembly.rs</code></td>
+<td><code>agave</code>, <code>echeveria_rosette</code>, <code>aloe_vera</code></td>
 </tr>
 <tr>
 <td>Cactus, pads on pads, forked limbs with tufts</td>
 <td><code>golden_barrel_cactus</code>, <code>prickly_pear</code>, <code>joshua_tree</code></td>
-<td><code>[assembly]</code></td>
-<td><code>form_assembly.rs</code></td>
 </tr>
 <tr>
 <td>Clump of cactus columns</td>
 <td><code>tree_euphorbia</code>, with the spines of <code>golden_barrel_cactus</code></td>
-<td><code>[assembly]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Bromeliad: a funnel of stiff leaves round a flower or fruit</td>
 <td><code>tank_bromeliad</code></td>
-<td><code>[assembly]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Log, dead trunk</td>
 <td><code>fallen_log</code>, <code>weathered_snag</code></td>
-<td><code>[assembly]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Mushroom with stem and cap</td>
 <td><code>porcini</code>, <code>common_morel</code></td>
-<td><code>[assembly]</code></td>
-<td>the same</td>
 </tr>
 <tr>
 <td>Shelf fungus, fantasy</td>
 <td><code>giant_glowcap</code>, <code>shelf_fungus_tower</code>, <code>twisted_hollow_tree</code></td>
-<td><code>[assembly]</code>, or the tree's</td>
-<td>the same</td>
 </tr>
 </tbody>
 </table></div>
-<p>If nothing fits, <code>[assembly]</code> is the freest: it describes the plant part by part.</p>
 <h4 id="broadleaf-trees-solver--decurrent">Broadleaf trees: <code>solver = "decurrent"</code></h4>
-<p>Branches grow toward a cloud of light, so you shape the crown and the branches follow.</p>
+<p>Branches grow toward points, so you shape the crown and the branches follow. In the order of the graph:</p>
 <ul>
-<li><code>[growth]</code>: <code>height</code>, <code>crown_radius</code>, <code>trunk_radius</code>, <code>crown_base</code> (where the crown starts, as a share of the height), <code>gnarl</code> (crookedness), <code>max_branches</code> (detail of the crown).</li>
-<li><code>[broadleaf.crown]</code>: <code>fork</code> (lowest limb, as a share of <code>crown_base</code>), <code>leader</code> (0 = the trunk dissolves into limbs, 0.8 = one stem runs nearly to the top), <code>limbs</code>, <code>limb_rise</code>
-  (steepness), <code>dome</code> (below 0.5 round, above it a cone), <code>belt</code> (height of the widest place), <code>billows</code>, <code>gaps</code> (sky between them).</li>
-<li><code>[broadleaf.twig]</code>: <code>hanging</code> for weeping twigs, <code>opposite</code>, <code>leaf_angle</code>, <code>bunched</code>. <code>foliage.leaves_per_prototype</code> counts leaves per metre of shoot here, and
-  <code>foliage.canopy_density</code> is the number of twigs.</li>
-<li><code>[broadleaf.leaf]</code>: <code>outline</code>, <code>teeth</code>, <code>petiole</code> (stalk), <code>under</code> (colour of the lower side), <code>divided</code> for leaflets.</li>
-<li><code>[[broadleaf.fruit]]</code>: <code>kind</code> = <code>catkin</code>, <code>key</code>, <code>drupe</code> or <code>blossom</code>; other shapes, such as an open medlar, cannot be made yet. It is there in the seasons for which you give a colour, such as <code>autumn = [0.3, 0.02, 0.01]</code>.</li>
-<li><code>props = { stilts = 17, ... }</code> stands the tree on arching roots, <code>hanging</code> lets roots down from its limbs; <code>legs = { count = 5, join = 3.7, turn = 230.0, ... }</code> splits the trunk
-  into legs that meet at <code>join</code> metres.</li>
+<li><strong>Values at the top</strong> say how big a tree of this age is: <code>tall</code>, <code>wide</code>, <code>foot</code> (thickness at the ground), <code>share</code> (how large its twigs are). <code>base_</code> is the height of the lowest leaves, <code>belt</code> that of the widest place, <code>fork</code> where limbs may leave the trunk.</li>
+<li><strong>The crown</strong> is a heap of balls. <code>billow</code> counts them, <code>billow_size</code> and <code>bulge</code> make them uneven, <code>missing</code> leaves some out. <code>billows</code> are the points in them, <code>light</code> keeps those that branches should reach.</li>
+<li><strong>The wood</strong>: <code>stem</code> is the trunk and <code>limbs</code> the first boughs, drawn as lines. <code>branches</code> is a <code>grow</code>: from those lines toward the <code>light</code>, a <code>step</code> at a time, crooked by <code>crook</code>, thicker the more ends hang on it. <code>roots</code> run from the foot into the ground.</li>
+<li><strong>The twigs</strong>: <code>ends</code> and <code>sides</code> are the places, <code>twigs</code> puts the group <code>twig</code> there. In it stand <code>leaves_at</code> (how many leaves, how bunched), <code>buds</code> and what the tree bears. <code>foil</code> is one leaf, or the groups of a leaf of leaflets.</li>
+<li><strong>More wood</strong>: stilts (<code>red_mangrove</code>), hanging roots (<code>banyan_fig</code>), trunks split into legs (<code>twisted_hollow_tree</code>) and hanging shoots (<code>weeping_willow</code>) are lines of their own that join the same <code>bark</code>.</li>
 </ul>
-<p>Mistakes: <code>[broadleaf.leaf]</code> and <code>[[broadleaf.fruit]]</code> do nothing without <code>[broadleaf.twig]</code>. <code>english_oak</code> has none and wears scanned oak leaves: take it only for oaks.
-<code>branch_angle_deg</code>, <code>apical_dominance</code>, <code>gravitropism</code>, <code>epochs</code> and <code>self_prune_light</code> stand in many recipes, but this builder does not read them.</p>
+<p><code>english_oak</code> wears scanned oak leaves (<code>scan = "oak_leaves"</code> in its <code>foil</code>, and the same scan in <code>[nodes.leaf_picture]</code>): take it for oaks.</p>
 <h4 id="conifers-solver--excurrent">Conifers: <code>solver = "excurrent"</code></h4>
 <ul>
-<li><code>[conifer]</code>: <code>whorl_tiers</code> (rings of boughs), <code>branches_per_whorl</code>, <code>crown_shape</code> (low = blunt top, 1 = pointed), <code>droop_deg</code>, <code>tip_upturn</code>, <code>bare_lower_fraction</code> (bare share of the trunk).</li>
-<li><code>[crown] habit</code>: <code>tiered</code> (spruce, fir), <code>open</code> (pine, cedar), <code>columnar</code> (cypress). <code>rise</code>, <code>widest</code> and <code>cushion</code> only work with the last two.</li>
-<li><code>[crown] needles</code>: <code>flat</code> (0 = all round the shoot, 1 = two ranks), <code>bundle</code>, <code>cone</code> = <code>hanging</code>, <code>upright</code> or <code>ball</code>.</li>
-<li>The size of the cones stands in <code>[individuals]</code>: <code>cone_length</code> and <code>cone_width</code>, in metres, each a range.</li>
-<li><code>foliage.leaf_shape</code> chooses the twig: <code>spruce_needle_spray</code>, <code>pine_needle_fascicle</code> or <code>cypress_scale</code>. <code>leaves_per_prototype</code> counts needles per metre.</li>
+<li><strong>Rings of boughs</strong> (<code>silver_fir</code>): <code>boughs_at</code> sets rings on the <code>stem</code>, <code>between_at</code> weaker boughs among them. <code>tiers</code> is the number of rings, <code>reach_</code> how far a bough goes, <code>rise_</code>, <code>sag_</code> and <code>lift_</code> how it stands, hangs and turns up at the end.
+  <code>sprays</code>, <code>uppers</code>, <code>tassels</code> and <code>cones</code> are what sits on them. Fewer rings on a tall tree leave it in tiers with air between.</li>
+<li><strong>Cushions</strong> (<code>scots_pine</code>): a few <code>limbs</code>, points in the form of cushions at their ends (<code>seats_</code>), and a <code>grow</code> that brings wood to them. <code>bare_</code> is the bare share of the trunk, <code>widest</code> the height of the widest place.</li>
+<li><strong>A column</strong> (<code>italian_cypress</code>): steep <code>limbs</code>, and <code>arms</code> from them that end at the skin of the column.</li>
+<li><code>spray</code>, <code>tip</code>, <code>tassel</code> and <code>cone_twig</code> are the twigs, <code>needle</code> one needle, <code>cone</code> one cone. The size of the cones stands in <code>[individuals]</code>: <code>cone_length</code> and <code>cone_width</code>, in metres, each a range.</li>
 </ul>
-<p>Mistakes: <code>crown_base</code> is not read, <code>bare_lower_fraction</code> is. Fewer rings on a tall tree leave it in tiers with air between.</p>
-<h4 id="shrubs-solver--shrub">Shrubs: <code>solver = "shrub"</code></h4>
+<h4 id="shrubs">Shrubs</h4>
+<p>Shrubs are graphs with <code>solver = "shrub"</code>, which only says that they are woody. They share four layouts; start from the one that is closest.</p>
 <ul>
-<li><code>habit</code>: <code>mound</code> (the default), <code>canes</code> or <code>patch</code>. <code>stems</code> and <code>base</code> (radius of the ground they rise from).</li>
-<li>A mound: <code>heaps</code>, <code>apart</code> (0 = one mass), <code>uneven</code>, <code>cone</code>, <code>spacing</code> (distance between shoots: smaller = denser and heavier), <code>side_shoots</code>, <code>internode</code>.</li>
-<li><code>[shrub.canes]</code>: <code>lean</code> and <code>bend</code> in degrees, <code>late</code> (above 1 it bends near the tip), <code>bare</code>, <code>rods</code> (side canes), <code>prickles = [length, distance]</code>, <code>trail</code>.</li>
-<li><code>leaves</code>: <code>opposite</code>, <code>spray</code> (along the shoot, as <code>[shrub.spray]</code> says), <code>rosette</code>, <code>tufted</code>, <code>scaly</code> or <code>stalked</code>. <code>leafy</code> = share of leaves in spring, summer, autumn, winter.</li>
-<li><code>[shrub.leaf]</code> as for trees; <code>[shrub.compound]</code> for leaflets; <code>[shrub.ribbed]</code> for big leaves with holes, cuts or blotches, in place of the <code>outline</code>.</li>
-<li><code>[[shrub.bears]]</code>: flowers and fruit. <code>kind</code> = <code>flower</code>, <code>bell</code>, <code>lipped</code>, <code>pea</code>, <code>berry</code>, <code>catkin</code>, <code>pod</code>, <code>bristle</code>, <code>lantern</code>; <code>place</code> = <code>tips</code>, <code>nodes</code>, <code>canes</code>, <code>ground</code>; <code>head</code>;
-  and <code>seasons</code>.</li>
+<li><strong>A mound</strong> (<code>common_hazel</code>, <code>european_holly</code>, <code>rhododendron</code>): <code>ends</code> are the places where shoots stand, spread over a heap of balls. <code>limbs</code> is a <code>reach</code>: wood that runs from the <code>feet</code> to all of them and forks on the way.
+  <code>spacing</code> in the points decides how dense and how heavy the shrub is.</li>
+<li><strong>Canes</strong> (<code>dog_rose</code>, <code>forsythia</code>, <code>bramble</code>): <code>canes</code> are lines with a lean and a bend, <code>rods</code> grow from them, and <code>fit</code> makes all of them together as wide as <code>crown_radius</code>. Thorns are copies along the canes.</li>
+<li><strong>A carpet</strong> (<code>bilberry</code>): shoots side by side, held by runners under the ground. <strong>A clipped hedge</strong> (<code>boxwood_hedge</code>): shoots inside the faces of a box, one metre long, to be set in a row.</li>
+<li><strong>Creeping stems</strong> (<code>golden_pothos</code>, <code>pumpkin_vine</code>): lines over the ground.</li>
 </ul>
-<p>Mistakes: without <code>seasons</code> a <code>[[shrub.bears]]</code> never shows. With <code>[shrub.compound]</code>, <code>foliage.leaf_length</code> is that of one <em>leaflet</em>; in <code>[broadleaf.leaf] divided</code> it is the
-whole leaf. In a <code>patch</code> every shoot is stretched from <code>foliage.twig_length</code> to <code>growth.height</code>, leaves and all: keep the two alike. <code>variant</code> names the plant, nothing more.</p>
+<p><code>[nodes.shoot]</code> is a shoot with its leaves, <code>[nodes.foil]</code> one leaf, and <code>flower</code>, <code>fruit</code>, <code>catkin</code>, <code>pod</code> and so on are what it bears. When they show stands in <code>flowering</code> and in the <code>when</code> of their points; <code>leafy</code> is the share
+of leaves in each season.</p>
 <h4 id="climbers-solver--vine">Climbers: <code>solver = "vine"</code></h4>
-<p><code>habit</code> = <code>cling</code> (one layer of undivided leaves; <code>lobing</code>, <code>pale_veins</code>, <code>rootlets</code>) or <code>twine</code> (woody stems, divided leaves; <code>leaflets</code>, <code>twist</code>, <code>chains</code> of flowers). <code>cover</code> is how thick
-the leaves lie. They grow on a wall that Sylva makes itself, not on your geometry; <code>support = false</code> leaves the wall out of the export.</p>
-<h4 id="herbs-flowers-reeds-forb">Herbs, flowers, reeds: <code>[forb]</code></h4>
-<p>You name leaves and flowers, then say where they go.</p>
+<p>Graphs as well. They grow on a wall that Sylva makes itself, not on your geometry; <code>support = 0</code> in <code>[nodes]</code> leaves the wall out of the export.</p>
 <ul>
-<li><code>[forb.leaf.&lt;name&gt;]</code>: a leaf: <code>size</code> (against <code>foliage.leaf_length</code> and <code>leaf_width</code>), <code>outline</code>, <code>teeth</code>, <code>leaflets</code>, <code>stalk</code>, <code>bend</code>, <code>fold</code>; <code>rolled = true</code> for a wire.</li>
-<li><code>[forb.bloom.&lt;name&gt;]</code>: a flower, bud or fruit, from any number of <code>petals</code>, <code>solid</code> (cups, pods, spikes), <code>florets</code> (stamens, hairs, the disc of a daisy) and <code>bell</code>.</li>
-<li><code>[[forb.tuft]]</code>: leaves from the ground: <code>leaf</code> is a name, <code>count</code> shoots with <code>leaves</code> each, <code>rise</code> in degrees for the outermost and the innermost.</li>
-<li><code>[[forb.stem]]</code>: <code>count</code>, <code>height</code> as a share of <code>growth.height</code>, <code>lean</code>, <code>bow</code>; <code>leaves = [{ leaf = "&lt;name&gt;", count, span, rise, scale }]</code>; <code>branches</code>; and
-  <code>[[forb.stem.head]]</code> with <code>kind</code> = <code>single</code>, <code>raceme</code>, <code>umbel</code> or <code>panicle</code>, and <code>open</code>, <code>bud</code>, <code>fruit</code> as names of blooms.</li>
-<li><code>[forb] seasons</code>: what spring, summer, autumn and winter show: <code>leafy</code>, <code>bud</code>, <code>bloom</code>, <code>ripe</code>, <code>dead</code> or <code>cut</code>. <code>foot</code> is the radius of the ground it stands on.
-  <code>ripe</code> also dries leaves and stems by 0.4; <code>ripe_dry = 0</code> keeps them green under the fruit.</li>
-<li>Lobed leaves: <code>teeth</code> with few and deep teeth, or an <code>outline</code> that steps in and out. The <code>lobes</code> of trees and shrubs do not exist here, nor does a colour for the underside.</li>
+<li><strong>Clinging</strong> (<code>english_ivy</code>): <code>stems_</code> creep up the wall, <code>branches</code> and <code>twigs_</code> leave them to both sides, and <code>sprays</code> of leaves stand on all of them. <code>apart</code> in the sprays decides how dense the cover is. <code>[nodes.blade]</code> is the lobed leaf.</li>
+<li><strong>Winding</strong> (<code>wisteria_vine</code>, <code>honeysuckle</code>, <code>rangoon_creeper</code>): <code>trunks</code> wind round each other, with the turns per metre in <code>wind_</code>; <code>limbs</code> run along the wall at the heights in <code>level_at</code>. Shoots, flower chains and pods hang on them.</li>
 </ul>
-<p>Mistakes: a name that does not exist is refused, and the message lists the names there are. In a <code>leafy</code> season stems are missing, unless <code>always = true</code>. <code>growth.crown_radius</code> and
-<code>foliage.leaf_shape</code> do not shape the plant: <code>foot</code>, <code>lean</code> and the leaves make its width. Petals are in metres, not in shares: a daisy's is 0.0175 long. <code>cut</code> makes
-pointed teeth only: for a deep round notch, as on stitchwort, draw two half petals side by side with <code>at</code>. Fruit keeps its colour in a <code>dead</code> season: give that season a bloom of its own for dry pods.</p>
-<h4 id="parts-on-parts-assembly">Parts on parts: <code>[assembly]</code></h4>
-<p>The first <code>[[assembly.part]]</code> is the plant itself, mostly an empty point. Every part has a <code>shape</code> and says in <code>grows</code> which others grow on it.</p>
+<h4 id="herbs-flowers-reeds-and-everything-else-as-a-graph-nodes">Herbs, flowers, reeds and everything else, as a graph: <code>[nodes]</code></h4>
+<p>Shrubs, climbers, herbs, flowers, reeds, cereals, cacti, mushrooms, palms, ferns, grasses, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
+A graph is a set of named blocks. <code>@name</code> in an input is a wire from that block, and the block called <code>out</code> is the plant. This is a whole plant, a tuft of leaves on a short stem:</p>
+<pre><code class="language-toml">[nodes]
+stem_line = { op = &quot;line&quot;, length = &quot;height * 0.5&quot;, rise = 90 }
+stem = { op = &quot;sweep&quot;, line = &quot;@stem_line&quot;, radius = &quot;0.006 * (1 - 0.6 * t)&quot; }
+places = { op = &quot;points&quot;, on = &quot;@stem_line&quot;, count = 9, at = { t = &quot;0.2 + 0.8 * i / n&quot;, a = &quot;i * 0.382&quot; } }
+leaves = { op = &quot;copy&quot;, what = &quot;@frond&quot;, at = &quot;@places&quot;, turn = 180, lean = &quot;mix(-20, -65, i / n)&quot;, size = &quot;rand(0.8, 1.1)&quot;, variants = 4 }
+painted = { op = &quot;paint&quot;, what = &quot;@stem&quot;, colour = &quot;leaf * 1.3&quot;, to = &quot;leaf&quot; }
+out = { op = &quot;merge&quot;, of = [&quot;@painted&quot;, &quot;@leaves&quot;] }
+
+[nodes.frond]
+long = &quot;draw(0.08, 0.10)&quot;
+rib = { op = &quot;line&quot;, length = &quot;long&quot;, rise = &quot;90 - 40 * t&quot;, steps = 10 }
+blade = { op = &quot;sheet&quot;, line = &quot;@rib&quot;, left = &quot;0.25 * long * sin(3.14 * t) ^ 0.7&quot;, right = &quot;0.25 * long * sin(3.14 * t) ^ 0.7&quot;, fold = 20 }
+out = { op = &quot;paint&quot;, what = &quot;@blade&quot;, colour = &quot;leaf&quot;, to = &quot;leaf&quot; }
+</code></pre>
 <ul>
-<li><code>shape</code>: <code>point</code> (nothing to see), <code>stem</code>, <code>turned</code> (a <code>profile</code> turned about the axis: caps, pads, fruit, crystals), <code>blade</code> (thick leaf), <code>paddle</code> (thin leaf), <code>scan</code>.</li>
-<li><code>length</code> and <code>width</code> in metres; <code>outline</code> narrows a stem or leaf along its length; <code>curl</code>, <code>hollow</code>, <code>ribs</code>, <code>lumps</code>, <code>joints</code>, <code>lobes</code>, <code>cuts</code>, <code>coil</code> change the form.</li>
-<li><code>material</code>: <code>bark</code>, <code>leaf</code> or <code>flesh</code> (flowers, spines, fungi). Colours are the part's own: <code>color</code>, <code>old_color</code>, <code>foot_color</code>, <code>tip_color</code>, <code>top_color</code> (moss, bleaching).</li>
-<li><code>grows = [{ part = "pad", arrange = "rim", count = [[2, 3]], from = 0.72, lean = [0, 0] }]</code>. <code>arrange</code>: <code>along</code>, <code>tip</code>, <code>whorl</code>, <code>rim</code>, <code>faces</code>, <code>crests</code>, <code>margins</code>, <code>surface</code>,
-  <code>ground</code>. A part may grow on its own kind; then <code>count</code> holds a range for each generation.</li>
-<li><code>variants</code>: how many models are made and shared. 0 makes every one its own, which is for trunks and limbs. <code>bake = true</code> puts tiny things (spines, stamens) into their bearer's model.</li>
+<li><strong>Blocks that make or change a shape.</strong> <code>line</code>, <code>curve</code>, <code>project</code> (a line drawn on a surface), <code>reach</code> (wood from feet to goals, forking on the way), <code>points</code>; <code>sweep</code> (a cross-section carried along a line), <code>revolve</code>, <code>sheet</code>, <code>solid</code>; <code>displace</code>, <code>bend</code>,
+  <code>fit</code> (lines made as wide and high as asked), <code>wear</code>, <code>voronoi</code>; <code>copy</code>, <code>merge</code>, <code>part</code> (its name in the export), <code>paint</code>. Names and meaning are close to Houdini's.</li>
+<li><strong>Solid things</strong>, such as rocks and walls (<code>solver = "prop"</code>): <code>solid</code> is a shape given by a formula that is above 0 inside. <code>blend</code> melts those in <code>of</code> together over <code>soft</code> metres, takes away <code>cut</code>, or keeps only what is <code>within</code>.
+  <code>fracture</code> breaks one into pieces of about <code>size</code> with a <code>gap</code> between. <code>settle</code> lets the copies in <code>what</code> fall on the ground or <code>on</code> something, until they rest. <code>coat</code> lays a layer <code>deep</code> where the formula <code>where</code> says, such as snow on what faces up. <code>cell</code> is how fine the result is.
+  They take skins as well as solids, and what they make can go into the next one. <a href="https://github.com/rje/sylva/blob/main/docs/plans/nodes">docs/plans/nodes</a> has a boulder, a cliff, a drystone wall and a pile of stones.</li>
+<li><strong>Blocks that make a value.</strong> <code>pattern</code>, <code>measure</code>, <code>ramp</code>, <code>random</code>, <code>mix</code>, <code>image</code> (a scan: <code>of</code> is its name, <code>give</code> is <code>"colour"</code>, <code>"slope"</code> or <code>"height"</code>). Any formula uses them by name, without <code>@</code>.</li>
+<li><strong>A table without <code>op</code> is a group</strong>, a part of the graph that <code>copy</code> runs. <code>variants</code> is how many different ones are made and shared; without it every copy may differ. <code>with = { stage = "rand(0, 1)" }</code>
+  hands values in. A group may copy itself, for limbs on limbs, as long as something ends it: hand in <code>deep = "deep + 1"</code> and let the <code>count</code> become 0.</li>
+<li><strong>Lines from points.</strong> <code>line</code> with <code>from = "@places"</code> starts one line at every point, and with <code>way</code> it heads where a formula says. <code>p</code> is then how far along its bearer it stands, <code>v</code> how long that one is, and <code>r</code> how thick.</li>
+<li><strong>Any number may be a formula.</strong> It can use the place (<code>t</code> along, <code>a</code> round in turns, <code>x y z</code>, <code>r</code>, <code>nx ny nz</code>, <code>way</code> for the direction of a line), which one (<code>i</code> of <code>n</code>, <code>rand(lo, hi)</code> for each, <code>draw(lo, hi)</code> once per group or plant), and what
+  every group knows: <code>height</code>, <code>trunk_radius</code>, <code>crown_radius</code>, <code>age</code>, <code>spring summer autumn winter</code> and <code>dead</code> (1 or 0), the recipe's colours <code>base crevice upper_bark leaf accent</code>, <code>sky</code> (the way up, seen from inside the group), and every
+  name in <code>[individuals]</code>.</li>
+<li><strong>Directions.</strong> A thing grows along its own Y, and its upper side looks to −Z. <code>rise = 90</code> is straight up. A copy on a line stands out from it; <code>turn = 180, lean = L - 90</code> leans it by <code>L</code> degrees from the way along.</li>
+<li><strong>Material.</strong> <code>to</code> in <code>paint</code> is <code>wood</code>, <code>leaf</code> or <code>flesh</code>. </li>
+<li><strong>The bark of a tree.</strong> A <code>sweep</code> with <code>join = true</code> makes one skin of trunk, limbs and roots. <code>displace</code> it with <code>by</code> (metres outward) and <code>paint</code> it with <code>colour</code>: the formulas may use <code>a</code> and <code>v</code> (round and along the limb), <code>r</code>, <code>level</code> (0 is the trunk), <code>y</code> and <code>q</code> (how near the foot of another limb is). <code>radius</code> shapes the trunk alone, such as its swollen foot or hollows (<code>wave(5 * a)</code> makes five); limbs are as thick as their lines. <code>soft</code> is how wide the seam is where a limb leaves another (0 for none), <code>high</code> how many metres up trunk and limbs are one solid. <code>part</code> with <code>called = "wall"</code> makes roots upright walls. <code>[nodes.bark]</code> of any tree is an example.</li>
+<li><strong>Things on bark.</strong> <code>points</code> with <code>on = "@bark"</code> and a <code>spacing</code> stand all over it; <code>where = "(r &gt; 0.05) * (y &gt; 1)"</code> chooses stout wood above the ground. A copy there with <code>fuse = true</code> becomes part of the bark. Its <code>way</code> points along the limb, <code>nx ny nz</code> outward, and inside the group <code>under</code> is the colour of the bark there. <code>paper_birch</code> makes its curls so.</li>
+<li><strong>Pictures.</strong> <code>paint</code> with <code>tile = 1</code> and no <code>what</code> draws the picture of the bark, with <code>to = "leaf"</code> that of the leaf, or with <code>to = "flesh"</code> that of flowers and fruits, from formulas over a square <code>u v</code>: <code>colour</code>, <code>rough</code>, <code>relief</code> in metres, <code>open</code> (how much sky a spot sees, 0 to 1), and <code>through</code> for the light a leaf lets pass.
+  Patterns repeat with the picture by themselves. <code>scots_pine</code> shows plates and flakes, <code>european_beech</code> a leaf with side veins, <code>english_oak</code> two scans. Give <code>tile</code> the same number as <code>[bark] tile</code>.
+  What differs from leaf to leaf then goes into <code>tint</code>. One picture for each of the three; <code>agave</code> paints the marks that its leaves leave on each other in the bud.</li>
+<li><strong>Wind</strong> needs nothing: what is swept along a line bends along it, and what sits on it goes along. <code>part</code> with <code>still = true</code> keeps a thing from bending, and with <code>limbs = true</code> every line of a skin sways on its own, as the canes of a shrub do.</li>
 </ul>
-<p>Mistakes: <code>growth.height</code> counts only if a part has <code>stretch = true</code> (or <code>level</code>); without one the parts' own lengths make the height. A part that is called
-<code>leaf</code> takes its size from <code>[foliage] leaf_length</code> and <code>leaf_width</code> for the recipe's own seed, if <code>[individuals]</code> has ranges of those names: keep part and foliage alike, or name it
-otherwise. Parts of <code>leaf</code> material change with the season as <code>spring_color</code> and <code>autumn_color</code> differ from <code>summer_color</code>. A name in <code>grows</code> that no part has is refused by <code>watch</code>, but left out
-without a word by <code>render</code> and <code>build</code>. Many small parts without <code>bake</code>, or <code>variants = 0</code> on leaves, make the plant slow and large. <code>curl</code> and <code>hollow</code> hold two values, for the youngest
-and the oldest. A positive <code>curl</code> turns up, while a positive <code>bend</code> in <code>[forb]</code> turns down. A flower or pod on a stalk of its own needs <code>bake = true</code> on that stalk's <code>grows</code>, or it is placed by itself.
-<code>bake</code> does nothing in a part with <code>variants = 0</code>.</p>
+<p><strong>Herbs and flowers</strong> share one layout; <code>oxeye_daisy</code> is a good one to read, and to change by a few numbers.</p>
+<ul>
+<li><code>[nodes]</code> places the plant: <code>shoots</code> (leaves from the ground) and <code>stems</code>, with their counts, and the values that follow the season: <code>bare</code> (leaves only), <code>budding</code>, <code>fruiting</code>, <code>dried</code> (0 to 1) and <code>gone</code>. To let it flower
+  in another season, change those lines. <code>foot</code> is the radius of the ground it stands on.</li>
+<li><code>[nodes.&lt;name&gt;_leaf]</code> is a leaf: <code>long</code> and <code>wide</code> give its size, <code>shape</code> its outline, <code>tooth</code> and <code>cut_</code> its teeth, <code>droop_</code> its bend.</li>
+<li><code>[nodes.stem]</code> is a stem with its <code>leaves</code>, <code>branches</code> and <code>head</code>; <code>[nodes.&lt;flower&gt;]</code> is a flower, bud or fruit, from <code>petals</code>, <code>body</code> (cups, pods, spikes) and <code>florets</code> (stamens, hairs, the disc of a daisy).</li>
+<li>Petals are in metres, not in shares: a daisy's is 0.0175 long.</li>
+</ul>
+<p>The inputs of every block stand in <code>OPS</code> and <code>VALUES</code> in <code>crates/sylva-core/src/form_nodes.rs</code>. An unknown operation, input or name is refused, with the closest known one. Good ones to read: <code>amanita_mushroom</code> (written by hand,
+with comments), <code>papaya</code>, <code>golden_barrel_cactus</code>, <code>joshua_tree</code> (limbs that copy themselves).</p>
+<p>Mistakes: a group called <code>leaf</code> hides the colour <code>leaf</code> and is refused as a circle: choose another name. Many small things without <code>variants</code> make the plant slow and large; <code>fuse = true</code> puts tiny ones (stamens, spines) into the model that carries them. <code>growth.height</code> only counts where a formula says <code>height</code>.
+Up to version 1.1 such plants were written in <code>[assembly]</code> or <code>[forb]</code>. Those tables are gone; a recipe of your own that has one still builds with 1.1.</p>
 <h4 id="ferns-grasses-palms">Ferns, grasses, palms</h4>
 <ul>
-<li><code>[fern]</code>: <code>stand</code> = <code>colony</code> or <code>crown</code>, <code>fronds</code>, <code>rise</code>, <code>droop</code>, <code>pinna</code> (side branches), <code>widest</code>, <code>spacing</code>, <code>leaflet</code>. The frond's length follows from <code>growth.height</code>.</li>
-<li><code>meadow_grass</code> and <code>sword_fern</code> have no table of their own; sizes, colours and <code>[individuals]</code> are all there is. A sword fern does not follow <code>height</code> exactly and lies flatter the larger
-  it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal take a <code>[forb]</code>.</li>
-<li><code>[palm]</code>: <code>blade</code> = <code>feather</code> or <code>fan</code>, <code>leaves</code>, <code>blade_length</code>, <code>petiole_length</code>, <code>droop</code>, <code>dead_leaves</code>, <code>boot_share</code> (old leaf feet on the trunk), and <code>[palm.fruit]</code>.</li>
+<li>Ferns with divided fronds: the group <code>frond</code> has a <code>pinna</code> (a side branch) with a <code>leaflet</code>; in <code>bracken_fern</code> a long pinna carries smaller ones of its own. <code>coil</code> is a frond still rolled up.</li>
+<li>Grasses: <code>shoot</code> carries <code>blade</code>s that wear one of eight scanned pictures; <code>meadow_grass</code> also has a flowering <code>stem</code> with its joints and spikelets. A sword fern does not follow <code>height</code> exactly and lies flatter the larger
+  it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal start from the graph of <code>common_oat</code> or <code>blue_grama</code>.</li>
+<li>Cereals with awned ears: <code>wheat_clump</code> and <code>barley</code> (<code>straw</code>, <code>blade</code>, <code>spikelet</code>, <code>awn</code>). A low bushy cushion with flower stalks: <code>lavender</code>. One big head full of florets: <code>sunflower</code>.</li>
+<li>Palms with one trunk: <code>trunk</code> with its leaf scars, <code>frond</code> (a feather of <code>leaflet</code>s or a fan of <code>pleat</code>s), <code>boot</code> (the foot of an old leaf), <code>rag</code> (fibre) and <code>cluster</code> (flowers, fruit). How many leaves, how long and how much of the trunk wears old feet stands in the values at the top and in <code>[individuals]</code>.</li>
 </ul>
 <h3 id="leaf-outlines">Leaf outlines</h3>
-<p>Trees, shrubs and herbs draw their leaves from points along the edge, from foot to tip. This is a birch:</p>
-<pre><code>outline = { rows = [[0.0, 0.0, 0.0], [0.12, 0.09, 0.86], [0.24, 0.22, 1.0], [0.58, 0.58, 0.42], [1.0, 1.0, 0.0]] }
+<p>A leaf is a <code>sheet</code> along a line, and its half width at each place from foot to tip is a ramp. This is much like a birch:</p>
+<pre><code>shape = { op = "ramp", by = "t", keys = [[0, 0.2], [0.24, 1], [0.58, 0.55], [1, 0]] }
 </code></pre>
-<p>Each point is: place along the midrib, place of the edge, half width. The first two are mostly alike. All are shares, 0 to 1, of <code>leaf_length</code> and of half <code>leaf_width</code>. A negative second value reaches back
-beside the stalk, for a heart-shaped foot. In <code>[forb.leaf]</code> the points stand directly after <code>outline =</code>, without <code>rows</code>. Trees and shrubs also know
-<code>{ lobes = [[-40, 0.8, 0.3], [0, 1, 0.3], [40, 0.8, 0.3]], web = 0.3 }</code>: angle, length and width of lobes that spread from the stalk, as on a maple. <code>teeth = { count = 8, depth = 0.2, lean = 0.7 }</code> adds saw teeth.</p>
+<p>Saw teeth and lobes are part of the same formula: see <code>[nodes.foil]</code> in <code>silver_birch</code> (teeth), <code>sugar_maple</code> (lobes) and <code>common_ash</code> (leaflets).</p>
 <h3 id="typical-mistakes">Typical mistakes</h3>
 <ul>
-<li><strong>A changed value does nothing.</strong> <code>[individuals]</code> has a range for it. For counts and sizes that only the builder knows, such as <code>stem_count</code>, <code>petiole_length</code> or <code>&lt;part&gt;_length</code>, the
-  recipe's own seed takes the middle of the range, not the value in the table. <code>height</code>, <code>crown_radius</code>, <code>crown_base</code>, <code>trunk_radius</code>, <code>leaf_length</code> and <code>leaf_width</code> keep their values for
+<li><strong>A changed value does nothing.</strong> <code>[individuals]</code> has a range for it. For counts and sizes that only the graph knows, such as <code>stem_count</code>, <code>petiole_length</code> or <code>&lt;part&gt;_length</code>, the
+  recipe's own seed takes the middle of the range. <code>height</code>, <code>crown_radius</code>, <code>trunk_radius</code>, <code>leaf_length</code> and <code>leaf_width</code> keep their values for
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.</li>
 <li><strong>The height is not quite the one you set.</strong> Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as <code>H=</code>: correct <code>height</code> by it.</li>
-<li><strong>A range does nothing.</strong> A name in <code>[individuals]</code> that the builder does not know has no effect; <code>watch</code>, <code>render</code> and <code>verify</code> warn about it. Take names from recipes with the same table.</li>
-<li><strong>A table of another builder</strong> is accepted and ignored: <code>[shrub]</code> in a tree, for instance. In all but trees, <code>[forb]</code> goes before every other table, then <code>[assembly]</code>. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.</li>
-<li><strong>A scan covers your leaves or bark.</strong> <code>scan</code> in <code>[foliage]</code> or <code>[bark]</code> replaces the drawn one. Remove the line.</li>
+<li><strong>A range does nothing.</strong> A name in <code>[individuals]</code> that no formula of the graph uses has no effect; <code>watch</code>, <code>render</code> and <code>verify</code> warn about it.</li>
+<li><strong>A misspelt field</strong> is refused, with its line and all names that are allowed there: a quick way to look them up.</li>
+<li><strong>A scan covers your leaves or bark.</strong> Write a <code>[nodes.leaf_picture]</code> or <code>[nodes.bark_picture]</code> of your own in place of the one that has an <code>image</code>.</li>
 <li><strong>Sizes in centimetres.</strong> Everything is in metres: a leaf of 5 cm is <code>0.05</code>.</li>
 <li><strong>Colours too bright.</strong> They are linear, not what a colour picker shows. A leaf in summer is about <code>[0.07, 0.15, 0.035]</code>; hardly anything in nature is above 0.8.</li>
-<li><strong>TOML tables.</strong> Every line belongs to the last <code>[table]</code> above it, so a field for <code>[shrub]</code> cannot stand below <code>[shrub.leaf]</code>. <code>[[...]]</code> adds one more entry to a list.</li>
+<li><strong>TOML tables.</strong> Every line belongs to the last <code>[table]</code> above it, so a value of <code>[nodes]</code> cannot stand below <code>[nodes.stem]</code>.</li>
 <li><strong>The plant is heavy.</strong> <code>watch</code> prints the triangles stored and the parts placed. Compare them with those of the plant you started from.</li>
 <li><strong>Only one season was looked at.</strong> Flowers, fruit and bare twigs come and go: <code>sylva render --seasons &lt;file&gt;</code>.</li>
 </ul>
@@ -683,7 +645,7 @@ sylva build silver_birch --state felled --seed 7      # to out/silver_birch_fell
 </tbody>
 </table></div>
 <p><strong>The stump and the felled tree of one seed and age belong together</strong>: put both files at the same place and the tree lies next to its own stump. To fell a tree in a game, swap the living one for
-these two. They do not move in the wind. A recipe can hold the state too, as <code>state = "dead"</code> in its first lines. <code>[broadleaf.bark]</code>, <code>[conifer.bark]</code> and <code>[palm.bark]</code> take <code>wood_color</code> and <code>heart_color</code> for the cut face.</p>
+these two. They do not move in the wind. A recipe can hold the state too, as <code>state = "dead"</code> in its first lines. <code>[broadleaf.bark]</code> and <code>[conifer.bark]</code>, and for a palm <code>[bark]</code>, take <code>wood_color</code> and <code>heart_color</code> for the cut face.</p>
 <p>Limits: a felled tree is laid down as it stood, so its crown is not crushed on the lower side and rests on its branches. Snow lies on the plant, not on the ground, and always in the same depth. The USD file
 of a plant in a state holds one season, its own.</p>
 <h3 id="ground-cover-squares-that-fit-together">Ground cover: squares that fit together</h3>
@@ -746,15 +708,15 @@ cargo run --release -p sylva-studio -- --recipe downy_oak.toml --photos ~/Pictur
 <p>Every command works without a window and reports mistakes as text. <a href="agents.html">Sylva for AI agents</a> has the commands and what works well.</p>
 <h2 id="15-known-limits">15. Known limits</h2>
 <ul>
-<li>A recipe combines the forms in <a href="#which-plant-to-start-from">the map</a>. Within them most plants can be made without Rust; <code>[assembly]</code> covers many odd ones. Rust is needed for a new way of growing,
+<li>A recipe combines the forms in <a href="#which-plant-to-start-from">the map</a>. They are all graphs, so most plants can be made without Rust. Rust is needed for a new operation,
   such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the <code>ridged</code> one can be shaped, with
   <code>ridges</code>, and all of them made larger or smaller with <code>tile</code>.</li>
-<li>A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: <code>oak_leaves</code>, <code>grass_blades</code>, <code>fern_leaflets</code> for <code>[foliage]</code>, <code>oak_bark</code>, <code>spruce_bark</code>,
-  <code>saguaro_skin</code> for <code>[bark]</code>, and <code>fly_agaric</code> as <code>accent_scan</code>. All other leaves and bark are drawn by formula and look simpler from close by.</li>
+<li>A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: <code>oak_leaves</code>, <code>grass_blades</code>, <code>fern_leaflets</code>, <code>oak_bark</code>, <code>spruce_bark</code>,
+  <code>saguaro_skin</code> and <code>fly_agaric</code>, each as <code>of</code> in an <code>image</code>. All other leaves and bark are drawn by formula and look simpler from close by.</li>
 <li>Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.</li>
 <li>Far detail levels and impostors differ visibly from the full plant on some species: speckled, ragged or too bright.</li>
 <li>Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do burnt, broken or harvested plants. The states there are have limits of their own: see <a href="#stump-felled-dead-snowy">section 12</a>.</li>
 <li>Packs share no texture atlases, and no engine importer reads <code>pack.json</code> yet: import its folders one by one.</li>
 <li>A tree at <code>--tex-res 4096</code> takes over 100 MB on disk.</li>
 <li>Tested in engines: Blender and Unreal with the 60 main plants, Unity and Bevy with a few. Nothing else. See section 13 of the contract.</li>
-</ul></article></div><footer><div class="in"><span>Sylva 1.1.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+</ul></article></div><footer><div class="in"><span>Sylva 1.2.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
