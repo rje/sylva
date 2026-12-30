@@ -117,7 +117,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.8 * half / long", a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.trunk.limbs]
 op = "copy"
@@ -180,7 +180,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.75 * half / long", a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -198,7 +198,7 @@ apart = [0.62, 0.2]
 op = "points"
 on = "@axis"
 count = "head_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.35 * half / long", a = 0.5 }
 
 [nodes.limb.heads]
 op = "copy"
@@ -271,7 +271,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "stalk_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.head.stalks]
 op = "copy"
@@ -364,7 +364,7 @@ uv = ["a", "t"]
 [nodes.stalk.raceme_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.stalk.racemes]
 op = "copy"

@@ -144,7 +144,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "cup_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.stalk.cups]
 op = "copy"

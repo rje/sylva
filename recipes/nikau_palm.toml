@@ -122,7 +122,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.8))", "v / 0.8"]
 [nodes.trunk.shaft_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.15 * half / long", a = 0.5 }
 
 [nodes.trunk.shafts]
 op = "copy"
@@ -227,7 +227,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.shaft.spear_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.shaft.spears]
 op = "copy"

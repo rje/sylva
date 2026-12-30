@@ -140,6 +140,55 @@ struct Copied {
     /// Hangs straight, whichever way what carries it is turned.
     plumb: bool,
     seat: Option<(u64, f32)>,
+    /// How far it reaches, in its own metres, and which share of that it keeps clear of all others of its name in the plant.
+    room: Option<[f32; 2]>,
+}
+
+/// The balls that copies which keep clear of each other fill so far, by name, in cells.
+#[derive(Default)]
+struct Taken(HashMap<String, Balls>);
+
+#[derive(Default)]
+struct Balls {
+    cell: f32,
+    most: f32,
+    at: HashMap<glam::IVec3, Vec<(Vec3, f32)>>,
+}
+
+impl Taken {
+    /// The middle of a copy's ball and how large it is.
+    fn ball(c: &Copied) -> Option<(Vec3, f32, f32)> {
+        let [reach, share] = c.room?;
+        let r = reach * c.size.y;
+        Some((c.at + c.turn * Vec3::Y * (0.55 * r), r, share))
+    }
+
+    /// Whether there is room for it, which is then taken. It may touch the one that carries it.
+    fn fits(&mut self, c: &Copied, by: Option<&Copied>) -> bool {
+        let Some((middle, r, share)) = Self::ball(c) else { return true };
+        let by = by.and_then(Self::ball).map(|b| b.0);
+        let balls = self.0.entry(c.name.clone()).or_default();
+        if balls.cell == 0.0 {
+            balls.cell = r.max(1e-4);
+        }
+        let of = |p: Vec3| (p / balls.cell).floor().as_ivec3();
+        let far = Vec3::splat(share * 0.5 * (r + balls.most));
+        let (lo, hi) = (of(middle - far), of(middle + far));
+        // Those of one block have settled this among themselves, but for rounding.
+        let free = (lo.x..=hi.x).all(|x| (lo.y..=hi.y).all(|y| (lo.z..=hi.z).all(|z| balls.at.get(&glam::IVec3::new(x, y, z)).is_none_or(|l| l.iter().all(|(o, s)| Some(*o) == by || o.distance(middle) >= share * 0.4999 * (r + s))))));
+        if free {
+            balls.most = balls.most.max(r);
+            balls.at.entry(of(middle)).or_default().push((middle, r));
+        }
+        free
+    }
+}
+
+/// These copies and all that they carry, each a copy of its own. Those without the room they need are left out with all on them.
+fn spread(copies: &[Copied]) -> Vec<Copied> {
+    let (mut out, mut taken) = (Vec::new(), Taken::default());
+    copies.iter().for_each(|c| c.spread(None, &mut out, &mut taken));
+    out
 }
 
 type Res<T> = Result<T, String>;
@@ -549,14 +598,14 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
         plant.body = s.skin(0.0).m;
     }
     let mut parts: HashMap<*const Thing, sylva_core::ProtoId> = HashMap::new();
-    let mut all = Vec::new();
-    out.copies.iter().for_each(|c| c.spread(&mut all));
+    let all = spread(&out.copies);
+    let bending = limbs::bend(&all);
     for c in &all {
         let id = *parts.entry(Arc::as_ptr(&c.piece)).or_insert_with(|| {
             let whole = c.piece.meshed();
             let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&whole.m, k));
             match &c.piece.sways {
-                Some(s) if !c.still && !c.piece.still => {
+                Some(s) if bending.contains(&c.name) => {
                     // Of a short stem under long leaves one sees the leaves move, and those reach far past its line.
                     let long: f32 = s.line.windows(2).map(|w| w[0].distance(w[1])).sum();
                     let far = leaf.positions.iter().fold(0.0f32, |r, p| r.max(p.length()));
@@ -588,11 +637,14 @@ impl Copied {
     }
 
     /// Itself and all that it carries, each a copy of its own.
-    fn spread(&self, out: &mut Vec<Copied>) {
+    fn spread(&self, by: Option<&Copied>, out: &mut Vec<Copied>, taken: &mut Taken) {
+        if !taken.fits(self, by) {
+            return;
+        }
         if !self.piece.skin.m.indices.is_empty() || self.piece.solid.is_some() {
             out.push(self.clone());
         }
-        self.piece.copies.iter().for_each(|c| self.carry(c).spread(out));
+        self.piece.copies.iter().for_each(|c| self.carry(c).spread(Some(self), out, taken));
     }
 
     /// Its surface, where it stands.
@@ -650,8 +702,7 @@ impl Thing {
         if self.copies.is_empty() {
             return self.meshed();
         }
-        let mut copies = Vec::new();
-        self.copies.iter().for_each(|c| c.spread(&mut copies));
+        let copies = spread(&self.copies);
         let mut out = self.meshed().into_owned();
         copies.iter().for_each(|c| out.join(&c.moved()));
         std::borrow::Cow::Owned(out)

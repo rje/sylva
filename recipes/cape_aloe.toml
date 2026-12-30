@@ -157,7 +157,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "stalk_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.trunk.stalks]
 op = "copy"
@@ -336,7 +336,7 @@ uv = ["a", "t"]
 [nodes.stalk.raceme_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.stalk.racemes]
 op = "copy"
@@ -510,7 +510,7 @@ uv = ["a", "t"]
 [nodes.arm.raceme_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.arm.racemes]
 op = "copy"

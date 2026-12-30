@@ -143,7 +143,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "limb2_first - i / n + rand(-0.0191, 0.0191)" }
+at = { t = "1 - 0.6 * half / long", a = "limb2_first - i / n + rand(-0.0191, 0.0191)" }
 
 [nodes.trunk.limb2s]
 op = "copy"
@@ -250,7 +250,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -284,7 +284,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "twig_n"
-at = { t = 1, a = "twig_first - i / n + rand(-0.01432, 0.01432)" }
+at = { t = "1 - 0.4 * half / long", a = "twig_first - i / n + rand(-0.01432, 0.01432)" }
 
 [nodes.limb.twigs]
 op = "copy"
@@ -463,7 +463,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "bud_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.twig.buds]
 op = "copy"
@@ -573,7 +573,7 @@ uv = ["a", "t"]
 [nodes.hand.leaflet_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.hand.leaflets]
 op = "copy"
@@ -749,7 +749,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = 3
-at = { t = 1, a = "catkin_first - i * 0.3333 + rand(-0.01432, 0.01432)" }
+at = { t = "1 - 0.4 * half / long", a = "catkin_first - i * 0.3333 + rand(-0.01432, 0.01432)" }
 
 [nodes.catkins.catkins]
 op = "copy"

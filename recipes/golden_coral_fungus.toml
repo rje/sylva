@@ -149,7 +149,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = 3
-at = { t = 1, a = "fork_first - i / n + rand(-0.0382, 0.0382)" }
+at = { t = "1 - 1.1 * half / long", a = "fork_first - i / n + rand(-0.0382, 0.0382)" }
 
 [nodes.branch.forks]
 op = "copy"
@@ -202,7 +202,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = 3
-at = { t = 1, a = "tip_first - i / n + rand(-0.0382, 0.0382)" }
+at = { t = "1 - 1.1 * half / long", a = "tip_first - i / n + rand(-0.0382, 0.0382)" }
 
 [nodes.fork.tips]
 op = "copy"
@@ -254,7 +254,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = "point_n"
-at = { t = 1, a = "point_first - i / n + rand(-0.04297, 0.04297)" }
+at = { t = "1 - 1 * half / long", a = "point_first - i / n + rand(-0.04297, 0.04297)" }
 
 [nodes.tip.points]
 op = "copy"

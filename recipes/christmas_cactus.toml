@@ -157,7 +157,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = "segment_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.35 * half / long", a = 0.5 }
 
 [nodes.segment.segments]
 op = "copy"
@@ -176,7 +176,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "segment2_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.35 * half / long", a = 0.5 }
 
 [nodes.segment.segment2s]
 op = "copy"
@@ -214,7 +214,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "flower_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.segment.flowers]
 op = "copy"
@@ -232,7 +232,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "bud_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.segment.buds]
 op = "copy"
@@ -358,7 +358,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = 14
-at = { t = 1, a = "stamen_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.4 * half / long", a = "stamen_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.flower.stamens]
 op = "copy"
@@ -375,7 +375,7 @@ fuse = true
 [nodes.flower.style_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.flower.styles]
 op = "copy"

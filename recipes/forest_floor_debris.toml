@@ -310,7 +310,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "0.25 - i * 0.5" }
+at = { t = "1 - 0.5 * half / long", a = "0.25 - i * 0.5" }
 
 [nodes.needles.needles]
 op = "copy"

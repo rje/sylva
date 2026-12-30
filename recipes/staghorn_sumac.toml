@@ -146,7 +146,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "fork_n"
-at = { t = 1, a = "fork_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.6 * half / long", a = "fork_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.stem.forks]
 op = "copy"
@@ -222,7 +222,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "fork_n"
-at = { t = 1, a = "fork_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.6 * half / long", a = "fork_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.fork.forks]
 op = "copy"
@@ -239,7 +239,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "antler_n"
-at = { t = 1, a = "antler_first - i / n + rand(-0.0191, 0.0191)" }
+at = { t = "1 - 0.5 * half / long", a = "antler_first - i / n + rand(-0.0191, 0.0191)" }
 
 [nodes.fork.antlers]
 op = "copy"
@@ -362,7 +362,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "cone_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.antler.cones]
 op = "copy"
@@ -381,7 +381,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "old_cone_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.antler.old_cones]
 op = "copy"
@@ -491,7 +491,7 @@ fuse = true
 [nodes.leaf_.leaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.leaf_.leaflet2s]
 op = "copy"

@@ -155,7 +155,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = "stalk_n"
-at = { t = 1, a = "stalk_first - i / n + rand(-0.04775, 0.04775)" }
+at = { t = "1 - 0.6 * half / long", a = "stalk_first - i / n + rand(-0.04775, 0.04775)" }
 
 [nodes.stalk.stalks]
 op = "copy"
@@ -173,7 +173,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = 4
-at = { t = 1, a = "twig_first - i / n + rand(-0.04775, 0.04775)" }
+at = { t = "1 - 0.6 * half / long", a = "twig_first - i / n + rand(-0.04775, 0.04775)" }
 
 [nodes.stalk.twigs]
 op = "copy"

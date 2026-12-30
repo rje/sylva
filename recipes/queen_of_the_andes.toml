@@ -159,7 +159,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "spike_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.trunk.spikes]
 op = "copy"
@@ -176,7 +176,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "dry_spike_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.trunk.dry_spikes]
 op = "copy"
@@ -750,7 +750,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = 4
-at = { t = 1, a = "stamen_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.3 * half / long", a = "stamen_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.flower.stamens]
 op = "copy"

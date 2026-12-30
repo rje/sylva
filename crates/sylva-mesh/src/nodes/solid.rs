@@ -112,7 +112,7 @@ pub(super) fn fracture(b: &Block) -> Res<Thing> {
         let place = Place { element: splitmix64(b.seed ^ i as u64), ..Default::default() }.with(sylva_core::formula::I, i as f32).with(sylva_core::formula::N, n).with(sylva_core::formula::R, wide).at(mid);
         out.points.push(Point { at: mid, out: Vec3::Y, up: Vec3::Z, place, outline: None, seat: None, under: None, bark: false });
         let piece = Arc::new(Thing { solid: Some(Arc::new(s)), ..Default::default() });
-        out.copies.push(Copied { piece, name: "Piece".into(), at: mid, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: what.still, plumb: false, seat: None });
+        out.copies.push(Copied { piece, name: "Piece".into(), at: mid, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: what.still, plumb: false, seat: None, room: None });
     }
     Ok(out)
 }

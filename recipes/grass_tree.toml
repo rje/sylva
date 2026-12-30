@@ -179,7 +179,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "scape_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.trunk.scapes]
 op = "copy"
@@ -349,7 +349,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "spike_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.scape.spikes]
 op = "copy"
@@ -366,7 +366,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "dry_spike_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.scape.dry_spikes]
 op = "copy"

@@ -159,7 +159,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.wand.leaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.wand.leaflet2s]
 op = "copy"
@@ -228,7 +228,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.fresh.freshleaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.fresh.freshleaflet2s]
 op = "copy"

@@ -167,7 +167,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "spike_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.rosette.spikes]
 op = "copy"
@@ -252,7 +252,7 @@ uv = ["a", "t"]
 [nodes.leaf_.blade_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.leaf_.blades]
 op = "copy"
@@ -533,7 +533,7 @@ fuse = true
 [nodes.flower.eye_petal_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.flower.eye_petals]
 op = "copy"

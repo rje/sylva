@@ -14,17 +14,21 @@ struct Item {
     on: Option<usize>,
 }
 
-fn list(copies: &[Copied], by: Option<(usize, Copied)>, out: &mut Vec<Item>) {
+fn list(copies: &[Copied], by: Option<(usize, Copied)>, out: &mut Vec<Item>, taken: &mut Taken) {
     for c in copies {
         let copy = by.as_ref().map_or_else(|| c.clone(), |(_, b)| b.carry(c));
+        if !taken.fits(&copy, by.as_ref().map(|b| &b.1)) {
+            continue;
+        }
         out.push(Item { copy: copy.clone(), on: by.as_ref().map(|b| b.0) });
         let me = out.len() - 1;
-        list(&copy.piece.copies, Some((me, copy.clone())), out);
+        list(&copy.piece.copies, Some((me, copy.clone())), out, taken);
     }
 }
 
+/// A tuft that bends as a fan is no rod that others could hang on.
 fn bears(t: &Thing) -> bool {
-    t.sways.is_some() && !t.still && !t.copies.is_empty() && !t.skin.m.indices.is_empty()
+    t.sways.as_ref().is_some_and(|s| !s.fan) && !t.still && !t.copies.is_empty() && !t.skin.m.indices.is_empty()
 }
 
 /// Whether anything that sways carries something.
@@ -53,14 +57,19 @@ fn bending(items: &[Item], carries: &[bool]) -> std::collections::HashSet<String
     kinds.into_iter().map(|(k, _)| k.to_string()).collect()
 }
 
+/// The same for copies that nothing sways under.
+pub(super) fn bend(all: &[Copied]) -> std::collections::HashSet<String> {
+    let items: Vec<Item> = all.iter().map(|c| Item { copy: c.clone(), on: None }).collect();
+    bending(&items, &vec![false; items.len()])
+}
+
 /// Puts a thing into the plant whose surface holds many stems. Each copy goes with the stem that it stands on.
 pub(super) fn stems(plant: &mut Plant, out: &Thing) {
     plant.body = out.skin.m.clone();
     for l in &out.limbs {
         plant.cane(l.line.iter().copied().zip(l.thick.iter().copied()), l.span.0 as usize..l.span.1 as usize);
     }
-    let mut all = Vec::new();
-    out.copies.iter().for_each(|c| c.spread(&mut all));
+    let all = spread(&out.copies);
     let mut parts: HashMap<*const Thing, sylva_core::ProtoId> = HashMap::new();
     for c in &all {
         let id = *parts.entry(Arc::as_ptr(&c.piece)).or_insert_with(|| {
@@ -77,9 +86,9 @@ pub(super) fn stems(plant: &mut Plant, out: &Thing) {
 
 /// Puts the whole thing into the plant, limb by limb.
 pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
-    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false, plumb: false, seat: None };
+    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false, plumb: false, seat: None, room: None };
     let mut items = Vec::new();
-    list(std::slice::from_ref(&whole), None, &mut items);
+    list(std::slice::from_ref(&whole), None, &mut items, &mut Taken::default());
     let mut used: HashMap<*const Thing, usize> = HashMap::new();
     items.iter().for_each(|i| *used.entry(Arc::as_ptr(&i.copy.piece)).or_default() += 1);
     let mut carries = vec![false; items.len()];

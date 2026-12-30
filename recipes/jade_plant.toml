@@ -126,7 +126,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = 3
-at = { t = 1, a = "limb_first - i * 0.3333 + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.7 * half / long", a = "limb_first - i * 0.3333 + rand(-0.02865, 0.02865)" }
 
 [nodes.trunk.limbs]
 op = "copy"
@@ -212,7 +212,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.03342, 0.03342)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.03342, 0.03342)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -229,7 +229,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "shoot_n"
-at = { t = 1, a = "i * 0.5 + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.4 * half / long", a = "i * 0.5 + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.shoots]
 op = "copy"
@@ -324,7 +324,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "i * 0.5 + rand(-0.009549, 0.009549)" }
+at = { t = "1 - 0.4 * half / long", a = "i * 0.5 + rand(-0.009549, 0.009549)" }
 
 [nodes.shoot.leaf2s]
 op = "copy"

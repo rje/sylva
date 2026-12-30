@@ -196,7 +196,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.stem.cigar_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.stem.cigars]
 op = "copy"
@@ -214,7 +214,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "bunch_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.stem.bunchs]
 op = "copy"
@@ -286,7 +286,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.sucker.cigar_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.sucker.cigars]
 op = "copy"
@@ -430,7 +430,7 @@ uv = ["a", "t"]
 [nodes.leaf_.blade_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.leaf_.blades]
 op = "copy"
@@ -537,7 +537,7 @@ fuse = true
 [nodes.bunch.bud_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.2 * half / long", a = 0.5 }
 
 [nodes.bunch.buds]
 op = "copy"

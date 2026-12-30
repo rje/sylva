@@ -397,7 +397,7 @@ fn a_place_knows_how_many_things_lie_round_it() {
 fn what_hangs_plumb_does_not_lean_with_its_bearer() {
     let t = thing("down = { op = \"line\", length = 1, rise = -90 }\none = { op = \"points\" }\ncord = { op = \"sweep\", line = \"@down\", radius = 0.01 }\nup = { op = \"line\", length = 1, rise = 90 }\npost = { op = \"sweep\", line = \"@up\", radius = 0.01 }\nout = { op = \"copy\", what = \"@twig\", at = \"@one\", lean = 60, turn = 40 }\n[twig]\nout = { op = \"merge\", of = [\"@post\", \"@cords\"] }\ncords = { op = \"copy\", what = \"@cord\", at = \"@one\", plumb = true }").unwrap();
     let mut all = Vec::new();
-    t.copies.iter().for_each(|c| c.spread(&mut all));
+    all.extend(spread(&t.copies));
     let cord = all.iter().find(|c| c.name == "Cord").unwrap();
     assert!((cord.turn * Vec3::Y).distance(Vec3::Y) < 1e-5, "{}", cord.turn * Vec3::Y);
 }
@@ -596,7 +596,7 @@ out = { op = "copy", what = "@twig", at = "@at", turn = "rand(0, 360)", lean = "
         + "bud = { up = { op = \"line\", length = 0.02 }, out = { op = \"sweep\", line = \"@up\", radius = 0.01 } }";
     let all = |t: &Thing| {
         let mut out = Vec::new();
-        t.copies.iter().for_each(|c| c.spread(&mut out));
+        out.extend(spread(&t.copies));
         out.iter().flat_map(|c| c.moved().m.positions).collect::<Vec<Vec3>>()
     };
     for text in [hangs, stands.as_str()] {

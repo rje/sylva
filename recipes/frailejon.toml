@@ -331,7 +331,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.stalk.head_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.stalk.heads]
 op = "copy"
@@ -418,7 +418,7 @@ uv = ["a", "t"]
 [nodes.arm.head_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.arm.heads]
 op = "copy"

@@ -227,7 +227,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.frond.tip_blade_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.frond.tip_blades]
 op = "copy"
@@ -299,7 +299,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.short_frond.tip_blade_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.short_frond.tip_blades]
 op = "copy"
@@ -353,7 +353,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "holdfast_tip_n"
-at = { t = 1, a = "holdfast_tip_first - i / n + rand(-0.04775, 0.04775)" }
+at = { t = "1 - 0.5 * half / long", a = "holdfast_tip_first - i / n + rand(-0.04775, 0.04775)" }
 
 [nodes.holdfast.holdfast_tips]
 op = "copy"
@@ -433,7 +433,7 @@ uv = ["a", "t"]
 [nodes.blade_.leaf_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.blade_.leafs]
 op = "copy"

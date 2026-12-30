@@ -141,7 +141,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "berries_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.cane.berriess]
 op = "copy"
@@ -159,7 +159,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "flowers_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.cane.flowerss]
 op = "copy"
@@ -232,7 +232,7 @@ fuse = true
 [nodes.leaf_.pinna2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.leaf_.pinna2s]
 op = "copy"
@@ -451,7 +451,7 @@ fuse = true
 [nodes.pinna.leaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.pinna.leaflet2s]
 op = "copy"
@@ -671,7 +671,7 @@ fuse = true
 [nodes.pinnule.leaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.pinnule.leaflet2s]
 op = "copy"
@@ -771,7 +771,7 @@ uv = ["a", "t"]
 [nodes.stalk.berry_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.stalk.berrys]
 op = "copy"

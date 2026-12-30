@@ -262,7 +262,7 @@ apart = [1.35, 0.15]
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "limb2_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.6 * half / long", a = "limb2_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.alive.limb2s]
 op = "copy"
@@ -409,7 +409,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "limb2_n"
-at = { t = 1, a = "limb2_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.6 * half / long", a = "limb2_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.limb2s]
 op = "copy"
@@ -444,7 +444,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "brush2_n"
-at = { t = 1, a = "brush2_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.5 * half / long", a = "brush2_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.brush2s]
 op = "copy"
@@ -555,7 +555,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = "young_cone_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.brush.young_cones]
 op = "copy"

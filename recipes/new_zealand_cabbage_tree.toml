@@ -124,7 +124,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.03342, 0.03342)" }
+at = { t = "1 - 1.1 * half / long", a = "limb_first - i / n + rand(-0.03342, 0.03342)" }
 
 [nodes.trunk.limbs]
 op = "copy"
@@ -160,7 +160,7 @@ apart = [1.25, 0.25]
 op = "points"
 on = "@axis"
 count = "tuft_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.trunk.tufts]
 op = "copy"
@@ -222,7 +222,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.0382, 0.0382)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.0382, 0.0382)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -240,7 +240,7 @@ apart = [1.25, 0.36]
 op = "points"
 on = "@axis"
 count = "tuft_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.limb.tufts]
 op = "copy"
@@ -489,7 +489,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.plume.spike_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.plume.spikes]
 op = "copy"
@@ -612,7 +612,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.branch.spike2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.branch.spike2s]
 op = "copy"

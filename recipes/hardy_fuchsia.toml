@@ -133,7 +133,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.cane.spray_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.cane.sprays]
 op = "copy"
@@ -207,7 +207,7 @@ tint = "rand(-0.4, 0.4)"
 [nodes.branch.spray2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.branch.spray2s]
 op = "copy"
@@ -526,7 +526,7 @@ uv = ["a", "t"]
 [nodes.flower_stalk.ovary_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.flower_stalk.ovarys]
 op = "copy"
@@ -578,7 +578,7 @@ uv = ["a", "t"]
 [nodes.bud_stalk.bud_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.bud_stalk.buds]
 op = "copy"
@@ -630,7 +630,7 @@ uv = ["a", "t"]
 [nodes.berry_stalk.berry_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.berry_stalk.berrys]
 op = "copy"
@@ -680,7 +680,7 @@ uv = ["a", "t"]
 [nodes.ovary.tube_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.ovary.tubes]
 op = "copy"
@@ -811,7 +811,7 @@ fuse = true
 [nodes.tube.skirt_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.tube.skirts]
 op = "copy"
@@ -846,7 +846,7 @@ fuse = true
 [nodes.tube.style_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.tube.styles]
 op = "copy"

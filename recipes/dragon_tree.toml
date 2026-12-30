@@ -119,7 +119,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.75 * half / long", a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.trunk.limbs]
 op = "copy"
@@ -184,7 +184,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -202,7 +202,7 @@ apart = [0.92, 0.24]
 op = "points"
 on = "@axis"
 count = "tuft_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.limb.tufts]
 op = "copy"

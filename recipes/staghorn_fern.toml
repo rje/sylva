@@ -314,7 +314,7 @@ uv = ["0.5 + 0.5 * across", "t"]
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "0.25 - i * 0.5" }
+at = { t = "1 - 0.75 * half / long", a = "0.25 - i * 0.5" }
 
 [nodes.antler.prongs]
 op = "copy"
@@ -377,7 +377,7 @@ uv = ["0.5 + 0.5 * across", "t"]
 op = "points"
 on = "@axis"
 count = "prong_n"
-at = { t = 1, a = "0.25 - i * 0.5" }
+at = { t = "1 - 0.75 * half / long", a = "0.25 - i * 0.5" }
 
 [nodes.prong.prongs]
 op = "copy"
@@ -396,7 +396,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "0.25 - i * 0.5" }
+at = { t = "1 - 0.6 * half / long", a = "0.25 - i * 0.5" }
 
 [nodes.prong.fingers]
 op = "copy"

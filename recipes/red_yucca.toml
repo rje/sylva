@@ -459,7 +459,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "pedicel_n"
-at = { t = 1, a = "pedicel_first - i / n + rand(-0.04297, 0.04297)" }
+at = { t = "1 - 0.4 * half / long", a = "pedicel_first - i / n + rand(-0.04297, 0.04297)" }
 
 [nodes.flowers.pedicels]
 op = "copy"
@@ -476,7 +476,7 @@ fuse = true
 [nodes.flowers.scale_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.flowers.scales]
 op = "copy"
@@ -528,7 +528,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 [nodes.buds.bud_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.buds.buds]
 op = "copy"
@@ -760,7 +760,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 [nodes.pedicel.tube_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.pedicel.tubes]
 op = "copy"

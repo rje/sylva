@@ -272,7 +272,7 @@ uv = ["a", "t"]
 [nodes.leaf_stalk.middle_lobe_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.leaf_stalk.middle_lobes]
 op = "copy"
@@ -505,7 +505,7 @@ uv = ["a", "t"]
 [nodes.fruit_stalk.fruit_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.fruit_stalk.fruits]
 op = "copy"

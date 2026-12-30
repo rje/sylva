@@ -273,7 +273,7 @@ fuse = true
 [nodes.leaf_.tendril_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.2 * half / long", a = 0.5 }
 
 [nodes.leaf_.tendrils]
 op = "copy"
@@ -609,7 +609,7 @@ uv = ["a", "t"]
 [nodes.flower.standard_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.flower.standards]
 op = "copy"

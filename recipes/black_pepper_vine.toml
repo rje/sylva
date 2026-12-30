@@ -345,7 +345,7 @@ uv = ["a", "t"]
 [nodes.leaf_stalk.blade_leaf_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.leaf_stalk.blade_leafs]
 op = "copy"

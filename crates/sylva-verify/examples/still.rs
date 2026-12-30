@@ -1,4 +1,5 @@
 //! Plants that hardly move in the wind: the farthest any part of it goes in a fresh wind, as a share of the plant's height.
+//! With `all`, every plant, to compare two versions.
 use rayon::prelude::*;
 fn main() -> anyhow::Result<()> {
     let all = sylva_species::load_all_builtin()?;
@@ -19,7 +20,8 @@ fn main() -> anyhow::Result<()> {
         })
         .collect();
     found.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.2.cmp(&b.2)));
-    for (far, rows, id) in found.iter().filter(|f| f.0 < 0.01) {
+    let all = std::env::args().any(|a| a == "all");
+    for (far, rows, id) in found.iter().filter(|f| all || f.0 < 0.01) {
         println!("{far:.4} {rows:>4} {id}");
     }
     Ok(())

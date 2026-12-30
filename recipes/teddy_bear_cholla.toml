@@ -318,8 +318,6 @@ steps = 8
 rise = "90 + 2.44 * (wave(1.3 * t + draw(0, 1)) + 0.35 * wave(2.6 * t + draw(0, 1)))"
 thick = "girth"
 shift = ["long * 0.00511 * (wave(1.3 * t + bow) - wave(bow))", 0, 0]
-toward = "sky"
-pull = 2.7
 
 [nodes.branch.body]
 op = "sweep"
@@ -566,7 +564,7 @@ apart = [0.11, 0.45]
 op = "points"
 on = "@axis"
 count = "flower_n"
-at = { t = 1, a = "flower_first - i / n + rand(-0.0382, 0.0382)" }
+at = { t = "1 - 0.3 * half / long", a = "flower_first - i / n + rand(-0.0382, 0.0382)" }
 
 [nodes.joint_.flowers]
 op = "copy"
@@ -584,7 +582,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "fruit_n"
-at = { t = 1, a = "fruit_first - i / n + rand(-0.0382, 0.0382)" }
+at = { t = "1 - 0.3 * half / long", a = "fruit_first - i / n + rand(-0.0382, 0.0382)" }
 
 [nodes.joint_.fruits]
 op = "copy"

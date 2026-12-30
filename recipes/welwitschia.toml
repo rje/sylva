@@ -282,7 +282,7 @@ uv = ["0.5 + 0.5 * across", "t"]
 op = "points"
 on = "@axis"
 count = "fray_n"
-at = { t = 1 }
+at = { t = "1 - 0.6 * half / long" }
 face = "rgb(0, 1, 0) - sky * sky.y + 0.001 * rgb(1, 0, 0)"
 
 [nodes.ribbon.frays]
@@ -337,7 +337,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = 3
-at = { t = 1, a = "cone_first - i * 0.1667 + rand(-0.0191, 0.0191)" }
+at = { t = "1 - 0.3 * half / long", a = "cone_first - i * 0.1667 + rand(-0.0191, 0.0191)" }
 
 [nodes.conestalk.cones]
 op = "copy"

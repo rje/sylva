@@ -253,7 +253,7 @@ uv = ["a", "t"]
 [nodes.leaf_stalk.leaf_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.leaf_stalk.leafs]
 op = "copy"
@@ -399,7 +399,7 @@ uv = ["a", "t"]
 [nodes.young_stalk.young_leaf_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.young_stalk.young_leafs]
 op = "copy"
@@ -474,7 +474,7 @@ fuse = true
 [nodes.flower_stalk.flower_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.flower_stalk.flowers]
 op = "copy"

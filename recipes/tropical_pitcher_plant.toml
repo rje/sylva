@@ -208,7 +208,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "raceme_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.2 * half / long", a = 0.5 }
 
 [nodes.shoot.racemes]
 op = "copy"
@@ -271,7 +271,7 @@ uv = ["0.5 + 0.5 * across", "t"]
 op = "points"
 on = "@axis"
 count = "cord_low_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.03 * half / long", a = 0.5 }
 
 [nodes.leaf_low.cord_lows]
 op = "copy"
@@ -334,7 +334,7 @@ uv = ["0.5 + 0.5 * across", "t"]
 op = "points"
 on = "@axis"
 count = "cord_high_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.03 * half / long", a = 0.5 }
 
 [nodes.leaf_high.cord_highs]
 op = "copy"
@@ -437,7 +437,7 @@ uv = ["a", "t"]
 [nodes.cord_low.jug_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.cord_low.jugs]
 op = "copy"
@@ -487,7 +487,7 @@ uv = ["a", "t"]
 [nodes.cord_high.funnel_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.6 * half / long", a = 0.5 }
 
 [nodes.cord_high.funnels]
 op = "copy"
@@ -558,7 +558,7 @@ fuse = true
 [nodes.flower.column_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.5 * half / long", a = 0.5 }
 
 [nodes.flower.columns]
 op = "copy"
@@ -1054,7 +1054,7 @@ uv = ["0.5 + 0.5 * across", "t"]
 [nodes.neck.lid_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.12 * half / long", a = 0.5 }
 
 [nodes.neck.lids]
 op = "copy"

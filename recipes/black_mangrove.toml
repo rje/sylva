@@ -138,7 +138,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.0191, 0.0191)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.0191, 0.0191)" }
 
 [nodes.trunk.limbs]
 op = "copy"
@@ -250,7 +250,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -267,7 +267,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "branch_n"
-at = { t = 1, a = "branch_first - i / n + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.6 * half / long", a = "branch_first - i / n + rand(-0.02865, 0.02865)" }
 
 [nodes.limb.branchs]
 op = "copy"
@@ -360,7 +360,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = 2
-at = { t = 1, a = "i * 0.5 + rand(-0.02865, 0.02865)" }
+at = { t = "1 - 0.5 * half / long", a = "i * 0.5 + rand(-0.02865, 0.02865)" }
 
 [nodes.branch.twig2s]
 op = "copy"
@@ -458,7 +458,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = "flower_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.twig.flowers]
 op = "copy"

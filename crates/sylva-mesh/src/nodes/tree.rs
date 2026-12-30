@@ -106,8 +106,7 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
             r.range(0.0, std::f32::consts::TAU), (0.6 * light + 0.4 * t).clamp(0.0, 1.0), BoneId::INVALID,
         );
     };
-    let mut all = Vec::new();
-    out.copies.iter().for_each(|c| c.spread(&mut all));
+    let all = spread(&out.copies);
     let mut made: HashMap<*const Thing, ProtoId> = HashMap::new();
     let dense = recipe.foliage.canopy_density;
     for (i, c) in all.iter().enumerate() {
@@ -140,7 +139,7 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
     // What was made in place stands as firmly as the foot of the trunk.
     if !out.skin.m.indices.is_empty() && !graph.branches.is_empty() {
         let id = add(&mut graph, "Body", &out.skin);
-        let whole = Copied { piece: Arc::new(Thing::default()), name: String::new(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: true, plumb: false, seat: None };
+        let whole = Copied { piece: Arc::new(Thing::default()), name: String::new(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: true, plumb: false, seat: None, room: None };
         put(&mut graph, id, BranchId(0), 0.0, &whole);
     }
     (graph, parts)

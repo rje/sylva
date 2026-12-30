@@ -244,7 +244,7 @@ fuse = true
 op = "points"
 on = "@axis"
 count = 6
-at = { t = 1, a = "stamen_first - i / n + rand(-0.0382, 0.0382)" }
+at = { t = "1 - 0.3 * half / long", a = "stamen_first - i / n + rand(-0.0382, 0.0382)" }
 
 [nodes.flower.stamens]
 op = "copy"

@@ -785,7 +785,8 @@ pub(super) fn sheet(b: &Block) -> Res<Thing> {
                 }
                 let side = across.as_ref().map_or(up.cross(way), |a| a.at(&p)).normalize_or(Vec3::X);
                 let face = if under == 1 { -up } else { up };
-                let at = at + side * bow - up * (back * under as f32);
+                // Both sides start from one point: they are one leaf, and the wind moves them as one.
+                let at = at + side * bow - up * (back * under as f32 * f32::from(u8::from(i > 0)));
                 let corners: &[(usize, f32)] = if one { &[(1, 0.0), (2, hi)] } else { &[(0, -lo), (1, 0.0), (2, hi)] };
                 for &(k, x) in corners {
                     let q = p.with(U, x).with(Q, k as f32 * 0.5);

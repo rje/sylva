@@ -123,7 +123,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.6))", "v / 0.6"]
 [nodes.cane.shaft_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.2 * half / long", a = 0.5 }
 
 [nodes.cane.shafts]
 op = "copy"

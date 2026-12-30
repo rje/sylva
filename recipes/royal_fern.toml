@@ -208,7 +208,7 @@ fuse = true
 [nodes.frond.end_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = "0.25 - i / n" }
+at = { t = "1 - 0.5 * half / long", a = "0.25 - i / n" }
 
 [nodes.frond.ends]
 op = "copy"
@@ -308,7 +308,7 @@ fuse = true
 [nodes.fertile.tassel2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.fertile.tassel2s]
 op = "copy"
@@ -407,7 +407,7 @@ fuse = true
 [nodes.pinna.leaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = "0.25 - i / n" }
+at = { t = "1 - 0.3 * half / long", a = "0.25 - i / n" }
 
 [nodes.pinna.leaflet2s]
 op = "copy"
@@ -481,7 +481,7 @@ fuse = true
 [nodes.end.leaflet2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = "0.25 - i / n" }
+at = { t = "1 - 0.3 * half / long", a = "0.25 - i / n" }
 
 [nodes.end.leaflet2s]
 op = "copy"
@@ -556,7 +556,7 @@ fuse = true
 [nodes.tassel.spores2_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.tassel.spores2s]
 op = "copy"

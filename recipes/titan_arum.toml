@@ -244,7 +244,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = 3
-at = { t = 1, a = "bough_first - i * 0.3333 + rand(-0.009549, 0.009549)" }
+at = { t = "1 - 0.5 * half / long", a = "bough_first - i * 0.3333 + rand(-0.009549, 0.009549)" }
 
 [nodes.leaf_trunk.boughs]
 op = "copy"
@@ -463,7 +463,7 @@ uv = ["a", "t"]
 op = "points"
 on = "@axis"
 count = "bough_n"
-at = { t = 1, a = "0.25 - i * 0.5" }
+at = { t = "1 - 0.5 * half / long", a = "0.25 - i * 0.5" }
 
 [nodes.bough.boughs]
 op = "copy"
@@ -519,7 +519,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "leaflet3_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.bough.leaflet3s]
 op = "copy"

@@ -123,7 +123,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.3))", "v / 0.3"]
 [nodes.cane.tuft_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.cane.tufts]
 op = "copy"
@@ -270,7 +270,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 [nodes.side_.tuft_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.4 * half / long", a = 0.5 }
 
 [nodes.side_.tufts]
 op = "copy"

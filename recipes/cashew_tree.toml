@@ -118,7 +118,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.7))", "v / 0.7"]
 op = "points"
 on = "@axis"
 count = 6
-at = { t = 1, a = "limb_first - i / n + rand(-0.01671, 0.01671)" }
+at = { t = "1 - 0.75 * half / long", a = "limb_first - i / n + rand(-0.01671, 0.01671)" }
 
 [nodes.trunk.limbs]
 op = "copy"
@@ -192,7 +192,7 @@ uv = ["a * max(1, round(6.2832 * half / 0.5))", "v / 0.5"]
 op = "points"
 on = "@axis"
 count = "limb_n"
-at = { t = 1, a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.6 * half / long", a = "limb_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.limb.limbs]
 op = "copy"
@@ -244,7 +244,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "twig2_n"
-at = { t = 1, a = "twig2_first - i / n + rand(-0.01432, 0.01432)" }
+at = { t = "1 - 0.4 * half / long", a = "twig2_first - i / n + rand(-0.01432, 0.01432)" }
 
 [nodes.limb.twig2s]
 op = "copy"
@@ -327,7 +327,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "flush_n"
-at = { t = 1, a = "flush_first - i / n + rand(-0.02387, 0.02387)" }
+at = { t = "1 - 0.3 * half / long", a = "flush_first - i / n + rand(-0.02387, 0.02387)" }
 
 [nodes.twig.flushs]
 op = "copy"
@@ -345,7 +345,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "bunch_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.twig.bunchs]
 op = "copy"
@@ -363,7 +363,7 @@ tint = "rand(-0.4, 0.4)"
 op = "points"
 on = "@axis"
 count = "panicle_n"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.3 * half / long", a = 0.5 }
 
 [nodes.twig.panicles]
 op = "copy"
@@ -696,7 +696,7 @@ uv = ["a", "t"]
 [nodes.young_nut.green_nut_at]
 op = "points"
 on = "@axis"
-at = { t = 1, a = 0.5 }
+at = { t = "1 - 0.2 * half / long", a = 0.5 }
 
 [nodes.young_nut.green_nuts]
 op = "copy"

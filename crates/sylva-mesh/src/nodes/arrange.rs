@@ -16,8 +16,9 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
     let place = |i: usize, n: usize| Place { element: splitmix64(i as u64 + 1), ..Default::default() }.with(I, i as f32).with(N, n as f32);
     match &on {
         Some(on) if !on.wood.is_empty() && !b.has("at") => out = on_bark(b, on, &keep)?,
-        // A swept skin still knows its line. Without a place to stand at, points spread over what can be seen.
-        Some(on) if !on.lines.is_empty() && !(on.skin.grid.len() == 1 && (!(b.has("at") || b.has("spacing") || b.has("from")) || b.part("at", "a", -1.0)?.num(&Place::default()) != -1.0)) => {
+        // A swept skin still knows its line. Without a place to stand at, points spread over what can be seen, and so do those that
+        // only keep a distance.
+        Some(on) if !on.lines.is_empty() && (on.skin.m.positions.is_empty() || !b.has("spacing") || b.has("at") || b.has("from")) && !(on.skin.grid.len() == 1 && (!(b.has("at") || b.has("spacing") || b.has("from")) || b.part("at", "a", -1.0)?.num(&Place::default()) != -1.0)) => {
             let (t, a, from) = (b.part("at", "t", 1.0)?, b.part("at", "a", 0.0)?, b.formula("from", 0.0)?);
             let spacing = b.has("spacing").then(|| b.formula("spacing", 0.1)).transpose()?;
             for (w, l) in on.lines.iter().enumerate() {
@@ -59,7 +60,11 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
             }
         }
         Some(on) => {
-            let skin = on.meshed();
+            let mut skin = on.meshed();
+            if skin.m.positions.is_empty() {
+                // Copies have surfaces to stand on as well.
+                skin = on.whole();
+            }
             if skin.m.positions.is_empty() {
                 return Ok(Thing::default());
             }
@@ -361,6 +366,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
         })
         .collect::<Res<_>>()?;
     let plumb = b.number("plumb", 0.0)? > 0.0;
+    let room = b.has("apart").then(|| Ok::<_, String>([b.item("apart", 0, 0.1)?, b.item("apart", 1, 1.0)?])).transpose()?;
     let copies: Vec<Copied> = points
         .iter()
         .zip(which)
@@ -376,6 +382,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
                 still: false,
                 plumb,
                 seat: p.seat,
+                room: room.as_ref().map(|r| [r[0].num(&p.place), r[1].num(&p.place)]),
             }
         })
         .collect();

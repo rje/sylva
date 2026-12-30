@@ -513,7 +513,8 @@ impl Drawn {
         }
         for &[a, b] in &self.seams {
             let open = |p: &[Vec3]| p[a as usize] - p[b as usize];
-            out[JOINTS].add(open(now).distance(open(rest)), rest[a as usize]);
+            let sides = Some(([self.by[a as usize], self.by[b as usize]], open(rest).length()));
+            out[JOINTS] = out[JOINTS].max(Worst { value: open(now).distance(open(rest)), at: rest[a as usize], sides, ..Default::default() });
         }
         out
     }
