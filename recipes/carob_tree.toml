@@ -1,7 +1,7 @@
 # Carob (Ceratonia siliqua). Low dense dark dome on a short gnarled trunk; leathery rounded leaflets without an end one; long brown pods.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "carob_tree"
 display_name = "Carob (Ceratonia siliqua)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.25, 0.215, 0.18]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.09, 0.075, 0.06] # cracks, linear RGB [0..1]
 upper_color = [0.31, 0.29, 0.26]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

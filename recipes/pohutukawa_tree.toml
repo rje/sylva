@@ -1,7 +1,7 @@
 # Pohutukawa (Metrosideros excelsa). A wide low dome on several leaning trunks, dark leaves with white felt below, covered in crimson brushes at the start of summer.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/pohutukawa_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "pohutukawa_tree"
 display_name = "Pohutukawa (Metrosideros excelsa)"
 family = "broadleaf"
@@ -26,9 +26,6 @@ base_color = [0.27, 0.235, 0.195]    # lower trunk, linear RGB [0..1]
 crevice_color = [0.12, 0.1, 0.08] # cracks, linear RGB [0..1]
 upper_color = [0.29, 0.26, 0.22]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.9
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

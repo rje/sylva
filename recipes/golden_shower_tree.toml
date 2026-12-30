@@ -1,7 +1,7 @@
 # Golden Shower Tree (Cassia fistula). A light open tree hung all over with long loose chains of golden flowers, later with round black pods half a metre long.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/golden_shower_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "golden_shower_tree"
 display_name = "Golden Shower Tree (Cassia fistula)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.27, 0.235, 0.19]
 crevice_color = [0.14, 0.12, 0.1]
 upper_color = [0.35, 0.33, 0.27]  # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

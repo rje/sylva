@@ -1,7 +1,7 @@
 # Persian ironwood (Parrotia persica). Low and wide, several trunks from one foot with bark in a grey, green and cream patchwork; lopsided wavy leaves in level sprays that turn orange and crimson; tiny red flower tufts on bare twigs in winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persian_ironwood.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "persian_ironwood"
 display_name = "Persian Ironwood (Parrotia persica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.36, 0.335, 0.285]
 crevice_color = [0.2, 0.17, 0.135]
 upper_color = [0.52, 0.47, 0.35]
 roughness = 0.75
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

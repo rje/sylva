@@ -1,7 +1,7 @@
 # Black Mangrove (Avicennia germinans). A low-forking dark tree with a dense rounded crown, standing in a field of hundreds of pencil-like breathing roots.
 # Sizes come from the sources in quality/species/black_mangrove.toml.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "black_mangrove"
 display_name = "Black Mangrove (Avicennia germinans)"
 family = "broadleaf"

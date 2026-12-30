@@ -1,7 +1,7 @@
 # Wild Cherry (Prunus avium). Shiny red-brown ringed bark, tiers of boughs on a straight trunk, drooping leaves, white blossom.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "wild_cherry"
 display_name = "Wild Cherry (Prunus avium)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.15, 0.085, 0.066] # lower trunk, linear RGB [0..1]
 crevice_color = [0.07, 0.045, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.175, 0.105, 0.085] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.6
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

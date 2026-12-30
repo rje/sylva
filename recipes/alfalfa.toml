@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Alfalfa (Medicago sativa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/alfalfa.toml.
-recipe_version = 5
+recipe_version = 6
 id = "alfalfa"
 display_name = "Alfalfa (Medicago sativa)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Swiss Stone Pine (Pinus cembra). Dense dark column with a blunt top, thick brushes of five-needle bundles down to low height.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "swiss_stone_pine"
 display_name = "Swiss Stone Pine (Pinus cembra)"
 family = "conifer"

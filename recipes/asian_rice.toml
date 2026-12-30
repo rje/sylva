@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Asian Rice (Oryza sativa) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "asian_rice"
 display_name = "Asian Rice (Oryza sativa)"
 family = "grass"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Red and Green Kangaroo Paw (Anigozanthos manglesii) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/red_and_green_kangaroo_paw.toml.
-recipe_version = 5
+recipe_version = 6
 id = "red_and_green_kangaroo_paw"
 display_name = "Red and Green Kangaroo Paw (Anigozanthos manglesii)"
 family = "herbaceous"

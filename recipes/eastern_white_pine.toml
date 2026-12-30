@@ -1,7 +1,7 @@
 # Eastern White Pine (Pinus strobus). Tall straight trunk with rings of level boughs that turn up at the ends; soft, fine, blue-green plumes with sky between them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_white_pine.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "eastern_white_pine"
 display_name = "Eastern White Pine (Pinus strobus)"
 family = "conifer"
@@ -26,10 +26,6 @@ base_color = [0.165, 0.13, 0.105] # lower trunk, linear RGB [0..1]
 crevice_color = [0.05, 0.04, 0.034]
 upper_color = [0.185, 0.165, 0.14]   # upper trunk and limbs
 roughness = 0.88
-
-[collar]
-top = { fixed = 3.0 }             # height of the sculpted base (m)
-boughs = false
 
 [foliage]
 deciduous = false
@@ -179,11 +175,13 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 
 moss = "0.06 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-12 * max(0, y) / tall))"
+high = 3
 
 [nodes.bark.shaped]
 op = "displace"

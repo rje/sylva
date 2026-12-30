@@ -26,8 +26,7 @@ mod state;
 pub mod surfaces;
 pub mod textures;
 mod patch;
-mod peel;
-mod knees;
+mod set;
 mod wrap;
 
 use std::time::Instant;
@@ -199,16 +198,10 @@ pub fn plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, opts: 
         }
     }
     if recipe.patch.is_none() {
-        // They stand on their own, so the saw leaves them.
-        let cut = recipe.state.is_cut();
-        if !cut {
-            knees::add(&mut asset, recipe, opts.draft);
-            peel::add(&mut asset, recipe, opts.draft);
+        if !recipe.state.is_cut() {
+            set::add(&mut asset, recipe);
         }
         state::apply(&mut asset, recipe);
-        if recipe.state == sylva_core::PlantState::Stump {
-            knees::add(&mut asset, recipe, opts.draft);
-        }
     }
     if opts.lods && !opts.draft {
         let t = std::time::Instant::now();

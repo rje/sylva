@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Heather (Calluna vulgaris) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "heather"
 display_name = "Heather (Calluna vulgaris)"
 family = "shrub"

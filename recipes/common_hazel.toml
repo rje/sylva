@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Common Hazel (Corylus avellana) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "common_hazel"
 display_name = "Common Hazel (Corylus avellana)"
 family = "shrub"

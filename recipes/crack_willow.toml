@@ -1,7 +1,7 @@
 # Crack Willow (Salix fragilis). Broad untidy crown on a short thick trunk, long glossy green leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "crack_willow"
 display_name = "Crack Willow (Salix fragilis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.155, 0.13, 0.1]
 crevice_color = [0.04, 0.034, 0.028]
 upper_color = [0.19, 0.17, 0.115]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

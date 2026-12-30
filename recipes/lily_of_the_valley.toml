@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Lily of the Valley (Convallaria majalis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/lily_of_the_valley.toml.
-recipe_version = 5
+recipe_version = 6
 id = "lily_of_the_valley"
 display_name = "Lily of the Valley (Convallaria majalis)"
 family = "herbaceous"

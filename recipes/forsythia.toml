@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Border Forsythia (Forsythia x intermedia) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "forsythia"
 display_name = "Border Forsythia (Forsythia x intermedia)"
 family = "shrub"

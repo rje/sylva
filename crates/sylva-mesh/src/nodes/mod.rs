@@ -32,6 +32,8 @@ pub(crate) struct Thing {
     skin: Skin,
     solid: Option<Arc<solid::Solid>>,
     copies: Vec<Copied>,
+    /// Copies that become one with the bark of a tree, once that is made.
+    set: Vec<Copied>,
     /// The line along which it sways when it is copied.
     sways: Option<Stem>,
     /// What its copies are called in an export, if not after its block, and whether they keep still in the wind.
@@ -51,6 +53,9 @@ struct Bark {
     wide: Option<Formula>,
     relief: Option<Formula>,
     colour: Option<Formula>,
+    /// How wide its seams are, and how far up it is one solid.
+    soft: Option<Formula>,
+    high: [Option<Formula>; 2],
     /// How many the trunk has at least.
     sides: usize,
 }
@@ -73,6 +78,10 @@ struct Point {
     outline: Option<Arc<Vec<Vec2>>>,
     /// The line it is on, and where, as a share of the length.
     seat: Option<(u64, f32)>,
+    /// The colour of the surface it is on.
+    under: Option<Vec3>,
+    /// On the bark of a tree, which is made later.
+    bark: bool,
 }
 
 #[derive(Clone, Default)]
@@ -384,6 +393,8 @@ impl Block<'_> {
     fn item(&self, input: &str, k: usize, usual: f32) -> Res<Field> {
         match self.inputs.get(input) {
             Some(NodeInput::List(l)) => l.get(k).map_or(Ok(plain(usual)), |n| self.bind(&format!("{input}.{k}"), n)),
+            // One value alone is the first.
+            Some(n) if k == 0 => self.bind(input, n),
             _ => Ok(plain(usual)),
         }
     }
@@ -458,7 +469,7 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
     given.extend([("spring", Season::Spring), ("summer", Season::Summer), ("autumn", Season::Autumn), ("winter", Season::Winter)].map(|(k, s)| (k.to_string(), is(s))));
     let colours = [("base", Vec3::from_array(recipe.bark.base_color)), ("crevice", Vec3::from_array(recipe.bark.crevice_color)), ("upper_bark", Vec3::from_array(recipe.bark.upper_color)), ("leaf", recipe.foliage.color_for_season(season)), ("accent", Vec3::from_array(recipe.accent_color.unwrap_or([0.5; 3])))];
     given.extend(colours.map(|(k, v)| (k.to_string(), v)));
-    given.extend([("sky".to_string(), Vec3::Y), ("north".to_string(), Vec3::NEG_Z)]);
+    given.extend([("sky".to_string(), Vec3::Y), ("north".to_string(), Vec3::NEG_Z), ("under".to_string(), Vec3::from_array(recipe.bark.base_color))]);
     given
 }
 
@@ -605,13 +616,19 @@ impl Skin {
     fn smooth(&mut self) {
         let n = self.weld.iter().max().map_or(0, |m| *m as usize + 1);
         let mut sum = vec![Vec3::ZERO; n];
+        let mut own = vec![Vec3::ZERO; self.weld.len()];
         for t in self.m.indices.as_chunks::<3>().0 {
             let [a, b, c] = t.map(|i| self.m.positions[i as usize]);
             let way = (b - a).cross(c - a);
-            t.iter().for_each(|&i| sum[self.weld[i as usize] as usize] += way);
+            for &i in t {
+                sum[self.weld[i as usize] as usize] += way;
+                own[i as usize] += way;
+            }
         }
         for i in 0..self.weld.len() {
-            let way = sum[self.weld[i] as usize].normalize_or(Vec3::Y);
+            let (way, own) = (sum[self.weld[i] as usize].normalize_or(Vec3::Y), own[i].normalize_or_zero());
+            // Where two sides meet that look away from each other, as at the rim of a thin sheet, the edge is sharp.
+            let way = if own != Vec3::ZERO && own.dot(way) < 0.3 { own } else { way };
             self.m.normals[i] = way;
             self.place[i] = self.place[i].at(self.m.positions[i]).facing(way);
         }

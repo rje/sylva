@@ -1,7 +1,7 @@
 # Saucer Magnolia (Magnolia soulangeana). Low wide tree on smooth pale trunks, covered in upright pink goblets on bare twigs before the leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/saucer_magnolia.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "saucer_magnolia"
 display_name = "Saucer Magnolia (Magnolia soulangeana)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.33, 0.315, 0.285] # lower trunk, linear RGB [0..1]
 crevice_color = [0.2, 0.185, 0.16] # cracks, linear RGB [0..1]
 upper_color = [0.33, 0.31, 0.275] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.7
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

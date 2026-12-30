@@ -1,6 +1,6 @@
 # Desert Rose (Adenium obesum). Sizes come from the sources in quality/species/desert_rose.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "desert_rose"
 display_name = "Desert Rose (Adenium obesum)"
 family = "broadleaf"

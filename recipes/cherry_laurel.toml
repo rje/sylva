@@ -1,7 +1,7 @@
 # Cherry Laurel (Prunus laurocerasus). Dense wide evergreen shrub with large thick glossy leaves in two rows, upright white flower candles and strings of black cherries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cherry_laurel.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "cherry_laurel"
 display_name = "Cherry Laurel (Prunus laurocerasus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.15, 0.135, 0.115]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.08, 0.07, 0.058] # cracks, linear RGB [0..1]
 upper_color = [0.17, 0.17, 0.12] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                  # true drops foliage in winter

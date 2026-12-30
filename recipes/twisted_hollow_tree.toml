@@ -1,7 +1,7 @@
 # Twisted Hollow Tree. The trunk is an open cage of straps that all wind the same way; above its neck, limbs carry thin level pads of bronze leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "twisted_hollow_tree"
 display_name = "Twisted Hollow Tree"
 family = "broadleaf"
@@ -25,10 +25,6 @@ base_color = [0.24, 0.23, 0.21]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.10, 0.052, 0.045] # cracks, linear RGB [0..1]
 upper_color = [0.24, 0.23, 0.21]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = false              # branches near the trunk are sculpted into their boughs
-boughs = false
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

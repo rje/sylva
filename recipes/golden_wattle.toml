@@ -1,7 +1,7 @@
 # Golden Wattle (Acacia pycnantha). A small airy tree with sickle-shaped leathery leaf stalks for leaves, smothered in golden puffballs at the end of winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/golden_wattle.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "golden_wattle"
 display_name = "Golden Wattle (Acacia pycnantha)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.13, 0.105, 0.085]    # lower trunk, linear RGB [0..1]
 crevice_color = [0.06, 0.045, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.17, 0.135, 0.105]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

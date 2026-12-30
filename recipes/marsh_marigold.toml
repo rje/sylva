@@ -1,7 +1,7 @@
 # Marsh Marigold (Caltha palustris). Low rounded clump; glossy round heart-shaped leaves; shining golden cups with a full tuft of stamens.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "marsh_marigold"
 display_name = "Marsh Marigold (Caltha palustris)"
 family = "herbaceous"

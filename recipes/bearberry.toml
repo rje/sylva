@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Bearberry (Arctostaphylos uva-ursi) (shrub family)
 # Sizes come from the sources in quality/species/bearberry.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "bearberry"
 display_name = "Bearberry (Arctostaphylos uva-ursi)"
 family = "shrub"

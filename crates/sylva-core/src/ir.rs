@@ -49,6 +49,8 @@ pub struct BranchTable {
     pub bone_id: Vec<BoneId>,
     /// True if the branch was naturally shed or pruned into a dead stub.
     pub dead: Vec<bool>,
+    /// Upright walls that reach down from their line into the soil.
+    pub wall: Vec<bool>,
     /// True if the branch was severed by a declarative `PrunePlane` edit and omitted from meshing.
     pub severed: Vec<bool>,
 
@@ -108,6 +110,7 @@ impl BranchTable {
         self.point_range.push(start..end);
         self.bone_id.push(BoneId::INVALID);
         self.dead.push(false);
+        self.wall.push(false);
         self.severed.push(false);
         id
     }
@@ -383,8 +386,26 @@ pub struct WoodLook {
     pub wide: Option<crate::formula::Field>,
     /// How far that goes on the trunk, in metres.
     pub deep: f32,
+    /// How wide the seam is where a limb meets what carries it, in metres. At 0 it stays a piece of its own that hardly swells there.
+    pub soft: Option<crate::formula::Field>,
+    /// How far up the trunk is one solid with its limbs, in metres, and how far a second solid above that goes. `y` is the height
+    /// of the lowest limb, or 0.
+    pub high: [Option<crate::formula::Field>; 2],
     /// How many sides the trunk has at least; 0 leaves it to the mesher.
     pub sides: usize,
+}
+
+/// A thing that is set into the bark: a curl of it, a burr, a cushion of moss.
+#[derive(Clone, Debug)]
+pub struct SetPiece {
+    /// Seen from its foot, turned as it stands. Its picture coordinates are metres.
+    pub mesh: std::sync::Arc<crate::MeshData>,
+    /// The middle of the limb below its foot, the way out from there, and how thick the plain limb is.
+    pub mid: Vec3,
+    pub out: Vec3,
+    pub radius: f32,
+    /// 0 on the trunk.
+    pub level: u8,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -395,6 +416,8 @@ pub struct PlantGraph {
     pub bounds_max: Vec3,
     pub branches: BranchTable,
     pub wood: Option<std::sync::Arc<WoodLook>>,
+    /// What becomes one with the bark, once that is made.
+    pub set: Vec<SetPiece>,
     pub limbs: Option<Limbs>,
     pub organs: OrganInstanceTable,
     pub prototypes: Vec<PrototypeSpec>,

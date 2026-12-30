@@ -1,7 +1,7 @@
 # Mountain Pine (Pinus mugo). A low wide thicket of stems that lie along the ground and turn up, all tips at one height.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "mountain_pine"
 display_name = "Mountain Pine (Pinus mugo)"
 family = "conifer"
@@ -26,9 +26,6 @@ base_color = [0.17, 0.15, 0.13]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.06, 0.05, 0.045] # cracks, linear RGB [0..1]
 upper_color = [0.18, 0.155, 0.135] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

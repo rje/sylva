@@ -1,7 +1,7 @@
 # Rambutan (Nephelium lappaceum). Broad, bushy, dark green tree on a short trunk, with leaves of a few large leaflets and hanging bunches of red fruit covered in long soft hairs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/rambutan_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "rambutan_tree"
 display_name = "Rambutan (Nephelium lappaceum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.25, 0.215, 0.175]
 crevice_color = [0.13, 0.11, 0.09]
 upper_color = [0.24, 0.205, 0.165]
 roughness = 0.85
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

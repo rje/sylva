@@ -1,7 +1,7 @@
 # Yellow Palo Verde (Parkinsonia microphylla). A low, tangled desert tree that is green all over: smooth yellow-green trunks and a broom of stiff, spine-tipped green twigs with hardly a leaf, under a cloud of pale yellow flowers in spring.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/yellow_palo_verde.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "yellow_palo_verde"
 display_name = "Yellow Palo Verde (Parkinsonia microphylla)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.235, 0.07]
 crevice_color = [0.12, 0.115, 0.05]
 upper_color = [0.25, 0.285, 0.09]
 roughness = 0.6
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

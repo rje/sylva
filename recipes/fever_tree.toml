@@ -1,7 +1,7 @@
 # Fever Tree (Vachellia xanthophloea). Smooth powdery yellow-green bark, high open spreading crown of feathery leaves, long white thorns in pairs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/fever_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "fever_tree"
 display_name = "Fever Tree (Vachellia xanthophloea)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.46, 0.47, 0.17]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.3, 0.31, 0.1] # cracks, linear RGB [0..1]
 upper_color = [0.52, 0.54, 0.19] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.92
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

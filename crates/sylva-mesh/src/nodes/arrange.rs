@@ -4,7 +4,7 @@ use super::shape::run_of;
 use super::*;
 use glam::Mat3;
 use rayon::prelude::*;
-use sylva_core::formula::{A, I, K, N, R, SIDE, T, V};
+use sylva_core::formula::{A, I, K, LEVEL, N, R, SIDE, T, V};
 
 pub(super) fn points(b: &Block) -> Res<Thing> {
     let on = b.has("on").then(|| b.thing("on")).transpose()?;
@@ -15,6 +15,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
     let count = count_at(&Place::default());
     let place = |i: usize, n: usize| Place { element: splitmix64(i as u64 + 1), ..Default::default() }.with(I, i as f32).with(N, n as f32);
     match &on {
+        Some(on) if !on.wood.is_empty() && !b.has("at") => out = on_bark(b, on, &keep)?,
         // A swept skin still knows its line. Without a place to stand at, points spread over what can be seen.
         Some(on) if !on.lines.is_empty() && !(on.skin.grid.len() == 1 && (!(b.has("at") || b.has("spacing") || b.has("from")) || b.part("at", "a", -1.0)?.num(&Place::default()) != -1.0)) => {
             let (t, a, from) = (b.part("at", "t", 1.0)?, b.part("at", "a", 0.0)?, b.formula("from", 0.0)?);
@@ -50,9 +51,9 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                         // Round the line, on its skin.
                         let round = a.num(&p);
                         let out_ = Quat::from_axis_angle(way, round * std::f32::consts::TAU) * up;
-                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at).facing(out_), outline: None, seat: Some((l.id, t)) });
+                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at).facing(out_), outline: None, under: None, bark: false, seat: Some((l.id, t)) });
                     } else {
-                        out.push(Point { at, out: up, up: way, place: p.at(at), outline: None, seat: Some((l.id, t)) });
+                        out.push(Point { at, out: up, up: way, place: p.at(at), outline: None, under: None, bark: false, seat: Some((l.id, t)) });
                     }
                 }
             }
@@ -74,7 +75,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let a = a.num(&p);
                     if let Some((at, way, up, q)) = skin.find(t, a, side.num(&p)) {
                         let p = Place { element: p.element, ..q }.with(I, i as f32).with(N, count as f32).with(T, t).with(A, a.rem_euclid(1.0)).with(SIDE, q.of[SIDE]).going(up);
-                        out.push(Point { at, out: way, up, place: p.at(at).facing(way), outline: None, seat: None });
+                        out.push(Point { at, out: way, up, place: p.at(at).facing(way), outline: None, under: None, bark: false, seat: None });
                     }
                 }
             } else {
@@ -94,7 +95,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let q = Place { element: splitmix64(p.element ^ again << 40), ..p }.with(V, again as f32);
                     let at = Vec3::from_array(std::array::from_fn(|k| at[k].num(&q)));
                     if again == 59 || out.iter().zip(&room).all(|(o, other)| o.at.distance(at) >= r + other) {
-                        out.push(Point { at, out: Vec3::Y, up: Vec3::Z, place: p.at(at).facing(Vec3::Y), outline: None, seat: None });
+                        out.push(Point { at, out: Vec3::Y, up: Vec3::Z, place: p.at(at).facing(Vec3::Y), outline: None, under: None, bark: false, seat: None });
                         room.push(r);
                         break;
                     }
@@ -108,6 +109,58 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
     }
     out.retain(|p| keep.num(&p.place) > 0.0);
     Ok(Thing { points: out, ..Default::default() })
+}
+
+/// Over the bark of a tree. That is not there yet, so they stand on plain limbs; what is fused to them moves onto the bark later.
+fn on_bark(b: &Block, on: &Thing, keep: &Field) -> Res<Vec<Point>> {
+    const SIDES: usize = 8;
+    let order: HashMap<u64, usize> = on.wood.iter().enumerate().map(|(i, l)| (l.id, i)).collect();
+    let level = |of: usize| {
+        let (mut l, mut n) = (&on.wood[of], 0);
+        while let Some(up) = l.on.and_then(|o| order.get(&o.0)).filter(|_| n < 16) {
+            (l, n) = (&on.wood[*up], n + 1);
+        }
+        n as f32
+    };
+    let mut skin = Skin::default();
+    for (which, l) in on.wood.iter().enumerate() {
+        let run = run_of(&l.at);
+        let total = run[run.len() - 1].max(1e-9);
+        let level = level(which);
+        let first = skin.m.positions.len() as u32;
+        for (i, v) in run.iter().enumerate() {
+            let (_, way, up, thick) = l.at(&run, v / total);
+            for s in 0..=SIDES {
+                let a = s as f32 / SIDES as f32;
+                let out = Quat::from_axis_angle(way, a * std::f32::consts::TAU) * up;
+                let p = Place { chart: [std::f32::consts::TAU * thick, total], ..l.place }.with(T, v / total).with(A, a).with(V, *v).with(R, thick).with(LEVEL, level);
+                skin.corner(l.at[i] + out * thick, Vec2::ZERO, 0, p.with(K, which as f32), 0);
+                *skin.m.normals.last_mut().unwrap() = out;
+                if i > 0 && s > 0 {
+                    let d = first + (i * (SIDES + 1) + s) as u32;
+                    let c = d - SIDES as u32 - 1;
+                    skin.m.indices.extend([c - 1, c, d, c - 1, d, d - 1]);
+                }
+            }
+        }
+    }
+    let colour = on.bark.colour.as_ref().map(Field::new);
+    let mut out = Vec::new();
+    // `k` says which limb each is on while they are spread.
+    spread(b, &skin, keep, &mut out)?;
+    out.par_iter_mut().for_each(|p| {
+        let l = &on.wood[p.place.of[K] as usize];
+        let (mid, way, _, thick) = l.at(&run_of(&l.at), p.place.of[T]);
+        p.out = (p.at - mid).reject_from(way).normalize_or(p.out);
+        (p.at, p.up) = (mid + p.out * thick, way);
+        let mut place = p.place.at(p.at).facing(p.out).going(way).with(R, thick).with(K, l.place.of[K]);
+        if place.of[LEVEL] == 0.0 {
+            place = place.with(A, (p.out.z.atan2(p.out.x) / std::f32::consts::TAU).rem_euclid(1.0));
+        }
+        (p.place, p.bark, p.seat) = (place, true, Some((l.id, place.of[T])));
+        p.under = colour.as_ref().map(|c| c.at(&place).clamp(Vec3::ZERO, Vec3::ONE));
+    });
+    Ok(out)
 }
 
 /// Evenly over a surface, no two closer than the spacing; or, with only a count, that many anywhere on it.
@@ -131,6 +184,7 @@ fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()>
         let w = [1.0 - x, x * (1.0 - y), x * y];
         let mix = |f: &dyn Fn(usize) -> Vec3| (0..3).map(|k| f(t[k]) * w[k]).sum::<Vec3>();
         let (at, way) = (mix(&|i| skin.m.positions[i]), mix(&|i| skin.m.normals[i]).normalize_or(Vec3::Y));
+        let under = mix(&|i| skin.m.colors[i]);
         let mut p = skin.place[t[0]];
         for k in [T, A, V, 2] {
             p.of[k] = (0..3).map(|j| skin.place[t[j]].of[k] * w[j]).sum();
@@ -138,7 +192,7 @@ fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()>
         let p = Place { element: own, ..p }.at(at).facing(way).with(I, out.len() as f32);
         if let Some(n) = wanted {
             let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
-            out.push(Point { at, out: way, up, place: p.with(N, n), outline: None, seat: None });
+            out.push(Point { at, out: way, up, place: p.with(N, n), outline: None, under: Some(under), bark: false, seat: None });
             continue;
         }
         // What is left out takes no room.
@@ -152,7 +206,7 @@ fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()>
         if free {
             cells.entry(c).or_default().push(out.len());
             let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
-            out.push(Point { at, out: way, up, place: p, outline: None, seat: None });
+            out.push(Point { at, out: way, up, place: p, outline: None, under: Some(under), bark: false, seat: None });
         }
     }
     Ok(())
@@ -215,12 +269,15 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             .collect();
     }
     let picked = |p: &Place| (pick.num(p).max(0.0) as usize).min(what.len() - 1);
-    let given = |name: &str, place: &Place, turn: Quat| -> Res<HashMap<String, Vec3>> {
-        let mut given: HashMap<String, Vec3> = with.iter().map(|(k, f)| ((*k).clone(), f.at(place))).collect();
+    let given = |name: &str, p: &Point, turn: Quat| -> Res<HashMap<String, Vec3>> {
+        let mut given: HashMap<String, Vec3> = with.iter().map(|(k, f)| ((*k).clone(), f.at(&p.place))).collect();
         let home = b.scope.holder(name)?;
         if sylva_core::form_nodes::op_of(&home.group[name]).is_none() {
             given.insert("sky".into(), turn.inverse() * sky);
             given.insert("north".into(), turn.inverse() * north);
+        }
+        if let Some(under) = p.under.filter(|_| home.needs(name).contains("under")) {
+            given.insert("under".into(), under);
         }
         if !std::ptr::eq(home, std::ptr::from_ref(b.scope).cast()) {
             // What the caller was given is handed on, except where the group has a value of its own by that name.
@@ -245,7 +302,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
         .iter()
         .map(|p| {
             let k = picked(&p.place);
-            let given = given(what[k], &p.place, stand(p, &p.place).1)?;
+            let given = given(what[k], p, stand(p, &p.place).1)?;
             if own {
                 jobs.push((&**p, given, None));
                 return Ok(jobs.len() - 1);
@@ -305,7 +362,9 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
         })
         .collect();
     let mut out = Thing { points: at.points.clone(), ..Default::default() };
-    if b.number("fuse", 0.0)? > 0.0 {
+    if b.number("fuse", 0.0)? > 0.0 && points.iter().any(|p| p.bark) {
+        out.set = copies;
+    } else if b.number("fuse", 0.0)? > 0.0 {
         // The surfaces become one, and what they carry themselves stays shared.
         for c in &copies {
             out.skin.join(&c.moved());
@@ -373,6 +432,7 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
         out.limbs.extend(t.limbs.iter().map(|l| Limb { span: (l.span.0 + first, l.span.1 + first), ..l.clone() }));
         out.skin.join(&t.meshed());
         out.copies.extend(t.copies.iter().cloned());
+        out.set.extend(t.set.iter().cloned());
         out.points.extend(t.points.iter().cloned());
         out.lines.extend(t.lines.iter().cloned());
         if out.wood.is_empty() {
@@ -470,7 +530,7 @@ pub(super) fn voronoi(b: &Block) -> Res<Thing> {
             let place = Place { element: splitmix64(b.seed ^ i as u64), ..Default::default() }.with(I, i as f32).with(N, n as f32);
             let at = Vec3::new(c.x - w * 0.5, c.y, 0.0);
             let at = at + Vec3::Z * depth.num(&place.at(at));
-            Some(Point { at, out: Vec3::Z, up: Vec3::Y, place: place.at(at).with(sylva_core::formula::R, area.sqrt()), outline: Some(Arc::new(line)), seat: None })
+            Some(Point { at, out: Vec3::Z, up: Vec3::Y, place: place.at(at).with(sylva_core::formula::R, area.sqrt()), outline: Some(Arc::new(line)), under: None, bark: false, seat: None })
         })
         .collect();
     Ok(Thing { points, ..Default::default() })

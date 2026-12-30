@@ -1,7 +1,7 @@
 # Rubber Tree (Hevea brasiliensis). A slim plantation tree with a clean pale mottled trunk and a high airy crown of three-fingered hanging leaves in tufts.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/rubber_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "rubber_tree"
 display_name = "Rubber Tree (Hevea brasiliensis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.27, 0.24, 0.2]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.14, 0.115, 0.09] # cracks, linear RGB [0..1]
 upper_color = [0.3, 0.27, 0.225]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

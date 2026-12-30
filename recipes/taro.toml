@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Taro (Colocasia esculenta) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "taro"
 display_name = "Taro (Colocasia esculenta)"
 family = "herbaceous"

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Swiss Cheese Plant (Monstera deliciosa) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "monstera"
 display_name = "Swiss Cheese Plant (Monstera deliciosa)"
 family = "vine"

@@ -1,7 +1,7 @@
 # Balsam Fir (Abies balsamea). Slim regular spire, smooth grey bark, flat blunt needles, upright purple-grey cones near the top.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/balsam_fir.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "balsam_fir"
 display_name = "Balsam Fir (Abies balsamea)"
 family = "conifer"

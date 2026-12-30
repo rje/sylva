@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Broadleaf Arrowhead (Sagittaria latifolia) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/broadleaf_arrowhead.toml.
-recipe_version = 5
+recipe_version = 6
 id = "broadleaf_arrowhead"
 display_name = "Broadleaf Arrowhead (Sagittaria latifolia)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # ZZ Plant (Zamioculcas zamiifolia). Wands with swollen feet, each one leaf, that lean out to all sides with two rows of polished dark leaflets.
 # Sizes come from the sources in quality/species/zz_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "zz_plant"
 display_name = "ZZ Plant (Zamioculcas zamiifolia)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Blue Grama (Bouteloua gracilis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/blue_grama.toml.
-recipe_version = 5
+recipe_version = 6
 id = "blue_grama"
 display_name = "Blue Grama (Bouteloua gracilis)"
 family = "herbaceous"

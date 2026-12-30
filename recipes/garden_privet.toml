@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Garden Privet (Ligustrum ovalifolium) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "garden_privet"
 display_name = "Garden Privet (Ligustrum ovalifolium)"
 family = "shrub"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Bladder Wrack (Fucus vesiculosus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/bladder_wrack.toml.
-recipe_version = 5
+recipe_version = 6
 id = "bladder_wrack"
 display_name = "Bladder Wrack (Fucus vesiculosus)"
 family = "herbaceous"

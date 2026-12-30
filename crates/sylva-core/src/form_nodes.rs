@@ -32,7 +32,7 @@ pub const OPS: [(&str, &[&str]); 19] = [
     ("reach", &["@from", "@to", "thick", "split", "crook", "step", "low"]),
     ("grow", &["@from", "@to", "step", "see", "near", "toward", "flat", "crook", "where", "sprout", "thick", "shoulder", "ease", "keep"]),
     ("points", &["@on", "at", "count", "spacing", "apart", "where", "from", "face"]),
-    ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section", "join"]),
+    ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section", "join", "soft", "high"]),
     ("revolve", &["@line", "radius", "angle", "sides", "panels", "thick", "open"]),
     ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror", "columns", "pace", "ahead", "lift", "rings", "cuts", "cut", "gap", "tips", "droop"]),
     ("bend", &["@what", "@along"]),
@@ -173,8 +173,8 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
 }
 
 /// What every graph is given, besides the names in `[individuals]`. `sky` is the way up and `north` a level direction, seen
-/// from inside the group that asks. `dead` is 1 for a plant that died.
-pub const GIVEN: [&str; 16] = ["sky", "north", "height", "trunk_radius", "crown_radius", "age", "dead", "spring", "summer", "autumn", "winter", "base", "crevice", "upper_bark", "leaf", "accent"];
+/// from inside the group that asks, and `under` the colour of what a copy was put on. `dead` is 1 for a plant that died.
+pub const GIVEN: [&str; 17] = ["sky", "north", "under", "height", "trunk_radius", "crown_radius", "age", "dead", "spring", "summer", "autumn", "winter", "base", "crevice", "upper_bark", "leaf", "accent"];
 
 /// A formula from however it is written.
 pub fn read(input: &NodeInput) -> Res<Formula> {

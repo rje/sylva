@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Torch Ginger (Etlingera elatior) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "torch_ginger"
 display_name = "Torch Ginger (Etlingera elatior)"
 family = "herbaceous"

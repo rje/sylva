@@ -1,7 +1,7 @@
 # Flowering Dogwood (Cornus florida). A low, wide tree in level layers, white in April with four broad bracts round each button of flowers.
 # Sizes come from the sources in quality/species/flowering_dogwood.toml.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "flowering_dogwood"
 display_name = "Flowering Dogwood (Cornus florida)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.21, 0.175, 0.15] # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.2, 0.17, 0.145] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.88
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

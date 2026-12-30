@@ -1,7 +1,7 @@
 # Mango (Mangifera indica). Very dense dark dome made of drooping rosettes of long narrow leaves, fruit on long stalks.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "mango_tree"
 display_name = "Mango (Mangifera indica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.165, 0.14, 0.12]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.055, 0.045, 0.04] # cracks, linear RGB [0..1]
 upper_color = [0.21, 0.185, 0.16] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

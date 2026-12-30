@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Velvet Shank (Flammulina velutipes) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/velvet_shank.toml. The parts and what grows on them are in [assembly].
-recipe_version = 5
+recipe_version = 6
 id = "velvet_shank"
 display_name = "Velvet Shank (Flammulina velutipes)"
 family = "fungi"

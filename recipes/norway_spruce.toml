@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Norway Spruce (Picea abies) (conifer family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "norway_spruce"
 display_name = "Norway Spruce (Picea abies)"
 family = "conifer"                # botanical family taxonomy id

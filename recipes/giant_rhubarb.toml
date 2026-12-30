@@ -1,7 +1,7 @@
 # Giant Rhubarb (Gunnera tinctoria). Thick spiny stalks from the ground, each with a lobed, toothed, puckered leaf as wide as a table, and stout upright cobs of flowers among them.
 # Sizes come from the sources in quality/species/giant_rhubarb.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "giant_rhubarb"
 display_name = "Giant Rhubarb (Gunnera tinctoria)"
 family = "herbaceous"

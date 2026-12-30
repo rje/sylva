@@ -245,6 +245,11 @@ fn cut(asset: &mut GeneratedAsset, r: &SpeciesRecipe) {
             }
         }
     }
+    if saw_cut.laid.is_none() {
+        // What stands below the saw stays on or beside the stump.
+        let root = |i: usize| upright.branches.role.get(g.organs.host_branch[i].0 as usize) == Some(&BranchRole::Root);
+        keep.extend((0..g.organs.len()).filter(|&i| !above(g.organs.position[i]) && (!hosts[i] || root(i))));
+    }
     g.organs.keep(&keep);
     g.organs.bone_id.fill(BoneId::INVALID);
     if let Some(l) = &mut g.limbs {

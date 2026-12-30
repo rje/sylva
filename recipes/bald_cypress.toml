@@ -1,7 +1,7 @@
 # Bald Cypress (Taxodium distichum). Swollen fluted foot on a straight trunk, feathery two-ranked needles that turn rust in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "bald_cypress"
 display_name = "Bald Cypress (Taxodium distichum)"
 family = "conifer"
@@ -26,16 +26,6 @@ base_color = [0.27, 0.2, 0.155]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.05, 0.03] # cracks, linear RGB [0..1]
 upper_color = [0.25, 0.165, 0.12] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.9
-
-[collar]
-top = { fixed = 4.2 }             # height of the sculpted base (m)
-boughs = false
-
-[collar.knees]                    # woody cones that stand up from the roots
-count = 26.0
-height = [0.12, 0.85]             # (m)
-width = [0.34, 0.6]               # at the ground, as a share of the height
-reach = [0.2, 3.4]                # distance from the trunk (m)
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -80,6 +70,10 @@ w_tier = "floor(i / 3)"
 w_high = "0.16 + 0.832 * (max(0, w_tier + 0.76 * hash(w_tier, 1) - 0.38) / tiers) ^ 0.94"
 w_long = "reach_ * rand(0.45, 0.75)"
 bole = "trunk_radius * grown"
+knee_tall = "mix(0.12, 0.85, rand(0, 1) ^ 1.8)"
+knee_far = "mix(0.2, 3.4, rand(0, 1) ^ 1.3)"
+knee_out = "0.95 * 2 * bole + knee_far"
+knee_way = "draw(0, 6.2832) + 6.2832 / 7 * (i - 7 * floor(i / 7)) + rand(-1, 1) * (0.1 + 0.5 / max(1, knee_far))"
 root_way = "draw(0, 6.2832) + 6.2832 * (k + rand(-0.3, 0.3)) / 6"
 root_r = "bole * rand(0.34, 0.52) * (1 - 0.35 * t)"
 root_out = "bole * (0.62 + rand(1.037, 2.074) * t ^ 1.25)"
@@ -168,11 +162,13 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 
 moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground, with 8 hollows that fade out 4 m up.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.75 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall)) + 0.12 * foot * clamp(1 - max(0, y) / 4) ^ 0.8 * wave(8 * a)"
+high = 4.2
 
 [nodes.bark.shaped]
 op = "displace"
@@ -285,9 +281,54 @@ size = "0.85 * share"
 with = { light = "(floor(4 * clamp(0.95, 0, 0.99)) + 0.5) / 4" }
 variants = 3
 
+# Woody cones that stand up from a few long roots.
+[nodes.knees_at]
+op = "points"
+count = "26 * clamp((age - 0.25) / 0.6) * draw(0.7, 1.3)"
+at = { x = "knee_out * cos(knee_way)", z = "knee_out * sin(knee_way)" }
+apart = "0.29 * knee_tall"
+
+[nodes.knees]
+op = "copy"
+what = "@knee"
+at = "@knees_at"
+size = "knee_tall"
+turn = "rand(0, 360)"
+lean = "rand(-6, 6)"
+variants = 6
+
+[nodes.standing]
+op = "part"
+what = "@knees"
+still = true
+
 [nodes.out]
 op = "merge"
-of = ["@bark", "@sprays", "@uppers", "@ends", "@tassels", "@cones", "@top"]
+of = ["@bark", "@sprays", "@uppers", "@ends", "@tassels", "@cones", "@top", "@standing"]
+
+# A knee one metre high: wide at the foot, with a round knob.
+[nodes.knee]
+wide_ = "draw(0.17, 0.3)"
+lobes = "floor(draw(2, 4.99))"
+
+[nodes.knee.side]
+op = "line"
+length = 0
+steps = 12
+shift = "rgb(0, 1.2 * t - 0.2, wide_ * (0.45 + 0.55 * (1 - t) ^ 1.6) * sqrt(max(0, 1 - (max(0, t - 0.8) / 0.2) ^ 2)))"
+
+[nodes.knee.skin]
+op = "revolve"
+line = "@side"
+sides = 18
+radius = "1 + 0.1 * wave(lobes * a + 0.22 * t) * (1 - 0.5 * t)"
+
+[nodes.knee.out]
+op = "paint"
+what = "@skin"
+to = "wood"
+colour = "base * (0.8 + 0.25 * t)"
+uv = ["2 * a", "0.5 * y"]
 
 # A short shoot with its cones.
 [nodes.cone_twig]

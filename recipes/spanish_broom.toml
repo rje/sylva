@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Spanish Broom (Spartium junceum) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "spanish_broom"
 display_name = "Spanish Broom (Spartium junceum)"
 family = "shrub"

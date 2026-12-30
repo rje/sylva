@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Maize (Zea mays) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "maize"
 display_name = "Maize (Zea mays)"
 family = "grass"

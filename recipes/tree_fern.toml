@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Soft Tree Fern (Dicksonia antarctica) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "tree_fern"
 display_name = "Soft Tree Fern (Dicksonia antarctica)"
 family = "fern"                   # botanical family taxonomy id

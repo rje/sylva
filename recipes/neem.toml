@@ -1,7 +1,7 @@
 # Neem (Azadirachta indica). Dense round crown of drooping feathery leaves with curved saw-toothed leaflets, on a short stout dark trunk.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/neem.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "neem"
 display_name = "Neem (Azadirachta indica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.17, 0.145, 0.12]
 crevice_color = [0.06, 0.048, 0.04]
 upper_color = [0.2, 0.175, 0.145]  # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false

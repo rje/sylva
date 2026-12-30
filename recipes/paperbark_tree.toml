@@ -1,7 +1,7 @@
 # Broad-leaved Paperbark (Melaleuca quinquenervia). Pale trunks in layers of torn paper, a narrow broken grey-green crown, short creamy bottlebrushes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "paperbark_tree"
 display_name = "Broad-leaved Paperbark (Melaleuca quinquenervia)"
 family = "broadleaf"
@@ -26,27 +26,6 @@ base_color = [0.5, 0.45, 0.375]    # lower trunk, linear RGB [0..1]
 crevice_color = [0.37, 0.295, 0.225] # cracks, linear RGB [0..1]
 upper_color = [0.6, 0.56, 0.48]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.9
-
-[[bark.peel]]                       # sheets of paper that hang and roll
-per_m2 = 10.0
-length = [0.10, 0.40]
-width = [0.05, 0.16]
-curl = [0.0, 0.25]
-along = true
-hang = 0.6
-wood = [0.06, 9.0]
-inner_color = [0.55, 0.35, 0.23]
-
-[[bark.peel]]
-per_m2 = 30.0
-length = [0.04, 0.12]
-width = [0.08, 0.3]
-curl = [0.2, 0.7]
-wood = [0.06, 9.0]
-inner_color = [0.55, 0.36, 0.25]
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter
@@ -237,9 +216,135 @@ size = "share * rand(0.8, 1.2)"
 with = { bearing = "bears", light = "mix((floor(4 * min(lit, 0.99)) + 0.5) / 4, 0.6, bears)" }
 variants = 3
 
+# Strips of bark that come off downward and hang.
+[nodes.strips_at]
+op = "points"
+on = "@bark"
+spacing = 0.2387
+where = "(r > 0.06) * (y > 0.3) * (level < 3) * (rand(0, 1) < 0.6)"
+
+[nodes.strips]
+op = "copy"
+what = "@strip"
+at = "@strips_at"
+frame = "-way"
+fuse = true
+
+# Curls of thin bark that come off round the wood.
+[nodes.curls_at]
+op = "points"
+on = "@bark"
+spacing = 0.1378
+where = "(r > 0.06) * (y > 0.3) * (level < 3) * (rand(0, 1) < 0.6)"
+
+[nodes.curls]
+op = "copy"
+what = "@curl"
+at = "@curls_at"
+frame = "(1 - 2 * (rand(0, 1) < 0.5)) * rgb(way.y * nz - way.z * ny, way.z * nx - way.x * nz, way.x * ny - way.y * nx)"
+fuse = true
+
 [nodes.out]
 op = "merge"
-of = ["@bark", "@twigs"]
+of = ["@bark", "@twigs", "@strips", "@curls"]
+
+# One piece: it comes off along Y, and its outer side looks along Z. `under` is the colour of the bark there.
+[nodes.strip]
+long_ = "draw(0.1, 0.4)"
+wide_ = "draw(0.05, 0.16)"
+sway_ = "draw(-1, 1)"
+turned = "360 * draw(0, 0.25) * t * t"
+q_ = "(0.5 - q) * (1 - 2 * k)"
+less = "mix(1, 0.12, k)"
+torn = "0.45 * long_ * min(1, 1.5 * wide_ / long_) * noise(4 * q_ + draw(0, 99), 3.1, 0)"
+
+[nodes.strip.flat]
+op = "line"
+length = "long_"
+rise = 90
+steps = 6
+
+[nodes.strip.sheet]
+op = "sweep"
+line = "@flat"
+panels = 2
+sides = 6
+section = ["q_ * wide_ * (1 - 0.3 * t)", "-0.001 * sin(3.1416 * q) * (0.5 - k)"]
+
+[nodes.strip.ragged]
+op = "displace"
+what = "@sheet"
+along = "rgb(0, -1, 0)"
+by = "torn * t * t"
+
+[nodes.strip.roll]
+op = "line"
+start = "rgb(0, 0, -0.002)"
+length = "long_"
+steps = 12
+rise = "90 - turned"
+toward = "0.15 * rgb(0, 0, 1) - sky"
+pull = "0.6 * t"
+
+[nodes.strip.rolled]
+op = "bend"
+what = "@ragged"
+along = "@roll"
+
+[nodes.strip.out]
+op = "paint"
+what = "@rolled"
+to = "wood"
+colour = "mix(under * (1 + 0.08 * t), rgb(0.55, 0.35, 0.23) * draw(0.85, 1.15), k)"
+uv = ["q_ * wide_ * less", "t * long_ * less"]
+
+# One piece: it comes off along Y, and its outer side looks along Z. `under` is the colour of the bark there.
+[nodes.curl]
+long_ = "draw(0.04, 0.12)"
+wide_ = "draw(0.08, 0.3)"
+sway_ = "draw(-1, 1)"
+turned = "360 * draw(0.2, 0.7) * t * t"
+q_ = "(0.5 - q) * (1 - 2 * k)"
+less = "mix(1, 0.12, k)"
+torn = "0.45 * long_ * min(1, 1.5 * wide_ / long_) * noise(4 * q_ + draw(0, 99), 3.1, 0)"
+
+[nodes.curl.flat]
+op = "line"
+length = "long_"
+rise = 90
+steps = 8
+
+[nodes.curl.sheet]
+op = "sweep"
+line = "@flat"
+panels = 2
+sides = 6
+section = ["q_ * wide_ * (1 - 0.3 * t)", "-0.001 * sin(3.1416 * q) * (0.5 - k)"]
+
+[nodes.curl.ragged]
+op = "displace"
+what = "@sheet"
+along = "rgb(0, -1, 0)"
+by = "torn * t * t"
+
+[nodes.curl.roll]
+op = "line"
+start = "rgb(0, 0, -0.002)"
+length = "long_"
+steps = 16
+rise = "90 - turned"
+
+[nodes.curl.rolled]
+op = "bend"
+what = "@ragged"
+along = "@roll"
+
+[nodes.curl.out]
+op = "paint"
+what = "@rolled"
+to = "wood"
+colour = "mix(under * (1 + 0.08 * t), rgb(0.55, 0.36, 0.25) * draw(0.85, 1.15), k)"
+uv = ["t * long_ * less", "q_ * wide_ * less"]
 
 # A twig along Y with its upper side along Z. `light` is how sunny it stands, `bearing` whether it flowers and fruits.
 [nodes.twig]

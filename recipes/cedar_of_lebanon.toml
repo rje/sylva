@@ -1,7 +1,7 @@
 # Cedar of Lebanon (Cedrus libani). An old tree: massive low trunk, heavy limbs, and dark foliage in broad level plates with sky between them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cedar_of_lebanon.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "cedar_of_lebanon"
 display_name = "Cedar of Lebanon (Cedrus libani)"
 family = "conifer"
@@ -26,9 +26,6 @@ base_color = [0.105, 0.088, 0.075]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.04, 0.032, 0.028] # cracks, linear RGB [0..1]
 upper_color = [0.125, 0.11, 0.095] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

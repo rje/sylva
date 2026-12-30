@@ -1,7 +1,7 @@
 # Red-edged Dracaena (Dracaena reflexa var. angustifolia, sold as Dracaena marginata). Thin bare grey canes of different heights, each with one round mop of very narrow red-edged leaves.
 # Sizes come from the sources in quality/species/red_edged_dracaena.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "red_edged_dracaena"
 display_name = "Red-edged Dracaena (Dracaena reflexa var. angustifolia)"
 family = "herbaceous"

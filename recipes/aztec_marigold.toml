@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Aztec Marigold (Tagetes erecta) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/aztec_marigold.toml.
-recipe_version = 5
+recipe_version = 6
 id = "aztec_marigold"
 display_name = "Aztec Marigold (Tagetes erecta)"
 family = "herbaceous"

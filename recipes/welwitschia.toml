@@ -1,6 +1,6 @@
 # Welwitschia (Welwitschia mirabilis). Sizes come from the sources in quality/species/welwitschia.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "welwitschia"
 display_name = "Welwitschia (Welwitschia mirabilis)"
 family = "succulent"

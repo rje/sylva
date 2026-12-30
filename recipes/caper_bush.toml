@@ -1,7 +1,7 @@
 # Caper Bush (Capparis spinosa). Low sprawling heap of long arching shoots with round grey-green leaves in two rows, hooked spines at their feet, and big white flowers with a brush of violet stamens.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/caper_bush.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "caper_bush"
 display_name = "Caper Bush (Capparis spinosa)"
 family = "shrub"

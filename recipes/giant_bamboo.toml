@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Giant Bamboo (Phyllostachys bambusoides) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "giant_bamboo"
 display_name = "Giant Bamboo (Phyllostachys bambusoides)"
 family = "grass"                  # botanical family taxonomy id

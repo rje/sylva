@@ -2,7 +2,7 @@
 # Sizes come from the sources in quality/species/frankincense_tree.toml.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "frankincense_tree"
 display_name = "Frankincense Tree (Boswellia sacra)"
 family = "broadleaf"
@@ -26,17 +26,6 @@ base_color = [0.25, 0.21, 0.16]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.19, 0.12, 0.075]  # cracks, linear RGB [0..1]
 upper_color = [0.25, 0.195, 0.135]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.75
-
-[[bark.peel]]                       # sheets of paper
-per_m2 = 45.0
-length = [0.03, 0.14]
-width = [0.03, 0.16]
-curl = [0.3, 1.0]
-wood = [0.03, 9.0]
-inner_color = [0.5, 0.27, 0.14]
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -265,9 +254,71 @@ size = "share * rand(0.8, 1.2)"
 with = { bearing = "bears", light = "mix((floor(4 * min(lit, 0.99)) + 0.5) / 4, 0.6, bears)" }
 variants = 3
 
+# Curls of thin bark that come off round the wood.
+[nodes.curls_at]
+op = "points"
+on = "@bark"
+spacing = 0.1125
+where = "(r > 0.03) * (y > 0.3) * (level < 3) * (rand(0, 1) < 0.6)"
+
+[nodes.curls]
+op = "copy"
+what = "@curl"
+at = "@curls_at"
+frame = "(1 - 2 * (rand(0, 1) < 0.5)) * rgb(way.y * nz - way.z * ny, way.z * nx - way.x * nz, way.x * ny - way.y * nx)"
+fuse = true
+
 [nodes.out]
 op = "merge"
-of = ["@bark", "@twigs"]
+of = ["@bark", "@twigs", "@curls"]
+
+# One piece: it comes off along Y, and its outer side looks along Z. `under` is the colour of the bark there.
+[nodes.curl]
+long_ = "draw(0.03, 0.14)"
+wide_ = "draw(0.03, 0.16)"
+sway_ = "draw(-1, 1)"
+turned = "360 * draw(0.3, 1) * t * t"
+q_ = "(0.5 - q) * (1 - 2 * k)"
+less = "mix(1, 0.12, k)"
+torn = "0.45 * long_ * min(1, 1.5 * wide_ / long_) * noise(4 * q_ + draw(0, 99), 3.1, 0)"
+
+[nodes.curl.flat]
+op = "line"
+length = "long_"
+rise = 90
+steps = 11
+
+[nodes.curl.sheet]
+op = "sweep"
+line = "@flat"
+panels = 2
+sides = 6
+section = ["q_ * wide_ * (1 - 0.3 * t)", "-0.001 * sin(3.1416 * q) * (0.5 - k)"]
+
+[nodes.curl.ragged]
+op = "displace"
+what = "@sheet"
+along = "rgb(0, -1, 0)"
+by = "torn * t * t"
+
+[nodes.curl.roll]
+op = "line"
+start = "rgb(0, 0, -0.002)"
+length = "long_"
+steps = 22
+rise = "90 - turned"
+
+[nodes.curl.rolled]
+op = "bend"
+what = "@ragged"
+along = "@roll"
+
+[nodes.curl.out]
+op = "paint"
+what = "@rolled"
+to = "wood"
+colour = "mix(under * (1 + 0.08 * t), rgb(0.5, 0.27, 0.14) * draw(0.85, 1.15), k)"
+uv = ["t * long_ * less", "q_ * wide_ * less"]
 
 # A twig along Y with its upper side along Z. `light` is how sunny it stands, `bearing` whether it flowers and fruits.
 [nodes.twig]

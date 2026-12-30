@@ -1,7 +1,7 @@
 # Crape Myrtle (Lagerstroemia indica). Several smooth, patchy, sinewy stems from one foot, spreading like a vase, and crinkled pink flowers in full panicles at the ends of all shoots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/crape_myrtle.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "crape_myrtle"
 display_name = "Crape Myrtle (Lagerstroemia indica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.42, 0.32, 0.24]
 crevice_color = [0.33, 0.22, 0.15]
 upper_color = [0.46, 0.38, 0.3]
 roughness = 0.6
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

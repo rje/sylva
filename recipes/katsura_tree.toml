@@ -1,7 +1,7 @@
 # Katsura Tree (Cercidiphyllum japonicum). Several steep stems from one foot under a fine airy dome of small round heart-footed leaves in pairs, apricot yellow in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/katsura_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "katsura_tree"
 display_name = "Katsura Tree (Cercidiphyllum japonicum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.25, 0.215, 0.18]
 crevice_color = [0.1, 0.08, 0.065]
 upper_color = [0.27, 0.24, 0.205]
 roughness = 0.85
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

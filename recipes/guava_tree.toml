@@ -1,7 +1,7 @@
 # Guava (Psidium guajava). A small, low-forking crooked tree with smooth copper-brown bark that peels in thin flakes and leaves pale green patches, ribbed oblong leaves in pairs, and yellow-green fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/guava_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "guava_tree"
 display_name = "Guava (Psidium guajava)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.118, 0.045, 0.02]
 crevice_color = [0.19, 0.21, 0.13]
 upper_color = [0.125, 0.062, 0.032]
 roughness = 0.6
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = false                  # true drops foliage in winter

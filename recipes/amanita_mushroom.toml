@@ -1,7 +1,7 @@
 # Fly Agaric (Amanita muscaria) — Fungi family recipe
 # `[bark]` styles the fleshy stipe/stem, `accent_color` sets the crimson cap albedo (linear RGB [0..1]).
 # `[foliage]` is optional for fungi and omitted here (defaults apply cleanly).
-recipe_version = 5
+recipe_version = 6
 id = "amanita_mushroom"
 display_name = "Fly Agaric (Amanita muscaria)"
 family = "fungi"

@@ -1,7 +1,7 @@
 # Eastern Hemlock (Tsuga canadensis). Soft broad cone of lacy drooping sprays: tiny flat needles in two rows and small hanging cones at the twig ends.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_hemlock.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "eastern_hemlock"
 display_name = "Eastern Hemlock (Tsuga canadensis)"
 family = "conifer"

@@ -1,6 +1,6 @@
 # Bird's Nest Fern (Asplenium nidus). A funnel of undivided, wavy, glossy straps with dark midribs around a brown nest.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "bird_nest_fern"
 display_name = "Bird's Nest Fern (Asplenium nidus)"
 family = "fern"

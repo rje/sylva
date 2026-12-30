@@ -24,9 +24,6 @@ pub fn table_of(r: &SpeciesRecipe) -> Result<Value, toml::ser::Error> {
         add("wind", Value::try_from(r.wind)?);
         add("lod", Value::try_from(r.lod)?);
         add("static", Value::Boolean(r.is_static));
-        if r.is_tree() {
-            add("collar", Value::try_from(&r.collar)?);
-        }
     }
     Ok(v)
 }

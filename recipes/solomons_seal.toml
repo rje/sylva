@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Solomon's Seal (Polygonatum multiflorum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/solomons_seal.toml.
-recipe_version = 5
+recipe_version = 6
 id = "solomons_seal"
 display_name = "Solomon's Seal (Polygonatum multiflorum)"
 family = "herbaceous"

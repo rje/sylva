@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Borage (Borago officinalis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/borage.toml.
-recipe_version = 5
+recipe_version = 6
 id = "borage"
 display_name = "Borage (Borago officinalis)"
 family = "herbaceous"

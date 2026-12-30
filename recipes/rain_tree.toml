@@ -1,7 +1,7 @@
 # Rain Tree (Samanea saman). An enormous shallow umbrella on a short thick trunk, a thin roof of ferny leaves with pink powder-puffs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "rain_tree"
 display_name = "Rain Tree (Samanea saman)"
 family = "broadleaf"
@@ -26,9 +26,6 @@ crevice_color = [0.08, 0.07, 0.06] # cracks, linear RGB [0..1]
 upper_color = [0.27, 0.25, 0.225] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
 tile = 1.7                        # width of bark that one repeat of the texture covers (m)
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

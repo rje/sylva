@@ -1,7 +1,7 @@
 # Peach (Prunus persica). Small, low, spreading tree; long narrow folded hanging leaves; velvety round red and yellow peaches; pink flowers on bare wood.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/peach_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "peach_tree"
 display_name = "Peach (Prunus persica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.17, 0.135, 0.115]
 crevice_color = [0.075, 0.055, 0.045]
 upper_color = [0.2, 0.15, 0.12]
 roughness = 0.75
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

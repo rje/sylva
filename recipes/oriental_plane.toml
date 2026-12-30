@@ -1,7 +1,7 @@
 # Oriental Plane (Platanus orientalis). Lower and wider than a London plane: a very thick trunk, limbs that spread far, leaves cut past the middle into narrow lobes, strings of 3 to 6 balls.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/oriental_plane.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "oriental_plane"
 display_name = "Oriental Plane (Platanus orientalis)"
 family = "broadleaf"
@@ -26,9 +26,6 @@ crevice_color = [0.085, 0.066, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.42, 0.39, 0.3]   # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.75
 tile = 2.0                        # width of bark that one repeat of the texture covers (m)
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

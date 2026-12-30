@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Echeveria Rosette (Echeveria elegans) (succulent family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "echeveria_rosette"
 display_name = "Echeveria Rosette (Echeveria elegans)"
 family = "succulent"              # botanical family taxonomy id

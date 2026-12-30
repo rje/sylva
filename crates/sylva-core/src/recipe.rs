@@ -155,9 +155,6 @@ pub struct SpeciesRecipe {
 
     pub growth: GrowthParams,
     pub bark: BarkParams,
-    /// Where roots and boughs grow out of the trunk of a tree.
-    #[serde(default, skip_serializing_if = "CollarParams::is_default")]
-    pub collar: CollarParams,
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
@@ -286,11 +283,6 @@ impl SpeciesRecipe {
             return None;
         }
         Some("nothing says how to build this plant: it needs [nodes]".into())
-    }
-
-    /// Tables that this plant's builder does not read.
-    pub fn idle_tables(&self) -> Vec<&'static str> {
-        if self.is_tree() || CollarParams::is_default(&self.collar) { Vec::new() } else { vec!["collar"] }
     }
 
     pub fn to_toml(&self) -> Result<String, toml::ser::Error> {
@@ -478,48 +470,6 @@ pub struct BarkParams {
     /// The old wood inside it. The same colour for trees whose heartwood does not show.
     #[serde(default = "default_heart", skip_serializing_if = "is_default_heart")]
     pub heart_color: [f32; 3],
-    /// Bark that comes off the wood in curls, strips or plates.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub peel: Vec<Peel>,
-}
-
-/// One kind of loose bark.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(default, deny_unknown_fields)]
-pub struct Peel {
-    /// Pieces per square metre of all bark; those that fall on wood outside `wood` are left out.
-    pub per_m2: f32,
-    /// How far a piece has come off, least and most, in metres.
-    pub length: [f32; 2],
-    /// Width of a piece across that way, least and most, in metres.
-    pub width: [f32; 2],
-    /// How far it rolls up on the way to its end, least and most, in turns.
-    pub curl: [f32; 2],
-    /// They come off down the stem instead of round it.
-    pub along: bool,
-    /// How far they hang down of their own weight: 0 = not at all, 1 = the end hangs straight.
-    pub hang: f32,
-    /// How much narrower the loose end is, as a share.
-    pub taper: f32,
-    /// How uneven that end is, as a share of the length. Long narrow pieces are less uneven.
-    pub ragged: f32,
-    /// Thickness in metres.
-    pub thickness: f32,
-    /// Radius of the thinnest and of the thickest wood that sheds it, in metres.
-    pub wood: [f32; 2],
-    /// Height above the ground from which it does, in metres.
-    pub above: f32,
-    /// Colour of the side that lay on the wood.
-    pub inner_color: [f32; 3],
-}
-
-impl Default for Peel {
-    fn default() -> Self {
-        Self {
-            per_m2: 5.0, length: [0.03, 0.12], width: [0.05, 0.2], curl: [0.2, 0.8], along: false, hang: 0.0, taper: 0.3, ragged: 0.45,
-            thickness: 0.001, wood: [0.03, 9.0], above: 0.3, inner_color: [0.45, 0.27, 0.16],
-        }
-    }
 }
 
 fn default_roughness() -> f32 { 0.88 }
@@ -536,141 +486,6 @@ fn default_wood() -> [f32; 3] { [0.56, 0.39, 0.22] }
 fn default_heart() -> [f32; 3] { [0.40, 0.235, 0.115] }
 fn is_default_wood(c: &[f32; 3]) -> bool { *c == default_wood() }
 fn is_default_heart(c: &[f32; 3]) -> bool { *c == default_heart() }
-
-/// How far up the sculpted base of a tree reaches, in metres.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(untagged, deny_unknown_fields)]
-pub enum CollarTop {
-    /// Always the same height.
-    Fixed { fixed: f32 },
-    /// A number of trunk radii, but at least `min`.
-    Radii { radii: f32, min: f32 },
-    /// Above the lowest bough, within `min`, `max` and a share of the trunk's height; `without_bough` if there is none.
-    AboveBough {
-        above_bough: f32,
-        min: f32,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        max: Option<f32>,
-        #[serde(default, skip_serializing_if = "Option::is_none")]
-        max_share: Option<f32>,
-        without_bough: f32,
-    },
-}
-
-/// Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct Planks {
-    /// Height at which a wall leaves the trunk, least and most.
-    pub height: [f32; 2],
-    /// How far a wall runs out from the trunk's face, least and most.
-    pub reach: [f32; 2],
-    /// Thickness of a wall's crest.
-    pub thickness: f32,
-}
-
-/// Cones of wood that rise from the roots into the air: knees, breathing roots.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(default, deny_unknown_fields)]
-pub struct Knees {
-    /// How many stand round a grown tree. Saplings have none.
-    pub count: f32,
-    /// Height, least and most, in metres. Most are low.
-    pub height: [f32; 2],
-    /// Width at the ground as a share of the height, least and most.
-    pub width: [f32; 2],
-    /// Width of the round top as a share of the width at the ground.
-    pub knob: f32,
-    /// How far from the trunk they stand, least and most, in metres.
-    pub reach: [f32; 2],
-    /// Number of roots that they stand along.
-    pub rows: u32,
-    /// Colour, if it differs from the foot of the trunk.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub color: Option<[f32; 3]>,
-}
-
-impl Default for Knees {
-    fn default() -> Self {
-        Self { count: 20.0, height: [0.12, 0.7], width: [0.35, 0.6], knob: 0.45, reach: [0.3, 3.0], rows: 7, color: None }
-    }
-}
-
-/// A second sculpted piece round the boughs above the base.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct CollarUpper {
-    /// Takes in boughs from this far below the lowest one, in metres.
-    pub below: f32,
-    /// Takes in boughs up to this far above the lowest one, in metres.
-    pub above: f32,
-    /// The most boughs it takes in, counted from the lowest.
-    pub boughs: u32,
-    /// Width of the blend between bough and trunk: share of the bough's radius, least and most in metres.
-    #[serde(default = "default_upper_blend")]
-    pub blend: [f32; 3],
-    /// Size of the sculpting grid's cells in metres.
-    #[serde(default = "default_upper_cell")]
-    pub cell: f32,
-}
-
-fn default_upper_blend() -> [f32; 3] { [1.85, 0.11, 0.24] }
-fn default_upper_cell() -> f32 { 0.028 }
-
-/// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
-#[serde(default, deny_unknown_fields)]
-pub struct CollarParams {
-    /// Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.
-    pub acute: bool,
-    /// Whether boughs that leave the trunk low down are sculpted into its base.
-    pub boughs: bool,
-    /// How far up the sculpted base reaches; if absent, just past the lowest boughs.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub top: Option<CollarTop>,
-    /// Whether a trunk of up to 6.5 m may be sculpted in one piece.
-    pub whole_trunk: bool,
-    /// Makes the roots of `growth.exposed_roots` upright walls.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub planks: Option<Planks>,
-    /// Woody cones that stand up from the roots around the trunk.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub knees: Option<Knees>,
-    /// Second-order limbs from this radius in metres up are sculpted into the base too.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub limbs_from: Option<f32>,
-    /// Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub blend: Option<[f32; 4]>,
-    /// Whether second-order branches near the trunk are sculpted into the boughs they grow on.
-    pub second_order: bool,
-    /// A second sculpted piece round the boughs higher up.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub upper: Option<CollarUpper>,
-}
-
-impl Default for CollarParams {
-    fn default() -> Self {
-        Self {
-            acute: false,
-            boughs: true,
-            top: None,
-            whole_trunk: true,
-            planks: None,
-            knees: None,
-            limbs_from: None,
-            blend: None,
-            second_order: false,
-            upper: None,
-        }
-    }
-}
-
-impl CollarParams {
-    fn is_default(&self) -> bool {
-        *self == Self::default()
-    }
-}
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -888,23 +703,5 @@ mod tests {
         for wrong in ["[lod]\nimpostor = \"sometimes\"", "[lod]\ncards = 1", "[wind]\nspeed = 1.0"] {
             assert!(with(wrong).is_err(), "{wrong}");
         }
-    }
-
-    #[test]
-    fn a_collar_table_survives_saving_and_only_shows_when_it_says_something() {
-        let plain = SpeciesRecipe::from_toml(TOML).unwrap();
-        assert!(!plain.to_toml().unwrap().contains("collar"));
-        let with = |lines: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n[collar]\n{lines}"));
-        for top in [
-            "{ fixed = 3.8 }",
-            "{ radii = 4.2, min = 1.1 }",
-            "{ above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 }",
-        ] {
-            let r = with(&format!("top = {top}\nsecond_order = true")).unwrap();
-            assert!(r.collar.top.is_some() && r.collar.second_order && r.collar.boughs);
-            assert_eq!(SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap().collar, r.collar);
-        }
-        assert!(with("tpo = 1.0").is_err());
-        assert!(with("top = { fixed = 3.8, min = 1.0 }").is_err());
     }
 }

@@ -1,7 +1,7 @@
 # Southern Live Oak (Quercus virginiana). Very wide low dome on a short massive trunk; huge winding limbs run out level, dip and rise again; small stiff leaves, pale below.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/live_oak.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "live_oak"
 display_name = "Southern Live Oak (Quercus virginiana)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.165, 0.145, 0.12]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.05, 0.042, 0.034] # cracks, linear RGB [0..1]
 upper_color = [0.2, 0.185, 0.16]   # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

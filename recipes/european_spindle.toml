@@ -1,7 +1,7 @@
 # European Spindle (Euonymus europaeus). Bushy green-twigged shrub, dark red in autumn, hung with hot pink capsules and orange seeds.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "european_spindle"
 display_name = "European Spindle (Euonymus europaeus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.26, 0.25, 0.21]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.13, 0.12, 0.1] # cracks, linear RGB [0..1]
 upper_color = [0.22, 0.25, 0.15]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

@@ -1,7 +1,7 @@
 # World Tree. A forest giant beyond any real one: walls of root taller than houses, layers of cloud-like foliage on great limbs, roots hanging from all of them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "world_tree"
 display_name = "World Tree"
 family = "broadleaf"
@@ -26,12 +26,6 @@ crevice_color = [0.05, 0.05, 0.04] # cracks, linear RGB [0..1]
 upper_color = [0.31, 0.29, 0.24]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
 tile = 6.0                        # width of bark that one repeat of the texture covers (m)
-
-[collar]
-planks = { height = [2.2, 5.0], reach = [2.6, 5.6], thickness = 0.13 } # upright walls, in trunk radii
-top = { fixed = 60.0 }            # height of the sculpted base (m)
-second_order = false              # branches near the trunk are sculpted into their boughs
-boughs = false
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -171,6 +165,12 @@ when = "grown > 0.3"
 thick = "root_r"
 shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(2.2, 5) * (1 - t) ^ 1.9 - (root_r + 0.35 * bole) * t ^ 1.5, sin(root_way) * root_out + cos(root_way) * root_side)"
 
+# Upright walls: each reaches from its line down into the soil.
+[nodes.walls]
+op = "part"
+what = "@roots"
+called = "wall"
+
 [nodes.hangs_at]
 op = "points"
 on = "@branches"
@@ -193,7 +193,7 @@ called = "limb"
 
 [nodes.wood]
 op = "merge"
-of = ["@branches", "@roots", "@aerial"]
+of = ["@branches", "@walls", "@aerial"]
 
 # Furrows run up it, wander and part.
 [nodes.bark]
@@ -206,11 +206,13 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 
 moss = "0.25 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.088 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
+high = 60
 
 [nodes.bark.shaped]
 op = "displace"

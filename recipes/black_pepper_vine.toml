@@ -1,7 +1,7 @@
 # Black Pepper (Piper nigrum). A climber that hides its support, the part named post, in a dense column of dark, shiny, pointed leaves with strong curved veins; strings of green and red peppercorns hang between them.
 # Sizes come from the sources in quality/species/black_pepper_vine.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "black_pepper_vine"
 display_name = "Black Pepper (Piper nigrum)"
 family = "vine"

@@ -1,7 +1,7 @@
 # Brazil Nut Tree (Bertholletia excelsa). A straight column of dark, deeply cracked bark, bare for more than half its height, and a broad crown in separate heaps far above the ground.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/brazil_nut_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "brazil_nut_tree"
 display_name = "Brazil Nut Tree (Bertholletia excelsa)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.165, 0.13]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.07, 0.055, 0.042] # cracks, linear RGB [0..1]
 upper_color = [0.235, 0.2, 0.165]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                  # true drops foliage in winter

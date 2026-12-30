@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Meadow Buttercup (Ranunculus acris) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/meadow_buttercup.toml.
-recipe_version = 5
+recipe_version = 6
 id = "meadow_buttercup"
 display_name = "Meadow Buttercup (Ranunculus acris)"
 family = "herbaceous"

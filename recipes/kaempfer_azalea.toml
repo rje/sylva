@@ -1,7 +1,7 @@
 # Kaempfer Azalea (Rhododendron kaempferi). A loose, twiggy, many-stemmed shrub hidden in spring under salmon-red funnels in twos and threes, with small thin hairy leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/kaempfer_azalea.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "kaempfer_azalea"
 display_name = "Kaempfer Azalea (Rhododendron kaempferi)"
 family = "shrub"

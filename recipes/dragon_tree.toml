@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Canary Islands Dragon Tree (Dracaena draco)
 # Sizes come from the sources in quality/species/dragon_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "dragon_tree"
 display_name = "Canary Islands Dragon Tree (Dracaena draco)"
 family = "palm"

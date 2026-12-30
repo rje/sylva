@@ -1,7 +1,7 @@
 # Giant Sequoia (Sequoiadendron giganteum). A colossal cinnamon-red column with a flared foot, bare far up, under a billowing crown of cord-like shoots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "giant_sequoia"
 display_name = "Giant Sequoia (Sequoiadendron giganteum)"
 family = "conifer"
@@ -27,10 +27,6 @@ crevice_color = [0.08, 0.032, 0.018]# cracks
 upper_color = [0.36, 0.18, 0.105] # upper trunk and limbs
 roughness = 0.92
 tile = 4.0                        # width of bark that one repeat of the texture covers (m)
-
-[collar]
-top = { fixed = 7.0 }             # height of the sculpted base (m)
-boughs = false
 
 [foliage]
 deciduous = false
@@ -162,11 +158,13 @@ worn = "0.336 * clamp(2.6 * (ring(a, 0.07 * y, 20) - 0.42))"
 grey = "1.12 * (0.3 * shaded.x + 0.59 * shaded.y + 0.11 * shaded.z)"
 
 # The trunk swells toward the ground, with 11 hollows that fade out 7.5 m up.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.62 * draw(0.8, 1.2) * exp(-13 * max(0, y) / tall)) + 0.17 * foot * clamp(1 - max(0, y) / 7.5) ^ 0.8 * wave(11 * a)"
+high = 7
 
 [nodes.bark.shaped]
 op = "displace"

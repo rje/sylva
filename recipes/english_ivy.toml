@@ -1,6 +1,6 @@
 # Sylva Species Recipe — English Ivy (Hedera helix) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "english_ivy"
 display_name = "English Ivy (Hedera helix)"
 family = "vine"                   # botanical family taxonomy id

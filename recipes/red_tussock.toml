@@ -1,6 +1,6 @@
 # Red Tussock (Chionochloa rubra). A fountain of wire-thin blades from one tight foot, copper-red to tawny all year, thin loose flower heads just above them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/red_tussock.toml.
-recipe_version = 5
+recipe_version = 6
 id = "red_tussock"
 display_name = "Red Tussock (Chionochloa rubra)"
 family = "grass"

@@ -1,7 +1,7 @@
 # Sacred Fig (Ficus religiosa), the bodhi or peepal tree. Pale ribbed trunk, wide open crown of heart-shaped leaves with long tails that dangle on thin stalks.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/sacred_fig.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "sacred_fig"
 display_name = "Sacred Fig (Ficus religiosa)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.35, 0.29, 0.235]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.19, 0.15, 0.12] # cracks, linear RGB [0..1]
 upper_color = [0.38, 0.325, 0.265]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

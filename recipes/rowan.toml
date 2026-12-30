@@ -1,7 +1,7 @@
 # Rowan (Sorbus aucuparia). Small light tree with narrow feather leaves, hung with bunches of orange-red berries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "rowan"
 display_name = "Rowan (Sorbus aucuparia)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.25, 0.235, 0.215]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.13, 0.1, 0.07] # cracks
 upper_color = [0.29, 0.26, 0.215] # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

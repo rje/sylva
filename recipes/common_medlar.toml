@@ -1,7 +1,7 @@
 # Common Medlar (Mespilus germanica). Low, wide, crooked small tree; large long leaves, single white flowers, brown fruit with an open end.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "common_medlar"
 display_name = "Common Medlar (Mespilus germanica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.25, 0.215, 0.18]
 crevice_color = [0.13, 0.08, 0.05]
 upper_color = [0.25, 0.215, 0.175]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

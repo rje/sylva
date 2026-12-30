@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Oleander (Nerium oleander) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "oleander"
 display_name = "Oleander (Nerium oleander)"
 family = "shrub"

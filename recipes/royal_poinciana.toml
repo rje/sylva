@@ -1,7 +1,7 @@
 # Royal Poinciana (Delonix regia). A wide shallow umbrella of ferny leaves on a short pale trunk, its whole roof scarlet with blossom.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/royal_poinciana.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "royal_poinciana"
 display_name = "Royal Poinciana (Delonix regia)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.33, 0.28, 0.22]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.17, 0.14, 0.11] # cracks, linear RGB [0..1]
 upper_color = [0.36, 0.32, 0.26] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

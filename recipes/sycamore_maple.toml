@@ -1,7 +1,7 @@
 # Sycamore Maple (Acer pseudoplatanus). Heavy dense dome of big five-lobed leaves on red stalks, winged seed pairs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "sycamore_maple"
 display_name = "Sycamore Maple (Acer pseudoplatanus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.25, 0.205, 0.175] # lower trunk, linear RGB [0..1]
 crevice_color = [0.17, 0.09, 0.055] # cracks, linear RGB [0..1]
 upper_color = [0.27, 0.25, 0.225] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

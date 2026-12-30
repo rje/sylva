@@ -1,7 +1,7 @@
 # Wild Service Tree (Torminalis glaberrima). Domed crown of glossy leaves like a maple's but set singly, flat bunches of white flowers, brown dotted fruit, squarish bark flakes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/wild_service_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "wild_service_tree"
 display_name = "Wild Service Tree (Torminalis glaberrima)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.25, 0.225, 0.19]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.075, 0.055] # cracks
 upper_color = [0.27, 0.25, 0.225] # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

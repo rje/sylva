@@ -1,7 +1,7 @@
 # Pistachio Tree (Pistacia vera). Low, wide, open orchard tree with crooked grey limbs, leaves of 3 to 5 big round leathery leaflets, and heavy bunches of blushing nuts.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/pistachio_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "pistachio_tree"
 display_name = "Pistachio Tree (Pistacia vera)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.23, 0.205, 0.18]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.09, 0.08, 0.07] # cracks, linear RGB [0..1]
 upper_color = [0.33, 0.3, 0.265]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                 # true drops foliage in winter

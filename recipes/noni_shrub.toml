@@ -1,7 +1,7 @@
 # Noni or Indian mulberry (Morinda citrifolia). Small crooked tree or tall shrub with very large, glossy, deeply veined leaves in pairs and knobbly pale fruit like small potatoes with eyes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/noni_shrub.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "noni_shrub"
 display_name = "Noni (Morinda citrifolia)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.27, 0.225, 0.165]
 crevice_color = [0.14, 0.11, 0.08]
 upper_color = [0.26, 0.235, 0.15]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

@@ -1,7 +1,7 @@
 # Persian silk tree (Albizia julibrissin). Low forked trunk under a wide, flat, layered crown of feathery leaves, with pink powder puffs on its upper side.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persian_silk_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "persian_silk_tree"
 display_name = "Persian Silk Tree (Albizia julibrissin)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.33, 0.285, 0.235]
 crevice_color = [0.27, 0.14, 0.08]
 upper_color = [0.33, 0.3, 0.25]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

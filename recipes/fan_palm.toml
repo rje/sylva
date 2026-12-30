@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Mexican Fan Palm (Washingtonia robusta) (palm family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "fan_palm"
 display_name = "Mexican Fan Palm (Washingtonia robusta)"
 family = "palm"                   # botanical family taxonomy id

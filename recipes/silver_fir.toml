@@ -1,7 +1,7 @@
 # Silver Fir (Abies alba). Dead straight pale trunk, level shelves of flat two-ranked needles, blunt top with upright cones.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "silver_fir"
 display_name = "Silver Fir (Abies alba)"
 family = "conifer"

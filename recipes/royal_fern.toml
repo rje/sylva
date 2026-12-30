@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Royal Fern (Osmunda regalis) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/royal_fern.toml.
-recipe_version = 5
+recipe_version = 6
 id = "royal_fern"
 display_name = "Royal Fern (Osmunda regalis)"
 family = "fern"

@@ -1,6 +1,6 @@
 # Organ Pipe Cactus (Stenocereus thurberi). Many unbranched ribbed columns that spread from one point at the ground and then stand upright.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "organ_pipe_cactus"
 display_name = "Organ Pipe Cactus (Stenocereus thurberi)"
 family = "succulent"

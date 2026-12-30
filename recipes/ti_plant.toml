@@ -1,7 +1,7 @@
 # Ti Plant (Cordyline fruticosa). Thin ringed canes of all heights, each with a tuft of long dark red leaves and bright pink young ones; the common garden form, wild plants are green.
 # Sizes come from the sources in quality/species/ti_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "ti_plant"
 display_name = "Ti Plant (Cordyline fruticosa)"
 family = "palm"

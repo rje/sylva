@@ -492,6 +492,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let mut collar_len = 0.0f32;
             // Where the branch comes out of its parent's bark: the collar swells from there, not from the pith.
             let mut collar_from = 0.0f32;
+            // A seam without width: the limb hardly swells where it leaves the other.
+            let mut slim = false;
             if !sdf_trimmed
                 && !is_trunk
                 && !is_root
@@ -510,7 +512,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                 let p_out_n = (out_dir - ptan * out_dir.dot(ptan)).normalize_or(out_dir);
                 parent_tan_opt = Some(ptan);
                 parent_out_n_opt = Some(p_out_n);
-                let is_acute = out_dir.dot(ptan).abs() > 0.72 || recipe.collar.acute;
+                slim = look.soft(pts[0].y, r0, graph.branches.order[i]) == Some(0.0);
+                let is_acute = slim || out_dir.dot(ptan).abs() > 0.72;
                 collar_len = (r0 * if is_acute { 2.0 } else { 4.5 }).min(prad * 2.6).max(0.06);
                 let p_root = pts[0]
                     - out_dir * (deep * if is_acute { 0.30 } else { 0.55 }).min(r0 * 1.65)
@@ -702,8 +705,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
                         let sw = in_collar(r_s[ri]).powf(1.70);
                         collar_sw = sw;
-                        let is_acute_f = recipe.collar.acute
-                            || parent_tan_opt.is_some_and(|ptan| frames[0].0.dot(ptan).abs() > 0.72);
+                        let is_acute_f = slim || parent_tan_opt.is_some_and(|ptan| frames[0].0.dot(ptan).abs() > 0.72);
                         if is_acute_f {
                             local_r *= 1.0 + 0.12 * sw;
                         } else if let Some(ptan) = parent_tan_opt {
@@ -1072,7 +1074,7 @@ pub fn build_lod_bark_mesh(
             continue;
         }
         // Branches thinner than a level can resolve are dropped, whatever their order. A wall is thin at its crest alone.
-        let wall = role == BranchRole::Root && recipe.collar.planks.is_some();
+        let wall = graph.branches.wall[i];
         if role != BranchRole::Trunk && !wall && graph.branches.radii(bid).first().is_some_and(|&r| r < min_radius) {
             continue;
         }
@@ -1163,7 +1165,7 @@ pub fn build_lod_bark_mesh(
                 let spot = Spot { at: p_pos + n * rad, out: n, turn: ang, along: placed[ri].2.along, t, radius: rad, level: order, fork: 0.0 };
                 let col = look.about(&spot, sides, 0.4);
                 let mut vp = p_pos + n * rad;
-                if is_root && recipe.collar.planks.is_some() && n.y < -0.05 {
+                if graph.branches.wall[bid.0 as usize] && n.y < -0.05 {
                     // The foot of a wall is in the soil, whatever the height of its crest.
                     vp.y = vp.y.min(-0.08);
                 }

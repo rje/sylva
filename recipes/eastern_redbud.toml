@@ -1,7 +1,7 @@
 # Eastern Redbud (Cercis canadensis). Small, wide tree in loose layers on a low-forked dark trunk, lined with rosy-pink pea flowers along the bare wood in spring; heart-shaped leaves, flat pods.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_redbud.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "eastern_redbud"
 display_name = "Eastern Redbud (Cercis canadensis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.15, 0.125, 0.11] # lower trunk, linear RGB [0..1]
 crevice_color = [0.055, 0.042, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.12, 0.09, 0.078] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.8
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

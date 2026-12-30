@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Lords-and-Ladies (Arum maculatum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/lords_and_ladies.toml.
-recipe_version = 5
+recipe_version = 6
 id = "lords_and_ladies"
 display_name = "Lords-and-Ladies (Arum maculatum)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Saxaul (Haloxylon ammodendron). Desert tree that looks leafless: a short, twisted, pale trunk and crooked limbs under a hazy crown of thin, green, jointed shoots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/saxaul.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "saxaul"
 display_name = "Saxaul (Haloxylon ammodendron)"
 family = "broadleaf"
@@ -26,9 +26,6 @@ base_color = [0.27, 0.235, 0.19]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.085, 0.07] # cracks, linear RGB [0..1]
 upper_color = [0.4, 0.365, 0.31] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

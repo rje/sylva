@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Creeping Thistle (Cirsium arvense) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "creeping_thistle"
 display_name = "Creeping Thistle (Cirsium arvense)"
 family = "herbaceous"

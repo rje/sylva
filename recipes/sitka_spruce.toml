@@ -1,7 +1,7 @@
 # Sitka Spruce (Picea sitchensis). Tall straight mast with thin scaly grey-purple bark and a swollen foot, stiff blue-green sprays with a silver shimmer, pale papery cones.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/sitka_spruce.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "sitka_spruce"
 display_name = "Sitka Spruce (Picea sitchensis)"
 family = "conifer"                # botanical family taxonomy id

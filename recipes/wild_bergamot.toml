@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Wild Bergamot (Monarda fistulosa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/wild_bergamot.toml.
-recipe_version = 5
+recipe_version = 6
 id = "wild_bergamot"
 display_name = "Wild Bergamot (Monarda fistulosa)"
 family = "herbaceous"

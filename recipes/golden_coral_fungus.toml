@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Golden Coral Fungus (Ramaria aurea) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/golden_coral_fungus.toml. The parts and what grows on them are in [assembly].
-recipe_version = 5
+recipe_version = 6
 id = "golden_coral_fungus"
 display_name = "Golden Coral Fungus (Ramaria aurea)"
 family = "fungi"

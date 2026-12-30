@@ -1,7 +1,7 @@
 # Cornelian Cherry (Cornus mas). Round small tree that forks near the ground, covered in little yellow flower balls on bare twigs in late winter; oblong red fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cornelian_cherry.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "cornelian_cherry"
 display_name = "Cornelian Cherry (Cornus mas)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.225, 0.185, 0.15] # lower trunk, linear RGB [0..1]
 crevice_color = [0.13, 0.08, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.21, 0.18, 0.14] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.88
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

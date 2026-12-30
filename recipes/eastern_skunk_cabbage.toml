@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Eastern Skunk Cabbage (Symplocarpus foetidus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/eastern_skunk_cabbage.toml.
-recipe_version = 5
+recipe_version = 6
 id = "eastern_skunk_cabbage"
 display_name = "Eastern Skunk Cabbage (Symplocarpus foetidus)"
 family = "herbaceous"

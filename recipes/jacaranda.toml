@@ -1,7 +1,7 @@
 # Jacaranda (Jacaranda mimosifolia). Open vase-shaped crown covered in lavender-blue bells before the ferny leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "jacaranda"
 display_name = "Jacaranda (Jacaranda mimosifolia)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.19, 0.17, 0.15]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.07, 0.06, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.23, 0.21, 0.19]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

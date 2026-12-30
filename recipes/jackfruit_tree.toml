@@ -1,7 +1,7 @@
 # Jackfruit (Artocarpus heterophyllus). Straight thick trunk under a dense dark crown, with huge warty yellow-green fruit hanging from trunk and limbs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/jackfruit_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "jackfruit_tree"
 display_name = "Jackfruit (Artocarpus heterophyllus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.23, 0.195, 0.16]
 crevice_color = [0.1, 0.08, 0.065]
 upper_color = [0.27, 0.235, 0.2]
 roughness = 0.85
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

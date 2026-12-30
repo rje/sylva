@@ -1,7 +1,7 @@
 # Norway Maple (Acer platanoides). Dense round crown, glossy leaves whose five lobes end in hair-fine points, yellow-green flower bunches on bare twigs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/norway_maple.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "norway_maple"
 display_name = "Norway Maple (Acer platanoides)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.185, 0.165] # lower trunk, linear RGB [0..1]
 crevice_color = [0.07, 0.062, 0.055] # cracks, linear RGB [0..1]
 upper_color = [0.26, 0.245, 0.22] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

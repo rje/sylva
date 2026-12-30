@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Silver Vase Bromeliad (Aechmea fasciata)
 # Sizes come from the sources in quality/species/tank_bromeliad.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "tank_bromeliad"
 display_name = "Silver Vase Bromeliad (Aechmea fasciata)"
 family = "succulent"

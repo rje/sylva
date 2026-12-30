@@ -1,7 +1,7 @@
 # Black Alder (Alnus glutinosa). Straight dark stem kept to the top, round notched leaves, small black cones all year.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "black_alder"
 display_name = "Black Alder (Alnus glutinosa)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.105, 0.092, 0.078] # lower trunk, linear RGB [0..1]
 crevice_color = [0.035, 0.03, 0.025] # cracks, linear RGB [0..1]
 upper_color = [0.15, 0.135, 0.11] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

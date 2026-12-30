@@ -1,7 +1,7 @@
 # Bird Cherry (Prunus padus). Small tree on several dark smooth trunks, hung all over with white flower spikes in May, black cherries later.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/bird_cherry.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "bird_cherry"
 display_name = "Bird Cherry (Prunus padus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.13, 0.108, 0.092] # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.14, 0.115, 0.095] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.8
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

@@ -1,7 +1,7 @@
 # Camphor Tree (Camphora officinarum). A massive, low-forking evergreen: huge spreading limbs on a short, deeply fissured trunk under a billowing glossy crown wider than tall.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/camphor_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "camphor_tree"
 display_name = "Camphor Tree (Camphora officinarum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.235, 0.2, 0.165]
 crevice_color = [0.075, 0.06, 0.05]
 upper_color = [0.24, 0.215, 0.18]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

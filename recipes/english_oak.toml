@@ -1,7 +1,7 @@
 # Sylva Species Recipe — English Oak (Quercus robur)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "english_oak"
 display_name = "English Oak (Quercus robur)"
 family = "broadleaf"              # broadleaf | conifer | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
@@ -53,9 +53,6 @@ base_color = [0.21, 0.16, 0.11]   # lower trunk linear RGB [0..1] (NOT sRGB hex!
 crevice_color = [0.05, 0.04, 0.03]# deep furrow linear RGB [0..1]
 upper_color = [0.23, 0.18, 0.13]  # upper limb linear RGB [0..1]
 roughness = 0.92                  # bark PBR roughness [0.25..1.0]
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 scan = "oak_leaves"               # scanned leaves used in place of the drawn shape

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Sea Holly (Eryngium maritimum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/sea_holly.toml.
-recipe_version = 5
+recipe_version = 6
 id = "sea_holly"
 display_name = "Sea Holly (Eryngium maritimum)"
 family = "herbaceous"

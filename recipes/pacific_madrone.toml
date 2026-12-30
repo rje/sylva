@@ -1,7 +1,7 @@
 # Pacific Madrone (Arbutus menziesii). Leaning evergreen with smooth, peeling, orange-red limbs over a dark cracked foot, large glossy oval leaves bunched at the twig ends, and orange-red berries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/pacific_madrone.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "pacific_madrone"
 display_name = "Pacific Madrone (Arbutus menziesii)"
 family = "broadleaf"
@@ -25,18 +25,6 @@ base_color = [0.17, 0.105, 0.08]    # lower trunk, linear RGB [0..1]
 crevice_color = [0.07, 0.042, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.46, 0.15, 0.055]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.55
-
-[[bark.peel]]                       # thin red-brown curls
-per_m2 = 60.0
-length = [0.02, 0.09]
-width = [0.02, 0.10]
-curl = [0.5, 1.4]
-wood = [0.03, 9.0]
-above = 2.2
-inner_color = [0.4, 0.15, 0.06]
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter
@@ -235,9 +223,71 @@ size = "share * rand(0.8, 1.2)"
 with = { bearing = "bears", light = "mix((floor(4 * min(lit, 0.99)) + 0.5) / 4, 0.6, bears)" }
 variants = 3
 
+# Curls of thin bark that come off round the wood.
+[nodes.curls_at]
+op = "points"
+on = "@bark"
+spacing = 0.09747
+where = "(r > 0.03) * (y > 2.2) * (level < 3) * (rand(0, 1) < 0.6)"
+
+[nodes.curls]
+op = "copy"
+what = "@curl"
+at = "@curls_at"
+frame = "(1 - 2 * (rand(0, 1) < 0.5)) * rgb(way.y * nz - way.z * ny, way.z * nx - way.x * nz, way.x * ny - way.y * nx)"
+fuse = true
+
 [nodes.out]
 op = "merge"
-of = ["@bark", "@twigs"]
+of = ["@bark", "@twigs", "@curls"]
+
+# One piece: it comes off along Y, and its outer side looks along Z. `under` is the colour of the bark there.
+[nodes.curl]
+long_ = "draw(0.02, 0.09)"
+wide_ = "draw(0.02, 0.1)"
+sway_ = "draw(-1, 1)"
+turned = "360 * draw(0.5, 1.4) * t * t"
+q_ = "(0.5 - q) * (1 - 2 * k)"
+less = "mix(1, 0.12, k)"
+torn = "0.45 * long_ * min(1, 1.5 * wide_ / long_) * noise(4 * q_ + draw(0, 99), 3.1, 0)"
+
+[nodes.curl.flat]
+op = "line"
+length = "long_"
+rise = 90
+steps = 11
+
+[nodes.curl.sheet]
+op = "sweep"
+line = "@flat"
+panels = 2
+sides = 6
+section = ["q_ * wide_ * (1 - 0.3 * t)", "-0.001 * sin(3.1416 * q) * (0.5 - k)"]
+
+[nodes.curl.ragged]
+op = "displace"
+what = "@sheet"
+along = "rgb(0, -1, 0)"
+by = "torn * t * t"
+
+[nodes.curl.roll]
+op = "line"
+start = "rgb(0, 0, -0.002)"
+length = "long_"
+steps = 22
+rise = "90 - turned"
+
+[nodes.curl.rolled]
+op = "bend"
+what = "@ragged"
+along = "@roll"
+
+[nodes.curl.out]
+op = "paint"
+what = "@rolled"
+to = "wood"
+colour = "mix(under * (1 + 0.08 * t), rgb(0.4, 0.15, 0.06) * draw(0.85, 1.15), k)"
+uv = ["t * long_ * less", "q_ * wide_ * less"]
 
 # A twig along Y with its upper side along Z. `light` is how sunny it stands, `bearing` whether it flowers and fruits.
 [nodes.twig]

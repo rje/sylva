@@ -1,7 +1,7 @@
 # Arabica Coffee (Coffea arabica). Tiers of long level branches with glossy opposite leaves and beads of red berries along them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "arabica_coffee"
 display_name = "Arabica Coffee (Coffea arabica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.25, 0.23, 0.19]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.12, 0.1, 0.085] # cracks, linear RGB [0..1]
 upper_color = [0.26, 0.26, 0.17]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

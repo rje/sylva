@@ -1,7 +1,7 @@
 # Teak (Tectona grandis). Tall straight trunk, open crown of huge rough oval leaves in pairs, with airy cream flower panicles above.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/teak_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "teak_tree"
 display_name = "Teak (Tectona grandis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.27, 0.225, 0.175]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.13, 0.105, 0.08] # cracks, linear RGB [0..1]
 upper_color = [0.3, 0.255, 0.2]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                 # true drops foliage in winter

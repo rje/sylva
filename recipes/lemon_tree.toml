@@ -1,7 +1,7 @@
 # Lemon (Citrus x limon). Small open evergreen, thorny; pale glossy leaves; yellow oval fruit all year, green ones and white and purple flowers beside them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/lemon_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "lemon_tree"
 display_name = "Lemon (Citrus x limon)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.22, 0.2, 0.165]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.09, 0.075] # cracks, linear RGB [0..1]
 upper_color = [0.2, 0.2, 0.14]    # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

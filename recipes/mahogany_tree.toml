@@ -1,7 +1,7 @@
 # Big-leaf Mahogany (Swietenia macrophylla). A tall straight trunk with dark flaking bark and plank buttresses, a high dense rounded crown of glossy pinnate leaves with lopsided leaflets, and big woody capsules that stand upright.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/mahogany_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "mahogany_tree"
 display_name = "Big-leaf Mahogany (Swietenia macrophylla)"
 family = "broadleaf"
@@ -25,10 +25,6 @@ base_color = [0.15, 0.122, 0.1]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.055, 0.043, 0.036]  # cracks, linear RGB [0..1]
 upper_color = [0.2, 0.17, 0.14]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
-planks = { height = [2.6, 4.6], reach = [1.1, 2.1], thickness = 0.2 }
 
 [foliage]
 deciduous = false  # true drops foliage in winter
@@ -162,9 +158,15 @@ when = "grown > 0.3"
 thick = "root_r"
 shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(2.6, 4.6) * (1 - t) ^ 1.9 - (root_r + 0.35 * bole) * t ^ 1.5, sin(root_way) * root_out + cos(root_way) * root_side)"
 
+# Upright walls: each reaches from its line down into the soil.
+[nodes.walls]
+op = "part"
+what = "@roots"
+called = "wall"
+
 [nodes.wood]
 op = "merge"
-of = ["@branches", "@roots"]
+of = ["@branches", "@walls"]
 
 # Low scales in uneven rows.
 [nodes.bark]

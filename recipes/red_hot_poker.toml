@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Red Hot Poker (Kniphofia uvaria) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/red_hot_poker.toml.
-recipe_version = 5
+recipe_version = 6
 id = "red_hot_poker"
 display_name = "Red Hot Poker (Kniphofia uvaria)"
 family = "herbaceous"

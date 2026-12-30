@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Compass Plant (Silphium laciniatum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/compass_plant.toml.
-recipe_version = 5
+recipe_version = 6
 id = "compass_plant"
 display_name = "Compass Plant (Silphium laciniatum)"
 family = "herbaceous"

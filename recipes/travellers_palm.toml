@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Traveller's Palm (Ravenala madagascariensis)
 # Sizes come from the sources in quality/species/travellers_palm.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "travellers_palm"
 display_name = "Traveller's Palm (Ravenala madagascariensis)"
 family = "palm"

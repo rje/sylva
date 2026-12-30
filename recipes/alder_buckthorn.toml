@@ -1,7 +1,7 @@
 # Alder Buckthorn (Frangula alnus). Slender open shrub; plain glossy leaves with bent parallel veins; berries red, then black.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "alder_buckthorn"
 display_name = "Alder Buckthorn (Frangula alnus)"
 family = "shrub"

@@ -1,7 +1,7 @@
 # Common Broom (Cytisus scoparius). A besom of thin, straight, ridged green rods, hung all along with golden pea flowers in May; tiny three-part leaves.
 # Sizes come from the sources in quality/species/common_broom.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "common_broom"
 display_name = "Common Broom (Cytisus scoparius)"
 family = "shrub"

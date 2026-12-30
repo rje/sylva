@@ -1,6 +1,7 @@
 //! Lines with a common bark, as the skeleton of a tree. The bark, the wind and the detail levels need to know what grows from what.
 
 use super::*;
+use rayon::prelude::*;
 use sylva_core::{BoneId, BranchId, BranchRole, LineageId, ProtoId, PrototypeSpec};
 
 pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) -> (PlantGraph, Vec<PrototypeMesh>) {
@@ -42,7 +43,8 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
             let order = on.map_or(0, |(b, _)| graph.branches.order[b.0 as usize].saturating_add(1));
             let end = l.at[l.at.len() - 1].y;
             let dead = l.called.as_deref() == Some("dead");
-            let root_ = l.called.as_deref() == Some("root");
+            let wall = l.called.as_deref() == Some("wall");
+            let root_ = wall || l.called.as_deref() == Some("root");
             // What goes down into the ground is a root, unless it is called a limb: a leg or a stilt that carries the tree.
             let limb = l.called.as_deref() == Some("limb");
             let role = match order {
@@ -58,6 +60,7 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
             at[0] += off;
             let id = graph.branches.push_branch(root.child(known.len() as u32, 0xB7), on.map(|o| o.0), on.map_or(0.0, |o| o.1), order, role, age, 1.0, light, &at, &l.thick, &l.up);
             graph.branches.dead[id.0 as usize] = dead;
+            graph.branches.wall[id.0 as usize] = wall;
             known.insert(l.id, id);
             false
         });
@@ -67,11 +70,12 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
     }
 
     let foot = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.05);
-    if let Bark { wide, relief, colour, sides } = &out.bark && (wide.is_some() || relief.is_some() || colour.is_some()) {
+    if !out.wood.is_empty() {
+        let Bark { wide, relief, colour, soft, high, sides } = &out.bark;
         let usual = [Formula::Is(Vec3::ZERO), Formula::Is(Vec3::from_array(recipe.bark.base_color))];
         let says = Field::several(&[relief.clone().unwrap_or(usual[0].clone()), colour.clone().unwrap_or(usual[1].clone())]);
         let wide = wide.as_ref().map(Field::new);
-        let mut look = sylva_core::WoodLook { says, wide, deep: 0.0, sides: *sides };
+        let mut look = sylva_core::WoodLook { says, wide, soft: soft.as_ref().map(Field::new), high: high.each_ref().map(|f| f.as_ref().map(Field::new)), deep: 0.0, sides: *sides };
         graph.wood = Some(Arc::new(look.clone()));
         let asked = crate::look::Look::of(&graph, recipe);
         look.deep = (0..400).map(|k| {
@@ -124,6 +128,14 @@ pub(super) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, out: &Thing) ->
         let id = *made.entry(Arc::as_ptr(&c.piece)).or_insert_with(|| add(&mut graph, &c.name, &c.piece.meshed()));
         put(&mut graph, id, on, t, c);
     }
+    graph.set = out.set.par_iter().filter_map(|c| {
+        let (id, t) = c.seat?;
+        let l = out.wood.iter().find(|l| l.id == id)?;
+        let (mid, way, _, radius) = l.at(&shape::run_of(&l.at), t);
+        let mut mesh = c.moved().m;
+        mesh.positions.iter_mut().for_each(|p| *p -= c.at);
+        Some(sylva_core::SetPiece { mesh: Arc::new(mesh), mid, out: (c.at - mid).reject_from(way).try_normalize()?, radius, level: u8::from(l.on.is_some()) })
+    }).collect();
     // What was made in place stands as firmly as the foot of the trunk.
     if !out.skin.m.indices.is_empty() && !graph.branches.is_empty() {
         let id = add(&mut graph, "Body", &out.skin);

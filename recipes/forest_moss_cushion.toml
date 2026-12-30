@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Pincushion Moss (Leucobryum glaucum)
 # Units: lengths/heights/radii in meters; angles in radians; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/forest_moss_cushion.toml.
-recipe_version = 5
+recipe_version = 6
 id = "forest_moss_cushion"
 display_name = "Forest Moss Cushion (Leucobryum)"
 family = "fungi"                  # botanical family taxonomy id

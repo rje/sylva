@@ -1,7 +1,7 @@
 # Balsa (Ochroma pyramidale). A fast, straight, smooth pale trunk, a few heavy limbs and an open crown of dinner-plate leaves with shallow lobes, big cream cup flowers that stand upright, and later hare's-foot pods full of brown floss.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/balsa_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "balsa_tree"
 display_name = "Balsa (Ochroma pyramidale)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.36, 0.335, 0.29]
 crevice_color = [0.2, 0.18, 0.15]
 upper_color = [0.42, 0.4, 0.355]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                  # true drops foliage in winter

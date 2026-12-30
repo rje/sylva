@@ -1,7 +1,7 @@
 # Red Maple (Acer rubrum). Egg-shaped crown on a slim grey trunk, small three- to five-pointed leaves with saw-toothed edges on red stalks, scarlet in October.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/red_maple.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "red_maple"
 display_name = "Red Maple (Acer rubrum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.215, 0.2, 0.18] # lower trunk, linear RGB [0..1]
 crevice_color = [0.08, 0.072, 0.063] # cracks, linear RGB [0..1]
 upper_color = [0.34, 0.33, 0.305] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

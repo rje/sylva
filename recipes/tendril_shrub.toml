@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Tendril Shrub (invented)
 # Sizes come from the sources in quality/species/tendril_shrub.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "tendril_shrub"
 display_name = "Tendril Shrub (invented)"
 family = "shrub"

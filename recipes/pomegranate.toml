@@ -1,7 +1,7 @@
 # Pomegranate (Punica granatum). Dense twiggy thorny shrub of several stems; small narrow glossy leaves in pairs; scarlet flowers; big red fruit with a crown.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/pomegranate.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "pomegranate"
 display_name = "Pomegranate (Punica granatum)"
 family = "shrub"

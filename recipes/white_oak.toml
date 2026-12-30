@@ -1,7 +1,7 @@
 # White Oak (Quercus alba). Broad crown on massive limbs that run out almost level, pale loose bark plates, leaves with even rounded lobes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/white_oak.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "white_oak"
 display_name = "White Oak (Quercus alba)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.27, 0.255, 0.23]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.09, 0.078]
 upper_color = [0.36, 0.345, 0.315] # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

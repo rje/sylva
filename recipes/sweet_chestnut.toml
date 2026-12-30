@@ -1,7 +1,7 @@
 # Sweet Chestnut (Castanea sativa). Massive trunk with ridges that twist round it, long saw-toothed leaves, spiny green burs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "sweet_chestnut"
 display_name = "Sweet Chestnut (Castanea sativa)"
 family = "broadleaf"
@@ -25,10 +25,6 @@ base_color = [0.23, 0.195, 0.155] # lower trunk, linear RGB [0..1]
 crevice_color = [0.06, 0.05, 0.04] # cracks, linear RGB [0..1]
 upper_color = [0.26, 0.235, 0.2]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
-top = { fixed = 3.9 }             # height of the sculpted base (m)
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -178,11 +174,13 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 
 moss = "0.2 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground, with 9 hollows that fade out 3.8 m up.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.132 * draw(0.8, 1.2) * exp(-12.4 * max(0, y) / tall)) + 0.055 * foot * clamp(1 - max(0, y) / 3.8) ^ 0.6 * wave(9 * a + 0.1432 * y)"
+high = 3.9
 
 [nodes.bark.shaped]
 op = "displace"

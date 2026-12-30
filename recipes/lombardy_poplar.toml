@@ -1,7 +1,7 @@
 # Lombardy Poplar (Populus nigra 'Italica'). Tall narrow column whose many slim limbs all rise beside the trunk, leafy almost to the ground.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/lombardy_poplar.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "lombardy_poplar"
 display_name = "Lombardy Poplar (Populus nigra 'Italica')"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.24, 0.215, 0.185]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.05, 0.042, 0.036] # cracks, linear RGB [0..1]
 upper_color = [0.3, 0.28, 0.23] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

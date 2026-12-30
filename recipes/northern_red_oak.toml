@@ -1,7 +1,7 @@
 # Northern Red Oak (Quercus rubra). Broad round crown on stout straight limbs, long flat pale bark ridges, large leaves with bristle-pointed lobes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "northern_red_oak"
 display_name = "Northern Red Oak (Quercus rubra)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.27, 0.25, 0.22]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.055, 0.045, 0.04]# cracks
 upper_color = [0.3, 0.285, 0.255] # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

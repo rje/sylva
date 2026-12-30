@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Scots Pine (Pinus sylvestris) (conifer family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes and look follow quality/species/scots_pine.toml.
-recipe_version = 5
+recipe_version = 6
 id = "scots_pine"
 display_name = "Scots Pine (Pinus sylvestris)"
 family = "conifer"                # botanical family taxonomy id
@@ -27,10 +27,6 @@ base_color = [0.130, 0.108, 0.092] # grey-brown plates of the lower trunk linear
 crevice_color = [0.04, 0.03, 0.02] # fissure/crevice linear RGB [0..1]
 upper_color = [0.50, 0.215, 0.090] # orange flakes of the upper trunk and limbs linear RGB [0..1]
 roughness = 0.88                  # PBR roughness [0.2..1.0]
-
-[collar]
-top = { fixed = 2.6 }             # height of the sculpted base (m)
-upper = { below = 0.4, above = 7.5, boughs = 18, blend = [1.70, 0.07, 0.20], cell = 0.030 } # second sculpted piece, round the lower limbs (m)
 
 [foliage]
 deciduous = false                 # true drops foliage in winter variant
@@ -183,12 +179,15 @@ shaded = "mix(crevice, mix(mix(base, plated, level < 0.5), upper_bark, upward), 
 moss = "0.08 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# `soft` is how wide the seam is where a limb leaves the trunk. Up to `high` metres it is one solid with its limbs; `y` is where the lowest of them is.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.11 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
 sides = 56
+soft = "clamp(1.7 * r, 0.07, 0.2)"
+high = [2.6, "y + 7.5"]
 
 [nodes.bark.shaped]
 op = "displace"

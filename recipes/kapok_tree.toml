@@ -1,7 +1,7 @@
 # Kapok Tree (Ceiba pentandra). Plank buttresses under a clean pale bole, level limbs in tiers that make a wide flat crown, hand-shaped leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "kapok_tree"
 display_name = "Kapok Tree (Ceiba pentandra)"
 family = "broadleaf"
@@ -26,11 +26,6 @@ crevice_color = [0.24, 0.22, 0.19] # cracks, linear RGB [0..1]
 upper_color = [0.44, 0.43, 0.38]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
 tile = 2.2                        # width of bark that one repeat of the texture covers (m)
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
-top = { fixed = 5.2 }             # height of the sculpted base (m)
-planks = { height = [3.2, 5.2], reach = [2.0, 3.8], thickness = 0.18 } # upright walls, in trunk radii
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
@@ -166,9 +161,15 @@ when = "grown > 0.3"
 thick = "root_r"
 shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(3.2, 5.2) * (1 - t) ^ 1.9 - (root_r + 0.35 * bole) * t ^ 1.5, sin(root_way) * root_out + cos(root_way) * root_side)"
 
+# Upright walls: each reaches from its line down into the soil.
+[nodes.walls]
+op = "part"
+what = "@roots"
+called = "wall"
+
 [nodes.wood]
 op = "merge"
-of = ["@branches", "@roots"]
+of = ["@branches", "@walls"]
 
 # Smooth.
 [nodes.bark]
@@ -179,11 +180,13 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
 moss = "0.08 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.12 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
+high = 5.2
 
 [nodes.bark.shaped]
 op = "displace"

@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Wood Anemone (Anemonoides nemorosa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "wood_anemone"
 display_name = "Wood Anemone (Anemonoides nemorosa)"
 family = "herbaceous"

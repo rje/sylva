@@ -1,6 +1,6 @@
 # Cloudberry (Rubus chamaemorus). Single low stems from a creeping root, each with two or three round lobed leaves and one white flower or one amber berry.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "cloudberry"
 display_name = "Cloudberry (Rubus chamaemorus)"
 family = "herbaceous"

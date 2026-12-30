@@ -62,6 +62,18 @@ impl<'a> Look<'a> {
         self.says.and_then(|l| l.wide.as_ref()).is_some_and(|f| [A, U, NX, NX + 2, X, X + 2].iter().any(|v| f.asks(*v)))
     }
 
+    /// How wide the seam at the foot of a limb is, in metres, if the graph says so. At 0 the limb is not sculpted into what carries it.
+    pub fn soft(&self, y: f32, r: f32, level: u8) -> Option<f32> {
+        let f = self.says?.soft.as_ref()?;
+        Some(f.num(&Place::default().at(Vec3::Y * y).with(R, r).with(LEVEL, f32::from(level))).max(0.0))
+    }
+
+    /// How far up the trunk, `r` thick at the ground and with its lowest limb at `y`, is one solid (0), or a second solid above it (1).
+    pub fn high(&self, which: usize, y: f32, r: f32) -> Option<f32> {
+        let f = self.says?.high[which].as_ref()?;
+        Some(f.num(&Place::default().at(Vec3::Y * y).with(R, r)))
+    }
+
     /// How many sides the trunk is to have at least.
     pub fn sides(&self) -> usize {
         self.says.map_or(0, |l| l.sides)

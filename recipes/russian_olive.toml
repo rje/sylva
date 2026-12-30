@@ -1,7 +1,7 @@
 # Russian olive (Elaeagnus angustifolia). Low thorny tree, silver all over from narrow scaly leaves; dark shreddy bark; small yellow flowers; mealy silver-yellow fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/russian_olive.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "russian_olive"
 display_name = "Russian Olive (Elaeagnus angustifolia)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.16, 0.105, 0.08]
 crevice_color = [0.05, 0.035, 0.028]
 upper_color = [0.13, 0.07, 0.05]
 roughness = 0.9
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

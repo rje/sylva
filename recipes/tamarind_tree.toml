@@ -2,7 +2,7 @@
 # What the leaf fields call a leaf is a short shoot here: 4 or 5 pairs of the true leaves, each about 0.11 m long with 10 to 13 pairs of leaflets.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/tamarind_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "tamarind_tree"
 display_name = "Tamarind (Tamarindus indica)"
 family = "broadleaf"
@@ -26,9 +26,6 @@ base_color = [0.15, 0.125, 0.105]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.055, 0.045, 0.038] # cracks, linear RGB [0..1]
 upper_color = [0.19, 0.16, 0.135] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                  # true drops foliage in winter

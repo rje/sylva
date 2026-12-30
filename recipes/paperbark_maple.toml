@@ -1,7 +1,7 @@
 # Paperbark Maple (Acer griseum). Copper-red bark that peels in papery curls, leaves of three blunt-toothed leaflets, scarlet autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_maple.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "paperbark_maple"
 display_name = "Paperbark Maple (Acer griseum)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -25,20 +25,6 @@ base_color = [0.36, 0.14, 0.065]   # lower albedo linear RGB [0..1]
 crevice_color = [0.2, 0.07, 0.035] # fissure/crevice linear RGB [0..1]
 upper_color = [0.33, 0.14, 0.07]  # upper albedo linear RGB [0..1]
 roughness = 0.55                  # PBR roughness [0.2..1.0]
-
-[[bark.peel]]                       # thin papery curls on trunk and limbs
-per_m2 = 70.0
-length = [0.015, 0.075]
-width = [0.02, 0.09]
-curl = [0.3, 1.2]
-wood = [0.018, 9.0]
-above = 0.1
-inner_color = [0.55, 0.24, 0.1]
-
-[collar]
-top = { above_bough = 2.0, min = 2.6, max_share = 0.96, without_bough = 3.0 } # one sculpted piece over the whole fork (m)
-blend = [1.18, 0.11, 0.085, 0.165] # narrow crotch: share of bough and trunk radius, least and most (m)
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter variant
@@ -220,11 +206,14 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
 moss = "0.04 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# `soft` is how wide the seam is where a limb leaves the trunk. Up to `high` metres it is one solid with its limbs; `y` is where the lowest of them is.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.099 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
+soft = "clamp(1.18 * r + 0.11 * foot, 0.085, 0.165)"
+high = "max(y + 2, 2.6)"
 
 [nodes.bark.out]
 op = "paint"
@@ -261,9 +250,71 @@ size = "share * rand(0.8, 1.2)"
 with = { bearing = "bears", light = "mix((floor(4 * min(lit, 0.99)) + 0.5) / 4, 0.6, bears)" }
 variants = 3
 
+# Curls of thin bark that come off round the wood.
+[nodes.curls_at]
+op = "points"
+on = "@bark"
+spacing = 0.09024
+where = "(r > 0.018) * (y > 0.1) * (level < 3) * (rand(0, 1) < 0.6)"
+
+[nodes.curls]
+op = "copy"
+what = "@curl"
+at = "@curls_at"
+frame = "(1 - 2 * (rand(0, 1) < 0.5)) * rgb(way.y * nz - way.z * ny, way.z * nx - way.x * nz, way.x * ny - way.y * nx)"
+fuse = true
+
 [nodes.out]
 op = "merge"
-of = ["@bark", "@twigs"]
+of = ["@bark", "@twigs", "@curls"]
+
+# One piece: it comes off along Y, and its outer side looks along Z. `under` is the colour of the bark there.
+[nodes.curl]
+long_ = "draw(0.015, 0.075)"
+wide_ = "draw(0.02, 0.09)"
+sway_ = "draw(-1, 1)"
+turned = "360 * draw(0.3, 1.2) * t * t"
+q_ = "(0.5 - q) * (1 - 2 * k)"
+less = "mix(1, 0.12, k)"
+torn = "0.45 * long_ * min(1, 1.5 * wide_ / long_) * noise(4 * q_ + draw(0, 99), 3.1, 0)"
+
+[nodes.curl.flat]
+op = "line"
+length = "long_"
+rise = 90
+steps = 11
+
+[nodes.curl.sheet]
+op = "sweep"
+line = "@flat"
+panels = 2
+sides = 6
+section = ["q_ * wide_ * (1 - 0.3 * t)", "-0.001 * sin(3.1416 * q) * (0.5 - k)"]
+
+[nodes.curl.ragged]
+op = "displace"
+what = "@sheet"
+along = "rgb(0, -1, 0)"
+by = "torn * t * t"
+
+[nodes.curl.roll]
+op = "line"
+start = "rgb(0, 0, -0.002)"
+length = "long_"
+steps = 22
+rise = "90 - turned"
+
+[nodes.curl.rolled]
+op = "bend"
+what = "@ragged"
+along = "@roll"
+
+[nodes.curl.out]
+op = "paint"
+what = "@rolled"
+to = "wood"
+colour = "mix(under * (1 + 0.08 * t), rgb(0.55, 0.24, 0.1) * draw(0.85, 1.15), k)"
+uv = ["t * long_ * less", "q_ * wide_ * less"]
 
 # A twig along Y with its upper side along Z. `light` is how sunny it stands, `bearing` whether it flowers and fruits.
 [nodes.twig]

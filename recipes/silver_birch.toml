@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Silver Birch (Betula pendula) (broadleaf family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "silver_birch"
 display_name = "Silver Birch (Betula pendula)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -24,20 +24,6 @@ base_color = [0.76, 0.74, 0.70]   # lower albedo linear RGB [0..1]
 crevice_color = [0.09, 0.08, 0.07] # fissure/crevice linear RGB [0..1]
 upper_color = [0.84, 0.82, 0.78]  # upper albedo linear RGB [0..1]
 roughness = 0.72                  # PBR roughness [0.2..1.0]
-
-[[bark.peel]]                       # a few thin curls
-per_m2 = 8.0
-length = [0.02, 0.08]
-width = [0.01, 0.08]
-curl = [0.4, 1.2]
-wood = [0.05, 9.0]
-above = 1.0
-inner_color = [0.5, 0.3, 0.18]
-
-[collar]
-top = { above_bough = 1.25, min = 3.6, max = 5.5, without_bough = 3.6 } # sculpted base reaches past the first fork (m)
-second_order = true               # branches near the trunk are sculpted into their boughs
-upper = { below = 0.55, above = 4.4, boughs = 12, blend = [2.45, 0.14, 0.30], cell = 0.028 } # second sculpted piece above the base (m)
 
 [foliage]
 deciduous = true                  # true drops foliage in winter variant
@@ -196,11 +182,14 @@ shaded = "mix(crevice, mix(rgb(0.14, 0.08, 0.06), scarred, max(level < 0.5, smoo
 moss = "0.1 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# `soft` is how wide the seam is where a limb leaves the trunk. Up to `high` metres it is one solid with its limbs; `y` is where the lowest of them is.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.52 * draw(0.8, 1.2) * exp(-7.5 * max(0, y) / tall))"
+soft = "clamp(2.45 * r, 0.14, 0.3)"
+high = ["clamp(y + 1.25, 3.6, 5.5)", "y + 4.4"]
 
 [nodes.bark.shaped]
 op = "displace"
@@ -252,9 +241,71 @@ frame = "rand(0, 0.1) * whip_ahead - sky"
 with = { long = "share * 0.1785 * clamp(floor(8 * fall / (1.428 * share) + 0.5), 1, 9)", light = 0.6, bearing = "rand(0, 1) < 0.4" }
 variants = 2
 
+# Curls of thin bark that come off round the wood.
+[nodes.curls_at]
+op = "points"
+on = "@bark"
+spacing = 0.2669
+where = "(r > 0.05) * (y > 1) * (level < 3) * (rand(0, 1) < 0.6)"
+
+[nodes.curls]
+op = "copy"
+what = "@curl"
+at = "@curls_at"
+frame = "(1 - 2 * (rand(0, 1) < 0.5)) * rgb(way.y * nz - way.z * ny, way.z * nx - way.x * nz, way.x * ny - way.y * nx)"
+fuse = true
+
 [nodes.out]
 op = "merge"
-of = ["@bark", "@twigs", "@whips"]
+of = ["@bark", "@twigs", "@whips", "@curls"]
+
+# One piece: it comes off along Y, and its outer side looks along Z. `under` is the colour of the bark there.
+[nodes.curl]
+long_ = "draw(0.02, 0.08)"
+wide_ = "draw(0.01, 0.08)"
+sway_ = "draw(-1, 1)"
+turned = "360 * draw(0.4, 1.2) * t * t"
+q_ = "(0.5 - q) * (1 - 2 * k)"
+less = "mix(1, 0.12, k)"
+torn = "0.45 * long_ * min(1, 1.5 * wide_ / long_) * noise(4 * q_ + draw(0, 99), 3.1, 0)"
+
+[nodes.curl.flat]
+op = "line"
+length = "long_"
+rise = 90
+steps = 11
+
+[nodes.curl.sheet]
+op = "sweep"
+line = "@flat"
+panels = 2
+sides = 6
+section = ["q_ * wide_ * (1 - 0.3 * t)", "-0.001 * sin(3.1416 * q) * (0.5 - k)"]
+
+[nodes.curl.ragged]
+op = "displace"
+what = "@sheet"
+along = "rgb(0, -1, 0)"
+by = "torn * t * t"
+
+[nodes.curl.roll]
+op = "line"
+start = "rgb(0, 0, -0.002)"
+length = "long_"
+steps = 22
+rise = "90 - turned"
+
+[nodes.curl.rolled]
+op = "bend"
+what = "@ragged"
+along = "@roll"
+
+[nodes.curl.out]
+op = "paint"
+what = "@rolled"
+to = "wood"
+colour = "mix(under * (1 + 0.08 * t), rgb(0.5, 0.3, 0.18) * draw(0.85, 1.15), k)"
+uv = ["t * long_ * less", "q_ * wide_ * less"]
 
 # A twig along Y with its upper side along Z. `light` is how sunny it stands, `bearing` whether it flowers and fruits.
 [nodes.twig]

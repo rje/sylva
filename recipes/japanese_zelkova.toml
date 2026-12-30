@@ -1,7 +1,7 @@
 # Japanese Zelkova (Zelkova serrata). A broom of many steep limbs from one low point of a short smooth grey trunk, opening into a wide fan of fine twigs with neat saw-toothed leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/japanese_zelkova.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "japanese_zelkova"
 display_name = "Japanese Zelkova (Zelkova serrata)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.3, 0.27, 0.235]
 crevice_color = [0.22, 0.13, 0.085]
 upper_color = [0.29, 0.265, 0.235]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

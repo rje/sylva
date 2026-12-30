@@ -1,7 +1,7 @@
 # Japanese Apricot (Prunus mume). Small crooked dark tree whose bare green shoots are studded with stalkless pink-white flowers at the end of winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/japanese_apricot.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "japanese_apricot"
 display_name = "Japanese Apricot (Prunus mume)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.13, 0.115, 0.1]
 crevice_color = [0.045, 0.038, 0.033]
 upper_color = [0.16, 0.14, 0.12]
 roughness = 0.85
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

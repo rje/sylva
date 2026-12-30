@@ -1,7 +1,7 @@
 # Deodar Cedar (Cedrus deodara). Broad cone in tiers with drooping tips and a nodding leader; rosettes of long soft grey-green needles, upright barrel cones.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/deodar_cedar.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "deodar_cedar"
 display_name = "Deodar Cedar (Cedrus deodara)"
 family = "conifer"

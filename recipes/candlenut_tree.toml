@@ -1,7 +1,7 @@
 # Candlenut (Aleurites moluccanus). Wide, heavy tree that looks dusted with flour from afar: silvery grey-green, maple-like to egg-shaped leaves on long stalks, loose sprays of white flowers and round olive-green nuts.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/candlenut_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "candlenut_tree"
 display_name = "Candlenut (Aleurites moluccanus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.3, 0.285, 0.25]
 crevice_color = [0.15, 0.135, 0.115]
 upper_color = [0.33, 0.32, 0.285]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

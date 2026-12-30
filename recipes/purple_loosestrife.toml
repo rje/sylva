@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Purple Loosestrife (Lythrum salicaria) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/purple_loosestrife.toml.
-recipe_version = 5
+recipe_version = 6
 id = "purple_loosestrife"
 display_name = "Purple Loosestrife (Lythrum salicaria)"
 family = "herbaceous"

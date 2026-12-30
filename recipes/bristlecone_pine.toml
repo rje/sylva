@@ -1,7 +1,7 @@
 # Great Basin Bristlecone Pine (Pinus longaeva). Squat, twisted, half dead: bare silver-gold wood with spiral grooves and bleached spikes, and one living side with bottle-brush shoots.
 # Sizes come from the sources in quality/species/bristlecone_pine.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "bristlecone_pine"
 display_name = "Bristlecone Pine (Pinus longaeva)"
 family = "conifer"

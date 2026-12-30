@@ -1,7 +1,7 @@
 # European Beech (Fagus sylvatica). Smooth silver-grey bole, flat layered sprays, dense shading dome.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "european_beech"
 display_name = "European Beech (Fagus sylvatica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.27, 0.275, 0.255] # lower trunk, linear RGB [0..1]
 crevice_color = [0.17, 0.165, 0.15] # cracks, linear RGB [0..1]
 upper_color = [0.31, 0.315, 0.29] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

@@ -1,7 +1,7 @@
 # Common Ash (Fraxinus excelsior). Airy see-through dome, thick grey twigs, opposite feather leaves, bunches of keys.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "common_ash"
 display_name = "Common Ash (Fraxinus excelsior)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.27, 0.25, 0.215]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.09, 0.08, 0.07] # cracks, linear RGB [0..1]
 upper_color = [0.31, 0.3, 0.26]   # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

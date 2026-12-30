@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Soft Rush (Juncus effusus) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "soft_rush"
 display_name = "Soft Rush (Juncus effusus)"
 family = "grass"

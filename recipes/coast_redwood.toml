@@ -1,7 +1,7 @@
 # Coast Redwood (Sequoia sempervirens). The tallest tree: a dead-straight red-brown trunk with stringy furrows, and a narrow crown of short drooping limbs with flat feathery sprays.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "coast_redwood"
 display_name = "Coast Redwood (Sequoia sempervirens)"
 family = "conifer"
@@ -27,10 +27,6 @@ crevice_color = [0.06, 0.024, 0.014]# cracks
 upper_color = [0.25, 0.125, 0.082] # upper trunk and limbs
 roughness = 0.92
 tile = 3.2                        # width of bark that one repeat of the texture covers (m)
-
-[collar]
-top = { fixed = 9.0 }             # height of the sculpted base (m)
-boughs = false
 
 [foliage]
 deciduous = false
@@ -166,11 +162,13 @@ grey = "1.12 * (0.3 * shaded.x + 0.59 * shaded.y + 0.11 * shaded.z)"
 moss = "0.04 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground, with 9 hollows that fade out 8.6 m up.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.6 * draw(0.8, 1.2) * exp(-17 * max(0, y) / tall)) + 0.15 * foot * clamp(1 - max(0, y) / 8.6) ^ 0.8 * wave(9 * a + 0.009549 * y)"
+high = 9
 
 [nodes.bark.shaped]
 op = "displace"

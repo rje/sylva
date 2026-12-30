@@ -1,7 +1,7 @@
 # Mangosteen (Garcinia mangostana). Slow, dense, pyramid-shaped tree with one dark straight trunk, pairs of thick shiny leaves and round purple fruit under a cap of four green lobes.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/mangosteen_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "mangosteen_tree"
 display_name = "Mangosteen (Garcinia mangostana)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.115, 0.088, 0.068]
 crevice_color = [0.05, 0.038, 0.03]
 upper_color = [0.13, 0.105, 0.08]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

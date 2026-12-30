@@ -24,7 +24,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `target` | [TargetProfile](#targetprofile) |  |  |
 | `growth` | [GrowthParams](#growthparams) |  |  |
 | `bark` | [BarkParams](#barkparams) |  |  |
-| `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
 | `variant` | text |  |  |
@@ -115,24 +114,6 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 | `tile` | number | `1.0` | Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show. |
 | `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
 | `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
-| `peel` | list of [Peel](#peel) |  | Bark that comes off the wood in curls, strips or plates. |
-
-### CollarParams
-
-The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `acute` | true or false | `false` | Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is. |
-| `boughs` | true or false | `true` | Whether boughs that leave the trunk low down are sculpted into its base. |
-| `top` | [CollarTop](#collartop) |  | How far up the sculpted base reaches; if absent, just past the lowest boughs. |
-| `whole_trunk` | true or false | `true` | Whether a trunk of up to 6.5 m may be sculpted in one piece. |
-| `planks` | [Planks](#planks) |  | Makes the roots of `growth.exposed_roots` upright walls. |
-| `knees` | [Knees](#knees) |  | Woody cones that stand up from the roots around the trunk. |
-| `limbs_from` | number |  | Second-order limbs from this radius in metres up are sculpted into the base too. |
-| `blend` | 4 numbers |  | Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres. |
-| `second_order` | true or false | `false` | Whether second-order branches near the trunk are sculpted into the boughs they grow on. |
-| `upper` | [CollarUpper](#collarupper) |  | A second sculpted piece round the boughs higher up. |
 
 ### FoliageParams
 
@@ -170,69 +151,6 @@ Suggested motion for engines with a simple wind shader, passed on in the manifes
 - `"prune_plane"`
 - `"guide_spline"`
 - `"force_volume"`
-
-### Peel
-
-One kind of loose bark.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `per_m2` | number | `5.0` | Pieces per square metre of all bark; those that fall on wood outside `wood` are left out. |
-| `length` | 2 numbers | `[0.03, 0.12]` | How far a piece has come off, least and most, in metres. |
-| `width` | 2 numbers | `[0.05, 0.2]` | Width of a piece across that way, least and most, in metres. |
-| `curl` | 2 numbers | `[0.2, 0.8]` | How far it rolls up on the way to its end, least and most, in turns. |
-| `along` | true or false | `false` | They come off down the stem instead of round it. |
-| `hang` | number | `0.0` | How far they hang down of their own weight: 0 = not at all, 1 = the end hangs straight. |
-| `taper` | number | `0.3` | How much narrower the loose end is, as a share. |
-| `ragged` | number | `0.45` | How uneven that end is, as a share of the length. Long narrow pieces are less uneven. |
-| `thickness` | number | `0.001` | Thickness in metres. |
-| `wood` | 2 numbers | `[0.03, 9.0]` | Radius of the thinnest and of the thickest wood that sheds it, in metres. |
-| `above` | number | `0.3` | Height above the ground from which it does, in metres. |
-| `inner_color` | 3 numbers | `[0.45, 0.27, 0.16]` | Colour of the side that lay on the wood. |
-
-### CollarTop
-
-How far up the sculpted base of a tree reaches, in metres.
-
-- `"fixed"`: Always the same height.
-- `"radii"`: A number of trunk radii, but at least `min`.
-- `"above_bough"`: Above the lowest bough, within `min`, `max` and a share of the trunk's height; `without_bough` if there is none.
-
-### Planks
-
-Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `height` | 2 numbers |  | Height at which a wall leaves the trunk, least and most. |
-| `reach` | 2 numbers |  | How far a wall runs out from the trunk's face, least and most. |
-| `thickness` | number |  | Thickness of a wall's crest. |
-
-### Knees
-
-Cones of wood that rise from the roots into the air: knees, breathing roots.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | number | `20.0` | How many stand round a grown tree. Saplings have none. |
-| `height` | 2 numbers | `[0.12, 0.7]` | Height, least and most, in metres. Most are low. |
-| `width` | 2 numbers | `[0.35, 0.6]` | Width at the ground as a share of the height, least and most. |
-| `knob` | number | `0.45` | Width of the round top as a share of the width at the ground. |
-| `reach` | 2 numbers | `[0.3, 3.0]` | How far from the trunk they stand, least and most, in metres. |
-| `rows` | whole number | `7` | Number of roots that they stand along. |
-| `color` | 3 numbers |  | Colour, if it differs from the foot of the trunk. |
-
-### CollarUpper
-
-A second sculpted piece round the boughs above the base.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `below` | number |  | Takes in boughs from this far below the lowest one, in metres. |
-| `above` | number |  | Takes in boughs up to this far above the lowest one, in metres. |
-| `boughs` | whole number |  | The most boughs it takes in, counted from the lowest. |
-| `blend` | 3 numbers | `[1.85, 0.11, 0.24]` | Width of the blend between bough and trunk: share of the bough's radius, least and most in metres. |
-| `cell` | number | `0.028` | Size of the sculpting grid's cells in metres. |
 
 ### ImpostorUse
 

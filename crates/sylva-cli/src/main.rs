@@ -387,9 +387,6 @@ fn generate_with(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, op
 }
 
 fn warn_unread(r: &SpeciesRecipe) {
-    for table in r.idle_tables() {
-        eprintln!("warning: {}: [{table}] does nothing. It belongs to another kind of plant than this one is built as.", r.id);
-    }
     // A dead or cut plant needs only some of them.
     if r.state != sylva_core::PlantState::Living {
         return;

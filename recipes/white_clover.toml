@@ -1,6 +1,6 @@
 # Sylva Species Recipe — White Clover (Trifolium repens) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "white_clover"
 display_name = "White Clover (Trifolium repens)"
 family = "herbaceous"

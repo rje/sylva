@@ -1,7 +1,7 @@
 # Apple Tree (Malus domestica). Short crooked trunk, low wide crown, spurs with leaf rosettes, big round apples.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "apple_tree"
 display_name = "Apple Tree (Malus domestica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.175, 0.15]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.07, 0.055, 0.045] # cracks, linear RGB [0..1]
 upper_color = [0.24, 0.215, 0.185] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

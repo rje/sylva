@@ -645,37 +645,12 @@ mod tests {
     }
 
     #[test]
-    fn collar_tables_survive_an_export() {
-        let mut shaped = Vec::new();
-        for r in load_all_builtin().unwrap() {
-            let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
-            assert_eq!(back.collar, r.collar, "{}", r.id);
-            if r.collar != Default::default() && BUILTIN_RECIPES[..FIRST].iter().any(|(id, _)| *id == r.id) {
-                shaped.push(r.id);
-            }
-        }
-        shaped.sort();
-        let trees = ["english_oak", "italian_cypress", "japanese_maple", "olive_tree", "scots_pine", "silver_birch", "weeping_willow"];
-        assert_eq!(shaped, trees);
-    }
-
-    #[test]
     fn built_in_recipes_have_the_newest_version() {
         for (id, text) in BUILTIN_RECIPES {
             let table: toml::Table = toml::from_str(text).unwrap();
             let version = table.get("recipe_version").map_or(1, |v| v.as_integer().unwrap());
             assert_eq!(version, i64::from(sylva_core::RECIPE_VERSION), "{id}: a copy of an outdated recipe would start outdated");
         }
-    }
-
-    #[test]
-    fn every_table_of_every_recipe_is_read() {
-        for r in load_all_builtin().unwrap() {
-            assert!(r.idle_tables().is_empty(), "{}: {:?}", r.id, r.idle_tables());
-        }
-        let lotus = include_str!("../../../recipes/sacred_lotus.toml");
-        let wrong = SpeciesRecipe::from_toml(&format!("{lotus}\n[collar]\nacute = true\n")).unwrap();
-        assert_eq!(wrong.idle_tables(), ["collar"]);
     }
 
     #[test]

@@ -1,7 +1,7 @@
 # Honey Mesquite (Prosopis glandulosa). A wide, low, thorny tree on a crooked dark trunk or several from one foot; bright green foliage hangs in feathery curtains of leaves that fork in two, each arm with two rows of narrow leaflets.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/honey_mesquite.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "honey_mesquite"
 display_name = "Honey Mesquite (Prosopis glandulosa)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.235, 0.175, 0.135]
 crevice_color = [0.085, 0.058, 0.043]
 upper_color = [0.21, 0.175, 0.14]
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

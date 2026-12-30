@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Grey Willow (Salix cinerea) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "grey_willow"
 display_name = "Grey Willow (Salix cinerea)"
 family = "shrub"

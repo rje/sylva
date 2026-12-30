@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Tomato Plant (Solanum lycopersicum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "tomato_plant"
 display_name = "Tomato Plant (Solanum lycopersicum)"
 family = "herbaceous"

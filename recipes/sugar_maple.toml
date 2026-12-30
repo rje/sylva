@@ -1,7 +1,7 @@
 # Sugar Maple (Acer saccharum). Dense egg-shaped crown on rising limbs, five-lobed leaves with few long points, glowing orange in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "sugar_maple"
 display_name = "Sugar Maple (Acer saccharum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.2, 0.175, 0.15]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.06, 0.05]# cracks
 upper_color = [0.27, 0.25, 0.22]  # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

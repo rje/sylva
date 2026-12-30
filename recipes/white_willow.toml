@@ -1,7 +1,7 @@
 # White Willow (Salix alba). Silvery crown of upswept limbs whose outer ends droop; narrow leaves white beneath.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "white_willow"
 display_name = "White Willow (Salix alba)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.235, 0.205, 0.165] # lower trunk, linear RGB [0..1]
 crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
 upper_color = [0.26, 0.24, 0.19]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

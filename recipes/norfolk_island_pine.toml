@@ -1,7 +1,7 @@
 # Norfolk Island Pine (Araucaria heterophylla). A dead straight stem with level rings of boughs and sky between them; every bough is a flat feather of needle cords.
 # Sizes come from the sources in quality/species/norfolk_island_pine.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "norfolk_island_pine"
 display_name = "Norfolk Island Pine (Araucaria heterophylla)"
 family = "conifer"

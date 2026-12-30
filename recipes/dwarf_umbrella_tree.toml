@@ -1,7 +1,7 @@
 # Dwarf Umbrella Tree (Heptapleurum arboricola, long sold as Schefflera arboricola). A leafy shrub of thin stems whose leaves are small umbrellas of seven to nine glossy leaflets.
 # Sizes come from the sources in quality/species/dwarf_umbrella_tree.toml.
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "dwarf_umbrella_tree"
 display_name = "Dwarf Umbrella Tree (Heptapleurum arboricola)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Sweet Orange (Citrus x sinensis). Dense glossy evergreen ball on a short trunk, dotted with oranges.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "sweet_orange"
 display_name = "Sweet Orange (Citrus x sinensis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.22, 0.2, 0.165]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.09, 0.075] # cracks, linear RGB [0..1]
 upper_color = [0.2, 0.2, 0.14]    # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

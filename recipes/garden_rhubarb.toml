@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Garden rhubarb (Rheum x hybridum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_rhubarb.toml.
-recipe_version = 5
+recipe_version = 6
 id = "garden_rhubarb"
 display_name = "Garden rhubarb (Rheum x hybridum)"
 family = "herbaceous"

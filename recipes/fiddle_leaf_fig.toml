@@ -1,7 +1,7 @@
 # Fiddle-leaf Fig (Ficus lyrata), a young garden tree. Few steep limbs, each a torch of huge waisted leaves with pale veins.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/fiddle_leaf_fig.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "fiddle_leaf_fig"
 display_name = "Fiddle-leaf Fig (Ficus lyrata)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.235, 0.205, 0.165]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.12, 0.1, 0.08] # cracks, linear RGB [0..1]
 upper_color = [0.25, 0.22, 0.175]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

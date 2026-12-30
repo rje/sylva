@@ -39,6 +39,23 @@ fn a_sweep_is_closed_and_has_its_volume() {
 }
 
 #[test]
+fn a_sheet_with_two_sides_is_closed_and_its_sides_look_apart() {
+    let t = thing(r#"
+middle = { op = "line", length = 1, rise = "90 - 200 * t * t", steps = 8 }
+sheet = { op = "sweep", line = "@middle", panels = 2, sides = 6, section = ["(0.5 - q) * (1 - 2 * k)", "-0.01 * sin(3.1416 * q) * (0.5 - k)"] }
+out = { op = "displace", what = "@sheet", along = "way", by = "0.2 * t * t * (noise(4 * x, 1) - 0.5)" }
+"#).unwrap();
+    assert!(closed(&t.skin));
+    assert!(volume(&t.skin) > 0.0);
+    let m = &t.skin.m;
+    let wrong = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+        let [a, b, c] = t.map(|i| m.positions[i as usize]);
+        (b - a).cross(c - a).normalize_or_zero().dot(t.iter().map(|i| m.normals[*i as usize]).sum::<Vec3>() / 3.0) < -0.2
+    });
+    assert_eq!(wrong.count(), 0);
+}
+
+#[test]
 fn a_turned_outline_with_thickness_is_closed() {
     let t = thing("cap = { op = \"line\", length = 1, rise = \"-90 * t\", wide = 0.5 }\nout = { op = \"revolve\", line = \"@cap\", thick = \"0.02 + 0.05 * (1 - t)\", sides = 24 }").unwrap();
     assert!(closed(&t.skin) && volume(&t.skin) > 0.0);
@@ -455,7 +472,6 @@ skin = {{ op = "sweep", line = "@tall", join = true }}
         );
         let mut recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/european_beech.toml")).unwrap();
         recipe.nodes = Some(toml::from_str(&text).unwrap());
-        recipe.collar = Default::default();
         crate::plant(&recipe, 1, 1.0, Season::Summer, crate::MeshOptions::HERO.without_lods()).skeleton_mesh
     };
     let wide = |m: &MeshData| {
@@ -473,4 +489,39 @@ skin = {{ op = "sweep", line = "@tall", join = true }}
     assert!((low - 0.21).abs() < 0.02 && (high - 0.39).abs() < 0.02, "{low} to {high}");
     let c = shaped.colors[shaped.colors.len() / 2];
     assert!(c.distance(Vec3::new(0.1, 0.5, 0.2)) < 0.02, "{c}");
+}
+
+#[test]
+fn what_is_fused_to_bark_sits_on_it() {
+    let text = r#"
+tall = { op = "line", length = 4, rise = 90, thick = 0.3 }
+skin = { op = "sweep", line = "@tall", join = true }
+raised = { op = "displace", what = "@skin", by = 0.05 }
+bark = { op = "paint", what = "@raised", colour = "rgb(0.1, 0.5, 0.2)" }
+places = { op = "points", on = "@bark", spacing = 0.4, where = "(y > 1) * (y < 3)" }
+chips = { op = "copy", what = "@chip", at = "@places", frame = "way", fuse = true }
+out = { op = "merge", of = ["@bark", "@chips"] }
+[chip]
+middle = { op = "line", length = 0.1, rise = 90, steps = 4 }
+sheet = { op = "sweep", line = "@middle", panels = 2, sides = 6, section = ["0.1 * (0.5 - q) * (1 - 2 * k)", "-0.004 * sin(3.1416 * q) * (0.5 - k)"] }
+out = { op = "paint", what = "@sheet", to = "wood", colour = "mix(under, rgb(0.9, 0, 0), k)" }
+"#;
+    let mut recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/european_beech.toml")).unwrap();
+    recipe.nodes = Some(toml::from_str(text).unwrap());
+    let m = crate::plant(&recipe, 1, 1.0, Season::Summer, crate::MeshOptions::HERO.without_lods()).skeleton_mesh;
+    // Pieces come after the bark: 5 rows of 8 corners and 2 ends each.
+    let first = m.colors.iter().position(|c| c.x > 0.8).expect("the inner side is red") as u32 - 4;
+    let (mut outer, mut inner) = (0, 0);
+    for t in m.indices.as_chunks::<3>().0.iter().filter(|t| t.iter().all(|i| *i >= first)) {
+        let [a, b, c] = t.map(|i| m.positions[i as usize]);
+        let out = (b - a).cross(c - a).dot(a.with_y(0.0));
+        let side = |i: u32| m.colors[i as usize].x > 0.8;
+        assert!((0.33..0.36).contains(&a.x.hypot(a.z)), "{a}");
+        if (i32::from(side(t[0])) + i32::from(side(t[1])) + i32::from(side(t[2]))) % 3 != 0 || (b - a).cross(c - a).normalize().y.abs() > 0.9 {
+            continue;
+        }
+        assert!(if side(t[0]) { out < 0.0 } else { out > 0.0 }, "{t:?} looks the wrong way");
+        *(if side(t[0]) { &mut inner } else { &mut outer }) += 1;
+    }
+    assert!(outer > 100 && inner == outer, "{outer} outside, {inner} inside");
 }

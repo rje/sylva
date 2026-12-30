@@ -1,7 +1,7 @@
 # Holm Oak (Quercus ilex). A dense, dark, evergreen dome on a short stout trunk; small stiff leaves with grey felt below, bark in small plates.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "holm_oak"
 display_name = "Holm Oak (Quercus ilex)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.17, 0.15, 0.125]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.05, 0.042, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.21, 0.195, 0.17]   # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

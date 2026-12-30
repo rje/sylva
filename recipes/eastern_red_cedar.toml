@@ -1,7 +1,7 @@
 # Eastern Red Cedar (Juniperus virginiana). Dense pointed cone, leafy to the ground: fine scaly cords on steep thin limbs, powder-blue berries, bark in long strips.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_red_cedar.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "eastern_red_cedar"
 display_name = "Eastern Red Cedar (Juniperus virginiana)"
 family = "conifer"
@@ -27,12 +27,6 @@ base_color = [0.28, 0.215, 0.17]   # grey-brown outer fiber ridges (linear RGB)
 crevice_color = [0.1, 0.055, 0.036] # red-brown gaps between the strips (linear RGB)
 upper_color = [0.25, 0.18, 0.14]  # upper bole tint (linear RGB)
 roughness = 0.90                   # matte dry bark roughness [0.2..1.0]
-
-[collar]
-acute = true                       # slim branch collars at every angle
-boughs = false                     # low boughs stay out of the sculpted base
-top = { radii = 4.2, min = 0.9 }   # tight round the root flare (trunk radii, m)
-whole_trunk = false                # never sculpt the whole trunk in one piece
 
 [foliage]
 deciduous = false                  # evergreen year-round
@@ -150,11 +144,14 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.35 + 0.65 * clamp(0.5 + 
 moss = "0.05 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# Up to `high` metres it is one solid with its limbs.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.11 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
+soft = 0
+high = "max(4.2 * r, 0.9)"
 
 [nodes.bark.shaped]
 op = "displace"

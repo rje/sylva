@@ -1,7 +1,7 @@
 # Guelder Rose (Viburnum opulus). Rounded thicket of grey stems, three-lobed leaves, heavy bunches of glossy red berries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "guelder_rose"
 display_name = "Guelder Rose (Viburnum opulus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.27, 0.25, 0.22]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.14, 0.12, 0.1] # cracks, linear RGB [0..1]
 upper_color = [0.28, 0.25, 0.2]   # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

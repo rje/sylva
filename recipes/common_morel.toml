@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Common Morel (Morchella esculenta) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_morel.toml. The parts and what grows on them are in [assembly].
-recipe_version = 5
+recipe_version = 6
 id = "common_morel"
 display_name = "Common Morel (Morchella esculenta)"
 family = "fungi"

@@ -1,7 +1,7 @@
 # Sausage Tree (Kigelia africana). Stout spreading round-crowned tree with big rough leaflets, and grey sausage fruits that hang on long cords.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/sausage_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "sausage_tree"
 display_name = "Sausage Tree (Kigelia africana)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.165, 0.135]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.11, 0.09, 0.075] # cracks, linear RGB [0..1]
 upper_color = [0.23, 0.195, 0.155] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

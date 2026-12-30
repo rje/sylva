@@ -1,7 +1,7 @@
 # Judas Tree (Cercis siliquastrum). Small, wide, crooked tree that breaks out in magenta-pink pea flowers straight from its bare black wood; round leaves; flat brown pods.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/judas_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "judas_tree"
 display_name = "Judas Tree (Cercis siliquastrum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.12, 0.1, 0.09] # lower trunk, linear RGB [0..1]
 crevice_color = [0.045, 0.035, 0.03] # cracks, linear RGB [0..1]
 upper_color = [0.13, 0.1, 0.09] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.7
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

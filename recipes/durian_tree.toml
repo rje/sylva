@@ -1,7 +1,7 @@
 # Durian (Durio zibethinus). Cone-shaped tree with one straight stem and level boughs, hanging leaves that are dark above and coppery below, and big spiny green fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/durian_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "durian_tree"
 display_name = "Durian (Durio zibethinus)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.145, 0.11]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.09, 0.06, 0.045] # cracks, linear RGB [0..1]
 upper_color = [0.23, 0.175, 0.135]  # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

@@ -324,7 +324,12 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
         let wood = source.lines.clone();
         // It shapes the trunk. Limbs are as thick as their lines.
         let wide = b.inputs.get("radius").map(|n| b.bound("radius", n)).transpose()?;
-        let bark = Bark { wide, sides: b.number("sides", 0.0)? as usize, ..Default::default() };
+        let one = |input: &str, k: usize| match b.inputs.get(input) {
+            Some(NodeInput::List(l)) => l.get(k).map(|n| b.bound(&format!("{input}.{k}"), n)).transpose(),
+            Some(n) if k == 0 => b.bound(input, n).map(Some),
+            _ => Ok(None),
+        };
+        let bark = Bark { wide, soft: one("soft", 0)?, high: [one("high", 0)?, one("high", 1)?], sides: b.number("sides", 0.0)? as usize, ..Default::default() };
         return Ok(Thing { lines: wood.clone(), wood, bark, ..Default::default() });
     }
     let angle = b.formula("angle", 0.0)?;
@@ -413,12 +418,24 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
             for k in 0..around {
                 let c = (first + i * wide + k / across * (across + 1) + k % across) as u32;
                 let d = c + wide as u32;
-                faces.extend([[c, c + 1, d + 1], [c, d + 1, d]]);
+                // The two sides of a flat section are split alike, or they would cross where it is bent.
+                let back = section.is_some() && k / across % 2 == 1;
+                faces.extend(if back { [[c, c + 1, d], [c + 1, d + 1, d]] } else { [[c, c + 1, d + 1], [c, d + 1, d]] });
             }
         }
         if b.number("open", 0.0)? <= 0.0 {
             for (row, up) in [(0, false), (rows.len() - 1, true)] {
                 let (r, base) = (&rows[row], first + row * wide);
+                if section.is_some() && panels == 2 {
+                    // A sheet with two sides: they are stitched together, for its end may be torn.
+                    let side = |k: usize, j: usize| (base + k * (across + 1) + if k == 0 { j } else { across - j }) as u32;
+                    for j in 0..across {
+                        let [a, b, c, d] = [side(0, j), side(0, j + 1), side(1, j + 1), side(1, j)];
+                        let all = [(j + 1 < across).then_some([a, b, c]), (j > 0).then_some([a, c, d])];
+                        faces.extend(all.into_iter().flatten().map(|[a, b, c]| if up { [a, b, c] } else { [b, a, c] }));
+                    }
+                    continue;
+                }
                 let place = skin.place[base + across / 2];
                 let uv = skin.m.uvs[base + across / 2];
                 let tip = skin.corner(r.at, uv, 0, place, weld + (rows.len() * around) as u32 + u32::from(up));

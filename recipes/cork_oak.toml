@@ -1,7 +1,7 @@
 # Cork Oak (Quercus suber). Thick deeply furrowed grey cork on a short crooked trunk, irregular low dome of small cupped leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "cork_oak"
 display_name = "Cork Oak (Quercus suber)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.36, 0.335, 0.29]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.13, 0.07, 0.045] # cracks, linear RGB [0..1]
 upper_color = [0.36, 0.34, 0.3]   # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

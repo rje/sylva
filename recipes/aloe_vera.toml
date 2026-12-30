@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Aloe Vera
 # Sizes come from the sources in quality/species/aloe_vera.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "aloe_vera"
 display_name = "Aloe Vera"
 family = "succulent"

@@ -1,7 +1,7 @@
 # Common Fig (Ficus carica). Low, wide, open crown on a short pale trunk; big hand-shaped leaves with blunt lobes, figs beside them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "common_fig"
 display_name = "Common Fig (Ficus carica)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.40, 0.385, 0.35] # lower trunk, linear RGB [0..1]
 crevice_color = [0.24, 0.225, 0.2] # cracks, linear RGB [0..1]
 upper_color = [0.40, 0.385, 0.345] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

@@ -1,7 +1,7 @@
 # Arabian Jasmine (Jasminum sambac). Loose shrub of thin arching green shoots with broad opposite leaves and small groups of waxy white flowers.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/arabian_jasmine.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "arabian_jasmine"
 display_name = "Arabian Jasmine (Jasminum sambac)"
 family = "shrub"

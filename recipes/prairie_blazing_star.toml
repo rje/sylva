@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Prairie Blazing Star (Liatris pycnostachya) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/prairie_blazing_star.toml.
-recipe_version = 5
+recipe_version = 6
 id = "prairie_blazing_star"
 display_name = "Prairie Blazing Star (Liatris pycnostachya)"
 family = "herbaceous"

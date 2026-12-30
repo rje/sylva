@@ -134,7 +134,7 @@ Points lie on the triangles as drawn, not on the ideal shape. They face along th
 
 **Split.** Takes a thing apart along lines, between `cells`, or where a field is high, and draws the faces inside. The pieces stay in place until something moves them. *From:* `CutForm`, `saw`, ragged ends.
 
-**Coat.** A second skin `deep`* metres above a surface, `where` a field says so, thinning to its rim. *From:* snow, moss cushions, `peel`.
+**Coat.** A second skin `deep`* metres above a surface, `where` a field says so, thinning to its rim. *From:* snow, moss cushions.
 
 ### Arrange
 
@@ -416,6 +416,6 @@ One run each.
 - Copy has 18 inputs.
 - One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
 - Not built: Blend, Fracture, Coat, and the processes Settle, Flow and Drape. Thicken and Crown turned out not to be needed.
-- How far a tree is sculpted in one piece, walls of root and knees (`[collar]`) and peeling bark come from settings, not from the graph. Scans are settings too.
+- Scans are settings, not part of the graph.
 - Reach goes straight to its goals; it does not go round obstacles.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

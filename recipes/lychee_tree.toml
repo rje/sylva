@@ -1,7 +1,7 @@
 # Lychee (Litchi chinensis). Very dense dark round dome nearly to the ground on a short grey trunk, hung with bunches of rose-red warty fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/lychee_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "lychee_tree"
 display_name = "Lychee (Litchi chinensis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.3, 0.28, 0.25]
 crevice_color = [0.17, 0.155, 0.135]
 upper_color = [0.31, 0.285, 0.25]
 roughness = 0.85
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

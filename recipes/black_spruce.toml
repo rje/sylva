@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Black Spruce (Picea mariana) (conifer family)
 # Sizes come from the sources in quality/species/black_spruce.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "black_spruce"
 display_name = "Black Spruce (Picea mariana)"
 family = "conifer"                # botanical family taxonomy id

@@ -1,6 +1,6 @@
 # Bougainvillea (Bougainvillea glabra), free-standing. Sizes come from the sources in quality/species/bougainvillea.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "bougainvillea"
 display_name = "Bougainvillea (Bougainvillea glabra)"
 family = "shrub"

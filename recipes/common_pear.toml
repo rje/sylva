@@ -1,7 +1,7 @@
 # Common Pear (Pyrus communis). Upright, rather narrow crown with steep limbs; round glossy long-stalked leaves; clusters of white flowers with dark anthers.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/common_pear.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "common_pear"
 display_name = "Common Pear (Pyrus communis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.15, 0.13, 0.11]
 crevice_color = [0.045, 0.036, 0.03]
 upper_color = [0.2, 0.175, 0.15]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

@@ -1,7 +1,7 @@
 # Yerba Mate (Ilex paraguariensis). A small dense evergreen on a pale smooth trunk, with leathery leaves broadest beyond the middle and red berries packed along the twigs.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/yerba_mate.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "yerba_mate"
 display_name = "Yerba Mate (Ilex paraguariensis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.36, 0.345, 0.31]
 crevice_color = [0.2, 0.185, 0.16]
 upper_color = [0.37, 0.36, 0.32]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = false                 # true drops foliage in winter

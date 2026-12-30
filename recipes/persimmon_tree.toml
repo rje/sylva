@@ -1,7 +1,7 @@
 # Oriental Persimmon (Diospyros kaki). Round open crown on a short crooked trunk with square-blocked bark; big orange fruit under flat leafy caps, still there when the leaves have gone.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persimmon_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "persimmon_tree"
 display_name = "Oriental Persimmon (Diospyros kaki)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.2, 0.185, 0.165]
 crevice_color = [0.06, 0.052, 0.045]
 upper_color = [0.24, 0.22, 0.195]
 roughness = 0.85
-
-[collar]
-second_order = true
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

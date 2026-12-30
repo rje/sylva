@@ -1,7 +1,7 @@
 # Horse Chestnut (Aesculus hippocastanum). Massive dense dome with leaves of seven fingers and white flower candles in May.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "horse_chestnut"
 display_name = "Horse Chestnut (Aesculus hippocastanum)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.2, 0.165, 0.14]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.1, 0.07, 0.055]# cracks
 upper_color = [0.23, 0.2, 0.175]  # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

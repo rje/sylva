@@ -1,7 +1,7 @@
 # Douglas Fir (Pseudotsuga menziesii). A huge straight column of thick furrowed bark with a short narrow crown high up and hanging cones.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "douglas_fir"
 display_name = "Douglas Fir (Pseudotsuga menziesii)"
 family = "conifer"

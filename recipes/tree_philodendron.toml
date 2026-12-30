@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Tree Philodendron (Thaumatophyllum bipinnatifidum)
 # Sizes come from the sources in quality/species/tree_philodendron.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "tree_philodendron"
 display_name = "Tree Philodendron (Thaumatophyllum bipinnatifidum)"
 family = "herbaceous"

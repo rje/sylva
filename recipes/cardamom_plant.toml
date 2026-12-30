@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Cardamom (Elettaria cardamomum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/cardamom_plant.toml.
-recipe_version = 5
+recipe_version = 6
 id = "cardamom_plant"
 display_name = "Cardamom (Elettaria cardamomum)"
 family = "herbaceous"

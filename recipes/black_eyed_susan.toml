@@ -1,7 +1,7 @@
 # Black-eyed Susan (Rudbeckia hirta). Stiff, rough-haired stems, each with one golden daisy round a dark chocolate-brown dome; plain lance-shaped leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/black_eyed_susan.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "black_eyed_susan"
 display_name = "Black-eyed Susan (Rudbeckia hirta)"
 family = "herbaceous"

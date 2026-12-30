@@ -797,6 +797,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
     let total_h = graph.height().max(1.0);
     let trunk_top_y = t_pts.last().copied().unwrap().y;
+    let look = Look::of(graph, recipe);
     let spine_n = graph
         .skeleton
         .names
@@ -821,24 +822,16 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             }
         }
     }
+    let foot_y = if lowest_bough_y.is_finite() { lowest_bough_y } else { 0.0 };
+    // Limbs whose seam the graph gives no width stay tubes.
+    let boughs = look.soft(foot_y, trunk_r0 * 0.4, 1) != Some(0.0);
     // Include low primary boughs below 3.6m in main base SDF; without them the base stays tight on the root flare, with no bulbous neck.
-    let include_boughs = recipe.collar.boughs
+    let include_boughs = boughs
         && lowest_bough_y.is_finite()
         && lowest_bough_y <= (trunk_r0 * 11.5).max(3.6);
     let mut max_fork_y = (trunk_r0 * 4.5).max(1.25);
-    if let Some(top) = recipe.collar.top {
-        max_fork_y = match top {
-            sylva_core::CollarTop::Fixed { fixed } => fixed,
-            sylva_core::CollarTop::Radii { radii, min } => (trunk_r0 * radii).max(min),
-            sylva_core::CollarTop::AboveBough { above_bough, min, max, max_share, without_bough } => {
-                if lowest_bough_y.is_finite() {
-                    let most = max.unwrap_or(f32::INFINITY).min(max_share.map_or(f32::INFINITY, |s| trunk_top_y * s));
-                    (lowest_bough_y + above_bough).max(min).min(most)
-                } else {
-                    without_bough
-                }
-            }
-        };
+    if let Some(high) = look.high(0, foot_y, trunk_r0) {
+        max_fork_y = high;
     } else if include_boughs {
         let bough_ceil = (lowest_bough_y + 1.85).min(4.2).min(total_h * 0.56);
         for i in 1..graph.branches.len() {
@@ -857,7 +850,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
     let grid = (trunk_r0 * 0.12).clamp(0.020, 0.052);
     // A leader thinner than the grid would vanish from the sculpted part and leave an open sleeve round the stem.
-    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.collar.whole_trunk && t_rads.iter().all(|r| *r > grid);
+    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && (boughs || look.high(0, foot_y, trunk_r0).is_none()) && t_rads.iter().all(|r| *r > grid);
     let trunk_cut_y = if whole_trunk_in_sdf {
         // Union the ENTIRE trunk of a small decurrent tree
         // so ZERO sawed-off tip cap or un-unioned fork seam ever appears!
@@ -951,7 +944,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         push_cap(caps, a, b, ra, rb, k_blend, is_trunk, false, bone0, bone1, false);
     };
 
-    let look = Look::of(graph, recipe);
     // 1. Trunk capsules from y = -0.10 up to `trunk_cut_y` (gentle basal flare swelling)
     let trunk_base_p = t_pts[0] - Vec3::Y * 0.10;
     let trunk_b0 = 0u16;
@@ -1043,7 +1035,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         has_roots = true;
         // A buttress wears the bole's own bark: a wrap of its own would be cut off jagged where the two meet.
         branch.set(0);
-        wall.set(recipe.collar.planks.map(|_| i as u32));
+        wall.set(graph.branches.wall[i].then_some(i as u32));
         let r0 = rrads[0].max(0.03);
         let k_root = (r0 * 1.15).clamp(0.05, (trunk_r0 * 0.72).max(0.10));
         for s in 0..(rpts.len() - 1) {
@@ -1070,15 +1062,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15`
     let mut unioned_bough_stubs: HashMap<usize, f32> = HashMap::new();
     for i in 1..graph.branches.len() {
-        if !recipe.collar.boughs {
-            break;
-        }
         if graph.branches.parent[i] != Some(BranchId(0)) {
-            // Also union major rear `order == 2` limbs attaching below `trunk_cut_y` (kills rear pipe cuts!)
+            // Limbs of the second order too, where the graph gives them a seam.
             let is_stout_limb = graph.branches.order[i] == 2
-                && recipe.collar.limbs_from.is_some_and(|from| {
-                    graph.branches.radii(BranchId(i as u32)).first().copied().unwrap_or(0.0) >= from
-                })
+                && graph.branches.points(BranchId(i as u32)).first().zip(graph.branches.radii(BranchId(i as u32)).first()).is_some_and(|(p, r)| look.soft(p.y, *r, 2) > Some(0.0))
                 && graph.branches.points(BranchId(i as u32)).first().is_some_and(|p| p.y <= trunk_cut_y - 0.10);
             if !is_stout_limb {
                 continue;
@@ -1105,6 +1092,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         }
         branch.set(i as u32);
         let r0 = brads[0].max(0.015);
+        if look.soft(p0.y, r0, graph.branches.order[i]) == Some(0.0) {
+            continue;
+        }
         // Extend stub cleanly PAST trunk radius so SDF collar fillet emerges organically (zero buried cylinder cut!)
         let stub_target = (trunk_r0 + r0 * 5.2).clamp(0.65, 1.85).min(stout_for(bpts, brads, dx_hint));
         // One that hardly leaves the trunk stays a plain tube too.
@@ -1119,8 +1109,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             .or_else(|| graph.branches.bone_id.get(i).copied())
             .unwrap_or(sylva_core::BoneId(0));
         let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-        let k_bough = if let Some([bough, trunk, least, most]) = recipe.collar.blend {
-            (r0 * bough + trunk_r0 * trunk).max(least).min(most)
+        let k_bough = if let Some(soft) = look.soft(p0.y, r0, graph.branches.order[i]) {
+            soft
         } else if r0 < 0.08 {
             (r0 * 1.45 + trunk_r0 * 0.12).clamp(0.07, 0.22)
         } else {
@@ -1185,7 +1175,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
 
     // 3b. Union low `order == 2` branches attaching onto unioned primary boughs within `stub_target`
     // so forks close to the trunk have seamless SDF collars!
-    if recipe.collar.second_order {
+    {
         let base_unioned: Vec<(usize, f32)> = unioned_bough_stubs.iter().map(|(&k, &v)| (k, v)).collect();
         for i in 1..graph.branches.len() {
             if graph.branches.order[i] != 2
@@ -1225,7 +1215,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                 .or_else(|| graph.branches.bone_id.get(i).copied())
                 .unwrap_or(sylva_core::BoneId(0));
             let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-            let k_2 = (r0 * 1.55).clamp(0.045, 0.14);
+            let k_2 = look.soft(bpts[0].y, r0, 2).unwrap_or((r0 * 1.55).clamp(0.045, 0.14));
+            if k_2 <= 0.0 {
+                continue;
+            }
             let mut acc_s = 0.0f32;
             for s in 0..(bpts.len() - 1) {
                 let seg_len = (bpts[s + 1] - bpts[s]).length();
@@ -1276,8 +1269,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
 
     // Optional compact secondary local fork SDF. A tree whose base already covers its fork must not have one: they would overlap.
     let mut fork_y_range: Option<(f32, f32)> = None;
-    if let Some(upper) = &recipe.collar.upper && lowest_bough_y.is_finite() {
-        let (y_lo, y_hi, max_boughs) = (lowest_bough_y - upper.below, lowest_bough_y + upper.above, upper.boughs as usize);
+    if let Some(y_hi) = look.high(1, foot_y, trunk_r0) && lowest_bough_y.is_finite() {
+        const CELL: f32 = 0.028;
+        let y_lo = lowest_bough_y - 0.5;
         let mut fork_boughs: Vec<(f32, usize)> = Vec::new();
         for i in 1..graph.branches.len() {
             if graph.branches.parent[i] == Some(BranchId(0))
@@ -1293,7 +1287,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             }
         }
         fork_boughs.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
-        fork_boughs.truncate(max_boughs);
+        fork_boughs.truncate(18);
         if !fork_boughs.is_empty() {
             let fy0 = (fork_boughs[0].0 - 0.45).max(trunk_cut_y + 0.25);
             let fy1 = (fork_boughs.last().unwrap().0 + 0.55).min(trunk_top_y - 0.20);
@@ -1336,7 +1330,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                     if bpts.len() < 2 { continue; }
                     branch.set(bi as u32);
                     let r0 = brads[0].max(0.025);
-                    let stub_target = (r0 * 5.2).clamp(0.55, 1.35).min(stout_for(bpts, brads, upper.cell));
+                    let stub_target = (r0 * 5.2).clamp(0.55, 1.35).min(stout_for(bpts, brads, CELL));
                     // One that hardly leaves the trunk stays a plain tube, rooted inside it.
                     if stub_target < trunk_r0 + 0.12 { continue; }
                     let cb = graph
@@ -1347,8 +1341,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                         .or_else(|| graph.branches.bone_id.get(bi).copied())
                         .unwrap_or(sylva_core::BoneId(0));
                     let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-                    let [bough, least, most] = upper.blend;
-                    let k_bough = (r0 * bough).max(least).min(most);
+                    let k_bough = look.soft(bpts[0].y, r0, 1).unwrap_or((r0 * 1.85).clamp(0.11, 0.24));
+                    if k_bough <= 0.0 { continue; }
                     let mut acc_s = 0.0f32;
                     for s in 0..(bpts.len() - 1) {
                         let seg_len = (bpts[s + 1] - bpts[s]).length();
@@ -1373,7 +1367,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                         f_stubs.push((bi, acc_s));
                     }
                 }
-                let f_dx = upper.cell;
+                let f_dx = CELL;
                 if !f_stubs.is_empty() {
                     // Also union `order == 2` limbs attaching inside `stub_target`, so they have seamless SDF collars.
                     {
@@ -1400,7 +1394,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                             if bpts.len() < 2 { continue; }
                             branch.set(i as u32);
                             let r0 = brads[0].max(0.015);
-                            let stub2 = (r0 * 4.2).clamp(0.32, 0.90).min(stout_for(bpts, brads, upper.cell));
+                            let stub2 = (r0 * 4.2).clamp(0.32, 0.90).min(stout_for(bpts, brads, CELL));
                             if stub2 < 0.2 { continue; }
                             let cb = graph
                                 .skeleton
@@ -1410,7 +1404,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                                 .or_else(|| graph.branches.bone_id.get(i).copied())
                                 .unwrap_or(sylva_core::BoneId(0));
                             let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-                            let k2 = (r0 * 1.65).clamp(0.055, 0.16);
+                            let k2 = look.soft(bpts[0].y, r0, 2).unwrap_or((r0 * 1.65).clamp(0.055, 0.16));
+                            if k2 <= 0.0 { continue; }
                             let mut acc2 = 0.0f32;
                             for s in 0..(bpts.len() - 1) {
                                 let seg_len = (bpts[s + 1] - bpts[s]).length();

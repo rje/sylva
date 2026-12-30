@@ -1,7 +1,7 @@
 # Yoshino Cherry (Prunus x yedoensis). Wide flat-domed crown that flowers near-white on bare wood.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "yoshino_cherry"
 display_name = "Yoshino Cherry (Prunus x yedoensis)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.16, 0.115, 0.095] # lower trunk, linear RGB [0..1]
 crevice_color = [0.06, 0.045, 0.04] # cracks, linear RGB [0..1]
 upper_color = [0.17, 0.125, 0.105] # upper trunk and limbs, linear RGB [0..1]
 roughness = 0.7
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

@@ -1,7 +1,7 @@
 # Giant Water Lily (Victoria amazonica). A rosette of great round trays with upturned rims, red and spiny outside, lying on the water, and many-petalled flowers between them.
 # Sizes come from the sources in quality/species/giant_water_lily.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "giant_water_lily"
 display_name = "Giant Water Lily (Victoria amazonica)"
 family = "herbaceous"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Prickly Pear (Opuntia ficus-indica)
 # Sizes come from the sources in quality/species/prickly_pear.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "prickly_pear"
 display_name = "Prickly Pear (Opuntia ficus-indica)"
 family = "succulent"

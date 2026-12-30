@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Chickpea (Cicer arietinum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/chickpea_plant.toml.
-recipe_version = 5
+recipe_version = 6
 id = "chickpea_plant"
 display_name = "Chickpea (Cicer arietinum)"
 family = "herbaceous"

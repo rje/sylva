@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Desert Sagebrush (Artemisia tridentata) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "sagebrush"
 display_name = "Desert Sagebrush (Artemisia tridentata)"
 family = "shrub"                  # botanical family taxonomy id

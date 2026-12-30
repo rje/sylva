@@ -1,6 +1,6 @@
 # Gooseberry (Ribes uva-crispa). Low dense thorny bush; small lobed leaves; single hanging berries.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "gooseberry"
 display_name = "Gooseberry (Ribes uva-crispa)"
 family = "shrub"

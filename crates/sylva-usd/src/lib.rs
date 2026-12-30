@@ -3361,7 +3361,7 @@ mod tests {
             growth: GrowthParams {
                 height: 10.0, crown_radius: 4.0, trunk_radius: 0.4,
             },
-            bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
+            bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
                 base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
                 roughness: 0.9,
@@ -3373,7 +3373,6 @@ mod tests {
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45,
             },
-            collar: Default::default(),
             nodes: None,
             variant: None,
             is_static: false,
@@ -3511,7 +3510,7 @@ mod tests {
             growth: GrowthParams {
                 height: 10.0, crown_radius: 4.0, trunk_radius: 0.4,
             },
-            bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
+            bark: BarkParams { scan: None, tile: 1.0, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
                 base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
                 roughness: 0.9,
@@ -3523,7 +3522,6 @@ mod tests {
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45,
             },
-            collar: Default::default(),
             nodes: None,
             variant: None,
             is_static: false,

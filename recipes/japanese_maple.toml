@@ -1,6 +1,6 @@
 # Sylva Species Recipe — Japanese Maple (Acer palmatum) (broadleaf family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "japanese_maple"
 display_name = "Japanese Maple (Acer palmatum)"
 family = "broadleaf"              # botanical family taxonomy id
@@ -24,11 +24,6 @@ base_color = [0.24, 0.22, 0.19]   # lower albedo linear RGB [0..1]
 crevice_color = [0.10, 0.09, 0.08] # fissure/crevice linear RGB [0..1]
 upper_color = [0.28, 0.25, 0.21]  # upper albedo linear RGB [0..1]
 roughness = 0.76                  # PBR roughness [0.2..1.0]
-
-[collar]
-top = { above_bough = 2.0, min = 2.6, max_share = 0.96, without_bough = 3.0 } # one sculpted piece over the whole fork (m)
-blend = [1.18, 0.11, 0.085, 0.165] # narrow crotch: share of bough and trunk radius, least and most (m)
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter variant
@@ -178,11 +173,14 @@ shaded = "mix(crevice, mix(base, upper_bark, upward), 0.675)"
 moss = "0.16 * clamp(1 - 5 * high) ^ 1.4 * (0.35 + 0.65 * (0.5 + 0.5 * ny) ^ 1.5)"
 
 # The trunk swells toward the ground.
+# `soft` is how wide the seam is where a limb leaves the trunk. Up to `high` metres it is one solid with its limbs; `y` is where the lowest of them is.
 [nodes.bark.skin]
 op = "sweep"
 line = "@wood"
 join = true
 radius = "r * (1 + 0.099 * draw(0.8, 1.2) * exp(-9 * max(0, y) / tall))"
+soft = "clamp(1.18 * r + 0.11 * foot, 0.085, 0.165)"
+high = "max(y + 2, 2.6)"
 
 [nodes.bark.shaped]
 op = "displace"

@@ -1,7 +1,7 @@
 # Sylva Species Recipe — Green Alder (Alnus alnobetula) (shrub family)
 # Sizes come from the sources in quality/species/green_alder.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
-recipe_version = 5
+recipe_version = 6
 id = "green_alder"
 display_name = "Green Alder (Alnus alnobetula)"
 family = "shrub"

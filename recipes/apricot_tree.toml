@@ -1,7 +1,7 @@
 # Apricot (Prunus armeniaca). Small round-headed tree; broad hanging leaves with a sudden point on red stalks; velvety orange fruit; pale flowers on bare wood.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/apricot_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "apricot_tree"
 display_name = "Apricot (Prunus armeniaca)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.17, 0.135, 0.115]
 crevice_color = [0.07, 0.05, 0.04]
 upper_color = [0.16, 0.105, 0.085]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter

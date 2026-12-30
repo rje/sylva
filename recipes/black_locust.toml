@@ -1,7 +1,7 @@
 # Black Locust (Robinia pseudoacacia). Open uneven crown of feathery clumps, hung with chains of white pea flowers; deep rope-like bark.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
-recipe_version = 5
+recipe_version = 6
 id = "black_locust"
 display_name = "Black Locust (Robinia pseudoacacia)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ roughness = 0.87
 base_color = [0.215, 0.175, 0.135]# lower trunk, linear RGB [0..1]
 crevice_color = [0.045, 0.032, 0.025]# cracks
 upper_color = [0.2, 0.165, 0.13]  # upper trunk and limbs
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true

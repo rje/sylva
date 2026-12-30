@@ -1,7 +1,7 @@
 # Quince (Cydonia oblonga). Low, crooked, bushy tree; oval untoothed leaves with grey felt below; big golden pear-like fruit in downy skin; large single pale pink flowers among young leaves.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/quince_tree.toml.
 
-recipe_version = 5
+recipe_version = 6
 id = "quince_tree"
 display_name = "Quince (Cydonia oblonga)"
 family = "broadleaf"
@@ -25,9 +25,6 @@ base_color = [0.24, 0.215, 0.19]
 crevice_color = [0.11, 0.09, 0.075]
 upper_color = [0.21, 0.175, 0.15]
 roughness = 0.85
-
-[collar]
-second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 deciduous = true                  # true drops foliage in winter
