@@ -607,3 +607,32 @@ out = { op = "copy", what = "@twig", at = "@at", turn = "rand(0, 360)", lean = "
         }
     }
 }
+
+/// Balls on two arms that end in nearly the same place: only one of them has room, and what the other carries goes with it.
+#[test]
+fn copies_keep_apart_across_the_whole_plant() {
+    let ball = "up = { op = \"line\", length = 0.1 }, out = { op = \"sweep\", line = \"@up\", radius = 0.01 }";
+    let text = |apart: &str| format!("both = {{ op = \"points\", count = 2, at = {{ x = \"0.01 * i\" }} }}
+out = {{ op = \"copy\", what = \"@arm\", at = \"@both\" }}
+bud = {{ {ball} }}
+[arm]
+up = {{ op = \"line\", length = 1 }}
+tip = {{ op = \"points\", on = \"@up\", at = {{ t = 1 }} }}
+out = {{ op = \"copy\", what = \"@ball\", at = \"@tip\"{apart} }}
+[ball]
+{}
+tip = {{ op = \"points\", on = \"@up\", at = {{ t = 1 }} }}
+skin = {{ op = \"sweep\", line = \"@up\", radius = 0.01 }}
+buds = {{ op = \"copy\", what = \"@bud\", at = \"@tip\" }}
+out = {{ op = \"merge\", of = [\"@skin\", \"@buds\"] }}", "up = { op = \"line\", length = 0.1 }");
+    let left = |apart: &str| spread(&thing(&text(apart)).unwrap().copies).len();
+    assert_eq!(left(""), 4);
+    assert_eq!(left(", apart = [0.2, 1]"), 2);
+}
+
+#[test]
+fn points_stand_on_copies_as_well() {
+    let t = thing("at = { op = \"points\", count = 2, at = { x = \"3 * i\" } }\nball = { op = \"solid\", inside = \"1 - length(x, y, z)\", low = [-1.2, -1.2, -1.2], high = [1.2, 1.2, 1.2], cell = 0.3 }\nballs = { op = \"copy\", what = \"@ball\", at = \"@at\" }\nout = { op = \"points\", on = \"@balls\", spacing = 0.3 }").unwrap();
+    let near = |x: f32| t.points.iter().filter(|p| (p.at.distance(Vec3::X * x) - 1.0).abs() < 0.2).count();
+    assert!(near(0.0) > 40 && near(3.0) > 40 && near(0.0) + near(3.0) == t.points.len(), "{} {} of {}", near(0.0), near(3.0), t.points.len());
+}

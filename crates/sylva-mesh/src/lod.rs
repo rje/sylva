@@ -271,9 +271,13 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
 
 /// Whether the plant is one stout body, like a cactus, that everything else merely grows on: most of what one sees of it from the
 /// side is body, or would be without its spines. The canes of a shrub and the trunk of a palm reach as far, but do not fill the plant.
+/// The bricks of a wall that a climber covers do, but are a crowd of pieces.
 fn is_all_body(asset: &GeneratedAsset, bounds: &crate::impostor::Bounds) -> bool {
     const FILLS: f32 = 0.9;
-    asset.graph.branches.len() <= 1 && !asset.skeleton_mesh.is_empty() && crate::cards::body_share(asset, bounds.center, bounds.radius) > FILLS
+    const PIECES: usize = 64;
+    let body = &asset.skeleton_mesh;
+    let few = || crate::carry::pieces(body).into_iter().enumerate().filter(|(i, first)| *i as u32 == *first).count() <= PIECES;
+    asset.graph.branches.len() <= 1 && !body.is_empty() && crate::cards::body_share(asset, bounds.center, bounds.radius) > FILLS && few()
 }
 
 /// Give the two far levels of a plant that is mostly solid a baked skin in place of its small parts.

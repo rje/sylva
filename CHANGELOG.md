@@ -4,6 +4,20 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.2.1 (30 December 2026)
+
+What the change to graphs had cost, in looks and in time, is back. Plants grow a little differently than in 1.2.0 for the same seed.
+
+- **What stands on the tip of a stem sits in it again.** Turned into graphs, 87 recipes had lost how deep: dragon tree, desert rose, Joshua tree and many others had branches on a flat stump.
+- **Copies keep clear of each other across the whole plant.** `apart` counted only within one block. A copy without room is left out with all it carries; it may touch the one that carries it.
+- **Prickly pear** is as open as in 1.1, shows its spines again and stores 92,000 triangles instead of 634,000 (1.1: 128,000). **Teddy bear cholla** spreads its arms again. The limbs of the **crystal tree** keep growing away from the trunk, and all of them start inside the one that carries them (475 loose parts in 36 plants, now none).
+- **`points` stand on copies as well**, and `spacing` without `at` spreads them over a surface.
+- **Wind.** A tuft of stalk bases is no rod that fronds hang on, and both sides of a leaf move as one: in the most extreme pose the sword fern stretches by 5.6% (28% in 1.2.0, 59% in 1.1) and its joints stay within 0.4 pixels (5.8 in 1.2.0).
+  A body without a stem of its own stands still while others bend on it. At most 500 copies bend each on their own, as in 1.1: star moss had 18,644 rows of wind and has 231.
+- **Four climbers export in about half the time.** The wall behind english ivy, honeysuckle, Rangoon creeper and wisteria counted as a stout body like that of a cactus, and was cut into thousands of small pictures. The ivy takes 64 billion cycles instead of 176 (1.1: 79), and its far levels match the plant.
+- **A full export is about 5% less work than in 1.1**, over 20 of the 60 main plants (2K textures, KTX2, released builds). Single plants differ: the maple 7% less, the spruce 6% more, the echeveria 28% more (3 seconds).
+- **Building the plant itself is half the work of 1.1**, over 532 plants together, and four fifths for the median plant. In 1.2.0 45 plants took more than twice as much as in 1.1, now it is two small ones (weeping fig and moss cushion, a tenth of a second each).
+
 ## 1.2.0 (30 December 2026)
 
 Every plant is a graph of general operations now. **Every seed gives another plant than in 1.1, of the same kind, and recipes of your own that use the old tables need work** (see below); keep 1.1 for them if they are in use.
@@ -24,7 +38,7 @@ Every plant is a graph of general operations now. **Every seed gives another pla
 - **Four new operations for solid things.** `blend` melts solids and skins into one, or cuts them out of each other. `fracture` breaks a solid into fitting pieces. `settle` lets copies fall and come to rest on each other. `coat` lays snow or moss on what faces up. `merge` takes `fuse`.
   A rock, a wall or a pile says `solver = "prop"`. Examples: [docs/plans/nodes](docs/plans/nodes).
 - **Conifers are light again.** As graphs they had up to five times the triangles of 1.1; a needle is now a few triangles, as it was. Broad leaves keep their outline and lose the triangles inside that changed nothing.
-- **Building the plant itself is a third less work than in 1.1**, over 532 plants together. A full export, with detail levels and impostor, is 19 to 23% more work for six trees that were measured, 9% more for a rose and 5% less for a fern. Memory is about the same. Ferns take half as long or less. The median plant takes 15% more, and 45 plants take more than twice as much, mostly small ones and trees with thick swollen trunks; the slowest plant is still made in a few seconds.
+- **Building the plant itself is a third less work than in 1.1**, over 532 plants together. A full export, with detail levels and impostor, is 8 to 16% more work for six trees that were measured (first given here as 19 to 23%, from a build that was not the released one). Memory is about the same. Ferns take half as long or less. The median plant takes 15% more, and 45 plants take more than twice as much, mostly small ones and trees with thick swollen trunks; the slowest plant is still made in a few seconds.
 - **The same seed gives the same plant again, for every plant.** As graphs, 10 of 532 came out a little different each time (never in a release), because pieces shared between branches took the way of the branch that was made first. Each is made for one of fourteen ways now, so the flowers of a fuchsia really hang.
 - **A stump keeps what stands beside it or grows below the saw.**
 - **Recipes have version 6.** Settings that only the old builders and painters read are gone from `[growth]`, `[bark]` and `[foliage]`, such as `gnarl`, `crown_base`, `twig_length`, `leaf_shape`, `veins`, `style`, `displacement_amp`, `upper_transition_t`, `base_moss`, `root_flare`, `flutes`, `peel` and the whole of `[collar]`. Older recipes with a graph are upgraded as they are read.

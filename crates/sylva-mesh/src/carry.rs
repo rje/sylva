@@ -289,7 +289,7 @@ impl Piece {
 }
 
 /// The leaf or fruit each vertex belongs to: what triangles or a shared place join. Numbered in order of first vertex.
-fn pieces(m: &MeshData) -> Vec<u32> {
+pub(crate) fn pieces(m: &MeshData) -> Vec<u32> {
     fn root(up: &mut [u32], mut i: u32) -> u32 {
         while up[i as usize] != i {
             up[i as usize] = up[up[i as usize] as usize];

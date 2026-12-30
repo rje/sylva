@@ -266,7 +266,7 @@ The Graph tab shows the recipe's graph and changes it: wires are drawn from a do
 Everything that was written part by part (`[assembly]`: cacti, mushrooms, palms, vines, water plants, deadwood, fantasy) was turned into graphs by a program, and compared old beside new, all 116 from afar and 9 from close by. They look alike in kind;
 numbers drawn at random differ, so every seed gives another plant. What was missing for them, and is there now:
 
-- **Bend**, and on Copy `spin`, `upright`, `frame` (the way a copy stands), `apart` (keep clear of each other). Copy has 17 inputs now, which is too many.
+- **Bend**, and on Copy `spin`, `upright`, `frame` (the way a copy stands), `apart` (keep clear of each other, across the whole plant). Copy has 17 inputs now, which is too many.
 - **Branch is not needed as an operation:** a group that copies itself does it.
 - **Sheet** can be split from its edges (`cuts`), and hang and wave across (`columns`).
 - **Line** can bend toward something (`toward`, `pull`) and end at a height (`until`).
@@ -424,12 +424,15 @@ One run each.
 Every plant was built with 1.1 and as a graph. The graphs had twice the placed triangles (7.6 against 15 billion for all together), nearly all of it in conifers: a needle was a closed strip of 8 to 16 triangles, where 1.1 had 3 or 4. The median plant was even (1.06). Needles are now a folded strip in the light and a sliver in the shade, and `sheet` leaves out corners inside a leaf that do not change its surface.
 Now it is 9.7 billion, the median plant is even (1.02), and what is stored grew by 3%. The rest is mostly shrubs that have more twigs and look better for it.
 
-The work to build them, in processor instructions for one plant each: 4,012 billion with 1.1, 2,751 billion as graphs. At first it was far more. Every one of these was a loop that went over everything again for each piece: joining small skins, points that do not even ask to keep apart, looking for the cane that carries a leaf, the length of a stem for every corner on it, and reading the same formula from its text for each of a thousand twigs.
+The work to build them, in processor instructions for one plant each: 4,012 billion with 1.1, 2,751 billion as graphs in 1.2.0 and 1,962 billion in 1.2.1. At first it was far more. Every one of these was a loop that went over everything again for each piece: joining small skins, points that do not even ask to keep apart, looking for the cane that carries a leaf, the length of a stem for every corner on it, and reading the same formula from its text for each of a thousand twigs.
 
 Built twice, 10 of 532 plants differed: pieces shared by groups that run side by side took the sky of whichever came first. The way of the sky, rounded to fourteen, is now part of what they share. `upright` counts as asking for the sky.
 
 The bark picture of 50 plants, redwoods among them, had a hard seam at the upper edge of each tile. A pattern repeats after a whole number of cells, and that number was guessed from how fast its coordinate changes; bending the coordinate with noise made the guess far too high. Now it is read from the formula: how far the coordinate runs over one tile, without what comes back. No check looked for seams. A picture of the redwood beside the old one showed them.
 
-A full export takes about a fifth more work than with 1.1 for a tree (oak 210 to 254 billion instructions, Scots pine 155 to 187). It is spread over bark at every detail level, pictures and impostors, and no single cause stands out.
+A full export of 20 of the 60 main plants, with 2K textures and KTX2, is 5% less work than with 1.1 (5.0 against 5.2 trillion instructions, both released builds). The fifth more that was given here for trees came from a slower build; the oak is even, the maple 7% less, the spruce 6% more.
+What had stood out was the ivy, at over twice the time: its wall counted as a stout body. Such a body may now have at most 64 pieces.
 
-Still open: `prickly_pear` stores five times what it did (634,000 triangles), one pad for each way and size; `forest_moss_cushion`, `crystal_tree` and `hardy_fuchsia` take four times the work or more, though all are quick.
+**What a program had lost.** The 116 converted plants, drawn in rows of three (1.1, 1.2.0, now), showed what no test had: `sink` at the tip of a stem was gone in 87 recipes, `apart` counted within one block only, a pull toward the sky that 1.1 ignored was obeyed, and `sink` goes along the way a copy faces, which put the limbs of the crystal tree beside their bearer. All are repaired.
+
+Still open: the wind of the converted plants is about as good as in 1.1, better for some and worse for others; `forest_moss_cushion` and `weeping_fig` take over twice the work, a tenth of a second each.
