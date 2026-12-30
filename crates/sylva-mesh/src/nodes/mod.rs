@@ -32,6 +32,8 @@ pub(crate) struct Thing {
     /// What its copies are called in an export, if not after its block, and whether they keep still in the wind.
     called: Option<String>,
     still: bool,
+    /// Merged from things that all keep still, but for the copies it carries.
+    firm: bool,
     /// For each of its lines, the corners of the skin that was swept along it.
     spans: Vec<(u32, u32)>,
     /// Its stems, if each of them sways on its own.
@@ -462,6 +464,10 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
             }
         });
         plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
+    }
+    if out.firm && !all.is_empty() {
+        // The body stands like a wall. What grows on it sways from where it stands.
+        plant.graph.limbs = Some(sylva_core::Limbs { body: vec![None; plant.body.positions.len()], organs: vec![(None, 0.0, sylva_core::Hold::Twig); all.len()], ..Default::default() });
     }
     Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()))
 }

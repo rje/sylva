@@ -4,7 +4,7 @@ Which builder makes which plants. `family` in a recipe is a label for people. Fo
 
 | `solver` or table | Makes | Built-in examples |
 |---|---|---|
-| `[nodes]` | A graph of general operations: 295 plants, among them herbs, flowers, reeds, cereals, cacti, succulents, palms, ferns, grasses, climbers, water plants, deadwood, fungi, fantasy | oxeye daisy, foxglove, common reed, saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
+| `[nodes]` | A graph of general operations: 363 plants, among them shrubs, herbs, flowers, reeds, cereals, cacti, succulents, palms, ferns, grasses, climbers, water plants, deadwood, fungi, fantasy | oxeye daisy, foxglove, common reed, saguaro, prickly pear, joshua tree, fallen log, fly agaric, giant glowcap |
 | `decurrent` | Trees whose trunk dissolves into a crown | oak, birch, willow, olive, maple |
 | `excurrent` | Trees with one leader | spruce, pine, cypress |
 | `shrub` | Mounds, canes, creeping stems, low carpets, clipped hedges | common hazel, dog rose, golden pothos, bilberry, boxwood |

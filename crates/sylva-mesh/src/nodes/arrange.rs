@@ -354,9 +354,10 @@ pub(super) fn part(b: &Block) -> Res<Thing> {
 }
 
 pub(super) fn merge(b: &Block) -> Res<Thing> {
-    let mut out = Thing::default();
+    let mut out = Thing { firm: true, ..Default::default() };
     for name in b.names("of")? {
         let t = b.scope.thing(name)?;
+        out.firm &= t.still || t.firm || (t.skin.m.indices.is_empty() && t.solid.is_none());
         let first = out.skin.m.positions.len() as u32;
         out.limbs.extend(t.limbs.iter().map(|l| Limb { span: (l.span.0 + first, l.span.1 + first), ..l.clone() }));
         out.skin.join(&t.meshed());
@@ -368,6 +369,7 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
             out.sways = t.sways.clone();
         }
     }
+    out.firm &= !out.skin.m.indices.is_empty();
     Ok(out)
 }
 

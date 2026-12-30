@@ -378,6 +378,18 @@ Runners in the ground and stems that creep over it keep still now; before, pumpk
 
 One run each. Most of the time of a plant goes into its detail levels (3 to 10 s), so the slower geometry hardly shows.
 
+### Climbers
+
+Ivy, wisteria, honeysuckle and Rangoon creeper, compared old beside new in three seasons and at a third of their age. No operation was added. Formulas got `atan2`, the angle of a direction. The builders of shrubs and climbers, about 4,000 lines, are deleted.
+
+A body that is told to keep still (a wall, stems tied to it, runners in the ground) now does. Before, it swayed along the plant's axis, wall and all. Shoots on it sway from where they stand.
+
+| | Triangles before | after | Geometry before | after |
+|---|---:|---:|---:|---:|
+| English ivy | 76K | 97K | 0.03 s | 0.20 s |
+| Wisteria | 62K | 74K | 0.06 s | 0.10 s |
+| Honeysuckle | 55K | 76K | 0.05 s | 0.09 s |
+
 ### Still open
 
 
@@ -385,5 +397,4 @@ One run each. Most of the time of a plant goes into its detail levels (3 to 10 s
 - One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
 - Not built: Blend, Fracture, Coat, Thicken, and the processes Crown, Settle, Flow and Drape.
 - Reach goes straight to its goals; it does not go round obstacles.
-- The old table `[shrub]` stays until the climbers are graphs, because two of them use its shoots.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

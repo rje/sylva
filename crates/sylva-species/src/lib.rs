@@ -673,9 +673,9 @@ mod tests {
         for r in load_all_builtin().unwrap() {
             assert!(r.idle_tables().is_empty(), "{}: {:?}", r.id, r.idle_tables());
         }
-        let oak = include_str!("../../../recipes/english_oak.toml");
-        let wrong = SpeciesRecipe::from_toml(&format!("{oak}\n[shrub]\nstems = 3.0\n")).unwrap();
-        assert_eq!(wrong.idle_tables(), ["shrub"]);
+        let fir = include_str!("../../../recipes/silver_fir.toml");
+        let wrong = SpeciesRecipe::from_toml(&format!("{fir}\n[broadleaf.leaf]\nveins = [3.0, 1.0, 1.0]\n")).unwrap();
+        assert_eq!(wrong.idle_tables(), ["broadleaf"]);
     }
 
     #[test]

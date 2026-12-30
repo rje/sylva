@@ -29,7 +29,6 @@ pub fn table_of(r: &SpeciesRecipe) -> Result<Value, toml::ser::Error> {
         match r.solver {
             sylva_core::GrowthSolver::Excurrent => add("crown", Value::try_from(&r.crown)?),
             sylva_core::GrowthSolver::Decurrent => add("broadleaf", Value::try_from(&r.broadleaf)?),
-            sylva_core::GrowthSolver::Vine => add("vine", Value::try_from(&r.vine)?),
             _ => {}
         }
     }

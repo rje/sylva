@@ -245,12 +245,6 @@ pub struct SpeciesRecipe {
     /// How a broadleaf tree differs from an oak.
     #[serde(default, skip_serializing_if = "is_default")]
     pub broadleaf: crate::BroadleafForm,
-    /// A shrub: its stems, shoots, leaves and flowers.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub shrub: Option<crate::ShrubParams>,
-    /// Climbers: stems, how they hold on, leaves and flowers.
-    #[serde(default, skip_serializing_if = "is_default")]
-    pub vine: crate::VineForm,
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
@@ -347,7 +341,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb", "shrub", "vine"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -382,6 +376,8 @@ impl SpeciesRecipe {
         }
         let solver = match self.solver {
             GrowthSolver::Fern => "fern",
+            GrowthSolver::Shrub => "shrub",
+            GrowthSolver::Vine => "vine",
             GrowthSolver::Grass => "grass",
             GrowthSolver::Palm => "palm",
             GrowthSolver::Fungi => "fungi",
@@ -403,8 +399,6 @@ impl SpeciesRecipe {
             ConiferWhorled => &["conifer", "collar"],
             PalubickiSelfOrg => &["collar"],
             _ if self.nodes.is_some() => &["nodes"],
-            Vine => &["vine", "shrub"],
-            Shrub => &["shrub"],
             _ => &[],
         }
     }
@@ -413,9 +407,7 @@ impl SpeciesRecipe {
     pub fn idle_tables(&self) -> Vec<&'static str> {
         let read = self.read_tables();
         let written = [
-            ("shrub", self.shrub.is_some()),
             ("conifer", self.conifer.is_some()),
-            ("vine", !is_default(&self.vine)),
             ("crown", !crate::CrownParams::is_default(&self.crown)),
             ("collar", !CollarParams::is_default(&self.collar)),
             ("broadleaf", !is_default(&self.broadleaf)),
@@ -1010,7 +1002,8 @@ pub struct FoliageParams {
     /// How the picture of a leaf shows its veins, for leaves that a node graph makes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub veins: Option<VeinStyle>,
-    /// Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength.
+    /// Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. On an ivy leaf the third is
+    /// how pale the veins are, from 0 to 1.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub side_veins: Option<[f32; 3]>,
     /// Whether this species sheds leaves in winter (false for evergreen conifers).
@@ -1225,15 +1218,14 @@ mod tests {
     #[test]
     fn a_recipe_that_no_builder_can_make_is_refused() {
         let with = |solver: &str| SpeciesRecipe::from_toml(&TOML.replacen("solver = \"palubicki_self_org\"", solver, 1));
-        assert!(with("solver = \"shrub\"").is_ok());
-        for wrong in ["solver = \"palm\"", "solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
+        for wrong in ["solver = \"shrub\"", "solver = \"vine\"", "solver = \"palm\"", "solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
             assert!(with(wrong).unwrap_err().to_string().contains("[nodes]"), "{wrong}");
         }
     }
 
     #[test]
     fn old_tables_are_told_what_became_of_them() {
-        for old in ["[[assembly.part]]\nname = \"plant\"", "[forb]\nfoot = 0.1", "[forb.leaf.blade]\nbend = 20.0", "[cane]\nculms = 9"] {
+        for old in ["[[assembly.part]]\nname = \"plant\"", "[forb]\nfoot = 0.1", "[forb.leaf.blade]\nbend = 20.0", "[cane]\nculms = 9", "[shrub.canes]\nrods = 3", "[vine]\nstems = 3"] {
             let e = SpeciesRecipe::from_toml(&format!("{TOML}\n{old}\n")).unwrap_err();
             assert!(e.to_string().contains("[nodes]"), "{e}");
         }

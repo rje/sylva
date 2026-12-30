@@ -383,6 +383,26 @@ fn pumpkins_rest_on_the_soil() {
     assert!(seen > 8, "{seen}");
 }
 
+/// The wall behind a climber stands still and can be left out; shoots stand on the stems.
+#[test]
+fn climbers_grow_on_a_wall_that_can_go() {
+    for id in ["english_ivy", "wisteria_vine"] {
+        let text = std::fs::read_to_string(format!("{}/../../recipes/{id}.toml", env!("CARGO_MANIFEST_DIR"))).unwrap();
+        let build = |support: &str| {
+            let recipe = SpeciesRecipe::from_toml(&text.replace("support = 1", support)).unwrap();
+            super::build(&recipe, 3, 1.0, Season::Spring, true)
+        };
+        let (with, without) = (build("support = 1"), build("support = 0"));
+        let low = |body: &MeshData| body.positions.iter().map(|p| p.z).fold(0.0, f32::min);
+        assert!(low(&with.1) < -0.2 && low(&without.1) > -0.15, "{id}: {} {}", low(&with.1), low(&without.1));
+        assert!(with.0.limbs.as_ref().is_some_and(|l| l.body.iter().all(Option::is_none)), "{id}: the wall sways");
+        for foot in without.0.organs.position.iter().step_by(23) {
+            let near = without.1.positions.iter().map(|p| p.distance(*foot)).fold(f32::MAX, f32::min);
+            assert!(near < 0.12, "{id}: a part {near} m from the nearest stem");
+        }
+    }
+}
+
 /// Lines are as wide as asked, stay above the ground once they have risen, and end where they come down.
 #[test]
 fn fitted_lines_are_as_wide_as_asked() {

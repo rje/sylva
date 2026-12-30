@@ -80,7 +80,7 @@ impl Place {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Op {
     Add, Sub, Mul, Div, Pow, Neg, Less, More, And, Or,
-    Min, Max, Clamp, Mix, Smooth, Abs, Sin, Cos, Wave, Floor, Fract, Round, Sqrt, Exp, Length, Rgb, Part(u8),
+    Min, Max, Clamp, Mix, Smooth, Abs, Sin, Cos, Wave, Floor, Fract, Round, Sqrt, Exp, Atan2, Length, Rgb, Part(u8),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -459,6 +459,8 @@ fn op(o: Op, a: &[Known]) -> Known {
         Op::Round => (v(0).round(), 0.0),
         Op::Sqrt => (all(v(0).x.max(0.0).sqrt()), 0.5 * w(0) / v(0).x.max(1e-4).sqrt()),
         Op::Exp => (all(v(0).x.exp()), w(0) * v(0).x.exp()),
+        // The angle in radians whose sine and cosine stand to each other like the two numbers.
+        Op::Atan2 => (all(v(0).x.atan2(v(1).x)), widest / v(0).x.hypot(v(1).x).max(1e-4)),
         // Of one place or direction, or of the numbers given.
         Op::Length if a.len() == 1 => (all(v(0).length()), widest),
         Op::Length => (all(a.iter().map(|k| k.0.x * k.0.x).sum::<f32>().sqrt()), widest),
@@ -717,6 +719,7 @@ impl Parser<'_> {
             "round" => (Op::Round, 1, 1),
             "sqrt" => (Op::Sqrt, 1, 1),
             "exp" => (Op::Exp, 1, 1),
+            "atan2" => (Op::Atan2, 2, 2),
             "length" => (Op::Length, 1, 3),
             "rgb" => (Op::Rgb, 3, 3),
             _ => return Err(format!("no formula is called `{word}`")),

@@ -261,8 +261,6 @@ mod tests {
             collar: Default::default(),
             crown: Default::default(),
             broadleaf: Default::default(),
-            shrub: None,
-            vine: Default::default(),
             nodes: None,
             conifer: None,
             variant: None,

@@ -3,7 +3,7 @@
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::TAU;
 use sylva_core::wind::Stem;
-use sylva_core::{BoneId, BranchId, BranchRole, Hold, Limbs, LineageId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, Season, SpeciesRecipe};
+use sylva_core::{BoneId, BranchId, BranchRole, Hold, Limbs, LineageId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, SpeciesRecipe};
 
 /// One cross-section of a flat blade: `left` and `right` are the distances from the midrib to each margin.
 #[derive(Clone, Copy)]
@@ -269,20 +269,6 @@ fn add_normals(m: &mut MeshData, i0: usize) {
     }
 }
 
-/// A curve of `len` in the YZ plane that starts `rise` radians above the horizon (+Z) and turns down by `bend`
-/// over its length, most of it past the middle when `late` is above 1.
-pub fn arch(rise: f32, bend: f32, late: f32, len: f32, steps: usize) -> Vec<Vec3> {
-    let mut p = Vec3::ZERO;
-    let mut out = vec![p];
-    for i in 0..steps {
-        let t = (i as f32 + 0.5) / steps as f32;
-        let a = rise - bend * t.powf(late);
-        p += Vec3::new(0.0, a.sin(), a.cos()) * (len / steps as f32);
-        out.push(p);
-    }
-    out
-}
-
 /// How a shoot bends: along a line up its middle, as stiff as one of its leaves.
 pub fn fan(wood: &MeshData, foliage: &MeshData) -> Stem {
     let all = || foliage.positions.iter().chain(&wood.positions);
@@ -295,22 +281,6 @@ pub fn fan(wood: &MeshData, foliage: &MeshData) -> Stem {
         leaves: Vec::new(),
         fan: true,
     }
-}
-
-/// Position and direction at `t` in 0..1 along evenly spaced points.
-pub fn along(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
-    let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
-    let i = (u as usize).min(pts.len() - 2);
-    let (p, d) = sylva_core::curve_at(pts, i, u - i as f32);
-    (p, d.normalize_or(Vec3::Y))
-}
-
-/// Point and direction at `t` on a tube drawn straight from point to point, as `add_tube` and `shell` draw them. Whatever grows
-/// on such a tube stands here: the smooth curve of `along` leaves it where the points are far apart.
-pub fn seat(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
-    let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
-    let i = (u as usize).min(pts.len() - 2);
-    (pts[i].lerp(pts[i + 1], u - i as f32), along(pts, t).1)
 }
 
 /// The place on a line nearest to `p`, as `BranchTable::sample` counts, and how far off it is.
@@ -410,11 +380,6 @@ impl Plant {
             1.0,
             BoneId(1),
         );
-    }
-
-    /// Measures the bounds and adds the axis that cameras, rigs and exporters use.
-    pub fn finish(self, radius: f32) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
-        self.finish_on(radius, None)
     }
 
     /// With the line of a trunk, if it has one: collision and sway then follow it.
@@ -550,8 +515,4 @@ fn loose(m: &MeshData, taken: &[bool]) -> Vec<Vec<u32>> {
 pub fn withered(live: Vec3, amount: f32) -> Vec3 {
     let straw = Vec3::new(0.34, 0.22, 0.105) * (0.55 + live.element_sum() * 0.6);
     live.lerp(straw, amount)
-}
-
-pub fn is_growing(season: Season) -> bool {
-    matches!(season, Season::Spring | Season::Summer)
 }

@@ -27,8 +27,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
 | `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
 | `broadleaf` | [BroadleafForm](#broadleafform) |  | How a broadleaf tree differs from an oak. |
-| `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
-| `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
 | `conifer` | [ConiferParams](#coniferparams) |  |  |
@@ -192,68 +190,6 @@ The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the
 | `leaf` | [LeafForm](#leafform) |  | The leaves of `twig`. |
 | `fruit` | list of [FruitForm](#fruitform) |  | Flowers and fruit of `twig`. |
 
-### ShrubParams
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `habit` | [ShrubHabit](#shrubhabit) | `"mound"` |  |
-| `canes` | [ShrubCanes](#shrubcanes) |  | Canes from one root |
-| `cone` | number | `0.0` | 0: the mound is a dome; 1: a cone. |
-| `stems` | number | `5.0` | Stems that rise from the ground, for each plant. |
-| `base` | number | `0.10` | Radius of the patch of ground they rise from, in metres. |
-| `fork` | number | `0.60` | Distance from a fork to the shoots it feeds, relative to how far those spread: small for narrow, late forks. |
-| `shreds` | number | `0.0` | How far old bark hangs off in strips, 0 to 1. |
-| `clipped` | [ClippedRow](#clippedrow) |  | Clipped to a box instead of growing into a mound. |
-| `heaps` | whole number | `22` | Heaps of foliage that make up a mound. |
-| `apart` | number | `0.3` | 0: they merge into one mass; 1: they stand apart with gaps between them. |
-| `uneven` | number | `0.6` | How unevenly far they reach, 0 to 1. |
-| `tall` | number | `1.0` | Height of a heap over its width. |
-| `spacing` | number | `0.10` | Distance between neighbouring shoots on the crown's surface, in metres. |
-| `upright` | number | `0.45` | How far shoots turn from the crown's surface to the sky, 0 to 1. |
-| `inside` | number | `0.2` | Share of the shoots that stand inside the crown. |
-| `shoot_radius` | number | `0.0025` | Radius of a shoot at its foot, in metres. |
-| `side_shoots` | whole number | `5` | Side shoots of one twig. |
-| `internode` | number | `0.012` | Distance between neighbouring leaf pairs or tufts, in metres. |
-| `leaves` | [LeafOrder](#leaforder) | `"opposite"` | After `internode`. |
-| `leaf` | [LeafForm](#leafform) |  |  |
-| `fresh_color` | 3 numbers | `[0.24, 0.32, 0.08]` | Colour of the newest leaves. |
-| `flush` | 4 numbers | `[0.8, 0.3, 0.0, 0.0]` | How much new growth shows in spring, summer, autumn and winter, 0 to 1. |
-| `winter_droop` | number | `0.0` | How far the leaves of a rosette hang in winter, in radians. |
-| `flowers` | [ShrubFlowers](#shrubflowers) |  |  |
-| `spray` | [ShrubSpray](#shrubspray) |  | Leaves along a shoot |
-| `compound` | [CompoundLeaf](#compoundleaf) |  | A leaf made of leaflets |
-| `ribbed` | [RibbedBlade](#ribbedblade) |  | A blade built from the strips between its side veins: it can have holes beside the midrib, be cut from the edge, or carry coloured veins and blotches |
-| `aged_color` | 3 numbers |  | Colour that the oldest leaves of a shoot turn to, some more than others. |
-| `leafy` | 4 numbers | `[1.0; 4]` | Share of the leaves that are on the plant in spring, summer, autumn and winter. |
-| `old_wood` | number | `5.0` | Wood this many times as thick as a shoot has the colour of old bark. |
-| `bears` | list of [ShrubBears](#shrubbears) |  | Flowers or fruits that a shrub bears in some seasons |
-
-### VineForm
-
-What sets one vine apart from another. Leaf and flower sizes in metres can also be drawn per plant: `individuals` takes `petiole_length`, `whole_leaf_length`, `chain_length`, `flower_length`, `pod_length` and `fruit_diameter`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `support` | true or false | `true` | Adds a plain wall, as a part of its own, for the vine to hang on. Off for games that bring their own. |
-| `habit` | [VineHabit](#vinehabit) | `"cling"` | After `support`. |
-| `stems` | whole number | `6` | Stems that rise from the ground. |
-| `cover` | number | `1.0` | How thickly leaves cover the plant; 1 hides nearly all of the wall behind a creeper. |
-| `lobing` | number | `0.5` | Depth of the bays between the lobes of an undivided leaf, 0 to 1. |
-| `pale_veins` | number | `0.2` | How much of a pale colour the veins of an undivided leaf have, 0 to 1. |
-| `petiole` | number | `0.04` | Length of the stalk of an undivided leaf, in metres. |
-| `rootlets` | number | `0.0` | Fur of clinging rootlets on old stems, 0 to 1. |
-| `bushy_shoots` | whole number | `0` | Stiff shoots with unlobed leaves and round flower heads that a grown creeper bears at its top. |
-| `berry` | number | `0.0075` | Diameter of the berries on those shoots, in metres. |
-| `leaflets` | [whole number; 2] | `[9, 13]` | Fewest and most leaflets of a divided leaf; always an odd number. |
-| `whole_leaf` | number | `0.26` | Length of a divided leaf with its stalk, in metres. `foliage.leaf_length` is that of a leaflet. |
-| `twist` | number | `1.6` | Turns per metre of twining stems, counter-clockwise seen from above; below 0 clockwise. |
-| `chains` | number | `0.0` | Hanging flower chains per metre of branch. |
-| `summer_chains` | number | `0.0` | Share of the chains that open once more in summer. |
-| `chain` | number | `0.24` | Length of a flower chain, of a flower and of a pod, in metres. |
-| `flower` | number | `0.0235` | After `chain`. |
-| `pod` | number | `0.125` | After `chain`. |
-| `bud_color` | 3 numbers | `[0.24, 0.05, 0.36]` | Colour of closed flower buds. Open flowers have `accent_color`, paler above and deeper below. |
-
 ### FoliageParams
 
 | Field | Takes | Default | Meaning |
@@ -261,7 +197,7 @@ What sets one vine apart from another. Leaf and flower sizes in metres can also 
 | `leaf_shape` | [LeafShape](#leafshape) | `"oak_lobed"` |  |
 | `scan` | text |  | Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`. |
 | `veins` | [VeinStyle](#veinstyle) |  | How the picture of a leaf shows its veins, for leaves that a node graph makes. |
-| `side_veins` | 3 numbers |  | Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. |
+| `side_veins` | 3 numbers |  | Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. On an ivy leaf the third is how pale the veins are, from 0 to 1. |
 | `deciduous` | true or false | `false` | Whether this species sheds leaves in winter (false for evergreen conifers). |
 | `prototype_count` | whole number | `0` | Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended). |
 | `leaves_per_prototype` | whole number | `0` | Leaves or needle clusters per twig prototype; for `excurrent` trees, needles per metre of shoot. |
@@ -547,152 +483,6 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `autumn` | 3 numbers |  | After `center`. |
 | `winter` | 3 numbers |  | After `center`. |
 
-### ShrubHabit
-
-How the shoots are set out.
-
-- `"mound"`: Over the surface of a mound of heaps, or of a clipped box.
-- `"canes"`: Along canes that rise from the ground and arch, or trail over it, as `canes` describes.
-- `"patch"`: Side by side from the ground: a carpet of small stems, each a shoot as tall as the plant.
-
-### ShrubCanes
-
-Canes from one root. Angles in degrees.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `lean` | 2 numbers | `[5.0, 25.0]` | Least and most angle from upright at the foot. |
-| `bend` | 2 numbers | `[20.0, 60.0]` | How far a cane has turned over at its tip. |
-| `late` | number | `1.5` | Where it bends: 1 evenly, above 1 toward the tip. |
-| `shortest` | number | `0.6` | Height of the lowest cane as a share of the tallest. |
-| `bare` | number | `0.15` | Share of the cane without shoots, from the foot. |
-| `taper` | number | `0.35` | Radius at the tip as a share of that at the foot. |
-| `wander` | number | `0.3` | Crookedness, 0 to 1. |
-| `rods` | whole number | `0` | Rods that branch off a cane, their angle, and how many times over they branch. |
-| `rod_angle` | number | `25.0` | After `rods`. |
-| `rod_orders` | whole number | `1` | After `rods`. |
-| `shoot_angle` | number | `50.0` | Angle between a cane and its shoots; 0 hides none of the cane. |
-| `prickles` | 2 numbers | `[0.0, 0.05]` | Length of prickles and the distance between them, in metres; 0 for none. |
-| `prickle_color` | 3 numbers | `[0.30, 0.16, 0.08]` | After `prickles`. |
-| `rings` | number | `0.0` | Distance between the pale rings that fallen leaves left, in metres; 0 for none. |
-| `trail` | true or false | `false` | Canes lie on the ground and run outward. |
-| `skirt` | whole number | `0` | Leaves in a low heap round the foot. |
-| `roots` | 2 numbers | `[0.0, 0.0]` | Longest aerial root that hangs from a cane, in metres, and how many there are on a metre of it. |
-| `ribbon` | 2 numbers | `[1.0, 0.0]` | Width of a flat stem over its thickness, and its turns per metre. |
-
-### ClippedRow
-
-A shrub clipped to a box: a piece of hedge that can stand end to end with others. It is `2 * growth.crown_radius` thick.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `length` | number |  | Length of the piece in metres. |
-| `plants_per_metre` | number |  | Plants along each metre. |
-
-### LeafOrder
-
-How leaves sit on a shoot.
-
-- `"opposite"`: Pairs along the shoot (box, privet).
-- `"rosette"`: A ring at the shoot's end, bare wood below (rhododendron).
-- `"tufted"`: Tight tufts at every node (sagebrush).
-- `"spray"`: All along a shoot and its side shoots, as `spray` describes: alternate, opposite or in whorls.
-- `"scaly"`: Pressed flat in rows, so that a shoot is a square green cord (heather).
-- `"stalked"`: One large leaf on a long stalk of `foliage.twig_length`. The first parts are the plant's youngest, smallest leaves.
-
-### ShrubFlowers
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `form` | [FlowerForm](#flowerform) | `"truss"` |  |
-| `share` | number | `0.4` | Share of the crown's outer shoots that flower. |
-| `seasons` | [[FlowerStage](#flowerstage); 4] | `["none"; 4]` | Spring, summer, autumn, winter. |
-| `seed_color` | 3 numbers | `[0.19, 0.11, 0.055]` | Colour of ripe fruit and dry stalks. |
-
-### ShrubSpray
-
-Leaves along a shoot. Angles in degrees.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `per_node` | whole number | `1` | Leaves at each node: 1 alternate, 2 opposite, 3 in whorls. |
-| `open` | 2 numbers | `[45.0, 75.0]` | Least and most angle between a leaf and its shoot. |
-| `flat` | number | `0.0` | 0: leaves and side shoots stand all round; 1: they lie in one plane. |
-| `hang` | number | `0.2` | How far leaves hang, 0 to 1. |
-| `crowd` | number | `0.0` | Leaves crowd toward the tip of a shoot: 0 evenly spread. |
-| `bare` | number | `0.15` | Share of a shoot without leaves, from its foot. |
-| `side_angle` | number | `42.0` | Angle and relative length of the side shoots. |
-| `side_length` | number | `0.5` | After `side_angle`. |
-| `thorns` | true or false | `false` | Side shoots end in a thorn. |
-
-### CompoundLeaf
-
-A leaf made of leaflets. `foliage.leaf_length` and `leaf_width` are those of one leaflet.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `palmate` | true or false |  | Leaflets spread from one point instead of standing in pairs. |
-| `leaflets` | [whole number; 2] |  | Fewest and most leaflets. An odd number ends in a single one. |
-| `stalk` | number |  | Length of the common stalk with the axis between the leaflets, in metres. |
-| `wing` | number |  | Width of the wings along the axis, in metres. |
-
-### RibbedBlade
-
-A blade built from the strips between its side veins: it can have holes beside the midrib, be cut from the edge, or carry coloured veins and blotches. It replaces `leaf.outline`.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `ribs` | whole number | `6` | Side veins on each half. |
-| `heart` | number | `0.0` | How far the foot reaches back beside the stalk, as a share of the length. |
-| `holes` | number | `0.0` | Width of the holes and of the cuts between ribs, as a share of a strip. Young leaves have neither. |
-| `cuts` | number | `0.0` | After `holes`. |
-| `pillow` | number | `0.03` | How far strips bulge between the ribs. |
-| `vein_color` | 3 numbers |  | After `pillow`. |
-| `blotch` | number | `0.0` | Share of the blade with streaks of `blotch_color`. |
-| `blotch_color` | 3 numbers | `[0.5, 0.5, 0.1]` | After `blotch`. |
-
-### ShrubBears
-
-Flowers or fruits that a shrub bears in some seasons. Lengths in metres.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `kind` | [BearKind](#bearkind) | `"flower"` |  |
-| `place` | [BearPlace](#bearplace) | `"tips"` |  |
-| `head` | [BearHead](#bearhead) | `"cluster"` |  |
-| `seasons` | list of [Season](#season) |  |  |
-| `share` | number | `0.4` | Share of the outer shoots, or of the canes, that bear them. |
-| `heads` | whole number | `1` | Heads on one shoot, and flowers or fruits in one head. |
-| `count` | whole number | `1` | After `heads`. |
-| `size` | 2 numbers | `[0.05, 0.05]` | Length and width of a head. |
-| `stalk` | number | `0.0` | Length of the stalk of a head, and of the stalk of one flower or fruit in a cluster. |
-| `foot_stalk` | number | `0.0` | After `stalk`. |
-| `spread` | number | `66.0` | How far the outermost of a cluster lean away from its middle, in degrees. |
-| `hang` | true or false | `false` | Heads hang straight down instead of going on in the direction of their shoot. |
-| `length` | number | `0.01` | Length and width of one flower or fruit. The width of a flower is that between the tips of its petals. |
-| `width` | number | `0.01` | After `length`. |
-| `petals` | whole number | `5` | After `length`. |
-| `petal_width` | number | `0.8` | Width of a petal over its length. |
-| `open` | number | `75.0` | Angle of the petals from the flower's axis: 0 closed, 90 flat. In degrees. |
-| `rings` | whole number | `1` | Rings of petals; a filled flower has several. |
-| `stamens` | whole number | `0` | Stamens and their length. |
-| `stamen` | number | `0.005` | After `stamens`. |
-| `sepals` | whole number | `0` | Leafy scales at the foot of a flower or round a fruit, and their length. |
-| `sepal` | number | `0.005` | After `sepals`. |
-| `ribs` | whole number | `0` | Grooves from top to bottom of a fruit, or the ribs of a lantern. |
-| `drupelets` | whole number | `0` | Small globes that make up one fruit. |
-| `twist` | number | `0.0` | Turns of a pod about its own length. |
-| `color` | 3 numbers | `[0.8, 0.78, 0.7]` | After `twist`. |
-| `other_color` | 3 numbers |  | Flowers or fruits of one head range from `color` to this one. |
-| `inner_color` | 3 numbers |  | Colour in the throat of a flower, or at the tip of a fruit. |
-| `center_color` | 3 numbers | `[0.60, 0.42, 0.06]` | Colour of the centre and the stamens' ends. |
-| `stalk_color` | 3 numbers | `[0.16, 0.22, 0.06]` | After `center_color`. |
-
-### VineHabit
-
-- `"cling"`: Creeps over the surface and holds on to it, with undivided leaves in one layer.
-- `"twine"`: Woody stems wind round each other and spread in tiers along the wall, with divided leaves.
-
 ### LeafShape
 
 - `"oak_lobed"`
@@ -821,53 +611,6 @@ How the flowers or fruit of one bunch are held.
 - `"umbel"`: Each on its own stalk from one point, spreading like the ribs of an umbrella.
 - `"panicle"`: A cone of side stalks round a common one.
 - `"loose"`: Each hangs on its own stalk.
-
-### FlowerForm
-
-- `"truss"`: A dome of funnel-shaped flowers on the shoot's end.
-- `"panicle"`: A tall stalk with many tiny heads.
-
-### FlowerStage
-
-What flowering shoots carry in a season.
-
-- `"none"`
-- `"bud"`: Closed buds, some of them just opening.
-- `"open"`
-- `"seed"`: Ripe or empty fruit.
-
-### BearKind
-
-What a flower or fruit is.
-
-- `"flower"`: Petals round a centre, with or without a tube below them.
-- `"bell"`: A small closed urn or bell.
-- `"lipped"`: A curved tube with two lips and long stamens.
-- `"pea"`: A pea flower.
-- `"berry"`: A round or egg-shaped fruit, a nut or a capsule.
-- `"catkin"`
-- `"pod"`: A flat pod.
-- `"bristle"`: A thin bristle: a style, or a long needle.
-- `"lantern"`: A hanging paper lantern on ribs.
-
-### BearPlace
-
-Where flowers and fruit sit.
-
-- `"tips"`: On the ends of a shoot and its side shoots.
-- `"nodes"`: Beside leaves, or on bare wood, along a shoot and its side shoots.
-- `"canes"`: On the end of a cane.
-- `"ground"`: On the ground beside the canes.
-
-### BearHead
-
-How the flowers or fruits of one head stand.
-
-- `"cluster"`: Each on a stalk from one point.
-- `"plate"`: A flat or slightly domed plate on branched stalks.
-- `"ball"`
-- `"cone"`: Wide below, narrowing to its tip.
-- `"spike"`: Close along one stalk.
 
 ### LeafCurve
 

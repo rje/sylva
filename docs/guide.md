@@ -118,7 +118,7 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Carpet of low woody stems | `bilberry` | `[nodes]` | the same |
 | Stems that creep over the ground | `golden_pothos`, `pumpkin_vine` | `[nodes]` | the same |
 | Clipped hedge | `boxwood_hedge` | `[nodes]` | the same |
-| Climber on a wall | `english_ivy` (clings), `wisteria_vine` (winds, flower chains) | `[vine]` | `form_vine.rs` |
+| Climber on a wall | `english_ivy` (clings), `wisteria_vine` (winds, flower chains) | `[nodes]` | the same |
 | Herb or flower | `oxeye_daisy` (one flower on a stem), `foxglove` (a spire) | `[nodes]` | `form_nodes.rs` |
 | Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail`, `wheat_clump` | `[nodes]` | the same |
 | Huge leaves on thick stalks | `taro`, `lobster_claw_heliconia` | `[nodes]` | the same |
@@ -180,16 +180,18 @@ Shrubs are graphs with `solver = "shrub"`, which only says that they are woody. 
 - **Creeping stems** (`golden_pothos`, `pumpkin_vine`): lines over the ground.
 
 `[nodes.shoot]` is a shoot with its leaves, `[nodes.foil]` one leaf, and `flower`, `fruit`, `catkin`, `pod` and so on are what it bears. When they show stands in `flowering` and in the `when` of their points; `leafy` is the share
-of leaves in each season. The older table `[shrub]` still builds, but only two climbers use it, and it will go.
+of leaves in each season.
 
 #### Climbers: `solver = "vine"`
 
-`habit` = `cling` (one layer of undivided leaves; `lobing`, `pale_veins`, `rootlets`) or `twine` (woody stems, divided leaves; `leaflets`, `twist`, `chains` of flowers). `cover` is how thick
-the leaves lie. They grow on a wall that Sylva makes itself, not on your geometry; `support = false` leaves the wall out of the export.
+Graphs as well. They grow on a wall that Sylva makes itself, not on your geometry; `support = 0` in `[nodes]` leaves the wall out of the export.
+
+- **Clinging** (`english_ivy`): `stems_` creep up the wall, `branches` and `twigs_` leave them to both sides, and `sprays` of leaves stand on all of them. `apart` in the sprays decides how dense the cover is. `[nodes.blade]` is the lobed leaf.
+- **Winding** (`wisteria_vine`, `honeysuckle`, `rangoon_creeper`): `trunks` wind round each other, with the turns per metre in `wind_`; `limbs` run along the wall at the heights in `level_at`. Shoots, flower chains and pods hang on them.
 
 #### Herbs, flowers, reeds and everything else, as a graph: `[nodes]`
 
-Shrubs, herbs, flowers, reeds, cereals, cacti, mushrooms, palms, ferns, grasses, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
+Shrubs, climbers, herbs, flowers, reeds, cereals, cacti, mushrooms, palms, ferns, grasses, vines on a pole, logs, water plants and fantasy are graphs of general operations. Studio draws them and lets you edit them (the Graph tab); the file is the same graph.
 A graph is a set of named blocks. `@name` in an input is a wire from that block, and the block called `out` is the plant. This is a whole plant, a tuft of leaves on a short stem:
 
 ```toml
@@ -262,7 +264,7 @@ beside the stalk, for a heart-shaped foot. Graphs give the half width as a `ramp
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
 - **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `watch`, `render` and `verify` warn about it. Take names from recipes with the same table.
-- **A table of another builder** is accepted and ignored: `[vine]` in a tree, for instance. In all but trees, `[nodes]` goes before every other table. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
+- **A table of another builder** is accepted and ignored: `[conifer]` in a broadleaf tree, for instance. In all but trees, `[nodes]` goes before every other table. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
 - **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.
 - **Colours too bright.** They are linear, not what a colour picker shows. A leaf in summer is about `[0.07, 0.15, 0.035]`; hardly anything in nature is above 0.8.

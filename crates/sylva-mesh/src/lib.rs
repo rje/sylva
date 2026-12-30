@@ -4,8 +4,6 @@ pub mod cards;
 mod carry;
 pub mod collar_sdf;
 mod parts;
-mod vines;
-mod shrub;
 mod nodes;
 pub use nodes::graph_problem;
 pub mod families;

@@ -45,7 +45,36 @@ fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
     if let Some(v) = recipe.foliage.side_veins {
         return v;
     }
-    recipe.shrub.as_ref().map_or(recipe.broadleaf.leaf.veins, |s| s.leaf.veins)
+    recipe.broadleaf.leaf.veins
+}
+
+/// Main veins of a lobed leaf: angles from the direction of its tip, the same on both sides.
+const VEINS: [f32; 3] = [0.0, 1.147, 1.938];
+
+/// How much vein there is at a place on the picture of a lobed leaf, 0 to 1: main veins fan out from the stalk, side veins
+/// leave them toward the bays, and a fine net lies between.
+fn fanned_veins(u: f32, v: f32, seed: u32) -> f32 {
+    let (wx, wy) = (grad_fbm2_tile(u, v, 5, 5, 3, seed + 3) - 0.5, grad_fbm2_tile(u, v, 5, 5, 3, seed + 4) - 0.5);
+    let at = glam::Vec2::new((u - 0.5) / 0.64 + wx * 0.05, (v - 0.29) / 0.68 + wy * 0.05);
+    let angle = at.x.atan2(at.y);
+    let line = |d: f32, half: f32| (1.3 - d.abs() / half).clamp(0.0, 1.0);
+    let (mut nearest, mut off) = (0, std::f32::consts::PI * 2.0);
+    for (k, vein) in VEINS.iter().enumerate() {
+        let d = angle.abs() - vein;
+        if d.abs() < off.abs() {
+            (nearest, off) = (k, d);
+        }
+    }
+    let (far, aside) = (at.length() * off.cos(), at.length() * off.sin());
+    let main = line(aside, 0.017 * (1.0f32 - 0.8 * far).clamp(0.25, 1.0));
+    // Side veins of the two flanks alternate.
+    let flank = if aside * angle > 0.0 { 0.5 } else { 0.0 };
+    let c = (far - aside.abs() * 0.95) * 6.0 + nearest as f32 * 0.37 + flank + wy * 0.5;
+    let fade = ((far - 0.05) * 8.0).clamp(0.0, 1.0) * (1.25f32 - aside.abs() * 2.2).clamp(0.0, 1.0);
+    let second = line((c - c.round()) * 0.12, 0.0085) * fade;
+    let (f1, f2, _) = worley2_ext_tile(u, v, 15, 15, seed + 5);
+    let net = (-(f2 - f1) * 13.0).exp();
+    main.max(second * 0.78).max(net * 0.40)
 }
 
 fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64 {
@@ -78,7 +107,6 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     for c in leaf_veins(recipe) {
         c.to_bits().hash(&mut h);
     }
-    recipe.vine.pale_veins.to_bits().hash(&mut h);
     vein_style(recipe).map(|v| v as u8).hash(&mut h);
     h.finish()
 }
@@ -1049,7 +1077,7 @@ fn bake_leaf_set(
 
             if ivy {
                 let meso = grad_fbm2_tile(u, v, 9, 9, 3, seed + 79);
-                let veins = crate::vines::fanned_veins(u, v, seed);
+                let veins = fanned_veins(u, v, seed);
                 v_row[x] = veins;
                 c_row[x] = (0.45 + (meso - 0.5) * 0.10 - veins * 0.22).clamp(0.0, 1.0);
                 a_row[x] = meso.clamp(0.0, 1.0);
@@ -1162,7 +1190,7 @@ fn bake_leaf_set(
     let a_ref = &areole_id;
     let row_stride = w * 4;
 
-    let pale = if ivy { recipe.vine.pale_veins } else { 0.0 };
+    let pale = if ivy { recipe.foliage.side_veins.map_or(0.2, |v| v[2]) } else { 0.0 };
     let pack_leaf = |y: usize, a_row: &mut [u8], n_row: &mut [u8], o_row: &mut [u8], s_row: &mut [u8]| {
         let ym1 = y.saturating_sub(1);
         let yp1 = (y + 1).min(w - 1);
