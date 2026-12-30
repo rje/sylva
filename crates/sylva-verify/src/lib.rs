@@ -294,7 +294,7 @@ mod tests {
 
     #[test]
     fn every_range_of_every_recipe_is_used() {
-        let recipes = sylva_species::load_kinds().unwrap();
+        let recipes = sylva_species::load_all_builtin().unwrap();
         let idle: Vec<_> = recipes.par_iter().filter(|r| !r.individuals.is_empty()).map(|r| (&r.id, r.unused_ranges())).filter(|x| !x.1.is_empty()).collect();
         assert!(idle.is_empty(), "{idle:?}");
         let mut wrong = sylva_species::load_builtin("dog_rose").unwrap();

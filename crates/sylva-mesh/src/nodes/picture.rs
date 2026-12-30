@@ -14,6 +14,8 @@ struct Spot {
     cell: f32,
     /// How much light passes.
     through: f32,
+    /// Which way it faces, if not as its relief says.
+    slope: Vec3,
     /// How much of the sky it sees. Below 0: as its relief suggests.
     open: f32,
 }
@@ -40,7 +42,8 @@ fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 5] {
             (ahead.map_or(s.relief, |q| q.relief) - behind.map_or(s.relief, |q| q.relief)) / (steps.max(1.0) * s.cell)
         };
         // Rows run down the picture and `v` up.
-        let way = Vec3::new(-slope(beside(1, 0), beside(-1, 0)), -slope(beside(0, -1), beside(0, 1)), 1.0).normalize() * 0.5 + 0.5;
+        let way = if s.slope == Vec3::ZERO { Vec3::new(-slope(beside(1, 0), beside(-1, 0)), -slope(beside(0, -1), beside(0, 1)), 1.0) } else { s.slope };
+        let way = way.normalize() * 0.5 + 0.5;
         let c = s.colour.clamp(Vec3::ZERO, Vec3::ONE).to_array().map(crate::raster::linear_to_srgb_u8);
         // Hollows see less of the sky.
         let open = if s.open < 0.0 { 1.0 - 0.6 * sylva_core::formula::smooth(-s.relief / deep) } else { s.open };
@@ -56,13 +59,22 @@ fn develop(spots: &[Spot], n: usize, wraps: bool) -> [ImageBuf; 5] {
     })
 }
 
-/// The block that paints a picture for the leaves, or for the wood, and the groups it is in. One for each: engines get one bark and one leaf.
-fn painter<'a>(group: &'a NodeGraph, leaves: bool, path: &mut Vec<&'a str>) -> Option<&'a NodeGraph> {
+/// What a picture is for. Engines get one of each.
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Sort {
+    Wood,
+    Leaf,
+    /// Petals, fruit, spines and flesh.
+    Flesh,
+}
+
+/// The block that paints a picture of this sort, and the groups it is in.
+fn painter<'a>(group: &'a NodeGraph, sort: Sort, path: &mut Vec<&'a str>) -> Option<&'a NodeGraph> {
     for (name, node) in group {
         path.push(name);
         match op_of(node) {
-            Some(("paint", t)) if (t.contains_key("picture") || t.contains_key("tile")) && matches!(t.get("to"), Some(NodeInput::Text(to)) if to == "leaf") == leaves => return Some(t),
-            None if let NodeInput::Table(t) = node && let Some(hit) = painter(t, leaves, path) => return Some(hit),
+            Some(("paint", t)) if (t.contains_key("picture") || t.contains_key("tile")) && sort == match t.get("to") { Some(NodeInput::Text(to)) if to == "leaf" => Sort::Leaf, Some(NodeInput::Text(to)) if to == "flesh" => Sort::Flesh, _ => Sort::Wood } => return Some(t),
+            None if let NodeInput::Table(t) = node && let Some(hit) = painter(t, sort, path) => return Some(hit),
             _ => {}
         }
         path.pop();
@@ -72,16 +84,16 @@ fn painter<'a>(group: &'a NodeGraph, leaves: bool, path: &mut Vec<&'a str>) -> O
 
 /// The wood's picture of its own, laid out over the mesh.
 pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData) -> Res<()> {
-    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, false, seed, season, res, Some(m))? {
+    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, Sort::Wood, seed, season, res, Some(m))? {
         (set.bark_albedo, set.bark_normal, set.bark_orm, set.bark_height) = (albedo, normal, orm, height);
     }
     Ok(())
 }
 
 /// Colour, slopes, occlusion with roughness, height, and how much light passes. With a mesh only a picture of its own, without one only a tile.
-pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, seed: u64, season: Season, res: u32, m: Option<&mut MeshData>) -> Res<Option<[ImageBuf; 5]>> {
+pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, sort: Sort, seed: u64, season: Season, res: u32, m: Option<&mut MeshData>) -> Res<Option<[ImageBuf; 5]>> {
     let mut path = Vec::new();
-    let Some(inputs) = painter(group, leaves, &mut path) else { return Ok(None) };
+    let Some(inputs) = painter(group, sort, &mut path) else { return Ok(None) };
     let world = World { recipe, draft: false, needs: Mutex::default() };
     let mut given = root(recipe, recipe.age, season);
     // Inside a group, values that callers hand in do not exist here; the picture is the same for all of them.
@@ -90,22 +102,22 @@ pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, s
     let own = path.iter().try_fold(group, |g, n| match g.get(*n) { Some(NodeInput::Table(t)) => Ok(t), _ => Err("lost") })?;
     let inner = Scope { world: &world, group: own, given: HashMap::new(), outline: None, seed: scope.seed, deep: 0, stand: Stand::HOME, above: Some(&scope), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let b = Block { scope: if path.is_empty() { &scope } else { &inner }, inputs, seed: splitmix64(scope.seed ^ hash_str(name)) };
-    let rough = if leaves { recipe.foliage.roughness } else { recipe.bark.roughness };
+    let rough = match sort { Sort::Wood => recipe.bark.roughness, Sort::Leaf => recipe.foliage.roughness, Sort::Flesh => recipe.accent_roughness };
     let n = res as usize;
     let tile = b.number("tile", 0.0)?;
     if (tile > 0.0) == m.is_some() {
-        return if leaves && tile <= 0.0 { Err("a picture for leaves is a tile, which all of them share: give `tile`".into()) } else { Ok(None) };
+        return if sort != Sort::Wood && tile <= 0.0 { Err("a picture for leaves or flesh is a tile, which all of them share: give `tile`".into()) } else { Ok(None) };
     }
     let place = |i: usize| {
         let (cell, x, y) = (tile / n as f32, (i % n) as f32 + 0.5, (n - 1 - i / n) as f32 + 0.5);
         Place { cell, chart: [tile, tile], wrap: tile, ..Default::default() }.with(U, x * cell).with(V, y * cell)
     };
-    let all = b.several(&[("colour", 0.5), ("rough", rough), ("through", 0.75), ("open", -1.0), ("relief", 0.0)])?;
-    let spot = |[colour, rough, through, open, relief]: [Vec3; 5], cell: f32, less: f32| Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - less, cell, through: through.x, open: open.x };
+    let all = b.several(&[("colour", 0.5), ("rough", rough), ("through", 0.75), ("open", -1.0), ("relief", 0.0), ("slope", 0.0)])?;
+    let spot = |[colour, rough, through, open, relief, slope]: [Vec3; 6], cell: f32, less: f32| Spot { colour, rough: rough.x.clamp(0.05, 1.0), relief: relief.x - less, cell, through: through.x, open: open.x, slope };
     let mut spots: Vec<Spot> = if tile > 0.0 {
         let row = |k: usize| {
             let places: Vec<Place> = (k * ROW..((k + 1) * ROW).min(n * n)).map(place).collect();
-            all.row::<5>(&places).into_iter().map(|v| spot(v, tile / n as f32, 0.0)).collect::<Vec<_>>()
+            all.row::<6>(&places).into_iter().map(|v| spot(v, tile / n as f32, 0.0)).collect::<Vec<_>>()
         };
         (0..(n * n).div_ceil(ROW)).into_par_iter().flat_map_iter(row).collect()
     } else if let Some(m) = m {
@@ -151,7 +163,8 @@ pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, leaves: bool, s
     } else {
         Vec::new()
     };
-    let from = if tile > 0.0 && !leaves { usual_strip(&spots, n) } else { 0 };
+    // A picture that brings its own slopes was laid out by hand, and its places matter.
+    let from = if tile > 0.0 && sort == Sort::Wood && !b.has("slope") { usual_strip(&spots, n) } else { 0 };
     spots.chunks_mut(n).for_each(|row| row.rotate_left(from));
     Ok(Some(develop(&spots, n, tile > 0.0)))
 }

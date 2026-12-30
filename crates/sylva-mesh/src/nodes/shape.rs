@@ -557,7 +557,7 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
         }
     };
     let side = across.len().max(2) - 1;
-    let mut skin = Skin::default();
+    let (mut skin, mut sheets) = (Skin::default(), vec![]);
     // The lower side meets the upper one at its edges and lies so far below it in the middle.
     let back = if b.scope.world.draft { 0.0 } else { b.number("back", 0.0)? };
     for (l, under) in source.lines.iter().flat_map(|l| (0..if back > 0.0 { 2u8 } else { 1 }).map(move |u| (l, f32::from(u)))) {
@@ -596,11 +596,51 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
             }
         }
         skin.grid.push(grid);
+        sheets.push((first, rings, under, total));
     }
+    // Shaded as finely as it was laid out. Only its edge needs that many corners.
     skin.smooth();
+    skin.m.indices.clear();
+    for (first, rings, under, total) in sheets {
+        let kept: Vec<Vec<u32>> = (0..=2 * side).map(|j| inner_rows(&skin.m.positions[first as usize..], j, side, rings, 0.004 * total)).collect();
+        for (j, two) in kept.windows(2).enumerate() {
+            let [l, r] = [0, 1].map(|k| move |i: u32| first + i * (2 * side + 1) as u32 + (j + k) as u32);
+            // Up between the two columns, always from the one that lags behind.
+            let (mut a, mut d) = (0, 0);
+            while a + 1 < two[0].len() || d + 1 < two[1].len() {
+                let half = |rows: &[u32], i: usize| rows.get(i + 1).map_or(u32::MAX, |next| rows[i] + next);
+                let t = if half(&two[1], d) <= half(&two[0], a) {
+                    d += 1;
+                    [l(two[0][a]), r(two[1][d - 1]), r(two[1][d])]
+                } else {
+                    a += 1;
+                    [l(two[0][a - 1]), r(two[1][d]), l(two[0][a])]
+                };
+                skin.face(if under > 0.0 { [t[0], t[2], t[1]] } else { t });
+            }
+        }
+    }
     let l = &source.lines;
     let sways = l.first().map(|l| Stem { line: l.at.clone(), radius: l.thick.iter().map(|r| r.max(1e-4)).collect(), ..Default::default() });
     Ok(Thing { skin, lines: l.clone(), sways, ..Default::default() })
+}
+
+/// The rows at which column `j` of a sheet needs a corner: all of them at the edge, and further in only those without which the
+/// surface would move, by `far` or by a quarter of the way to the next column.
+fn inner_rows(at: &[Vec3], j: usize, side: usize, rings: usize, far: f32) -> Vec<u32> {
+    if j == 0 || j == 2 * side {
+        return (0..=rings as u32).collect();
+    }
+    let p = |i: usize, j: usize| at[i * (2 * side + 1) + j];
+    let out = if j < side { j - 1 } else { j + 1 };
+    let near = |i: usize| (0.25 * p(i, j).distance(p(i, out))).min(far);
+    let (mut rows, mut last) = (vec![0], 0);
+    while last < rings {
+        let straight = |end: &usize| (last + 1..*end).all(|i| p(i, j).distance(p(last, j).lerp(p(*end, j), (i - last) as f32 / (*end - last) as f32)) <= near(i));
+        last = (last + 2..=(last + 4).min(rings)).take_while(straight).last().unwrap_or(last + 1);
+        rows.push(last as u32);
+    }
+    rows
 }
 
 /// A sheet that is split from its edges toward the line: `cuts` strips on either side, `cut` deep. `gap` opens them, `tips` rounds

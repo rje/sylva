@@ -7,8 +7,8 @@ use glam::{Vec2, Vec3};
 use image::{RgbImage, imageops::FilterType};
 use std::collections::HashMap;
 use std::f32::consts::PI;
-use std::sync::{Mutex, OnceLock};
-use sylva_core::{ImageBuf, LineageRng, MeshData, SpeciesRecipe};
+use std::sync::{Arc, Mutex, OnceLock};
+use sylva_core::{LineageRng, MeshData};
 
 macro_rules! file {
     ($name:literal) => {
@@ -16,56 +16,101 @@ macro_rules! file {
     };
 }
 
-struct BarkFiles {
-    color: &'static [u8],
-    normal: &'static [u8],
-    height: &'static [u8],
+/// A picture's file. Colours are for the eye; slopes point to the right, up and out of the picture.
+fn file(name: &str, give: &str) -> Option<&'static [u8]> {
+    Some(match (name, give) {
+        ("oak_bark", "colour") => file!("oak_bark_color.jpg"),
+        ("oak_bark", "slope") => file!("oak_bark_normal.jpg"),
+        ("oak_bark", "height") => file!("oak_bark_height.jpg"),
+        ("saguaro_skin", "colour") => file!("saguaro_skin_color.jpg"),
+        ("saguaro_skin", "slope") => file!("saguaro_skin_normal.jpg"),
+        ("saguaro_skin", "height") => file!("saguaro_skin_height.jpg"),
+        ("spruce_bark", "colour") => file!("spruce_bark_color.jpg"),
+        ("spruce_bark", "slope") => file!("spruce_bark_normal.jpg"),
+        ("spruce_bark", "height") => file!("spruce_bark_height.jpg"),
+        ("oak_leaves", "colour") => file!("oak_leaves_color.jpg"),
+        ("oak_leaves", "slope") => file!("oak_leaves_normal.jpg"),
+        ("grass_blades", "colour") => file!("grass_blades_color.jpg"),
+        ("grass_blades", "slope") => file!("grass_blades_normal.jpg"),
+        ("fern_leaflets", "colour") => file!("fern_leaflets_color.jpg"),
+        ("fern_leaflets", "slope") => file!("fern_leaflets_normal.jpg"),
+        ("fly_agaric", "colour") => file!("fly_agaric_color.jpg"),
+        ("fly_agaric", "slope") => file!("fly_agaric_normal.jpg"),
+        _ => return None,
+    })
 }
 
-struct LeafFiles {
-    color: &'static [u8],
-    normal: &'static [u8],
-    mesh: &'static str,
-}
-
-fn bark_files(name: &str) -> Option<BarkFiles> {
+/// The outlines of the leaves in a picture.
+fn outlines(name: &str) -> Option<&'static str> {
     Some(match name {
-        "oak_bark" => {
-            BarkFiles { color: file!("oak_bark_color.jpg"), normal: file!("oak_bark_normal.jpg"), height: file!("oak_bark_height.jpg") }
+        "oak_leaves" => include_str!("../surfaces/oak_leaves.mesh"),
+        "grass_blades" => include_str!("../surfaces/grass_blades.mesh"),
+        "fern_leaflets" => include_str!("../surfaces/fern_leaflets.mesh"),
+        _ => return None,
+    })
+}
+
+/// Whether a picture shows leaves whose outlines are known.
+pub fn has_leaves(name: &str) -> bool {
+    outlines(name).is_some()
+}
+
+/// A picture that formulas can read.
+#[derive(Debug)]
+struct Image {
+    bytes: &'static [u8],
+    slope: bool,
+    height: bool,
+    /// By size.
+    sizes: Mutex<HashMap<u32, Arc<RgbImage>>>,
+    whole: OnceLock<u32>,
+}
+
+/// Colours are given as light, slopes as directions of length 1, heights from 0 to 1.
+pub(crate) fn image(name: &str, give: &str) -> Option<Arc<dyn sylva_core::formula::Picture>> {
+    let bytes = file(name, give)?;
+    Some(Arc::new(Image { bytes, slope: give == "slope", height: give == "height", sizes: Mutex::default(), whole: OnceLock::new() }))
+}
+
+impl Image {
+    /// With as many pixels as there are samples so far apart.
+    fn sized(&self, wide: f32) -> Arc<RgbImage> {
+        let whole = *self.whole.get_or_init(|| image::ImageReader::new(std::io::Cursor::new(self.bytes)).with_guessed_format().ok().and_then(|r| r.into_dimensions().ok()).map_or(1024, |d| d.0));
+        let res = if wide > 0.0 { ((1.0 / wide).round() as u32).clamp(1, 8192) } else { whole };
+        let res = if res.is_power_of_two() { res } else { res.next_power_of_two().min(whole) };
+        self.sizes.lock().unwrap().entry(res).or_insert_with(|| Arc::new(picture(self.bytes, res))).clone()
+    }
+
+    fn read(&self, img: &RgbImage, x: f32, y: f32) -> Vec3 {
+        let (n, res) = (img.width() as f32, img.width() as i32);
+        let value = |x: i32, y: i32| {
+            let k = 3 * (y.rem_euclid(res) * res + x.rem_euclid(res)) as usize;
+            let c: [u8; 3] = img.as_raw()[k..k + 3].try_into().unwrap();
+            if self.slope { Vec3::from(c.map(|v| f32::from(v) / 127.5 - 1.0)) } else if self.height { Vec3::splat(f32::from(c[0]) / 255.0) } else { Vec3::from(c.map(linear)) }
+        };
+        // Rows run down the picture.
+        let (px, py) = (x * n - 0.5, (1.0 - y) * n - 0.5);
+        let (x, y) = (px.floor(), py.floor());
+        let (fx, fy) = (px - x, py - y);
+        let (x, y) = (x as i32, y as i32);
+        // Mostly the samples are the pixels.
+        if fx.min(1.0 - fx).max(fy.min(1.0 - fy)) < 0.01 {
+            return value(x + i32::from(fx > 0.5), y + i32::from(fy > 0.5));
         }
-        "saguaro_skin" => BarkFiles {
-            color: file!("saguaro_skin_color.jpg"),
-            normal: file!("saguaro_skin_normal.jpg"),
-            height: file!("saguaro_skin_height.jpg"),
-        },
-        "spruce_bark" => BarkFiles {
-            color: file!("spruce_bark_color.jpg"),
-            normal: file!("spruce_bark_normal.jpg"),
-            height: file!("spruce_bark_height.jpg"),
-        },
-        _ => return None,
-    })
+        value(x, y).lerp(value(x + 1, y), fx).lerp(value(x, y + 1).lerp(value(x + 1, y + 1), fx), fy)
+    }
 }
 
-fn leaf_files(name: &str) -> Option<LeafFiles> {
-    Some(match name {
-        "oak_leaves" => LeafFiles {
-            color: file!("oak_leaves_color.jpg"),
-            normal: file!("oak_leaves_normal.jpg"),
-            mesh: include_str!("../surfaces/oak_leaves.mesh"),
-        },
-        "grass_blades" => LeafFiles {
-            color: file!("grass_blades_color.jpg"),
-            normal: file!("grass_blades_normal.jpg"),
-            mesh: include_str!("../surfaces/grass_blades.mesh"),
-        },
-        "fern_leaflets" => LeafFiles {
-            color: file!("fern_leaflets_color.jpg"),
-            normal: file!("fern_leaflets_normal.jpg"),
-            mesh: include_str!("../surfaces/fern_leaflets.mesh"),
-        },
-        _ => return None,
-    })
+impl sylva_core::formula::Picture for Image {
+    fn row(&self, at: &[(Vec3, f32)], out: &mut [(Vec3, f32)]) {
+        let mut last: Option<(f32, Arc<RgbImage>)> = None;
+        for (&(p, wide), out) in at.iter().zip(out) {
+            if last.as_ref().is_none_or(|l| l.0 != wide) {
+                last = Some((wide, self.sized(wide)));
+            }
+            *out = (self.read(&last.as_ref().unwrap().1, p.x, p.y), wide);
+        }
+    }
 }
 
 /// Every picture is decoded once; sizes differ between the studio's preview and an export.
@@ -93,97 +138,6 @@ fn linear(v: u8) -> f32 {
     })[v as usize]
 }
 
-fn display(v: f32) -> u8 {
-    let v = v.clamp(0.0, 1.0);
-    let c = if v <= 0.003_130_8 { v * 12.92 } else { 1.055 * v.powf(1.0 / 2.4) - 0.055 };
-    (c * 255.0 + 0.5) as u8
-}
-
-fn byte(v: f32) -> u8 {
-    (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8
-}
-
-fn copy(img: &RgbImage) -> ImageBuf {
-    let mut out = ImageBuf::new(img.width(), img.height());
-    for (o, p) in out.data.as_chunks_mut::<4>().0.iter_mut().zip(img.pixels()) {
-        o.copy_from_slice(&[p[0], p[1], p[2], 255]);
-    }
-    out
-}
-
-fn smoothstep(a: f32, b: f32, x: f32) -> f32 {
-    let t = ((x - a) / (b - a)).clamp(0.0, 1.0);
-    t * t * (3.0 - 2.0 * t)
-}
-
-/// Albedo, normal, packed occlusion and roughness, height. `None` if the recipe's bark is not from a scan.
-pub fn bark(recipe: &SpeciesRecipe, res: u32) -> Option<(ImageBuf, ImageBuf, ImageBuf, ImageBuf)> {
-    let files = bark_files(recipe.bark.scan.as_deref()?)?;
-    let (color, height) = (picture(files.color, res), picture(files.height, res));
-    let n = (res * res) as f32;
-    let mean = color.pixels().map(|p| Vec3::from(p.0.map(linear))).sum::<Vec3>() / n;
-    // Bring the scan to the recipe's colour, but keep half of its own hue.
-    let want = Vec3::from_array(recipe.bark.base_color);
-    let grey = |c: Vec3| c.dot(Vec3::new(0.2126, 0.7152, 0.0722));
-    let gain = (want * 0.5 + mean * (0.5 * grey(want) / grey(mean))) / mean;
-    // Where the middle of the height range lies differs from scan to scan.
-    let level = height.pixels().map(|p| p[0] as f32).sum::<f32>() / n / 255.0;
-    let (mut albedo, mut orm, mut relief) = (ImageBuf::new(res, res), ImageBuf::new(res, res), ImageBuf::new(res, res));
-    for (i, (c, h)) in color.pixels().zip(height.pixels()).enumerate() {
-        let tone = Vec3::from(c.0.map(linear)) * gain;
-        let h = h[0] as f32 / 255.0;
-        let open = smoothstep(level - 0.30, level + 0.05, h);
-        let at = i * 4..i * 4 + 4;
-        albedo.data[at.clone()].copy_from_slice(&[display(tone.x), display(tone.y), display(tone.z), 255]);
-        orm.data[at.clone()].copy_from_slice(&[byte(0.45 + 0.55 * open), byte(recipe.bark.roughness + 0.04 * (1.0 - open)), 0, 255]);
-        let h = byte(0.5 + (h - level));
-        relief.data[at].copy_from_slice(&[h, h, h, 255]);
-    }
-    Some((albedo, copy(&picture(files.normal, res)), orm, relief))
-}
-
-/// Albedo, normal, packed occlusion and roughness for flesh, petals and fruit. The picture is used as it is: vertex colours
-/// of `ACCENT_REF` leave it unchanged. `None` if the recipe names no scan for them.
-pub fn accent(recipe: &SpeciesRecipe, res: u32) -> Option<(ImageBuf, ImageBuf, ImageBuf)> {
-    let (color, normal): (&'static [u8], &'static [u8]) = match recipe.accent_scan.as_deref()? {
-        "fly_agaric" => (file!("fly_agaric_color.jpg"), file!("fly_agaric_normal.jpg")),
-        _ => return None,
-    };
-    let color = picture(color, res);
-    let mut orm = ImageBuf::new(res, res);
-    for (o, c) in orm.data.as_chunks_mut::<4>().0.iter_mut().zip(color.pixels()) {
-        // Dark cracks are deep and dry.
-        let light = c.0.iter().copied().max().unwrap_or(0) as f32 / 255.0;
-        *o = [byte(0.6 + 0.4 * smoothstep(0.1, 0.5, light)), byte(recipe.accent_roughness + 0.1 * (1.0 - light)), 0, 255];
-    }
-    Some((copy(&color), copy(&picture(normal, res)), orm))
-}
-
-/// Albedo, normal, packed occlusion and roughness, transmission, for blades of the average colour `base`.
-pub fn leaves(recipe: &SpeciesRecipe, base: Vec3, res: u32) -> Option<(ImageBuf, ImageBuf, ImageBuf, ImageBuf)> {
-    let files = leaf_files(recipe.foliage.scan.as_deref()?)?;
-    let color = picture(files.color, res);
-    let (mut albedo, mut orm, mut sss) = (ImageBuf::new(res, res), ImageBuf::new(res, res), ImageBuf::new(res, res));
-    for (i, c) in color.pixels().enumerate() {
-        // Stored at half brightness, relative to the leaf's average.
-        let ratio = Vec3::from(c.0.map(linear)) * 2.0;
-        let tone = base * ratio;
-        // Veins are paler than the blade between them, and thicker.
-        let vein = (ratio.element_sum() / 3.0 - 1.0).clamp(-0.5, 0.8);
-        let at = i * 4..i * 4 + 4;
-        albedo.data[at.clone()].copy_from_slice(&[display(tone.x), display(tone.y), display(tone.z), 255]);
-        orm.data[at.clone()].copy_from_slice(&[
-            byte(0.96),
-            byte(recipe.foliage.roughness + 0.22 * vein.max(0.0) - 0.10 * vein.min(0.0)),
-            0,
-            255,
-        ]);
-        let through = byte(0.82 - 0.24 * vein);
-        sss.data[at].copy_from_slice(&[through, through, through, 255]);
-    }
-    Some((albedo, copy(&picture(files.normal, res)), orm, sss))
-}
-
 /// A traced leaf: its foot at the origin, its tip at (0, 1).
 struct Traced {
     /// Bumps a side, and width for a length of one.
@@ -203,7 +157,7 @@ fn traced(name: &str) -> Option<&'static [Traced]> {
         return Some(hit);
     }
     let mut all: Vec<Traced> = Vec::new();
-    for line in leaf_files(name)?.mesh.lines() {
+    for line in outlines(name)?.lines() {
         let mut words = line.split_whitespace();
         let kind = words.next();
         let n: Vec<f32> = words.filter_map(|w| w.parse().ok()).collect();
@@ -378,7 +332,7 @@ pub fn strips(name: &str) -> Option<&'static [Strip]> {
         return Some(hit);
     }
     let mut all: Vec<Strip> = Vec::new();
-    for line in leaf_files(name)?.mesh.lines() {
+    for line in outlines(name)?.lines() {
         let n: Vec<f32> = line.split_whitespace().skip(1).filter_map(|w| w.parse().ok()).collect();
         match (line.split_whitespace().next(), all.last_mut()) {
             (Some("upper" | "under"), _) => all.push(Strip { under: line.starts_with("under"), rows: vec![], half: 0.0, ear: 0.0 }),

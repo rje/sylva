@@ -724,7 +724,6 @@ crown_radius = [4.6, 7.2]
 trunk_radius = [0.19, 0.34]
 leaf_length = [0.24, 0.37]
 leaf_width = [0.23, 0.34]
-petiole_length = [0.12, 0.2]
 fruit_length = [0.112, 0.14]
 
 # The picture of the bark: smooth, with soft blotches and fine pale pores that run across.

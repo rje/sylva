@@ -633,7 +633,6 @@ crown_radius = [4.3, 6.6]
 trunk_radius = [0.235, 0.37]
 leaf_length = [0.068, 0.097]
 leaf_width = [0.068, 0.099]
-petiole_length = [0.038, 0.066]
 
 # The picture of the bark: braided upright ridges with chipped edges.
 [nodes.bark_picture]

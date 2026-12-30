@@ -411,10 +411,12 @@ of = ["@wood", "@needles", "@stalks_", "@cones"]
 
 # One needle along Y, its upper side along Z.
 [nodes.needle]
-shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0.05]] }
+wide = "leaf_width * mix(1.4, 1, light > 0.44)"
+shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
 
 [nodes.needle.mid]
 op = "line"
+start = "rgb(0.5 * wide, 0, 0)"
 length = "leaf_length"
 steps = 2
 veer = 180
@@ -423,18 +425,38 @@ rise = 90
 [nodes.needle.blade]
 op = "sheet"
 line = "@mid"
-left = "0.5 * leaf_width * mix(1.4, 1, light > 0.44) * shape"
-right = "0.5 * leaf_width * mix(1.4, 1, light > 0.44) * shape"
-columns = 1
-rings = 2
-fold = 12
-back = "0.3 * leaf_width"
+right = "wide * shape"
 
-[nodes.needle.out]
+# Its pale lower side is a single triangle just below.
+[nodes.needle.under_line]
+op = "line"
+when = "light > 0.44"
+start = "rgb(-0.2 * wide, 0, -0.3 * leaf_width)"
+length = "0.97 * leaf_length"
+shift = "rgb(0.7 * wide * t, 0, 0)"
+steps = 1
+rise = 90
+
+[nodes.needle.under]
+op = "sheet"
+line = "@under_line"
+right = "0.7 * wide * (1 - t)"
+
+[nodes.needle.upper]
 op = "paint"
 what = "@blade"
 to = "leaf"
-colour = "mix(hue_, rgb(0.3, 0.36, 0.3), side) * mix(0.7, 1.2, t)"
+colour = "hue_ * mix(0.7, 1.2, t)"
+
+[nodes.needle.lower]
+op = "paint"
+what = "@under"
+to = "leaf"
+colour = "rgb(0.3, 0.36, 0.3) * mix(0.7, 1.2, t)"
+
+[nodes.needle.out]
+op = "merge"
+of = ["@upper", "@lower"]
 
 # Thin rounded scales in spirals round a dark core.
 [nodes.cone]

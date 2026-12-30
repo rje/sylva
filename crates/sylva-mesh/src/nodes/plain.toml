@@ -35,3 +35,18 @@ relief = "0.01 * (tone)"
 rough = "clamp(0.37 + 0.2 * tone, 0.42, 0.84)"
 through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
 open = 1
+
+# The picture of petals, fruit, spines and flesh: faint fibres along the part, small cells and soft blotches. Corners give the colour.
+[flesh_picture]
+fibre = "noise(48 * u, 5 * v) - 0.5"
+cell_ = "clamp(cells(40 * u, 40 * v).y / 0.3) - 0.4"
+tone = "0.3 * fibre + 0.34 * (noise(5 * u, 5 * v) - 0.5) + 0.07 * cell_"
+high = "0.5 + 0.55 * fibre + 0.05 * cell_"
+
+[flesh_picture.out]
+op = "paint"
+to = "flesh"
+tile = 1
+colour = "0.5 * (1 + tone)"
+relief = "0.0094 * (high - 0.5)"
+open = "0.86 + 0.14 * high"

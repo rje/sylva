@@ -27,7 +27,6 @@ upper_color = [0.12, 0.09, 0.065]
 roughness = 0.85
 
 [foliage]
-scan = "oak_leaves"
 deciduous = false
 leaf_length = 0.085
 leaf_width = 0.052
@@ -743,3 +742,19 @@ colour = "1.159 * mix(skin * (0.88 + 0.24 * fibre) * (0.88 + 0.2 * blotch) * (0.
 relief = "0.01367 * (high - 0.5)"
 rough = "clamp(0.86 + 0.1 * cut - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
 open = "sees"
+
+# The picture of the leaves, from a scan that is stored at half brightness. Veins are paler than the blade, and thicker.
+[nodes.leaf_picture]
+photo = { op = "image", of = "oak_leaves" }
+slope_ = { op = "image", of = "oak_leaves", give = "slope" }
+vein = "clamp(2 * (photo.x + photo.y + photo.z) / 3 - 1, -0.5, 0.8)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "2 * photo * leaf"
+slope = "slope_"
+rough = "0.62 + 0.22 * max(0, vein) - 0.1 * min(0, vein)"
+through = "0.82 - 0.24 * vein"
+open = 0.96

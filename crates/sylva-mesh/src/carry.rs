@@ -110,7 +110,7 @@ struct Held {
 /// Points in cells, each with what holds it, to find the nearest one.
 struct Near {
     cell: f32,
-    cells: HashMap<IVec3, Vec<(Vec3, Held)>>,
+    cells: HashMap<IVec3, (Vec<Vec3>, Vec<Held>)>,
     lo: IVec3,
     hi: IVec3,
 }
@@ -127,7 +127,9 @@ impl Near {
     fn add(&mut self, p: Vec3, held: Held) {
         let c = self.at(p);
         (self.lo, self.hi) = (self.lo.min(c), self.hi.max(c));
-        self.cells.entry(c).or_default().push((p, held));
+        let here = self.cells.entry(c).or_default();
+        here.0.push(p);
+        here.1.push(held);
     }
 
     /// Adds a mesh, with points along its longer edges.
@@ -150,10 +152,12 @@ impl Near {
     fn nearest(&self, p: Vec3, mut best: f32) -> Option<(f32, Held)> {
         let c = self.at(p);
         let mut found = None;
-        // Whatever lies `r` rings out is at least `r - 1` cells away.
+        // How near the walls of its own cell are. Whatever lies `r` rings out is that and `r - 1` cells away.
+        let inside = p / self.cell - c.as_vec3();
+        let wall = inside.min(1.0 - inside).min_element().max(0.0) * self.cell * 0.9999;
         let last = if self.cells.is_empty() { -1 } else { (c - self.lo).abs().max((self.hi - c).abs()).max_element() };
         for r in 0..=last {
-            if best <= (r - 1).max(0) as f32 * self.cell {
+            if r > 0 && best <= wall + (r - 1) as f32 * self.cell {
                 break;
             }
             if 24 * (r as usize).pow(2) > self.cells.len() {
@@ -162,7 +166,7 @@ impl Near {
                 for (at, points) in &self.cells {
                     let off = *at - c;
                     let ring = off.abs().max_element();
-                    for (q, held) in points.iter().filter(|_| ring >= r) {
+                    for (q, held) in points.0.iter().zip(&points.1).filter(|_| ring >= r) {
                         let (d, turn) = (q.distance(p), (ring, off));
                         let sooner = found.is_some() && first.0 > 0 && d == best && (turn.0, turn.1.to_array()) < (first.0, first.1.to_array());
                         if d < best || sooner {
@@ -176,10 +180,18 @@ impl Near {
                 for y in -r..=r {
                     let edge = x.abs() == r || y.abs() == r;
                     for z in (-r..=r).step_by(if edge || r == 0 { 1 } else { 2 * r as usize }) {
-                        for (q, held) in self.cells.get(&(c + IVec3::new(x, y, z))).into_iter().flatten() {
-                            let d = q.distance(p);
-                            if d < best {
-                                (best, found) = (d, Some((d, *held)));
+                        let off = IVec3::new(x, y, z);
+                        // How far that cell itself is.
+                        let gap = (off.as_vec3() - inside).max(inside - off.as_vec3() - 1.0).max(Vec3::ZERO) * self.cell * 0.9999;
+                        if gap.length_squared() >= best * best {
+                            continue;
+                        }
+                        let Some((at, held)) = self.cells.get(&(c + off)) else { continue };
+                        for (k, q) in at.iter().enumerate() {
+                            let d = q.distance_squared(p);
+                            if d < best * best && d.sqrt() < best {
+                                best = d.sqrt();
+                                found = Some((best, held[k]));
                             }
                         }
                     }

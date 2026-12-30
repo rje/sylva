@@ -19,7 +19,6 @@ rate = 0.0                        # swings per second
 gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
-scan = "saguaro_skin"
 base_color = [0.140, 0.185, 0.080]   # lower albedo linear RGB [0..1]
 crevice_color = [0.175, 0.138, 0.098] # fissure/crevice linear RGB [0..1]
 upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]
@@ -375,3 +374,20 @@ fuse = true
 [nodes.flower.out]
 op = "merge"
 of = ["@green_tube", "@petals", "@threads"]
+
+# The picture of the bark, from a scan. Half of its hue is its own, and half that of `base`.
+[nodes.bark_picture]
+photo = { op = "image", of = "saguaro_skin" }
+high = { op = "image", of = "saguaro_skin", give = "height" }
+slope_ = { op = "image", of = "saguaro_skin", give = "slope" }
+grey = "0.2126 * base.x + 0.7152 * base.y + 0.0722 * base.z"
+sees = "smooth(0.2012, 0.5512, high)"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "0.5 * photo * (base / rgb(0.3328, 0.3087, 0.2437) + grey / 0.3091)"
+slope = "slope_"
+relief = "0.02 * (high - 0.5012)"
+rough = "0.72 - 0.04 * sees"
+open = "0.45 + 0.55 * sees"

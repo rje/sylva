@@ -151,7 +151,7 @@ Branches grow toward points, so you shape the crown and the branches follow. In 
 - **The twigs**: `ends` and `sides` are the places, `twigs` puts the group `twig` there. In it stand `leaves_at` (how many leaves, how bunched), `buds` and what the tree bears. `foil` is one leaf, or the groups of a leaf of leaflets.
 - **More wood**: stilts (`red_mangrove`), hanging roots (`banyan_fig`), trunks split into legs (`twisted_hollow_tree`) and hanging shoots (`weeping_willow`) are lines of their own that join the same `bark`.
 
-`english_oak` wears scanned oak leaves (`scan = "oak_leaves"` in its `foil`): take it for oaks.
+`english_oak` wears scanned oak leaves (`scan = "oak_leaves"` in its `foil`, and the same scan in `[nodes.leaf_picture]`): take it for oaks.
 
 #### Conifers: `solver = "excurrent"`
 
@@ -204,7 +204,10 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 
 - **Blocks that make or change a shape.** `line`, `curve`, `project` (a line drawn on a surface), `reach` (wood from feet to goals, forking on the way), `points`; `sweep` (a cross-section carried along a line), `revolve`, `sheet`, `solid`; `displace`, `bend`,
   `fit` (lines made as wide and high as asked), `wear`, `voronoi`; `copy`, `merge`, `part` (its name in the export), `paint`. Names and meaning are close to Houdini's.
-- **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`. Any formula uses them by name, without `@`.
+- **Solid things**, such as rocks and walls (`solver = "prop"`): `solid` is a shape given by a formula that is above 0 inside. `blend` melts those in `of` together over `soft` metres, takes away `cut`, or keeps only what is `within`.
+  `fracture` breaks one into pieces of about `size` with a `gap` between. `settle` lets the copies in `what` fall on the ground or `on` something, until they rest. `coat` lays a layer `deep` where the formula `where` says, such as snow on what faces up. `cell` is how fine the result is.
+  They take skins as well as solids, and what they make can go into the next one. [docs/plans/nodes](plans/nodes) has a boulder, a cliff, a drystone wall and a pile of stones.
+- **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`, `image` (a scan: `of` is its name, `give` is `"colour"`, `"slope"` or `"height"`). Any formula uses them by name, without `@`.
 - **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it every copy may differ. `with = { stage = "rand(0, 1)" }`
   hands values in. A group may copy itself, for limbs on limbs, as long as something ends it: hand in `deep = "deep + 1"` and let the `count` become 0.
 - **Lines from points.** `line` with `from = "@places"` starts one line at every point, and with `way` it heads where a formula says. `p` is then how far along its bearer it stands, `v` how long that one is, and `r` how thick.
@@ -215,9 +218,9 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - **Material.** `to` in `paint` is `wood`, `leaf` or `flesh`. 
 - **The bark of a tree.** A `sweep` with `join = true` makes one skin of trunk, limbs and roots. `displace` it with `by` (metres outward) and `paint` it with `colour`: the formulas may use `a` and `v` (round and along the limb), `r`, `level` (0 is the trunk), `y` and `q` (how near the foot of another limb is). `radius` shapes the trunk alone, such as its swollen foot or hollows (`wave(5 * a)` makes five); limbs are as thick as their lines. `soft` is how wide the seam is where a limb leaves another (0 for none), `high` how many metres up trunk and limbs are one solid. `part` with `called = "wall"` makes roots upright walls. `[nodes.bark]` of any tree is an example.
 - **Things on bark.** `points` with `on = "@bark"` and a `spacing` stand all over it; `where = "(r > 0.05) * (y > 1)"` chooses stout wood above the ground. A copy there with `fuse = true` becomes part of the bark. Its `way` points along the limb, `nx ny nz` outward, and inside the group `under` is the colour of the bark there. `paper_birch` makes its curls so.
-- **Pictures.** `paint` with `tile = 1` and no `what` draws the picture of the bark, or with `to = "leaf"` that of the leaf, from formulas over a square `u v`: `colour`, `rough`, `relief` in metres, `open` (how much sky a spot sees, 0 to 1), and `through` for the light a leaf lets pass.
-  Patterns repeat with the picture by themselves. Every recipe that has no scan ends with its two: `scots_pine` shows plates and flakes, `european_beech` a leaf with side veins. Give `tile` the same number as `[bark] tile`.
-  What differs from leaf to leaf then goes into `tint`. One picture for each of the two; `agave` paints the marks that its leaves leave on each other in the bud.
+- **Pictures.** `paint` with `tile = 1` and no `what` draws the picture of the bark, with `to = "leaf"` that of the leaf, or with `to = "flesh"` that of flowers and fruits, from formulas over a square `u v`: `colour`, `rough`, `relief` in metres, `open` (how much sky a spot sees, 0 to 1), and `through` for the light a leaf lets pass.
+  Patterns repeat with the picture by themselves. `scots_pine` shows plates and flakes, `european_beech` a leaf with side veins, `english_oak` two scans. Give `tile` the same number as `[bark] tile`.
+  What differs from leaf to leaf then goes into `tint`. One picture for each of the three; `agave` paints the marks that its leaves leave on each other in the bud.
 - **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending, and with `limbs = true` every line of a skin sways on its own, as the canes of a shrub do.
 
 **Herbs and flowers** share one layout; `oxeye_daisy` is a good one to read, and to change by a few numbers.
@@ -258,7 +261,7 @@ Saw teeth and lobes are part of the same formula: see `[nodes.foil]` in `silver_
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
 - **A range does nothing.** A name in `[individuals]` that no formula of the graph uses has no effect; `watch`, `render` and `verify` warn about it.
 - **A misspelt field** is refused, with its line and all names that are allowed there: a quick way to look them up.
-- **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
+- **A scan covers your leaves or bark.** Write a `[nodes.leaf_picture]` or `[nodes.bark_picture]` of your own in place of the one that has an `image`.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.
 - **Colours too bright.** They are linear, not what a colour picker shows. A leaf in summer is about `[0.07, 0.15, 0.035]`; hardly anything in nature is above 0.8.
 - **TOML tables.** Every line belongs to the last `[table]` above it, so a value of `[nodes]` cannot stand below `[nodes.stem]`.
@@ -514,8 +517,8 @@ Every command works without a window and reports mistakes as text. [Sylva for AI
 - A recipe combines the forms in [the map](#which-plant-to-start-from). They are all graphs, so most plants can be made without Rust. Rust is needed for a new operation,
   such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the `ridged` one can be shaped, with
   `ridges`, and all of them made larger or smaller with `tile`.
-- A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: `oak_leaves`, `grass_blades`, `fern_leaflets` for `[foliage]`, `oak_bark`, `spruce_bark`,
-  `saguaro_skin` for `[bark]`, and `fly_agaric` as `accent_scan`. All other leaves and bark are drawn by formula and look simpler from close by.
+- A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: `oak_leaves`, `grass_blades`, `fern_leaflets`, `oak_bark`, `spruce_bark`,
+  `saguaro_skin` and `fly_agaric`, each as `of` in an `image`. All other leaves and bark are drawn by formula and look simpler from close by.
 - Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.
 - Far detail levels and impostors differ visibly from the full plant on some species: speckled, ragged or too bright.
 - Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do burnt, broken or harvested plants. The states there are have limits of their own: see [section 12](#stump-felled-dead-snowy).

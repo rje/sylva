@@ -28,13 +28,11 @@ fn leaf_spot(a: &GeneratedAsset, toward: Vec3) -> Vec3 {
         return centre;
     }
     let eye = (a.graph.bounds_max.y * 0.6).min(1.6);
-    let spot = |i: usize| {
-        let mid = a.prototypes.get(organs.proto_id[i].0 as usize).map_or(Vec3::ZERO, |p| {
-            let (lo, hi) = p.foliage.bounds();
-            if p.foliage.is_empty() { Vec3::ZERO } else { (lo + hi) * 0.5 }
-        });
-        organs.matrix(i).transform_point3(mid)
-    };
+    let mids: Vec<Vec3> = a.prototypes.iter().map(|p| {
+        let (lo, hi) = p.foliage.bounds();
+        if p.foliage.is_empty() { Vec3::ZERO } else { (lo + hi) * 0.5 }
+    }).collect();
+    let spot = |i: usize| organs.matrix(i).transform_point3(mids.get(organs.proto_id[i].0 as usize).copied().unwrap_or_default());
     let score = |p: &Vec3| (*p - centre).dot(toward) - (p.y - eye).abs() * if eye < 1.6 { 2.0 } else { 0.6 };
     (0..organs.len()).map(spot).max_by(|p, q| score(p).total_cmp(&score(q))).unwrap_or(centre)
 }

@@ -7,6 +7,11 @@ use sylva_core::formula::{NX, Probe, X};
 
 /// `distance` in metres to the thing `to`, below 0 inside a solid. `inside`: how many of its closed surfaces lie round the place. `hollow`: from 0 on open ground to 1 in a crack narrower than `within`.
 pub(super) fn ask(b: &Block, what: &str) -> Res<Formula> {
+    if matches!(what, "colour" | "slope" | "height") {
+        let name = b.word("of").ok_or("`of` is missing: the name of a picture")?;
+        let picture = crate::surfaces::image(name, what).ok_or_else(|| format!("of: there is no {what} of a picture called `{name}`"))?;
+        return Ok(Formula::Seen(picture, Box::new(num(0.0))));
+    }
     let to = b.thing("to")?;
     let probe: Arc<dyn Probe> = match (what, &to.solid) {
         ("hollow", Some(s)) => Arc::new(Hollow(s.clone(), b.number("within", 0.1)?.max(1e-4))),

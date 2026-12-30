@@ -8,7 +8,6 @@ family = "fungi"
 solver = "fungi"
 default_seed = 9111
 accent_roughness = 0.58
-accent_scan = "fly_agaric"
 accent_color = [0.48, 0.02, 0.015] # deep crimson-scarlet cap linear RGB [0..1]
 
 [growth]
@@ -328,3 +327,18 @@ colour = "1.049 * mix(skin * (0.88 + 0.24 * (0.65 * silk + 0.35 * mottle)) * (0.
 relief = "0.00746 * (high - 0.5)"
 rough = "clamp(0.86 + 0.006 * pore - 0.14 * max(0, high - 0.55) + 0.12 * (blotch - 0.5), 0.74, 0.98)"
 open = "sees"
+
+# The picture of cap, gills and stem, from a scan. Dark cracks are deep and dry.
+[nodes.flesh_picture]
+photo = { op = "image", of = "fly_agaric" }
+slope_ = { op = "image", of = "fly_agaric", give = "slope" }
+light = "max(photo.x, photo.y, photo.z) ^ 0.45"
+
+[nodes.flesh_picture.out]
+op = "paint"
+to = "flesh"
+tile = 1
+colour = "photo"
+slope = "slope_"
+rough = "0.68 - 0.1 * light"
+open = "0.6 + 0.4 * smooth(0.1, 0.5, light)"

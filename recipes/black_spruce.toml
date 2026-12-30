@@ -23,7 +23,6 @@ rate = 0.7                        # swings per second
 gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
-scan = "spruce_bark"
 base_color = [0.185, 0.132, 0.108]  # lower albedo linear RGB [0..1]
 crevice_color = [0.09, 0.05, 0.04] # fissure/crevice linear RGB [0..1]
 upper_color = [0.080, 0.064, 0.052]  # upper bole and boughs linear RGB [0..1]
@@ -410,9 +409,9 @@ fuse = true
 op = "merge"
 of = ["@wood", "@needles", "@stalks_", "@cones"]
 
-# One needle along Y, its upper side along Z.
+# One needle along Y, its ridge along Z. In the shade a sliver will do.
 [nodes.needle]
-shape = { op = "ramp", join = "straight", keys = [[0, 0.4], [0.5, 1], [1, 0.05]] }
+shape = { op = "ramp", join = "straight", keys = [[0, 0.35], [0.5, 1], [1, 0]] }
 
 [nodes.needle.mid]
 op = "line"
@@ -421,19 +420,25 @@ steps = 2
 veer = 180
 rise = 90
 
-[nodes.needle.skin]
-op = "sweep"
+[nodes.needle.ridged]
+op = "sheet"
+when = "light > 0.44"
 line = "@mid"
-sides = 3
-open = true
-radius = "0.55 * leaf_width * mix(1.4, 1, light > 0.44) * shape"
+left = "0.5 * leaf_width * shape"
+right = "0.5 * leaf_width * shape"
+fold = -45
+
+[nodes.needle.sliver]
+op = "sheet"
+when = "light < 0.44"
+line = "@mid"
+right = "1.4 * leaf_width * shape"
 
 [nodes.needle.out]
 op = "paint"
-what = "@skin"
+what = ["@ridged", "@sliver"]
 to = "leaf"
 colour = "hue_ * mix(0.65, 1.15, t)"
-uv = ["0.3 + 0.4 * a", "t"]
 
 # Thin rounded scales in spirals round a dark core.
 [nodes.cone]
@@ -759,3 +764,20 @@ relief = "0.009211 * (0.42 * ridge + 0.5 * pores + 0.28 * tone)"
 rough = "clamp(0.3136 + 0.2 * tone + 0.3 * vein, 0.36, 0.84)"
 through = "clamp(0.82 + 0.12 * (tone - 0.5) - 0.14 * vein - 0.12 * (1 - smooth(0, 0.28, v)) + 0.12 * smooth(0.45, 0.96, rim), 0.56, 0.94)"
 open = "1 - 0.2 * vein"
+
+# The picture of the bark, from a scan. Half of its hue is its own, and half that of `base`.
+[nodes.bark_picture]
+photo = { op = "image", of = "spruce_bark" }
+high = { op = "image", of = "spruce_bark", give = "height" }
+slope_ = { op = "image", of = "spruce_bark", give = "slope" }
+grey = "0.2126 * base.x + 0.7152 * base.y + 0.0722 * base.z"
+sees = "smooth(0.1851, 0.5351, high)"
+
+[nodes.bark_picture.out]
+op = "paint"
+tile = 1
+colour = "0.5 * photo * (base / rgb(0.3058, 0.2835, 0.255) + grey / 0.2862)"
+slope = "slope_"
+relief = "0.02 * (high - 0.4851)"
+rough = "0.93 - 0.04 * sees"
+open = "0.45 + 0.55 * sees"

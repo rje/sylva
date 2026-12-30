@@ -23,14 +23,6 @@
       "format": "float",
       "default": 0.7200000286102295
     },
-    "accent_scan": {
-      "description": "Name of a built-in scan for the accent material, laid out for the plant that uses it.",
-      "type": [
-        "string",
-        "null"
-      ],
-      "default": null
-    },
     "age": {
       "type": "number",
       "format": "float",
@@ -254,13 +246,6 @@
           "format": "float",
           "default": 0.8799999952316284
         },
-        "scan": {
-          "description": "A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "tile": {
           "description": "Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.",
           "type": "number",
@@ -449,13 +434,6 @@
           "format": "float",
           "default": 0.4399999976158142
         },
-        "scan": {
-          "description": "Scanned leaves from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
         "spring_color": {
           "description": "Spring fresh-shoot RGB.",
           "type": "array",
@@ -556,6 +534,11 @@
           "description": "A tree with one leader.",
           "type": "string",
           "const": "excurrent"
+        },
+        {
+          "description": "Not a plant: stones, walls and other things.",
+          "type": "string",
+          "const": "prop"
         }
       ]
     },

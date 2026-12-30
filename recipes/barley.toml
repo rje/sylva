@@ -29,7 +29,6 @@ upper_color = [0.13, 0.21, 0.08]  # upper albedo linear RGB [0..1]
 roughness = 0.62                  # PBR roughness [0.2..1.0]
 
 [foliage]
-scan = "grass_blades"             # blades wear the scanned ones
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.21                # individual leaf/blade length (m)
 leaf_width = 0.0125                # individual leaf/blade width (m)
@@ -457,3 +456,19 @@ colour = "1.038 * base * (0.72 + 0.42 * high) * (0.88 + 0.2 * noise(3 * u, 3 * v
 relief = "0.005 * (high - 0.5)"
 rough = "clamp(0.4 - 0.16 * high, 0.2, 0.48)"
 open = "sees"
+
+# The picture of the leaves, from a scan that is stored at half brightness. Veins are paler than the blade, and thicker.
+[nodes.leaf_picture]
+photo = { op = "image", of = "grass_blades" }
+slope_ = { op = "image", of = "grass_blades", give = "slope" }
+vein = "clamp(2 * (photo.x + photo.y + photo.z) / 3 - 1, -0.5, 0.8)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "2 * photo * leaf"
+slope = "slope_"
+rough = "0.52 + 0.22 * max(0, vein) - 0.1 * min(0, vein)"
+through = "0.82 - 0.24 * vein"
+open = 0.96

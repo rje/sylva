@@ -406,10 +406,12 @@ of = ["@wood", "@rosettes", "@stalks_", "@cones"]
 
 # One needle along Y, its upper side along Z.
 [nodes.needle]
-shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0.05]] }
+wide = "leaf_width * mix(1.4, 1, light > 0.44)"
+shape = { op = "ramp", join = "straight", keys = [[0, 0.7], [0.5, 1], [1, 0]] }
 
 [nodes.needle.mid]
 op = "line"
+start = "rgb(0.5 * wide, 0, 0)"
 length = "leaf_length"
 steps = 2
 veer = 180
@@ -418,11 +420,7 @@ rise = 90
 [nodes.needle.blade]
 op = "sheet"
 line = "@mid"
-left = "0.5 * leaf_width * mix(1.4, 1, light > 0.44) * shape"
-right = "0.5 * leaf_width * mix(1.4, 1, light > 0.44) * shape"
-columns = 1
-rings = 2
-fold = 12
+right = "wide * shape"
 
 [nodes.needle.out]
 op = "paint"

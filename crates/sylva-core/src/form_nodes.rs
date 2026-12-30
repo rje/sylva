@@ -48,13 +48,14 @@ pub const OPS: [(&str, &[&str]); 23] = [
     ("copy", &["@what", "@at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "spin", "upright", "frame", "apart", "plumb"]),
     ("merge", &["@of", "fuse"]),
     ("part", &["@what", "=called", "pick", "still", "limbs"]),
-    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "open", "tint", "flat"]),
+    ("paint", &["@what", "colour", "uv", "=to", "picture", "tile", "relief", "rough", "through", "open", "tint", "flat", "slope"]),
 ];
 
 /// The operations whose result is a value: a number or colour that may differ from place to place.
-pub const VALUES: [(&str, &[&str]); 5] = [
+pub const VALUES: [(&str, &[&str]); 6] = [
     ("pattern", &["=kind", "at", "frequency", "offset", "faces", "=give", "fit"]),
     ("measure", &["=what", "@to", "within", "fit"]),
+    ("image", &["=of", "at", "=give"]),
     ("ramp", &["by", "keys", "=join"]),
     ("random", &["low", "high", "=per"]),
     ("mix", &["a", "b", "by"]),
@@ -145,6 +146,16 @@ pub fn value(op: &str, inputs: &NodeGraph, of: &dyn Fn(&str, &NodeInput) -> Res<
             }
             other => return Err(one_of("what", other, &["height", "up", "along", "length", "round", "radius", "number", "distance", "hollow", "inside"])),
         }),
+        "image" => {
+            use crate::formula::{U, V};
+            let give = word("give", "colour")?;
+            if !["colour", "slope", "height"].contains(&give) {
+                return Err(one_of("give", give, &["colour", "slope", "height"]));
+            }
+            let at = inputs.get("at").map_or_else(|| Ok(Formula::Op(Op::Rgb, vec![Formula::Var(U), Formula::Var(V), num(0.0)])), |n| of("at", n))?;
+            // While a graph is only read over for mistakes there are no pictures.
+            Ok(if let Formula::Seen(picture, _) = ask(give)? { Formula::Seen(picture, Box::new(at)) } else { at })
+        }
         "ramp" => {
             let Some(NodeInput::List(l)) = inputs.get("keys") else { return Err("keys: this must be a list of pairs, a place and its value".into()) };
             let keys = l.iter().enumerate().map(|(k, n)| match n {

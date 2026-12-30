@@ -597,7 +597,6 @@ crown_radius = [4.2, 6.0]
 trunk_radius = [0.205, 0.295]
 leaf_length = [0.128, 0.15]
 leaf_width = [0.115, 0.149]
-petiole_length = [0.075, 0.16]
 
 # The picture of the bark: thin papery scales that lap over one another, lifted along their lower edge. Old ones are grey; where one has dropped, fresh bark shows.
 [nodes.bark_picture]

@@ -513,7 +513,7 @@ fn a_recipe_without_pictures_gets_plain_ones() {
     let mut recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
     recipe.nodes = None;
     for leaves in [false, true] {
-        let [colour, ..] = tile(&recipe, leaves, 3, Season::Summer, 128);
+        let [colour, ..] = tile(&recipe, if leaves { Sort::Leaf } else { Sort::Wood }, 3, Season::Summer, 128);
         assert!(colour.data.as_chunks::<4>().0.iter().any(|p| p[..3] != colour.data[..3]), "leaves {leaves}: one flat colour");
     }
 }

@@ -506,7 +506,6 @@ crown_radius = [9.2, 11.3]
 trunk_radius = [0.45, 0.75]
 leaf_length = [0.152, 0.178]
 leaf_width = [0.202, 0.245]
-petiole_length = [0.055, 0.095]
 
 # The picture of the bark: thin plates drop off one by one, large and small. Each bares bark of its own age: fresh bark is palest, the oldest plates are darkest.
 [nodes.bark_picture]

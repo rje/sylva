@@ -124,6 +124,8 @@ pub enum Formula {
     Edge(Box<[Formula; 2]>, Arc<Vec<glam::Vec2>>),
     /// What only a thing can answer: how far it is, or how hollow it is here.
     Ask(Arc<dyn Probe>),
+    /// A picture, read at `x` and `y`.
+    Seen(Arc<dyn Picture>, Box<Formula>),
 }
 
 /// How the values of a ramp are joined.
@@ -134,6 +136,12 @@ pub enum Join {
     /// One smooth curve through all, that never swings beyond a value.
     Curve,
     Straight,
+}
+
+/// A picture that repeats, 1 wide and 1 high, its foot at 0. Each place comes with the distance to the next one; what is finer is left out.
+pub trait Picture: std::fmt::Debug + Send + Sync {
+    /// At many places: `x` and `y` of each, and its `wide`.
+    fn row(&self, at: &[(Vec3, f32)], out: &mut [(Vec3, f32)]);
 }
 
 pub trait Probe: std::fmt::Debug + Send + Sync {
@@ -184,6 +192,7 @@ impl Formula {
             }
             Keys(at, keys, join) => Keys(Box::new(at.bind(names)?), Arc::new(keys.iter().map(|(t, f)| Ok((*t, f.bind(names)?))).collect::<Result<_, String>>()?), *join),
             Rows(a) => Rows(Box::new([a[0].bind(names)?, a[1].bind(names)?, a[2].bind(names)?])),
+            Seen(p, at) => Seen(p.clone(), Box::new(at.bind(names)?)),
             Edge(a, _) => Edge(two(a)?, names.outline().ok_or("`edge` needs an outline, and nothing hands one in")?),
         };
         // What depends on no place is worked out once.
@@ -196,6 +205,7 @@ impl Formula {
             Is(_) | Var(_) | Ask(_) => {}
             Name(n) => out.push(n),
             Shared(f) => f.names(out),
+            Seen(_, f) => f.names(out),
             Op(_, a) | Pattern(_, _, a) => a.iter().for_each(|f| f.names(out)),
             Rand(_, a) | Draw(_, a) | Edge(a, _) => a.iter().for_each(|f| f.names(out)),
             Rows(a) => a.iter().for_each(|f| f.names(out)),
@@ -210,6 +220,7 @@ impl Formula {
         match self {
             Is(_) => true,
             Shared(f) => f.fixed(),
+            Seen(_, f) => f.fixed(),
             Var(_) | Name(_) | Rand(..) | Edge(..) | Ask(_) => false,
             Draw(_, a) => a.iter().all(Self::fixed),
             Op(_, a) | Pattern(_, _, a) => a.iter().all(Self::fixed),
@@ -225,6 +236,7 @@ impl Formula {
             Op(o, a) => Op(*o, a.iter().map(Self::without_k).collect()),
             Pattern(p, s, a) => Pattern(*p, *s, a.iter().map(Self::without_k).collect()),
             Shared(f) => f.without_k(),
+            Seen(p, f) => Seen(p.clone(), Box::new(f.without_k())),
             other => other.clone(),
         }
     }
@@ -250,6 +262,7 @@ enum Step {
     Rows(u32, u32, Box<Field>),
     Edge([u32; 2], Arc<Vec<glam::Vec2>>),
     Ask(Arc<dyn Probe>),
+    Seen(Arc<dyn Picture>, u32),
 }
 
 /// A value and how much it changes from one sample to the next, at most.
@@ -298,6 +311,7 @@ impl Field {
             Rows(a) => Step::Rows(self.lay(&a[0], shared, same), self.lay(&a[1], shared, same), Box::new(Field::new(&a[2]))),
             Edge(a, l) => Step::Edge([self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)], l.clone()),
             Ask(p) => Step::Ask(p.clone()),
+            Seen(p, at) => Step::Seen(p.clone(), self.lay(at, shared, same)),
         };
         // What does not depend on the place is worked out now.
         let step = match step {
@@ -400,6 +414,7 @@ impl Step {
             Step::Many(_, ids) => ids.iter().all(|k| level[*k as usize]),
             Step::Pattern(_, _, ids, n) => ids[..*n as usize].iter().all(|k| level[*k as usize]) && grid(),
             Step::Keys(at, keys, _) => level[*at as usize] && keys.iter().all(|k| level[k.1 as usize]),
+            Step::Seen(_, at) => level[*at as usize],
             Step::Rand(..) | Step::Rows(..) | Step::Edge(..) | Step::Ask(_) => false,
         }
     }
@@ -438,6 +453,7 @@ impl Step {
                     *o = pattern(*kind, *seed, &a[..*count as usize], &places[i], &mut held);
                 }
             }
+            Step::Seen(q, at) => q.row(of(*at), out),
             Step::Var(i) => out.iter_mut().zip(places).for_each(|(o, p)| *o = (Vec3::splat(p.of[*i]), p.change(*i))),
             _ => out.iter_mut().enumerate().for_each(|(i, o)| *o = self.run(&|k| done[k as usize * n + i], &places[i])),
         }
@@ -494,6 +510,11 @@ impl Step {
             }
             Step::Edge(a, line) => (Vec3::splat(inside(line, glam::Vec2::new(v(a[0]).0.x, v(a[1]).0.x))), v(a[0]).1.max(v(a[1]).1)),
             Step::Ask(q) => (Vec3::splat(q.at(p)), p.cell),
+            Step::Seen(q, at) => {
+                let mut out = [(Vec3::ZERO, 0.0)];
+                q.row(&[v(*at)], &mut out);
+                out[0]
+            }
         }
     }
 }

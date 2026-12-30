@@ -31,7 +31,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `wind` | [WindParams](#windparams) |  | Suggested motion for engines with a simple wind shader, passed on in the manifest. |
 | `lod` | [LodParams](#lodparams) |  |  |
 | `accent_color` | 3 numbers |  | Colour of what stands out, as the builder understands it: in a graph `accent`, on a climber the open flowers. Builders whose tables name their own colours do not read it. |
-| `accent_scan` | text |  | Name of a built-in scan for the accent material, laid out for the plant that uses it. |
 | `accent_roughness` | number | `0.72` | Roughness of flowers, fruit, spines and mushroom flesh. |
 | `variation` | number | `1.0` | How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand. |
 | `individuals` | named tables of 2 numbers |  | Ranges that individuals are drawn from, by trait: growth and leaf sizes, or counts and sizes the plant's builder knows (`arm_count`, `cone_length`…). Lengths are in metres. These replace `variation` for the traits they name. |
@@ -51,6 +50,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 - `"succulent"`
 - `"fungi"`
 - `"deadwood"`
+- `"prop"`: Not a plant: stones, walls and other things.
 
 ### Season
 
@@ -106,7 +106,6 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
-| `scan` | text |  | A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints. |
 | `base_color` | 3 numbers |  | Base lower-trunk linear-ish RGB albedo (0..1). |
 | `crevice_color` | 3 numbers |  | Secondary crevice / fissure RGB albedo. |
 | `upper_color` | 3 numbers |  | Upper-trunk color (e.g. coppery red upper Scots Pine or crisp white Silver Birch). |
@@ -119,7 +118,6 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
-| `scan` | text |  | Scanned leaves from `sylva-mesh/surfaces` to use in place of the picture that the graph paints. |
 | `deciduous` | true or false | `false` | Whether this species sheds leaves in winter (false for evergreen conifers). |
 | `leaf_length` | number | `0.08` | Individual leaf/needle length in meters. |
 | `leaf_width` | number | `0.04` | Individual leaf width in meters. |

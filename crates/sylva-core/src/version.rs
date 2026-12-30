@@ -49,11 +49,14 @@ fn drop_relief_settings(recipe: &mut Table) {
     }
 }
 
-/// And how limbs flow into the trunk, what stands round it and what comes off its bark.
+/// And how limbs flow into the trunk, what stands round it and what comes off its bark, and which scans it uses.
 fn drop_collar_settings(recipe: &mut Table) {
     recipe.remove("collar");
-    if let Some(bark) = recipe.get_mut("bark").and_then(toml::Value::as_table_mut) {
-        bark.remove("peel");
+    recipe.remove("accent_scan");
+    for (table, name) in [("bark", "peel"), ("bark", "scan"), ("foliage", "scan")] {
+        if let Some(t) = recipe.get_mut(table).and_then(toml::Value::as_table_mut) {
+            t.remove(name);
+        }
     }
 }
 

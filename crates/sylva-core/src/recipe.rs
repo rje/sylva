@@ -173,9 +173,6 @@ pub struct SpeciesRecipe {
     /// Colour of what stands out, as the builder understands it: in a graph `accent`, on a climber the open flowers. Builders whose tables name their own colours do not read it.
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
-    /// Name of a built-in scan for the accent material, laid out for the plant that uses it.
-    #[serde(default)]
-    pub accent_scan: Option<String>,
     /// Roughness of flowers, fruit, spines and mushroom flesh.
     #[serde(default = "default_accent_roughness")]
     pub accent_roughness: f32,
@@ -452,9 +449,6 @@ pub struct GrowthParams {
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct BarkParams {
-    /// A scanned surface from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub scan: Option<String>,
     /// Base lower-trunk linear-ish RGB albedo (0..1).
     pub base_color: [f32; 3],
     /// Secondary crevice / fissure RGB albedo.
@@ -492,9 +486,6 @@ fn is_default_heart(c: &[f32; 3]) -> bool { *c == default_heart() }
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
-    /// Scanned leaves from `sylva-mesh/surfaces` to use in place of the picture that the graph paints.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub scan: Option<String>,
     /// Whether this species sheds leaves in winter (false for evergreen conifers).
     #[serde(default = "default_deciduous")]
     pub deciduous: bool,
@@ -524,7 +515,6 @@ fn default_leaf_rough() -> f32 { 0.44 }
 impl Default for FoliageParams {
     fn default() -> Self {
         Self {
-            scan: None,
             deciduous: false,
             leaf_length: 0.08,
             leaf_width: 0.04,

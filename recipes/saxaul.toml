@@ -326,7 +326,6 @@ height = [3, 6.6]
 crown_radius = [1.7, 3]
 trunk_radius = [0.115, 0.185]
 leaf_width = [0.0015, 0.0019]
-cone_length = [0.006, 0.008]
 
 # The picture of the bark: straight, shredded strips that weave through one another.
 [nodes.bark_picture]

@@ -682,7 +682,6 @@ crown_radius = [1.4, 2.15]
 trunk_radius = [0.026, 0.042]
 leaf_length = [0.058, 0.093]
 leaf_width = [0.06, 0.096]
-petiole_length = [0.014, 0.024]
 
 # The picture of the bark: smooth, with soft blotches and fine pale pores that run across.
 [nodes.bark_picture]

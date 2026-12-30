@@ -413,9 +413,12 @@ One run each.
 
 ### Still open
 
-- Copy has 18 inputs.
-- One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
-- Not built: Blend, Fracture, Coat, and the processes Settle, Flow and Drape. Thicken and Crown turned out not to be needed.
-- Scans are settings, not part of the graph.
+- Copy has 18 inputs. It stays one operation: Houdini's has as many, and to split it would mean three blocks where one does. They fall into four groups: what and where (`what`, `at`, `where`, `apart`), how it stands (`frame`, `upright`, `plumb`, `turn`, `lean`, `roll`, `spin`, `size`, `sink`), what differs (`with`, `variants`, `pick`, `tint`) and `fuse`.
+- One picture each for wood, leaves and flesh; more need more materials in the engines.
+- Not built, as nothing has asked for them: the processes Flow and Drape. Thicken and Crown turned out not to be needed.
 - Reach goes straight to its goals; it does not go round obstacles.
-- The props borrow `solver = "deadwood"`, because a recipe must name one.
+- The pile of stones takes seconds, because `settle` tries many places for each stone.
+
+### Beside version 1.1 (30 December)
+
+Every plant was built with 1.1 and as a graph. The graphs had twice the placed triangles (7.6 against 15 billion for all together), nearly all of it in conifers: a needle was a closed strip of 8 to 16 triangles, where 1.1 had 3 or 4. The median plant was even (1.06). Needles are now a folded strip in the light and a sliver in the shade, and `sheet` leaves out corners inside a leaf that do not change its surface.

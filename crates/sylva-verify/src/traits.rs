@@ -343,7 +343,7 @@ fn arms(a: &GeneratedAsset) -> Vec<f32> {
 
 // ------------------------------------------------------------------------------------------------- its parts
 
-/// Median over the placed parts of a kind of whatever `measure` finds in one, times the part's scale if it is a length.
+/// Median over the placed parts whose name begins with `name` of whatever `measure` finds in one, times the part's scale if it is a length.
 fn over_parts(a: &GeneratedAsset, name: &str, is_length: bool, measure: impl Fn(&PrototypeMesh) -> Option<f32> + Sync) -> Option<f32> {
     let each: Vec<Option<f32>> = a.prototypes.par_iter().map(|p| if p.name.starts_with(name) { measure(p) } else { None }).collect();
     let org = &a.graph.organs;
@@ -685,10 +685,10 @@ pub fn measure(name: &str, a: &GeneratedAsset, r: &SpeciesRecipe, seed: u64) -> 
         "needle_length" | "needle_width" => {
             let long = name == "needle_length";
             // Every seventh needle is plenty: a twig carries thousands.
-            over_parts(a, "Twig", true, move |p| median(pieces(&p.foliage).iter().step_by(7).map(|n| if long { needle(n).0 } else { needle(n).1 }).collect()))
+            over_parts(a, "", true, move |p| median(pieces(&p.foliage).iter().step_by(7).map(|n| if long { needle(n).0 } else { needle(n).1 }).collect()))
         }
-        "cone_length" => twig(|p| median(cones(&p.accent).iter().map(|c| c.0).collect())),
-        "cone_width" => twig(|p| median(cones(&p.accent).iter().map(|c| c.1).collect())),
+        "cone_length" => over_parts(a, "", true, |p| median(cones(&p.accent).iter().map(|c| c.0).collect())),
+        "cone_width" => over_parts(a, "", true, |p| median(cones(&p.accent).iter().map(|c| c.1).collect())),
         "rib_count" => ribs(a),
         "spine_length" => over_parts(a, "SpinesPrime", true, |p| over_pieces(&p.accent, |s| s.tris.len() == SPINE, |s| s.extents()[0])),
         "spines_per_areole" => over_parts(a, "SpinesPrime", false, |p| Some(pieces(&p.accent).iter().filter(|s| s.tris.len() == SPINE).count() as f32)),
@@ -799,7 +799,14 @@ pub fn passes(rows: &[Row], inside: usize, lim: &TraitLimits) -> bool {
 
 /// Gives scanned leaves, which share one picture, texture coordinates of their own, as drawn leaves have.
 fn lay_out_leaves(a: &mut GeneratedAsset, r: &SpeciesRecipe) {
-    let Some(name) = r.foliage.scan.as_deref() else { return };
+    fn scan(g: &sylva_core::NodeGraph) -> Option<&str> {
+        g.values().find_map(|n| match (n, sylva_core::form_nodes::op_of(n)) {
+            (_, Some(("image", t))) => t.get("of").and_then(|n| if let sylva_core::NodeInput::Text(t) = n { Some(t.as_str()) } else { None }).filter(|n| sylva_mesh::surfaces::has_leaves(n)),
+            (sylva_core::NodeInput::Table(t), None) => scan(t),
+            _ => None,
+        })
+    }
+    let Some(name) = r.nodes.as_ref().and_then(scan) else { return };
     let mut known = std::collections::HashMap::new();
     for uv in a.prototypes.iter_mut().flat_map(|p| &mut p.foliage.uvs) {
         *uv = *known.entry([uv.x.to_bits(), uv.y.to_bits()]).or_insert_with(|| sylva_mesh::surfaces::on_leaf(name, *uv).unwrap_or(*uv));
