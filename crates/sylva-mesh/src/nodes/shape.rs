@@ -392,10 +392,9 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
         }
         let girth = rows.iter().enumerate().map(|(i, r)| (0..around).map(|s| loops[i * around + s].distance(r.at)).sum::<f32>() / around as f32).fold(0.0, f32::max) * TAU;
         if firm.is_empty() {
-            // As thick as a round one with the same section.
             firm = rows.iter().zip(loops.chunks(around)).map(|(r, ring)| {
-                let area: Vec3 = (0..around).map(|k| (ring[k] - r.at).cross(ring[(k + 1) % around] - r.at)).sum();
-                (r.t, (0.5 * area.length() / std::f32::consts::PI).sqrt())
+                let flat: Vec<Vec2> = ring.iter().map(|p| Vec2::new((*p - r.at).dot(r.frame[0]), (*p - r.at).dot(r.frame[1]))).collect();
+                (r.t, firmness(&flat))
             }).collect();
         }
         let (first, weld) = (skin.m.positions.len(), welds);
@@ -466,12 +465,40 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
     }
     skin.smooth();
     let l = &source.lines[0];
-    // A line that says nothing of its thickness is as thick as what was made of it.
+    // What was made of a line says how firm it is: a flat leaf bends easily, however wide. A thinner line is so on purpose.
     let thin = l.thick.iter().all(|r| *r < 1e-4);
     let run = run_of(&l.at);
     let thick = |k: usize| firm.iter().min_by(|a, b| (a.0 - run[k] / run[run.len() - 1].max(1e-6)).abs().total_cmp(&(b.0 - run[k] / run[run.len() - 1].max(1e-6)).abs())).map_or(0.0, |f| f.1);
-    let sways = (!turned).then(|| Stem { line: l.at.clone(), radius: l.thick.iter().enumerate().map(|(k, r)| if thin { thick(k) } else { *r }.max(1e-4)).collect(), ..Default::default() });
+    let sways = (!turned).then(|| Stem { line: l.at.clone(), radius: l.thick.iter().enumerate().map(|(k, r)| if thin { thick(k) } else { r.min(thick(k)) }.max(1e-4)).collect(), ..Default::default() });
     Ok(Thing { skin, lines: source.lines.clone(), sways, spans, ..Default::default() })
+}
+
+/// The radius of a round rod that bends as easily as one with this section does over its weak side. Corners stand on the round
+/// skin that they are meant to draw, so a ring of five counts as much as one of thirty.
+fn firmness(ring: &[Vec2]) -> f32 {
+    let n = ring.len();
+    let (mut area, mut mid, mut xx, mut yy, mut xy) = (0.0f32, Vec2::ZERO, 0.0, 0.0, 0.0);
+    // Counted from a corner in units of the section's size, so that a thin leaf does not drown in rounding.
+    let size = ring.iter().map(|p| p.distance(ring[0])).fold(0.0, f32::max).max(1e-9);
+    for k in 0..n {
+        let (a, b) = ((ring[k] - ring[0]) / size, (ring[(k + 1) % n] - ring[0]) / size);
+        let c = a.perp_dot(b);
+        area += c / 2.0;
+        mid += (a + b) * c / 6.0;
+        xx += c * (a.x * a.x + a.x * b.x + b.x * b.x) / 12.0;
+        yy += c * (a.y * a.y + a.y * b.y + b.y * b.y) / 12.0;
+        xy += c * (a.x * b.y + 2.0 * a.x * a.y + 2.0 * b.x * b.y + b.x * a.y) / 24.0;
+    }
+    if area.abs() < 1e-9 {
+        return 0.0;
+    }
+    mid /= area;
+    let sign = area.signum();
+    let (xx, yy, xy) = (sign * (xx - area * mid.x * mid.x), sign * (yy - area * mid.y * mid.y), sign * (xy - area * mid.x * mid.y));
+    let weak = (0.5 * (xx + yy) - (0.25 * (xx - yy).powi(2) + xy * xy).sqrt()).max(0.0);
+    let turn = TAU / n as f32;
+    let round = n as f32 / 24.0 * turn.sin() * (2.0 + turn.cos());
+    size * (weak / round.max(1e-6)).powf(0.25)
 }
 
 /// Rows of a cross-section carried along a line, where the bands of its chart begin and end among them.
@@ -1018,4 +1045,22 @@ pub(super) fn coat(b: &Block) -> Res<Thing> {
     }
     out.skin.smooth();
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_flat_section_is_as_firm_as_its_weak_side() {
+        let ring = |n: usize, a: f32, b: f32| (0..n).map(|k| Vec2::from_angle(k as f32 / n as f32 * TAU) * Vec2::new(a, b)).collect::<Vec<_>>();
+        for n in [3, 5, 24] {
+            assert!((firmness(&ring(n, 0.02, 0.02)) - 0.02).abs() < 1e-4, "a round stem of {n} sides");
+        }
+        // An ellipse resists as its width and the cube of its thickness, whichever way it lies.
+        let want = (0.02f32 * 0.002f32.powi(3)).powf(0.25);
+        for flat in [ring(24, 0.02, 0.002), ring(24, 0.002, 0.02)] {
+            assert!((firmness(&flat) / want - 1.0).abs() < 0.01);
+        }
+    }
 }

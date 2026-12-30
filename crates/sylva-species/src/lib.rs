@@ -698,7 +698,7 @@ strength = 0.6
             if !BUILTIN_RECIPES[..FIRST].iter().any(|(first, _)| *first == id) {
                 continue;
             }
-            assert_eq!(r.is_static, matches!(id, "weathered_snag" | "fallen_log" | "forest_floor_debris"), "{id}");
+            assert_eq!(r.is_static, matches!(id, "weathered_snag" | "fallen_log" | "forest_floor_debris" | "agave" | "echeveria_rosette"), "{id}");
             assert_eq!(r.is_tree(), matches!(r.family.as_str(), "broadleaf" | "conifer"), "{id}");
             let wind: [f32; 3] = match r.family.as_str() {
                 "broadleaf" | "conifer" => [0.18, 0.45, 0.35],

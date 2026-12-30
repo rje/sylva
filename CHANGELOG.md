@@ -4,6 +4,13 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.3.2 (30 December 2026)
+
+- **Flat leaves bend like flat leaves again.** How firm a stalk or leaf is now comes from its real cross-section, over its weak side, as in 1.1; since 1.2.0 it came from the thickness of its line alone. Pineapple, tree euphorbia, welwitschia, snake plant and the nikau, sago starch and traveller's palms move more for it, most of them as in 1.1.
+- **`static = true` now really means that nothing moves.** The forest floor litter still stirred. Agave and echeveria have it now, because their thick leaves do not bend; the alien carpet lost it, because it is meant to move.
+
+Shapes and pictures are the same as in 1.3.0.
+
 ## 1.3.1 (30 December 2026)
 
 - **Green stems and leaves bend more easily than wood again.** That rule of 1.1 had been lost when the plants became graphs, so frond stalks and big leaves were as stiff as branches. Sixteen plants move more now, much of the way back to 1.1: the banana, bird of paradise, tree philodendron, staghorn fern, tank bromeliad, snake plant, welwitschia, aloes and four palms among them.

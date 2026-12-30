@@ -56,7 +56,7 @@ pub(crate) fn build(recipe: &SpeciesRecipe, params: &PatchParams, seed: u64, sea
         [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| &m.positions).map(|q| m.transform_point3(*q)).fold(b, |(l, h), q| (l.min(q), h.max(q)))
     });
     (graph.bounds_min, graph.bounds_max, graph.unpruned_height) = (lo, hi, hi.y - lo.y);
-    let wind = crate::carry::table(&graph, &mut prototypes);
+    let wind = crate::carry::table(&graph, &mut prototypes, recipe.is_static);
     let base = plants.swap_remove(0);
     GeneratedAsset { seed, graph, skeleton_mesh: MeshData::default(), proxy_mesh: MeshData::default(), prototypes, wind, debris_mesh: MeshData::default(), lods: None, ..base }
 }

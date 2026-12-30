@@ -244,7 +244,7 @@ fn build_tree_asset(recipe: &SpeciesRecipe, seed: u64, season: Season, opts: Mes
     let (mut graph, mut prototypes) = nodes::tree(recipe, seed, recipe.age, season, opts.draft);
     state::strip(&mut graph, &mut prototypes, recipe);
     // How far a limb bends depends on the leaves it carries.
-    let wind = carry::table(&graph, &mut prototypes);
+    let wind = carry::table(&graph, &mut prototypes, recipe.is_static);
     let growth_ms = t_total.elapsed().as_secs_f32() * 1000.0;
 
     let t_bark = Instant::now();

@@ -702,15 +702,20 @@ impl WindTable {
             out.rows.push(Row { parent: STEM, frequency: 1.0, ..Default::default() });
         }
         if !flutters && !out.rows.iter().any(|r| seen(r.shift(FRESH))) {
-            return Self {
-                height: out.height,
-                placed: out.placed.iter().map(|p| Placed { scale: p.scale, turn: p.turn, ..Default::default() }).collect(),
-                ..Default::default()
-            };
+            return out.stilled();
         }
         let weight = |k: usize| (o.matrix(k).transform_point3(part(k).middle).y, part(k).leaves.max(1e-9) * scale(k).powi(2));
         out.profile = profile(&out, weight);
         out
+    }
+
+    /// The same plant, never moved by the wind.
+    pub fn stilled(&self) -> Self {
+        Self {
+            height: self.height,
+            placed: self.placed.iter().map(|p| Placed { scale: p.scale, turn: p.turn, ..Default::default() }).collect(),
+            ..Default::default()
+        }
     }
 
     pub fn is_still(&self) -> bool {

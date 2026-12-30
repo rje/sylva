@@ -6,6 +6,7 @@ display_name = "Blue Agave (Agave tequilana)"
 family = "succulent"              # botanical family taxonomy id
 solver = "succulent"              # procedural morphological solver
 default_seed = 8055               # deterministic default RNG seed
+static = true                     # thick, firm leaves: no wind bends them
 accent_color = [0.15, 0.08, 0.045] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]

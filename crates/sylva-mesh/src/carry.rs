@@ -7,12 +7,15 @@ use sylva_core::quick::HashMap;
 use sylva_core::wind::{Address, LEAF_STROKE, LIMB_LIMIT, Part, Stem, WindTable, ArcShare, arc_span};
 use sylva_core::{BranchId, Hold, MeshData, PlantGraph, PrototypeMesh};
 
-/// Works out what holds what: the table of limbs, and the address of every vertex of the prototypes.
-pub(crate) fn table(graph: &PlantGraph, prototypes: &mut [PrototypeMesh]) -> WindTable {
+/// Works out what holds what: the table of limbs, and the address of every vertex of the prototypes. In a `still` plant nothing moves.
+pub(crate) fn table(graph: &PlantGraph, prototypes: &mut [PrototypeMesh], still: bool) -> WindTable {
     let held: Vec<[Vec<Held>; 3]> = prototypes.par_iter().map(hold).collect();
     let longest = |h: &[Vec<Held>; 3]| h[1].iter().fold(0.0f32, |l, v| l.max(v.stroke)) / LEAF_STROKE;
     let parts: Vec<Part> = prototypes.par_iter().zip(&held).map(|(p, h)| Part::of(p, longest(h))).collect();
-    let table = WindTable::new(graph, &parts);
+    let mut table = WindTable::new(graph, &parts);
+    if still {
+        table = table.stilled();
+    }
     let limb = |p: usize| {
         let organs = &graph.limbs.as_ref()?.organs;
         let k = graph.organs.proto_id.iter().position(|id| id.0 as usize == p).filter(|&k| organs[k].2 == Hold::Limb)?;

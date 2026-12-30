@@ -8,7 +8,6 @@ family = "fungi"
 solver = "fungi"
 default_seed = 8525
 accent_roughness = 0.25
-static = true
 
 [growth]
 height = 0.07
