@@ -4,6 +4,10 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.2.2 (30 December 2026)
+
+- **Memory no longer grows without end.** Every set of bark and leaf pictures was kept until the program ended, and since 1.2.0 each change to a recipe makes a new set, so a long session in Studio or one run over many plants could fill the memory. The last four are kept now. Files are the same as from 1.2.1.
+
 ## 1.2.1 (30 December 2026)
 
 What the change to graphs had cost, in looks and in time, is back. Plants grow a little differently than in 1.2.0 for the same seed.
