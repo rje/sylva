@@ -65,7 +65,8 @@ fn place_of(i: usize, count: usize) -> Place {
 fn lines(b: &Block, all: Vec<Line>) -> Res<Thing> {
     let thick = b.formula("thick", 0.0)?;
     let mut lines: Vec<Line> = all.into_iter().filter(|l| l.at.len() > 1).collect();
-    for l in &mut lines {
+    for (i, l) in lines.iter_mut().enumerate() {
+        l.id = splitmix64(b.seed ^ (i as u64 + 1) << 20);
         let n = l.at.len() - 1;
         l.thick = (0..=n).map(|k| thick.num(&l.place.with(T, k as f32 / n as f32).at(l.at[k]))).collect();
     }
@@ -85,18 +86,18 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
     let ahead = b.has("way").then(|| b.formula("way", 0.0)).transpose()?;
     let from = b.has("from").then(|| b.thing("from")).transpose()?;
     // So many from every point, or from the start.
-    let places: Vec<(Place, Vec3)> = match &from {
-        None => (0..count).map(|i| (place_of(i, count).with(K, i as f32), Vec3::ZERO)).collect(),
+    let places: Vec<(Place, Vec3, Option<(u64, f32)>)> = match &from {
+        None => (0..count).map(|i| (place_of(i, count).with(K, i as f32), Vec3::ZERO, None)).collect(),
         Some(f) => f.points.iter().enumerate().flat_map(|(j, p)| (0..count).map(move |k| {
             let n = f.points.len() * count;
             let place = Place { element: splitmix64(p.place.element ^ (k as u64) << 48), ..p.place };
-            (place.with(I, (j * count + k) as f32).with(N, n as f32).with(K, (j * count + k) as f32).with(P, p.place.of[T]), p.at)
+            (place.with(I, (j * count + k) as f32).with(N, n as f32).with(K, (j * count + k) as f32).with(P, p.place.of[T]), p.at, p.seat)
         })).collect(),
     };
     let mut all = Vec::new();
-    for (place, foot) in places {
+    for (place, foot, on) in places {
         let t = |k: usize| place.with(T, k as f32 / steps as f32);
-        let mut l = Line { place, ..Default::default() };
+        let mut l = Line { place, on, ..Default::default() };
         let (mut p, long) = (foot + start.at(&place), length.num(&place));
         // What the pull has turned it by so far.
         let mut pulled = Quat::IDENTITY;
@@ -318,6 +319,17 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
         return Ok(Thing::default());
     }
     let radius = b.formula("radius", if turned { 1.0 } else { 0.01 })?;
+    if b.number("join", 0.0)? > 0.0 {
+        // One skin for all of them, made once the whole plant is known.
+        let mut wood = source.lines.clone();
+        if b.has("radius") {
+            for l in &mut wood {
+                let n = l.at.len() - 1;
+                l.thick = (0..=n).map(|k| radius.num(&l.place.with(T, k as f32 / n as f32).with(R, l.thick[k]).at(l.at[k]))).collect();
+            }
+        }
+        return Ok(Thing { lines: wood.clone(), wood, ..Default::default() });
+    }
     let angle = b.formula("angle", 0.0)?;
     let section = b.has("section").then(|| Ok::<_, String>([b.item("section", 0, 0.0)?, b.item("section", 1, 0.0)?])).transpose()?;
     let given = b.has("radius");
@@ -658,7 +670,9 @@ pub(super) fn sheet(b: &Block) -> Res<Thing> {
         let (Some(l), mut rng) = (source.lines.first(), sylva_core::LineageRng::new(b.seed)) else { return Ok(Thing::default()) };
         let total = run_of(&l.at).last().copied().unwrap_or(0.0);
         let p = l.place.with(T, 0.5);
-        let lobes = rng.range(2.5, 4.5);
+        let usual = rng.range(2.5, 4.5);
+        // `cuts` says about how many lobes there are to a side.
+        let lobes = b.number("cuts", usual)?;
         let m = crate::surfaces::leaf(name, &mut rng, total, left_right(b, &p)?, lobes, 0.06, Vec3::ONE).ok_or(format!("no scan is called `{name}`"))?;
         let mut skin = Skin::default();
         for (i, v) in m.positions.iter().enumerate() {

@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Primrose (Primula vulgaris) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "primrose"
 display_name = "Primrose (Primula vulgaris)"
 family = "herbaceous"
@@ -12,9 +13,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.135                      # top of the tallest stem (m)
 crown_radius = 0.14
-crown_base = 0.0
 trunk_radius = 0.001                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.02
@@ -37,7 +36,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.125
 leaf_width = 0.043
-twig_length = 0.3
 summer_color = [0.085, 0.165, 0.035]
 spring_color = [0.068, 0.14, 0.028]
 autumn_color = [0.1, 0.165, 0.04]

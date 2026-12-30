@@ -7,7 +7,6 @@ license.workspace = true
 [dependencies]
 sylva-core.workspace = true
 sylva-species.workspace = true
-sylva-growth.workspace = true
 sylva-mesh.workspace = true
 sylva-usd.workspace = true
 sylva-render.workspace = true

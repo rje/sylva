@@ -1,125 +1,10 @@
 //! Finds the builder for a plant that is not grown as a tree, and gives what it makes a skeleton and textures.
 
-use crate::bark_mesh::compute_rmf_frames;
-use glam::{Mat4, Vec2, Vec3};
-use std::f32::consts::TAU;
-use sylva_core::{GeneratedAsset, GrowthSolver, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
+use glam::{Mat4, Vec3};
+use sylva_core::{GeneratedAsset, GrowthSolver, MeshData, Season, SpeciesRecipe};
 
 pub fn is_specialized(solver: GrowthSolver) -> bool {
-    !matches!(
-        solver,
-        GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::Excurrent | GrowthSolver::Decurrent
-    )
-}
-
-pub fn build_specialized(
-    recipe: &SpeciesRecipe,
-    seed: u64,
-    age: f32,
-    season: Season,
-    draft: bool,
-) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
-    match (recipe.solver, recipe.variant.as_deref()) {
-        _ if recipe.nodes.is_some() => crate::nodes::build(recipe, seed, age, season, draft),
-        // `SpeciesRecipe::from_toml` refuses such recipes.
-        _ => panic!("{}: {}", recipe.id, recipe.unbuildable().unwrap_or_default()),
-    }
-}
-
-// ============================================================================
-// Geometry Primitives
-// ============================================================================
-
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn add_tube(m: &mut MeshData, pts: &[Vec3], rads: &[f32], c0: Vec3, c1: Vec3, sides: usize, mat_id: u8, cap: bool) {
-    if pts.len() < 2 {
-        return;
-    }
-    // Filter consecutive duplicate/near-zero points to avoid zero-area degenerate triangles
-    let mut clean_pts = Vec::with_capacity(pts.len());
-    let mut clean_rads = Vec::with_capacity(pts.len());
-    clean_pts.push(pts[0]);
-    clean_rads.push(rads.first().copied().unwrap_or(0.01));
-    for (i, &p) in pts.iter().enumerate().skip(1) {
-        let r = rads.get(i).copied().unwrap_or(0.01);
-        if (p - *clean_pts.last().unwrap()).length() >= 1e-4 {
-            clean_pts.push(p);
-            clean_rads.push(r);
-        }
-    }
-    if clean_pts.len() < 2 {
-        return;
-    }
-    let pts = &clean_pts[..];
-    let rads = &clean_rads[..];
-    let frames = compute_rmf_frames(pts, Vec3::Z);
-    let base = m.positions.len();
-    let stride = sides + 1;
-    let around = |ri: usize, si: usize| {
-        let (a, (_, rv, sv)) = (si as f32 / sides as f32 * TAU, frames[ri]);
-        (rv * a.cos() + sv * a.sin()).normalize_or(Vec3::X)
-    };
-    let mut loops: Vec<Vec3> = (0..pts.len() * sides).map(|j| pts[j / sides] + around(j / sides, j % sides) * rads[j / sides]).collect();
-    crate::parts::uncross(&mut loops, pts);
-    let mut acc_v = 0.0f32;
-    for ri in 0..pts.len() {
-        let r = rads[ri];
-        if ri > 0 {
-            let ds = (pts[ri] - pts[ri - 1]).length();
-            acc_v += ds / (TAU * r).max(0.24);
-        }
-        let t = ri as f32 / (pts.len() - 1).max(1) as f32;
-        let col = c0.lerp(c1, t);
-        let v_uv = acc_v.max(t * 0.6);
-        for si in 0..=sides {
-            m.positions.push(loops[ri * sides + si % sides]);
-            m.normals.push(around(ri, si));
-            m.uvs.push(Vec2::new(si as f32 / sides as f32, v_uv));
-            m.colors.push(col);
-            m.wind_weights.push(t * 0.45);
-            m.mat_ids.push(mat_id);
-        }
-    }
-    for ri in 0..(pts.len() - 1) {
-        for si in 0..sides {
-            let a = (base + ri * stride + si) as u32;
-            let b = a + 1;
-            let c = a + stride as u32;
-            let d = c + 1;
-            m.indices.extend_from_slice(&[a, b, d, a, d, c]);
-        }
-    }
-    if cap {
-        let r_start = rads.first().copied().unwrap_or(0.01);
-        if r_start > 1e-4 {
-            let bot_idx = m.positions.len() as u32;
-            m.positions.push(pts[0]);
-            m.normals.push(-frames[0].0);
-            m.uvs.push(Vec2::new(0.5, 0.0));
-            m.colors.push(c0);
-            m.wind_weights.push(0.0);
-            m.mat_ids.push(mat_id);
-            for si in 0..sides {
-                let a = (base + si) as u32;
-                m.indices.extend_from_slice(&[a + 1, a, bot_idx]);
-            }
-        }
-        let r_end = rads.last().copied().unwrap_or(0.01);
-        if r_end > 1e-4 {
-            let last_start = base + (pts.len() - 1) * stride;
-            let tip_idx = m.positions.len() as u32;
-            m.positions.push(*pts.last().unwrap());
-            m.normals.push(frames.last().unwrap().0);
-            m.uvs.push(Vec2::new(0.5, 1.0));
-            m.colors.push(c1);
-            m.wind_weights.push(0.45);
-            m.mat_ids.push(mat_id);
-            for si in 0..sides {
-                let a = (last_start + si) as u32;
-                m.indices.extend_from_slice(&[a, a + 1, tip_idx]);
-            }
-        }
-    }
+    !matches!(solver, GrowthSolver::Excurrent | GrowthSolver::Decurrent)
 }
 
 pub fn build_specialized_asset(
@@ -130,7 +15,7 @@ pub fn build_specialized_asset(
     texture_res: u32,
 ) -> GeneratedAsset {
     let t0 = std::time::Instant::now();
-    let (mut graph, mut skeleton_mesh, mut prototypes) = build_specialized(recipe, seed, recipe.age, season, draft);
+    let (mut graph, mut skeleton_mesh, mut prototypes) = crate::nodes::build(recipe, seed, recipe.age, season, draft);
     // Preserve specialized articulated rigs (e.g., 48–52 bone palm skeletons!) when already built.
     if graph.skeleton.is_empty() {
         let mut rig = sylva_core::SkeletonRig::default();

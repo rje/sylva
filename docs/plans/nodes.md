@@ -390,11 +390,31 @@ A body that is told to keep still (a wall, stems tied to it, runners in the grou
 | Wisteria | 62K | 74K | 0.06 s | 0.10 s |
 | Honeysuckle | 55K | 76K | 0.05 s | 0.09 s |
 
-### Still open
+### Trees
 
+All 170, compared old beside new in summer, and a sample also from close by, in winter, in spring and at a third of their age. With them every plant is a graph. The growth solvers and twig builders, about 6,000 lines, are deleted.
+
+- **Grow** is the one new operation: from given lines toward points, a step at a time, each step to the points nearest to it. It is the space colonisation that the tree solver had inside, and what Houdini artists build from a loop. Wood gets thicker by the ends that hang on it, so Thicken is not needed, and the crown is points in a heap of balls, so neither is Crown.
+- **`keep`** lets a given line go on as itself. Without it the trunk of a pine would turn into its strongest branch.
+- **Spruces need no process.** Rings of boughs are points on a line and lines from points.
+- **Lines and a `sweep` with `join`** hand the tree's skeleton to the bark, wind and detail levels that trees had before.
+- **A value given to a group no longer leaks** into groups that it calls, if they have a value of their own by that name.
+
+| | Triangles after | Geometry after |
+|---|---:|---:|
+| Silver birch | 548K | 0.40 s |
+| Norway spruce | 1,902K | 1.16 s |
+| Scots pine | 817K | 0.45 s |
+| English oak | 662K | 0.56 s |
+| Italian cypress | 601K | 0.23 s |
+
+One run each.
+
+### Still open
 
 - Copy has 18 inputs.
 - One picture for the bark and one for the leaves in each graph; more need more materials in the engines.
-- Not built: Blend, Fracture, Coat, Thicken, and the processes Crown, Settle, Flow and Drape.
+- Not built: Blend, Fracture, Coat, and the processes Settle, Flow and Drape. Thicken and Crown turned out not to be needed.
+- The bark of trees and leaf pictures come from settings (`[bark]`, `[collar]`, `[foliage]`), not from the graph, though a graph can paint both.
 - Reach goes straight to its goals; it does not go round obstacles.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Autumn Crocus (Colchicum autumnale) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/autumn_crocus.toml.
+recipe_version = 2
 id = "autumn_crocus"
 display_name = "Autumn Crocus (Colchicum autumnale)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.15                      # top of the tallest stem (m)
 crown_radius = 0.12
-crown_base = 0.0
 trunk_radius = 0.0024                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.015
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.245
 leaf_width = 0.04
-twig_length = 0.3
 summer_color = [0.055, 0.15, 0.032]
 spring_color = [0.06, 0.165, 0.034]
 autumn_color = [0.06, 0.15, 0.032]

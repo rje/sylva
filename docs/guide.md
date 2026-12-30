@@ -66,14 +66,14 @@ A good order: sizes, then the way it grows, then leaves, then colours and bark, 
 
 | Field | What it does |
 |---|---|
-| `[growth] height`, `crown_radius`, `trunk_radius` | Size of the grown plant. Not every builder reads all three: see the map |
-| `[foliage] leaf_length`, `leaf_width`, `twig_length` | Size of a leaf, and of the leafy shoot that is built once and placed many times |
+| `[growth] height`, `crown_radius`, `trunk_radius` | Size of the grown plant |
+| `[foliage] leaf_length`, `leaf_width` | Size of a leaf |
 | `[foliage] summer_color`, `spring_color`, `autumn_color`, `sss_color` | Colours of leaves; `sss_color` is light through the leaf |
-| `[foliage] deciduous` | `true`: bare in winter. In a graph a formula decides |
+| `[foliage] deciduous` | `true`: leaves take their autumn colour. When they fall, `leafy` in `[nodes]` says |
 | `[bark] style`, `base_color`, `crevice_color`, `upper_color` | The bark. On soft plants `upper_color` is the colour of the stems |
 | `[individuals]` | Ranges that each seed draws its own sizes from. **They win over the fields above**: see the first of the typical mistakes |
 
-The builder's own table, such as `[broadleaf.crown]` or `[nodes]`, sets the form.
+The graph in `[nodes]` sets the form.
 
 Useful while working:
 
@@ -100,74 +100,66 @@ as it reads them, so yours go on working. A recipe from a newer Sylva than yours
 
 ### Which plant to start from
 
-**First look whether it is there already**, perhaps under another name: `sylva list-species` prints name, group, table and full name with the Latin one. The table is the one that shapes the plant, so
-the same list shows every example for a table: `sylva list-species | grep nodes`. A near relative of your plant is the best start, better than the general advice below.
+**First look whether it is there already**, perhaps under another name: `sylva list-species` prints name, group and full name with the Latin one.
+A near relative of your plant is the best start, better than the general advice below.
 
 Look at a candidate with `sylva render <name>`, and read its recipe: `recipes/<name>.toml`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
-lists every field with its type, its default and what it does; Sylva Studio shows them all too. The last column below names the source file.
+lists every field with its type, its default and what it does; Sylva Studio shows them all too, and draws the graph. Every plant is built by its graph, in `[nodes]`.
 
-| Your plant | Start from | Its table | All fields |
-|---|---|---|---|
-| Broadleaf tree with a round crown | `european_beech`, `common_ash` (leaves of leaflets) | `[broadleaf]` | `form_broadleaf.rs`, `form_leaf.rs` |
-| ... with hanging twigs | `silver_birch`, `weeping_willow` | `[broadleaf]` | the same |
-| ... on stilt roots or legs, or with pillar roots | `red_mangrove`, `twisted_hollow_tree`, `banyan_fig` | `[broadleaf.crown]` | the same |
-| Conifer with rings of boughs | `silver_fir`, `norway_spruce` (scanned bark) | `[conifer]`, `[crown]` | `form_crown.rs` |
-| Pine with cushions of foliage; slim column | `scots_pine`; `italian_cypress` | `[conifer]`, `[crown]` | the same |
-| Shrub, a mound of foliage | `common_hazel`, `european_holly` (evergreen) | `[nodes]` | `form_nodes.rs` |
-| Arching, prickly or upright canes | `dog_rose`, `forsythia`, `ocotillo` | `[nodes]` | the same |
-| Carpet of low woody stems | `bilberry` | `[nodes]` | the same |
-| Stems that creep over the ground | `golden_pothos`, `pumpkin_vine` | `[nodes]` | the same |
-| Clipped hedge | `boxwood_hedge` | `[nodes]` | the same |
-| Climber on a wall | `english_ivy` (clings), `wisteria_vine` (winds, flower chains) | `[nodes]` | the same |
-| Herb or flower | `oxeye_daisy` (one flower on a stem), `foxglove` (a spire) | `[nodes]` | `form_nodes.rs` |
-| Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail`, `wheat_clump` | `[nodes]` | the same |
-| Huge leaves on thick stalks | `taro`, `lobster_claw_heliconia` | `[nodes]` | the same |
-| Mat with flowers on short stems | `white_clover`, `wood_anemone` | `[nodes]` | the same |
-| Low grass; big tussock | `meadow_grass`; `pampas_grass` | `[nodes]` | `form_nodes.rs` |
-| Bamboo; moss cushion | `giant_bamboo`; `forest_moss_cushion` | `[nodes]` | `form_nodes.rs` |
-| Fern with divided fronds | `lady_fern`, `bracken_fern` (divided once more), `tree_fern` (on a trunk) | `[nodes]` | `form_nodes.rs` |
-| Fern with simple leaflets, in a funnel | `sword_fern` | `[nodes]` | `form_nodes.rs` |
-| Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) | `[nodes]` | the same |
-| Palm with one trunk | `coconut_palm`, `date_palm` (feathers), `fan_palm` | `[nodes]` | `form_nodes.rs` |
-| ... in a clump, or with leaves divided twice | `areca_palm` | `[nodes]` | `form_nodes.rs` |
-| Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` | `[nodes]` | the same |
-| Grass with a dense spike, millet, timothy | `pearl_millet` | `[nodes]` | `form_nodes.rs` |
-| Rosette of thick leaves | `agave`, `echeveria_rosette`, `aloe_vera` | `[nodes]` | `form_nodes.rs` |
-| Cactus, pads on pads, forked limbs with tufts | `golden_barrel_cactus`, `prickly_pear`, `joshua_tree` | `[nodes]` | `form_nodes.rs` |
-| Clump of cactus columns | `tree_euphorbia`, with the spines of `golden_barrel_cactus` | `[nodes]` | the same |
-| Bromeliad: a funnel of stiff leaves round a flower or fruit | `tank_bromeliad` | `[nodes]` | the same |
-| Log, dead trunk | `fallen_log`, `weathered_snag` | `[nodes]` | the same |
-| Mushroom with stem and cap | `porcini`, `common_morel` | `[nodes]` | the same |
-| Shelf fungus, fantasy | `giant_glowcap`, `shelf_fungus_tower`, `twisted_hollow_tree` | `[nodes]`, or the tree's | the same |
+| Your plant | Start from |
+|---|---|
+| Broadleaf tree with a round crown | `european_beech`, `common_ash` (leaves of leaflets) |
+| ... with hanging twigs | `silver_birch`, `weeping_willow` |
+| ... on stilt roots or legs, or with pillar roots | `red_mangrove`, `twisted_hollow_tree`, `banyan_fig` |
+| Conifer with rings of boughs | `silver_fir`, `norway_spruce` (scanned bark), `european_larch` (tufts of needles) |
+| Pine with cushions of foliage; slim column | `scots_pine`; `italian_cypress` |
+| Shrub, a mound of foliage | `common_hazel`, `european_holly` (evergreen) |
+| Arching, prickly or upright canes | `dog_rose`, `forsythia`, `ocotillo` |
+| Carpet of low woody stems | `bilberry` |
+| Stems that creep over the ground | `golden_pothos`, `pumpkin_vine` |
+| Clipped hedge | `boxwood_hedge` |
+| Climber on a wall | `english_ivy` (clings), `wisteria_vine` (winds, flower chains) |
+| Herb or flower | `oxeye_daisy` (one flower on a stem), `foxglove` (a spire) |
+| Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail`, `wheat_clump` |
+| Huge leaves on thick stalks | `taro`, `lobster_claw_heliconia` |
+| Mat with flowers on short stems | `white_clover`, `wood_anemone` |
+| Low grass; big tussock | `meadow_grass`; `pampas_grass` |
+| Bamboo; moss cushion | `giant_bamboo`; `forest_moss_cushion` |
+| Fern with divided fronds | `lady_fern`, `bracken_fern` (divided once more), `tree_fern` (on a trunk) |
+| Fern with simple leaflets, in a funnel | `sword_fern` |
+| Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) |
+| Palm with one trunk | `coconut_palm`, `date_palm` (feathers), `fan_palm` |
+| ... in a clump, or with leaves divided twice | `areca_palm` |
+| Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` |
+| Grass with a dense spike, millet, timothy | `pearl_millet` |
+| Rosette of thick leaves | `agave`, `echeveria_rosette`, `aloe_vera` |
+| Cactus, pads on pads, forked limbs with tufts | `golden_barrel_cactus`, `prickly_pear`, `joshua_tree` |
+| Clump of cactus columns | `tree_euphorbia`, with the spines of `golden_barrel_cactus` |
+| Bromeliad: a funnel of stiff leaves round a flower or fruit | `tank_bromeliad` |
+| Log, dead trunk | `fallen_log`, `weathered_snag` |
+| Mushroom with stem and cap | `porcini`, `common_morel` |
+| Shelf fungus, fantasy | `giant_glowcap`, `shelf_fungus_tower`, `twisted_hollow_tree` |
 
-If nothing fits, `[nodes]` is the freest: a graph of general operations.
 
 #### Broadleaf trees: `solver = "decurrent"`
 
-Branches grow toward a cloud of light, so you shape the crown and the branches follow.
+Branches grow toward points, so you shape the crown and the branches follow. In the order of the graph:
 
-- `[growth]`: `height`, `crown_radius`, `trunk_radius`, `crown_base` (where the crown starts, as a share of the height), `gnarl` (crookedness), `max_branches` (detail of the crown).
-- `[broadleaf.crown]`: `fork` (lowest limb, as a share of `crown_base`), `leader` (0 = the trunk dissolves into limbs, 0.8 = one stem runs nearly to the top), `limbs`, `limb_rise`
-  (steepness), `dome` (below 0.5 round, above it a cone), `belt` (height of the widest place), `billows`, `gaps` (sky between them).
-- `[broadleaf.twig]`: `hanging` for weeping twigs, `opposite`, `leaf_angle`, `bunched`. `foliage.leaves_per_prototype` counts leaves per metre of shoot here, and
-  `foliage.canopy_density` is the number of twigs.
-- `[broadleaf.leaf]`: `outline`, `teeth`, `petiole` (stalk), `under` (colour of the lower side), `divided` for leaflets.
-- `[[broadleaf.fruit]]`: `kind` = `catkin`, `key`, `drupe` or `blossom`; other shapes, such as an open medlar, cannot be made yet. It is there in the seasons for which you give a colour, such as `autumn = [0.3, 0.02, 0.01]`.
-- `props = { stilts = 17, ... }` stands the tree on arching roots, `hanging` lets roots down from its limbs; `legs = { count = 5, join = 3.7, turn = 230.0, ... }` splits the trunk
-  into legs that meet at `join` metres.
+- **Values at the top** say how big a tree of this age is: `tall`, `wide`, `foot` (thickness at the ground), `share` (how large its twigs are). `base_` is the height of the lowest leaves, `belt` that of the widest place, `fork` where limbs may leave the trunk.
+- **The crown** is a heap of balls. `billow` counts them, `billow_size` and `bulge` make them uneven, `missing` leaves some out. `billows` are the points in them, `light` keeps those that branches should reach.
+- **The wood**: `stem` is the trunk and `limbs` the first boughs, drawn as lines. `branches` is a `grow`: from those lines toward the `light`, a `step` at a time, crooked by `crook`, thicker the more ends hang on it. `roots` run from the foot into the ground.
+- **The twigs**: `ends` and `sides` are the places, `twigs` puts the group `twig` there. In it stand `leaves_at` (how many leaves, how bunched), `buds` and what the tree bears. `foil` is one leaf, or the groups of a leaf of leaflets.
+- **More wood**: stilts (`red_mangrove`), hanging roots (`banyan_fig`), trunks split into legs (`twisted_hollow_tree`) and hanging shoots (`weeping_willow`) are lines of their own that join the same `bark`.
 
-Mistakes: `[broadleaf.leaf]` and `[[broadleaf.fruit]]` do nothing without `[broadleaf.twig]`. `english_oak` has none and wears scanned oak leaves: take it only for oaks.
-`branch_angle_deg`, `apical_dominance`, `gravitropism`, `epochs` and `self_prune_light` stand in many recipes, but this builder does not read them.
+`english_oak` wears scanned oak leaves (`scan = "oak_leaves"` in its `foil`): take it for oaks.
 
 #### Conifers: `solver = "excurrent"`
 
-- `[conifer]`: `whorl_tiers` (rings of boughs), `branches_per_whorl`, `crown_shape` (low = blunt top, 1 = pointed), `droop_deg`, `tip_upturn`, `bare_lower_fraction` (bare share of the trunk).
-- `[crown] habit`: `tiered` (spruce, fir), `open` (pine, cedar), `columnar` (cypress). `rise`, `widest` and `cushion` only work with the last two.
-- `[crown] needles`: `flat` (0 = all round the shoot, 1 = two ranks), `bundle`, `cone` = `hanging`, `upright` or `ball`.
-- The size of the cones stands in `[individuals]`: `cone_length` and `cone_width`, in metres, each a range.
-- `foliage.leaf_shape` chooses the twig: `spruce_needle_spray`, `pine_needle_fascicle` or `cypress_scale`. `leaves_per_prototype` counts needles per metre.
-
-Mistakes: `crown_base` is not read, `bare_lower_fraction` is. Fewer rings on a tall tree leave it in tiers with air between.
+- **Rings of boughs** (`silver_fir`): `boughs_at` sets rings on the `stem`, `between_at` weaker boughs among them. `tiers` is the number of rings, `reach_` how far a bough goes, `rise_`, `sag_` and `lift_` how it stands, hangs and turns up at the end.
+  `sprays`, `uppers`, `tassels` and `cones` are what sits on them. Fewer rings on a tall tree leave it in tiers with air between.
+- **Cushions** (`scots_pine`): a few `limbs`, points in the form of cushions at their ends (`seats_`), and a `grow` that brings wood to them. `bare_` is the bare share of the trunk, `widest` the height of the widest place.
+- **A column** (`italian_cypress`): steep `limbs`, and `arms` from them that end at the skin of the column.
+- `spray`, `tip`, `tassel` and `cone_twig` are the twigs, `needle` one needle, `cone` one cone. The size of the cones stands in `[individuals]`: `cone_length` and `cone_width`, in metres, each a range.
 
 #### Shrubs
 
@@ -249,26 +241,24 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 
 ### Leaf outlines
 
-Trees draw their leaves from points along the edge, from foot to tip. This is a birch:
+A leaf is a `sheet` along a line, and its half width at each place from foot to tip is a ramp. This is much like a birch:
 
-    outline = { rows = [[0.0, 0.0, 0.0], [0.12, 0.09, 0.86], [0.24, 0.22, 1.0], [0.58, 0.58, 0.42], [1.0, 1.0, 0.0]] }
+    shape = { op = "ramp", by = "t", keys = [[0, 0.2], [0.24, 1], [0.58, 0.55], [1, 0]] }
 
-Each point is: place along the midrib, place of the edge, half width. The first two are mostly alike. All are shares, 0 to 1, of `leaf_length` and of half `leaf_width`. A negative second value reaches back
-beside the stalk, for a heart-shaped foot. Graphs give the half width as a `ramp` instead. Trees also know
-`{ lobes = [[-40, 0.8, 0.3], [0, 1, 0.3], [40, 0.8, 0.3]], web = 0.3 }`: angle, length and width of lobes that spread from the stalk, as on a maple. `teeth = { count = 8, depth = 0.2, lean = 0.7 }` adds saw teeth.
+Saw teeth and lobes are part of the same formula: see `[nodes.foil]` in `silver_birch` (teeth), `sugar_maple` (lobes) and `common_ash` (leaflets).
 
 ### Typical mistakes
 
-- **A changed value does nothing.** `[individuals]` has a range for it. For counts and sizes that only the builder knows, such as `stem_count`, `petiole_length` or `<part>_length`, the
-  recipe's own seed takes the middle of the range, not the value in the table. `height`, `crown_radius`, `crown_base`, `trunk_radius`, `leaf_length` and `leaf_width` keep their values for
+- **A changed value does nothing.** `[individuals]` has a range for it. For counts and sizes that only the graph knows, such as `stem_count`, `petiole_length` or `<part>_length`, the
+  recipe's own seed takes the middle of the range. `height`, `crown_radius`, `trunk_radius`, `leaf_length` and `leaf_width` keep their values for
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
-- **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `watch`, `render` and `verify` warn about it. Take names from recipes with the same table.
-- **A table of another builder** is accepted and ignored: `[conifer]` in a broadleaf tree, for instance. In all but trees, `[nodes]` goes before every other table. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
+- **A range does nothing.** A name in `[individuals]` that no formula of the graph uses has no effect; `watch`, `render` and `verify` warn about it.
+- **A misspelt field** is refused, with its line and all names that are allowed there: a quick way to look them up.
 - **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.
 - **Colours too bright.** They are linear, not what a colour picker shows. A leaf in summer is about `[0.07, 0.15, 0.035]`; hardly anything in nature is above 0.8.
-- **TOML tables.** Every line belongs to the last `[table]` above it, so a field for `[broadleaf]` cannot stand below `[broadleaf.leaf]`. `[[...]]` adds one more entry to a list.
+- **TOML tables.** Every line belongs to the last `[table]` above it, so a value of `[nodes]` cannot stand below `[nodes.stem]`.
 - **The plant is heavy.** `watch` prints the triangles stored and the parts placed. Compare them with those of the plant you started from.
 - **Only one season was looked at.** Flowers, fruit and bare twigs come and go: `sylva render --seasons <file>`.
 
@@ -518,7 +508,7 @@ Every command works without a window and reports mistakes as text. [Sylva for AI
 
 ## 15. Known limits
 
-- A recipe combines the forms in [the map](#which-plant-to-start-from). Within them most plants can be made without Rust; `[nodes]` covers many odd ones. Rust is needed for a new way of growing,
+- A recipe combines the forms in [the map](#which-plant-to-start-from). They are all graphs, so most plants can be made without Rust. Rust is needed for a new operation,
   such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the `ridged` one can be shaped, with
   `ridges`, and all of them made larger or smaller with `tile`.
 - A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: `oak_leaves`, `grass_blades`, `fern_leaflets` for `[foliage]`, `oak_bark`, `spruce_bark`,

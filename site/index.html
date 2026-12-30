@@ -39,8 +39,11 @@ season = <b>"summer"</b>
 height = <b>21.8</b>          <s># metres</s>
 crown_radius = <b>10.8</b>
 trunk_radius = <b>0.50</b>
-branch_angle_deg = <b>60.0</b>
-gnarl = <b>0.60</b>           <s># crookedness</s></pre>
+
+[nodes.branches]
+op = <b>"grow"</b>            <s># toward the light</s>
+from = [<b>"@stem"</b>, <b>"@limbs"</b>]
+crook = <b>0.372</b></pre>
   </div>
   <div>
     <div class="pick" id="pick"><button data-k="seed" aria-pressed="true">Seeds</button><button data-k="age" aria-pressed="false">Ages</button><button data-k="season" aria-pressed="false">Seasons</button></div>

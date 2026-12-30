@@ -1,5 +1,6 @@
 # Pearl Millet (Cenchrus americanus). Several stout leafy stems from one foot, each with a stiff candle-shaped head packed with round grains.
 # Units: metres, degrees, linear RGB [0..1]. Sizes come from the sources in quality/species/pearl_millet.toml.
+recipe_version = 2
 id = "pearl_millet"
 display_name = "Pearl Millet (Cenchrus americanus)"
 family = "grass"
@@ -13,9 +14,7 @@ accent_roughness = 0.6
 [growth]
 height = 2.25
 crown_radius = 0.5
-crown_base = 0.0
 trunk_radius = 0.0105
-exposed_roots = 0
 
 [wind]
 sway = 0.12
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.84
 leaf_width = 0.074
-twig_length = 0.3
 summer_color = [0.055, 0.13, 0.035]
 spring_color = [0.08, 0.17, 0.04]
 autumn_color = [0.062, 0.128, 0.036]

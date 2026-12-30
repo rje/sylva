@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Feather Grass (Stipa pennata) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "feather_grass"
 display_name = "Feather Grass (Stipa pennata)"
 family = "grass"
@@ -11,9 +12,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.44                      # top of the tallest stem (m)
 crown_radius = 0.12
-crown_base = 0.0
 trunk_radius = 0.0009                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.1
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.3
 leaf_width = 0.0009
-twig_length = 0.3
 summer_color = [0.17, 0.2, 0.1]
 spring_color = [0.15, 0.21, 0.08]
 autumn_color = [0.4, 0.32, 0.17]

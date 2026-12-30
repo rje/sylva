@@ -3,7 +3,7 @@ use sylva_core::{BranchId, Season};
 fn main() -> anyhow::Result<()> {
     for id in std::env::args().skip(1) {
         let r = sylva_species::load_builtin(&id)?;
-        let g = sylva_growth::grow_plant(&r, r.default_seed, 1.0, Season::Summer);
+        let g = sylva_mesh::skeleton(&r, r.default_seed, 1.0, Season::Summer);
         let mut low: Vec<usize> = (0..g.organs.len()).collect();
         low.sort_by(|a, b| g.organs.position[*a].y.total_cmp(&g.organs.position[*b].y));
         for &o in low.iter().take(6) {

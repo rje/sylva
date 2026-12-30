@@ -1,6 +1,7 @@
 # Black Mangrove (Avicennia germinans). A low-forking dark tree with a dense rounded crown, standing in a field of hundreds of pencil-like breathing roots.
 # Sizes come from the sources in quality/species/black_mangrove.toml.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
+recipe_version = 2
 id = "black_mangrove"
 display_name = "Black Mangrove (Avicennia germinans)"
 family = "broadleaf"
@@ -12,7 +13,6 @@ season = "summer"
 [growth]
 height = 6.6                      # full height (m)
 crown_radius = 2.9                # horizontal crown radius (m)
-crown_base = 0.25                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.105              # base trunk radius (m)
 
 [wind]
@@ -33,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # which vein map
 deciduous = false                 # true drops foliage in winter
 leaf_length = 0.090               # leaf length (m)
 leaf_width = 0.034                # leaf width (m)
-twig_length = 0.30
 summer_color = [0.060, 0.120, 0.038] # linear RGB [0..1]
 spring_color = [0.075, 0.150, 0.042]
 autumn_color = [0.060, 0.120, 0.038]

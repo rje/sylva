@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Swiss Cheese Plant (Monstera deliciosa) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "monstera"
 display_name = "Swiss Cheese Plant (Monstera deliciosa)"
 family = "vine"
@@ -11,10 +12,7 @@ accent_roughness = 0.6          # flowers and fruit
 [growth]
 height = 0.98                      # target height (m)
 crown_radius = 0.8                # half the width (m)
-crown_base = 0.0                 # share of the height where foliage begins
 trunk_radius = 0.022               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.3                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -37,14 +35,11 @@ leaf_shape = "birch_serrate"
 deciduous = false
 leaf_length = 0.5
 leaf_width = 0.44
-twig_length = 0.66                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.028, 0.085, 0.024]
 spring_color = [0.032, 0.095, 0.026]
 autumn_color = [0.028, 0.085, 0.024]
 sss_color = [0.14, 0.3, 0.06]    # light through a leaf
 roughness = 0.26
-twig_color = [0.085, 0.17, 0.045]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

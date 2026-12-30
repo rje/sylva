@@ -1851,7 +1851,7 @@ mod tests {
         let season = sylva_core::Season::Summer;
         let mut opts = sylva_mesh::MeshOptions::hero_with_tex(64);
         (opts.lods, opts.draft) = (false, true);
-        let mut asset = sylva_mesh::mesh_plant(sylva_growth::grow_plant(&recipe, 1, recipe.age, season), &recipe, season, opts, 0.0);
+        let mut asset = sylva_mesh::plant(&recipe, 1, recipe.age, season, opts);
         asset.graph.organs = Default::default();
         asset.prototypes.clear();
         let mut light = |lean: Vec3, by_map: bool| {

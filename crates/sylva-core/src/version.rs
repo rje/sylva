@@ -9,7 +9,25 @@ type Step = fn(&mut Table);
 
 /// To rename, move or remove a field: change it in the code and in `recipes/`, and add a step here that does the same to a recipe's
 /// tables. A new field with a default needs no step.
-const STEPS: &[Step] = &[];
+const STEPS: &[Step] = &[drop_growth_settings];
+
+/// Every plant is a graph now, which says itself how trunks and twigs grow.
+fn drop_growth_settings(recipe: &mut Table) {
+    let gone = [
+        ("growth", &[
+            "crown_base", "pipe_exponent", "apical_dominance", "phototropism", "gravitropism",
+            "gnarl", "branch_angle_deg", "branch_angle_var_deg", "epochs", "max_branches",
+            "max_order", "self_prune_light", "trunk_lean", "pendulous_whips", "whip_length",
+            "exposed_roots",
+        ][..]),
+        ("foliage", &["prototype_count", "leaves_per_prototype", "twig_length", "twig_color", "canopy_density", "cone_chance"]),
+    ];
+    for (table, names) in gone {
+        if let Some(t) = recipe.get_mut(table).and_then(toml::Value::as_table_mut) {
+            names.iter().for_each(|n| drop(t.remove(*n)));
+        }
+    }
+}
 
 /// The version of the recipes that this code writes.
 pub const RECIPE_VERSION: u32 = STEPS.len() as u32 + 1;
@@ -80,9 +98,11 @@ mod tests {
     #[test]
     fn todays_code_refuses_tomorrows_recipe() {
         let text = include_str!("../../../recipes/english_oak.toml");
-        let next = format!("recipe_version = {}\n{text}", RECIPE_VERSION + 1);
+        let now = format!("recipe_version = {RECIPE_VERSION}");
+        let next = text.replacen(&now, &format!("recipe_version = {}", RECIPE_VERSION + 1), 1);
         assert!(SpeciesRecipe::from_toml(&next).unwrap_err().to_string().contains("newer Sylva"));
-        let same = format!("recipe_version = {RECIPE_VERSION}\n{text}");
-        assert_eq!(SpeciesRecipe::from_toml(&same).unwrap().to_toml().unwrap(), SpeciesRecipe::from_toml(text).unwrap().to_toml().unwrap());
+        // One of the first version still says how trunks grow.
+        let first = text.replacen(&now, "recipe_version = 1", 1).replacen("[growth]", "[growth]\ngnarl = 0.4\ncrown_base = 0.3", 1);
+        assert_eq!(SpeciesRecipe::from_toml(&first).unwrap().to_toml().unwrap(), SpeciesRecipe::from_toml(text).unwrap().to_toml().unwrap());
     }
 }

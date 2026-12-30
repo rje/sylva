@@ -1,6 +1,7 @@
 # Cucumber (Cucumis sativus), trailing without support. Bristly vines run over the ground from one root, five-cornered leaves stand on long stalks, yellow flowers sit at the joints and long warty green fruits lie on the soil.
 # Sizes come from the sources in quality/species/cucumber_vine.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "cucumber_vine"
 display_name = "Cucumber (Cucumis sativus)"
 family = "herbaceous"
@@ -12,9 +13,7 @@ accent_roughness = 0.42
 [growth]
 height = 0.32
 crown_radius = 0.8
-crown_base = 0.0
 trunk_radius = 0.005
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -34,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = true
 leaf_length = 0.14
 leaf_width = 0.13
-twig_length = 0.15
 summer_color = [0.055, 0.118, 0.032]
 spring_color = [0.075, 0.155, 0.038]
 autumn_color = [0.24, 0.22, 0.06]

@@ -1,6 +1,7 @@
 # Red Raspberry (Rubus idaeus). Clump of upright canes with fine bristles, tips nodding; leaves of 3 or 5 leaflets, white-felted below; hanging red fruit.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/red_raspberry.toml.
 
+recipe_version = 2
 id = "red_raspberry"
 display_name = "Red Raspberry (Rubus idaeus)"
 family = "shrub"
@@ -13,10 +14,7 @@ season = "summer"
 [growth]
 height = 1.5
 crown_radius = 0.62
-crown_base = 0.05
 trunk_radius = 0.0055
-exposed_roots = 0
-gnarl = 0.3
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.075
 leaf_width = 0.046
-twig_length = 0.2
 summer_color = [0.07, 0.15, 0.036]
 spring_color = [0.11, 0.22, 0.05]
 autumn_color = [0.24, 0.21, 0.045]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.6
-twig_color = [0.2, 0.22, 0.09]
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

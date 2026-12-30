@@ -57,11 +57,11 @@ pub fn build_skeleton_rig(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
     }
 
     // Hero tree structural skeleton:
-    // 1. Subdivide trunk (BranchId(0)) into 10 spine bones for conifers (6 for broadleafs)
+    // 1. Subdivide trunk (BranchId(0)) into 6 spine bones
     let mut branch_to_bone: Vec<BoneId> = vec![BoneId::INVALID; bcount];
     let mut branch_bone_chain: Vec<Vec<(f32, BoneId)>> = vec![Vec::new(); bcount];
     let trunk_len = graph.branches.points(BranchId(0)).len();
-    let desired_trunk = if recipe.solver == sylva_core::GrowthSolver::ConiferWhorled { 10usize } else { 6usize };
+    let desired_trunk = 6usize;
     let trunk_segs = desired_trunk.min(trunk_len.max(2) - 1);
     let mut trunk_bone_ids = Vec::with_capacity(trunk_segs);
 
@@ -138,67 +138,6 @@ pub fn build_skeleton_rig(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
     // Sort selected branches by order/index so parents always precede children
     let budget = MAX_TREE_BONES.saturating_sub(rig.names.len());
     let mut selected: Vec<usize> = Vec::with_capacity(budget);
-    // Guarantee stratified height-band primary boughs across the FULL actual conifer crown height [min_t..max_t]!
-    if recipe.solver == sylva_core::GrowthSolver::ConiferWhorled {
-        let mut t_lo = 1.0f32;
-        let mut t_hi = 0.0f32;
-        for &(_, i) in &candidates {
-            if graph.branches.order[i] == 1 && graph.branches.parent[i] == Some(BranchId(0)) {
-                let pt = graph.branches.parent_t[i].clamp(0.0, 1.0);
-                t_lo = t_lo.min(pt);
-                t_hi = t_hi.max(pt);
-            }
-        }
-        let span = (t_hi - t_lo).max(0.1);
-        for band in 0..10 {
-            let lo = t_lo + span * (band as f32 / 10.0);
-            let hi = t_lo + span * ((band + 1) as f32 / 10.0);
-            let mut band_cands: Vec<usize> = candidates
-                .iter()
-                .map(|x| x.1)
-                .filter(|&i| {
-                    graph.branches.order[i] == 1
-                        && graph.branches.parent[i] == Some(BranchId(0))
-                        && graph.branches.parent_t[i] >= lo - 0.001
-                        && graph.branches.parent_t[i] <= hi + 0.001
-                })
-                .take(4)
-                .collect();
-            for c in band_cands.drain(..) {
-                if !selected.contains(&c) && selected.len() < budget {
-                    selected.push(c);
-                }
-            }
-        }
-        // Explicitly keep upper whorls (`pt >= 0.55`) represented so upper spruce crown never moves rigidly with spine!
-        for &(_, i) in &candidates {
-            if selected.len() >= budget { break; }
-            if graph.branches.order[i] == 1
-                && graph.branches.parent[i] == Some(BranchId(0))
-                && graph.branches.parent_t[i] >= 0.55
-                && !selected.contains(&i)
-            {
-                selected.push(i);
-            }
-        }
-    } else {
-        // Reserve ~55 distal order 2/3 bones on broadleaf trees (fixes uniform outer 1.0 WIND ring!)
-        let max_ord1 = 22usize;
-        let mut ord1_n = 0usize;
-        for &(_, idx) in &candidates {
-            if selected.len() >= budget { break; }
-            if graph.branches.order[idx] == 1 && ord1_n < max_ord1 {
-                selected.push(idx);
-                ord1_n += 1;
-            }
-        }
-        for &(_, idx) in &candidates {
-            if selected.len() >= budget { break; }
-            if graph.branches.order[idx] >= 2 && !selected.contains(&idx) {
-                selected.push(idx);
-            }
-        }
-    }
     for (_, idx) in candidates {
         if selected.len() >= budget {
             break;
@@ -384,7 +323,7 @@ pub fn build_skeleton_rig(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
 
     // 4. Bind every organ instance & accumulate realistic porous projected wind-catching area & mass
     // (~0.018 porosity/overlap projection factor -> ~60-110 m^2 total wind area for a mature oak)
-    let leaf_area_est = (recipe.foliage.twig_length * 0.65).powi(2).max(0.12) * 0.018;
+    let leaf_area_est = 0.15 * 0.018;
     for oi in 0..graph.organs.len() {
         let hb = graph.organs.host_branch[oi].0 as usize;
         let mut bone = if hb < bcount {

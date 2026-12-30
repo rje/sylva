@@ -1,5 +1,6 @@
 # Cloudberry (Rubus chamaemorus). Single low stems from a creeping root, each with two or three round lobed leaves and one white flower or one amber berry.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
+recipe_version = 2
 id = "cloudberry"
 display_name = "Cloudberry (Rubus chamaemorus)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ season = "summer"
 [growth]
 height = 0.17
 crown_radius = 0.24
-crown_base = 0.0
 trunk_radius = 0.0012
-exposed_roots = 0
 
 [wind]
 sway = 0.02
@@ -38,7 +37,6 @@ leaf_shape = "maple_palmate"       # veins that spread like a hand
 deciduous = true
 leaf_length = 0.041
 leaf_width = 0.075
-twig_length = 0.3
 summer_color = [0.045, 0.11, 0.032]
 spring_color = [0.09, 0.185, 0.04]
 autumn_color = [0.36, 0.15, 0.04]

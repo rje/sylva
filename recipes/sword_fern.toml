@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Sword Fern (Polystichum munitum) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "sword_fern"
 display_name = "Sword Fern (Polystichum munitum)"
 family = "fern"                   # botanical family taxonomy id
@@ -9,9 +10,7 @@ default_seed = 3011               # deterministic default RNG seed
 [growth]
 height = 1.05                     # target height (m)
 crown_radius = 0.95               # target horizontal crown/footprint radius (m)
-crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.06               # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.10                       # how far the plant swings (m)
@@ -34,7 +33,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.09                # individual leaf/blade length (m)
 leaf_width = 0.009                 # individual leaf/blade width (m)
-twig_length = 0.8                 # prototype twig length (m)
 summer_color = [0.046, 0.108, 0.030] # summer albedo linear RGB [0..1]
 spring_color = [0.075, 0.165, 0.038] # spring flush linear RGB [0..1]
 autumn_color = [0.052, 0.104, 0.030] # autumn albedo linear RGB [0..1]

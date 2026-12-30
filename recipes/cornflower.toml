@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Cornflower (Centaurea cyanus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "cornflower"
 display_name = "Cornflower (Centaurea cyanus)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.62                      # top of the tallest stem (m)
 crown_radius = 0.2
-crown_base = 0.0
 trunk_radius = 0.0021                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.09
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.075
 leaf_width = 0.0062
-twig_length = 0.3
 summer_color = [0.18, 0.235, 0.145]
 spring_color = [0.18, 0.25, 0.14]
 autumn_color = [0.38, 0.32, 0.17]

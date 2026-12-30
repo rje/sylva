@@ -6,7 +6,6 @@ license.workspace = true
 
 [dependencies]
 sylva-core.workspace = true
-sylva-growth.workspace = true
 sylva-mesh.workspace = true
 glam = { workspace = true, features = ["bytemuck"] }
 wgpu.workspace = true

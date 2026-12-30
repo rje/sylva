@@ -272,25 +272,8 @@ impl OrganInstanceTable {
     }
 }
 
-/// What a twig prototype shows. Growth models that place only one kind use `Spray`.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-pub enum TwigKind {
-    /// A leafy side twig.
-    #[default]
-    Spray,
-    /// Shoots hanging from the underside of an old bough.
-    Hanging,
-    /// The upright end of a leader.
-    Tip,
-    /// Bears fruit or cones.
-    Fruiting,
-    /// Flowers or fruit that hang straight down from limbs or the trunk: the recipe's kind of that number.
-    Pendant(u8),
-}
-
 #[derive(Clone, Debug)]
 pub struct PrototypeSpec {
-    pub kind: TwigKind,
     pub id: ProtoId,
     pub name: String,
     pub light_exposure: f32,

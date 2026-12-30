@@ -96,7 +96,7 @@ impl Wood<'_> {
         }
         let place = self.place(&limb, limb.goals, limb.path[0].0).with(R, limb.path[0].1);
         let (at, thick): (Vec<Vec3>, Vec<f32>) = limb.path.into_iter().unzip();
-        self.lines.push(Line { up: vec![Vec3::Y; at.len()], at, thick, place });
+        self.lines.push(Line { id: splitmix64(self.block.seed ^ (self.lines.len() as u64 + 1) << 20), up: vec![Vec3::Y; at.len()], at, thick, place, ..Default::default() });
     }
 
     /// Carries the limb on to where its goals part, then splits them in two: the larger half stays with it.

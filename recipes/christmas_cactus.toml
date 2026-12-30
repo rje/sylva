@@ -1,6 +1,7 @@
 # Christmas Cactus (Schlumbergera truncata). Chains of flat toothed segments arch out of one tuft; in early winter two-tiered magenta flowers hang at their ends.
 # Sizes come from the sources in quality/species/christmas_cactus.toml.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "christmas_cactus"
 display_name = "Christmas Cactus (Schlumbergera truncata)"
 family = "succulent"
@@ -12,9 +13,7 @@ accent_roughness = 0.55
 [growth]
 height = 0.27
 crown_radius = 0.26
-crown_base = 0.0
 trunk_radius = 0.004
-exposed_roots = 0
 
 [wind]
 sway = 0
@@ -37,7 +36,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.05
 leaf_width = 0.026
-twig_length = 0.3
 summer_color = [0.06, 0.15, 0.03]
 spring_color = [0.06, 0.15, 0.03]
 autumn_color = [0.06, 0.15, 0.03]

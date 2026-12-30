@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Date Palm (Phoenix dactylifera) (palm family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "date_palm"
 display_name = "Date Palm (Phoenix dactylifera)"
 family = "palm"                   # botanical family taxonomy id
@@ -10,10 +11,7 @@ accent_color = [0.60, 0.52, 0.32] # blossom/fruit/cap accent linear RGB [0..1]
 [growth]
 height = 17.5                     # target height (m)
 crown_radius = 3.8                # target horizontal crown/footprint radius (m)
-crown_base = 0.78                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.22               # trunk radius above the swollen foot (m)
-trunk_lean = [0.03, 0.0, 0.01]    # how far the crown stands from above the foot, as a share of the height
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.28                       # how far the plant swings (m)
@@ -32,7 +30,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.37                # leaflet length (m)
 leaf_width = 0.028                # leaflet width (m)
-twig_length = 1.0                 # prototype twig length (m)
 summer_color = [0.088, 0.122, 0.064] # summer albedo linear RGB [0..1]
 spring_color = [0.096, 0.134, 0.068] # spring flush linear RGB [0..1]
 autumn_color = [0.088, 0.120, 0.064] # autumn albedo linear RGB [0..1]

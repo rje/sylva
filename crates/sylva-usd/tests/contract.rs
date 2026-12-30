@@ -188,8 +188,7 @@ fn export(id: &str, young: bool) -> Folder {
     }
     let (seed, season) = (recipe.default_seed, recipe.season);
     let one = recipe.individual(seed);
-    let graph = sylva_growth::grow_plant(&one, seed, one.age, season);
-    let asset = sylva_mesh::mesh_plant(graph, &one, season, MeshOptions::hero_with_tex(128), 0.0);
+    let asset = sylva_mesh::plant(&one, seed, one.age, season, MeshOptions::hero_with_tex(128));
     let dir = std::env::temp_dir().join(format!("sylva_contract_{}_{id}", std::process::id()));
     let opts = ExportOptions { target: recipe.target, write_usdz: false, include_impostor: true, ue_external_refs: false };
     export_asset_with_options(&asset, &recipe, &dir, opts).unwrap();

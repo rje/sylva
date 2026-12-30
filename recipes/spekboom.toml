@@ -1,5 +1,6 @@
 # Spekboom (Portulacaria afra). Dense untidy bush of red-brown rods with pairs of small round fleshy leaves; clouds of pink flowers after rain.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/spekboom.toml.
+recipe_version = 2
 id = "spekboom"
 display_name = "Spekboom (Portulacaria afra)"
 family = "shrub"
@@ -11,10 +12,7 @@ accent_roughness = 0.4          # flowers and fruit
 [growth]
 height = 2.7  # target height (m)
 crown_radius = 1.45  # half the width (m)
-crown_base = 0.05  # share of the height where foliage begins
 trunk_radius = 0.045  # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.6  # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -37,14 +35,11 @@ leaf_shape = "buxus_oval"
 deciduous = false
 leaf_length = 0.021
 leaf_width = 0.0165
-twig_length = 0.22  # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.105, 0.185, 0.03]
 spring_color = [0.12, 0.21, 0.035]
 autumn_color = [0.105, 0.18, 0.03]
 sss_color = [0.16, 0.27, 0.05]  # light through a leaf
 roughness = 0.32
-twig_color = [0.135, 0.045, 0.03]  # young shoots
-leaves_per_prototype = 16
 
 [nodes]
 grown = "0.35 + 0.65 * age"

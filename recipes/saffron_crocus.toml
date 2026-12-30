@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Saffron Crocus (Crocus sativus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/saffron_crocus.toml.
+recipe_version = 2
 id = "saffron_crocus"
 display_name = "Saffron Crocus (Crocus sativus)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.17                      # top of the tallest stem (m)
 crown_radius = 0.09
-crown_base = 0.0
 trunk_radius = 0.0017                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.015
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.17
 leaf_width = 0.0024
-twig_length = 0.3
 summer_color = [0.045, 0.11, 0.035]
 spring_color = [0.05, 0.12, 0.036]
 autumn_color = [0.045, 0.115, 0.036]

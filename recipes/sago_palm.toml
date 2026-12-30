@@ -1,5 +1,6 @@
 # Sago Palm (Cycas revoluta), a cycad. Sizes come from the sources in quality/species/sago_palm.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "sago_palm"
 display_name = "Sago Palm (Cycas revoluta)"
 family = "palm"                   # botanical family taxonomy id
@@ -10,10 +11,7 @@ accent_color = [0.60, 0.52, 0.32] # blossom/fruit/cap accent linear RGB [0..1]
 [growth]
 height = 1.9                     # target height (m)
 crown_radius = 1.05                # target horizontal crown/footprint radius (m)
-crown_base = 0.78                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.125              # trunk radius above the swollen foot (m)
-trunk_lean = [0.05, 0.0, 0.03]   # how far the crown stands from above the foot, as a share of the height
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.02                       # how far the plant swings (m)
@@ -32,7 +30,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.13                # leaflet length (m)
 leaf_width = 0.0062               # leaflet width (m)
-twig_length = 1.0                 # prototype twig length (m)
 summer_color = [0.026, 0.066, 0.018] # summer albedo linear RGB [0..1]
 spring_color = [0.05, 0.11, 0.028] # spring flush linear RGB [0..1]
 autumn_color = [0.026, 0.064, 0.018] # autumn albedo linear RGB [0..1]

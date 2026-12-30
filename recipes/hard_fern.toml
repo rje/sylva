@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Hard Fern (Blechnum spicant) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/hard_fern.toml.
+recipe_version = 2
 id = "hard_fern"
 display_name = "Hard Fern (Blechnum spicant)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.4                      # top of the tallest stem (m)
 crown_radius = 0.28
-crown_base = 0.0
 trunk_radius = 0.004                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.03
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.31
 leaf_width = 0.058
-twig_length = 0.3
 summer_color = [0.036, 0.092, 0.02]
 spring_color = [0.095, 0.205, 0.03]
 autumn_color = [0.046, 0.108, 0.026]

@@ -42,14 +42,17 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let t = if spacing.is_some() { ts[i] } else { t.num(&p) }.clamp(0.0, 1.0);
                     let p = p.with(T, t).with(V, t * total);
                     let (at, way, up, thick) = l.at(&run, t);
-                    let p = p.with(R, thick).going(way);
+                    let mut p = p.with(R, thick).going(way);
+                    if !l.load.is_empty() {
+                        p = p.with(N, l.load[(run.partition_point(|r| *r < t * total - 1e-6 * total)).min(l.load.len() - 1)]);
+                    }
                     if b.inputs.get("at").is_some_and(|n| matches!(n, NodeInput::Table(t) if t.contains_key("a"))) {
                         // Round the line, on its skin.
                         let round = a.num(&p);
                         let out_ = Quat::from_axis_angle(way, round * std::f32::consts::TAU) * up;
-                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at).facing(out_), outline: None });
+                        out.push(Point { at: at + out_ * thick, out: out_, up: way, place: p.with(A, round.rem_euclid(1.0)).at(at).facing(out_), outline: None, seat: Some((l.id, t)) });
                     } else {
-                        out.push(Point { at, out: up, up: way, place: p.at(at), outline: None });
+                        out.push(Point { at, out: up, up: way, place: p.at(at), outline: None, seat: Some((l.id, t)) });
                     }
                 }
             }
@@ -71,7 +74,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let a = a.num(&p);
                     if let Some((at, way, up, q)) = skin.find(t, a, side.num(&p)) {
                         let p = Place { element: p.element, ..q }.with(I, i as f32).with(N, count as f32).with(T, t).with(A, a.rem_euclid(1.0)).with(SIDE, q.of[SIDE]).going(up);
-                        out.push(Point { at, out: way, up, place: p.at(at).facing(way), outline: None });
+                        out.push(Point { at, out: way, up, place: p.at(at).facing(way), outline: None, seat: None });
                     }
                 }
             } else {
@@ -91,7 +94,7 @@ pub(super) fn points(b: &Block) -> Res<Thing> {
                     let q = Place { element: splitmix64(p.element ^ again << 40), ..p }.with(V, again as f32);
                     let at = Vec3::from_array(std::array::from_fn(|k| at[k].num(&q)));
                     if again == 59 || out.iter().zip(&room).all(|(o, other)| o.at.distance(at) >= r + other) {
-                        out.push(Point { at, out: Vec3::Y, up: Vec3::Z, place: p.at(at).facing(Vec3::Y), outline: None });
+                        out.push(Point { at, out: Vec3::Y, up: Vec3::Z, place: p.at(at).facing(Vec3::Y), outline: None, seat: None });
                         room.push(r);
                         break;
                     }
@@ -135,7 +138,7 @@ fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()>
         let p = Place { element: own, ..p }.at(at).facing(way).with(I, out.len() as f32);
         if let Some(n) = wanted {
             let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
-            out.push(Point { at, out: way, up, place: p.with(N, n), outline: None });
+            out.push(Point { at, out: way, up, place: p.with(N, n), outline: None, seat: None });
             continue;
         }
         // What is left out takes no room.
@@ -149,7 +152,7 @@ fn spread(b: &Block, skin: &Skin, keep: &Field, out: &mut Vec<Point>) -> Res<()>
         if free {
             cells.entry(c).or_default().push(out.len());
             let up = (Vec3::Y - way * way.y).try_normalize().unwrap_or_else(|| way.any_orthonormal_vector());
-            out.push(Point { at, out: way, up, place: p, outline: None });
+            out.push(Point { at, out: way, up, place: p, outline: None, seat: None });
         }
     }
     Ok(())
@@ -220,8 +223,14 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             given.insert("north".into(), turn.inverse() * north);
         }
         if !std::ptr::eq(home, std::ptr::from_ref(b.scope).cast()) {
-            // What the caller was given is handed on.
-            b.scope.given.iter().for_each(|(k, v)| { given.entry(k.clone()).or_insert(*v); });
+            // What the caller was given is handed on, except where the group has a value of its own by that name.
+            let group = match &home.group[name] {
+                NodeInput::Table(t) if sylva_core::form_nodes::op_of(&home.group[name]).is_none() => Some(t),
+                _ => None,
+            };
+            for (k, v) in b.scope.given.iter().filter(|(k, _)| group.is_none_or(|g| !g.contains_key(*k))) {
+                given.entry(k.clone()).or_insert(*v);
+            }
         }
         Ok(given)
     };
@@ -291,6 +300,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
                 tint: tint.num(&p.place),
                 still: false,
                 plumb,
+                seat: p.seat,
             }
         })
         .collect();
@@ -340,6 +350,7 @@ pub(super) fn part(b: &Block) -> Res<Thing> {
     };
     if let Some(last) = called.len().checked_sub(1) {
         out.called = Some(called[(b.number("pick", 0.0)?.max(0.0) as usize).min(last)].into());
+        out.lines.iter_mut().chain(&mut out.wood).for_each(|l| l.called = out.called.clone());
     }
     if b.number("still", 0.0)? > 0.0 {
         // What it carries as well: merged with others, only the copies are left of it.
@@ -364,6 +375,7 @@ pub(super) fn merge(b: &Block) -> Res<Thing> {
         out.copies.extend(t.copies.iter().cloned());
         out.points.extend(t.points.iter().cloned());
         out.lines.extend(t.lines.iter().cloned());
+        out.wood.extend(t.wood.iter().cloned());
         // What is told to keep still does not make the others sway along its line.
         if out.sways.is_none() && !t.still {
             out.sways = t.sways.clone();
@@ -455,7 +467,7 @@ pub(super) fn voronoi(b: &Block) -> Res<Thing> {
             let place = Place { element: splitmix64(b.seed ^ i as u64), ..Default::default() }.with(I, i as f32).with(N, n as f32);
             let at = Vec3::new(c.x - w * 0.5, c.y, 0.0);
             let at = at + Vec3::Z * depth.num(&place.at(at));
-            Some(Point { at, out: Vec3::Z, up: Vec3::Y, place: place.at(at).with(sylva_core::formula::R, area.sqrt()), outline: Some(Arc::new(line)) })
+            Some(Point { at, out: Vec3::Z, up: Vec3::Y, place: place.at(at).with(sylva_core::formula::R, area.sqrt()), outline: Some(Arc::new(line)), seat: None })
         })
         .collect();
     Ok(Thing { points, ..Default::default() })

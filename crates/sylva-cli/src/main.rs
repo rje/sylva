@@ -14,8 +14,7 @@ use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 use std::time::Instant;
 use sylva_core::{GeneratedAsset, Season, SpeciesRecipe, TargetProfile};
-use sylva_growth::grow_plant;
-use sylva_mesh::{mesh_plant, MeshOptions};
+use sylva_mesh::MeshOptions;
 use sylva_render::{
     render_contact_sheet, render_diagnostic_sheet, render_ecosystem_gallery, render_lod_strip,
     render_season_strip, render_seed_strip, check_lods, SylvaRenderer,
@@ -384,11 +383,7 @@ fn generate_hero(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, te
 }
 
 fn generate_with(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, opts: MeshOptions) -> GeneratedAsset {
-    let t0 = Instant::now();
-    let recipe = &recipe.individual(seed);
-    let graph = grow_plant(recipe, seed, age, season);
-    let growth_ms = t0.elapsed().as_secs_f32() * 1000.0;
-    mesh_plant(graph, recipe, season, opts, growth_ms)
+    sylva_mesh::plant(&recipe.individual(seed), seed, age, season, opts)
 }
 
 fn warn_unread(r: &SpeciesRecipe) {
@@ -608,7 +603,6 @@ fn main() -> Result<()> {
                             "id": r.id,
                             "family": r.family,
                             "display_name": r.display_name,
-                            "table": r.read_tables().first(),
                         })
                     })
                     .collect();
@@ -618,8 +612,7 @@ fn main() -> Result<()> {
                 let mut out = std::io::stdout().lock();
                 for r in recipes {
                     // Whoever reads this may have seen enough, as `head` has.
-                    let table = r.read_tables().first().map_or(String::new(), |t| format!("[{t}]"));
-                    if writeln!(out, "{:<26} | {:<12} | {table:<11} | {}", r.id, r.family, r.display_name).is_err() {
+                    if writeln!(out, "{:<26} | {:<12} | {}", r.id, r.family, r.display_name).is_err() {
                         break;
                     }
                 }
@@ -1023,8 +1016,7 @@ mod tests {
             .unwrap()
             .into_par_iter()
             .flat_map_iter(|r| {
-                let g = grow_plant(&r, r.default_seed, r.age, r.season);
-                let a = mesh_plant(g, &r, r.season, MeshOptions::hero_with_tex(64).without_lods(), 0.0);
+                let a = sylva_mesh::plant(&r, r.default_seed, r.age, r.season, MeshOptions::hero_with_tex(64).without_lods());
                 let mut parts = vec![("bark", a.skeleton_mesh.clone())];
                 for (kind, f) in [("wood", 0), ("foliage", 1), ("accent", 2)] {
                     let mut all = sylva_core::MeshData::default();

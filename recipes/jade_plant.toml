@@ -1,6 +1,7 @@
 # Jade Plant (Crassula ovata). A little old tree of swollen grey-brown stems, with plump shining leaves in crossed pairs at the ends of all its forks.
 # Sizes come from the sources in quality/species/jade_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "jade_plant"
 display_name = "Jade Plant (Crassula ovata)"
 family = "succulent"
@@ -11,9 +12,7 @@ accent_roughness = 0.55
 [growth]
 height = 1.15
 crown_radius = 0.6
-crown_base = 0.0
 trunk_radius = 0.035
-exposed_roots = 0
 
 [wind]
 sway = 0
@@ -36,7 +35,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.062
 leaf_width = 0.036
-twig_length = 0.3
 summer_color = [0.075, 0.17, 0.035]
 spring_color = [0.075, 0.17, 0.035]
 autumn_color = [0.075, 0.17, 0.035]

@@ -1,6 +1,7 @@
 # Chinese Hibiscus (Hibiscus x rosa-sinensis). Dense rounded evergreen bush with single red flowers as large as a hand, each with a long column.
 # Sizes come from the sources in quality/species/chinese_hibiscus.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "chinese_hibiscus"
 display_name = "Chinese Hibiscus (Hibiscus × rosa-sinensis)"
 family = "shrub"
@@ -12,10 +13,7 @@ accent_roughness = 0.5          # flowers and fruit
 [growth]
 height = 2.2                      # target height (m)
 crown_radius = 1.1                # half the width (m)
-crown_base = 0.05                 # share of the height where foliage begins
 trunk_radius = 0.032               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.45                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -38,14 +36,11 @@ leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.1
 leaf_width = 0.064
-twig_length = 0.32                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.03, 0.092, 0.02]
 spring_color = [0.034, 0.1, 0.022]
 autumn_color = [0.03, 0.092, 0.02]
 sss_color = [0.24, 0.46, 0.08]    # light through a leaf
 roughness = 0.34
-twig_color = [0.24, 0.14, 0.08]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

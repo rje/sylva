@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Aztec Marigold (Tagetes erecta) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/aztec_marigold.toml.
+recipe_version = 2
 id = "aztec_marigold"
 display_name = "Aztec Marigold (Tagetes erecta)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.62                      # top of the tallest stem (m)
 crown_radius = 0.17
-crown_base = 0.0
 trunk_radius = 0.0058                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.035
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.15
 leaf_width = 0.055
-twig_length = 0.3
 summer_color = [0.045, 0.125, 0.03]
 spring_color = [0.06, 0.15, 0.036]
 autumn_color = [0.06, 0.12, 0.03]

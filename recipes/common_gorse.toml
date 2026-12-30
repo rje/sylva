@@ -1,6 +1,7 @@
 # Common Gorse (Ulex europaeus). A dense dark mound that is all green spines, with yellow pea flowers crowded between them in spring.
 # Sizes come from the sources in quality/species/common_gorse.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "common_gorse"
 display_name = "Common Gorse (Ulex europaeus)"
 family = "shrub"
@@ -13,10 +14,7 @@ season = "spring"
 [growth]
 height = 1.85                      # target height (m)
 crown_radius = 0.98                # half the width (m)
-crown_base = 0.06                 # share of the height where foliage begins
 trunk_radius = 0.02               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.8                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "birch_serrate"
 deciduous = false
 leaf_length = 0.024
 leaf_width = 0.0024
-twig_length = 0.2                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.052, 0.112, 0.045]
 spring_color = [0.05, 0.105, 0.043]
 autumn_color = [0.048, 0.1, 0.042]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.5
-twig_color = [0.075, 0.115, 0.04]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

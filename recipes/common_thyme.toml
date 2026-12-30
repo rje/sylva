@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Common Thyme (Thymus vulgaris) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/common_thyme.toml.
+recipe_version = 2
 id = "common_thyme"
 display_name = "Common Thyme (Thymus vulgaris)"
 family = "shrub"
@@ -13,10 +14,7 @@ accent_roughness = 0.6
 [growth]
 height = 0.165                      # target height (m)
 crown_radius = 0.155                # half the width (m)
-crown_base = 0.05                 # share of the height where foliage begins
 trunk_radius = 0.0021              # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.8
 
 [wind]
 sway = 0.05
@@ -39,14 +37,11 @@ leaf_shape = "olive_narrow"
 deciduous = false
 leaf_length = 0.0078
 leaf_width = 0.0027
-twig_length = 0.062                # length of a leafy shoot (m)
 summer_color = [0.145, 0.18, 0.115]
 spring_color = [0.155, 0.2, 0.115]
 autumn_color = [0.145, 0.17, 0.115]
 sss_color = [0.24, 0.32, 0.15]
 roughness = 0.7
-twig_color = [0.2, 0.13, 0.085]
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

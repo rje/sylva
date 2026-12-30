@@ -1,6 +1,7 @@
 # Flamingo Flower (Anthurium andraeanum). Dark glossy heart-shaped leaves on long thin stalks, lacquer-red hearts with a yellow finger above them.
 # Sizes come from the sources in quality/species/flamingo_flower.toml.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "flamingo_flower"
 display_name = "Flamingo Flower (Anthurium andraeanum)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_roughness = 0.22
 [growth]
 height = 0.45
 crown_radius = 0.28
-crown_base = 0.0
 trunk_radius = 0.0032
-exposed_roots = 0
 
 [wind]
 sway = 0.04
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate" # only names the texture
 deciduous = false
 leaf_length = 0.235
 leaf_width = 0.155
-twig_length = 0.3
 summer_color = [0.026, 0.085, 0.02]
 spring_color = [0.026, 0.085, 0.02]
 autumn_color = [0.026, 0.085, 0.02]

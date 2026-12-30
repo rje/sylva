@@ -1,6 +1,7 @@
 # Salal (Gaultheria shallon). Waist-high evergreen thicket of wiry zigzag shoots with two rows of leathery, glossy, egg-shaped leaves, and one-sided strings of pink-white urn flowers.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/salal.toml.
 
+recipe_version = 2
 id = "salal"
 display_name = "Salal (Gaultheria shallon)"
 family = "shrub"
@@ -13,10 +14,7 @@ season = "spring"
 [growth]
 height = 0.95                      # target height (m)
 crown_radius = 0.95                # half the width (m)
-crown_base = 0.0                 # share of the height where foliage begins
 trunk_radius = 0.0045               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.45                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.08
 leaf_width = 0.049
-twig_length = 0.8                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.042, 0.102, 0.027]
 spring_color = [0.045, 0.108, 0.027]
 autumn_color = [0.055, 0.115, 0.03]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.3
-twig_color = [0.27, 0.13, 0.06]   # young shoots
-leaves_per_prototype = 12
 
 [nodes]
 grown = "0.35 + 0.65 * age"

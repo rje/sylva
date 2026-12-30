@@ -223,7 +223,7 @@ fn tubes(asset: &GeneratedAsset, wood: &[(BranchId, f32, f32)], xf: Mat4) -> Mes
         let steps = (br.points(b).len()).clamp(3, 7);
         let at = |k: usize| br.sample(b, from + (to - from) * k as f32 / (steps - 1) as f32);
         let pts: Vec<Vec3> = (0..steps).map(|k| xf.transform_point3(at(k).0)).collect();
-        crate::prototypes::add_micro_tube(&mut m, &pts, at(0).2, at(steps - 1).2, asset.bark_tint, 5);
+        add_micro_tube(&mut m, &pts, at(0).2, at(steps - 1).2, asset.bark_tint, 5);
     }
     m
 }
@@ -432,3 +432,73 @@ fn place(asset: &GeneratedAsset, groups: Vec<Group>, level: usize, cards: usize,
             .collect();
     }
 }
+fn add_micro_tube(m: &mut MeshData, pts: &[Vec3], r0: f32, r1: f32, color: Vec3, sides: usize) {
+    if pts.len() < 2 {
+        return;
+    }
+    let sides = if r0 < 0.01 { sides.min(3) } else { sides }.max(3);
+    let frames = crate::bark_mesh::compute_rmf_frames(pts, Vec3::Z);
+    let base = m.positions.len();
+    let stride = sides + 1;
+    let r_avg = ((r0 + r1) * 0.5).max(0.002);
+    let v_scale = 1.0 / (std::f32::consts::TAU * r_avg).max(0.42);
+    let mut acc_len = 0.0f32;
+    for (ri, &p) in pts.iter().enumerate() {
+        if ri > 0 {
+            acc_len += (p - pts[ri - 1]).length();
+        }
+        let t = ri as f32 / (pts.len() - 1).max(1) as f32;
+        let r = r0 + (r1 - r0) * t;
+        let (_tan, rv, sv) = frames[ri];
+        let v_uv = acc_len * v_scale;
+        for si in 0..=sides {
+            let a = (si as f32 / sides as f32) * std::f32::consts::TAU;
+            let n = (rv * a.cos() + sv * a.sin()).normalize_or(Vec3::X);
+            m.positions.push(p + n * r);
+            m.normals.push(n);
+            m.uvs.push(glam::Vec2::new(si as f32 / sides as f32, v_uv));
+            m.colors.push(color);
+            m.wind_weights.push(0.55 + 0.45 * t);
+            m.mat_ids.push(0);
+        }
+    }
+    for ri in 0..(pts.len() - 1) {
+        for si in 0..sides {
+            let a = (base + ri * stride + si) as u32;
+            let b = a + 1;
+            let c = a + stride as u32;
+            let d = c + 1;
+            m.indices.extend_from_slice(&[a, b, d, a, d, c]);
+        }
+    }
+    // Watertight base & tip center-pole caps (0 open edges on Twig_XX/Wood!)
+    let b_center = m.positions.len() as u32;
+    let b_n = -frames[0].0;
+    m.positions.push(pts[0]);
+    m.normals.push(b_n);
+    m.uvs.push(glam::Vec2::new(0.5, 0.0));
+    m.colors.push(color * 0.8);
+    m.wind_weights.push(0.55);
+    m.mat_ids.push(0);
+    for si in 0..sides {
+        let a = (base + si) as u32;
+        let b = (base + si + 1) as u32;
+        m.indices.extend_from_slice(&[b_center, b, a]);
+    }
+    let last_ri = pts.len() - 1;
+    let t_center = m.positions.len() as u32;
+    let t_n = frames[last_ri].0;
+    m.positions.push(pts[last_ri]);
+    m.normals.push(t_n);
+    m.uvs.push(glam::Vec2::new(0.5, 1.0));
+    m.colors.push(color * 0.85);
+    m.wind_weights.push(1.0);
+    m.mat_ids.push(0);
+    let top_ring = base + last_ri * stride;
+    for si in 0..sides {
+        let a = (top_ring + si) as u32;
+        let b = (top_ring + si + 1) as u32;
+        m.indices.extend_from_slice(&[t_center, a, b]);
+    }
+}
+

@@ -451,9 +451,7 @@ mod tests {
         [growth]
         height = 1.0
         crown_radius = 0.1
-        crown_base = 0.0
         trunk_radius = 0.05
-        exposed_roots = 0
         [lod]
         impostor = "never"
         [bark]
@@ -467,7 +465,6 @@ mod tests {
         leaf_shape = "rhododendron_oblong"
         leaf_length = 0.1
         leaf_width = 0.05
-        twig_length = 0.2
         deciduous = false
         summer_color = [0.2, 0.2, 0.2]
         spring_color = [0.2, 0.2, 0.2]
@@ -540,7 +537,7 @@ mod tests {
     #[test]
     fn mistakes_in_a_pack_file_are_named() {
         let dir = folder("wrong");
-        std::fs::write(dir.join("broken.toml"), "id = 3").unwrap();
+        std::fs::write(dir.join("broken.toml"), "id = ").unwrap();
         for (plant, says) in [
             ("species = \"no_such_plant\"", "no built-in species"),
             ("species = \"none.toml\"", "cannot read"),

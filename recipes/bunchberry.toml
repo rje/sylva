@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Bunchberry (Cornus canadensis) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/bunchberry.toml.
+recipe_version = 2
 id = "bunchberry"
 display_name = "Bunchberry (Cornus canadensis)"
 family = "herbaceous"
@@ -14,9 +15,7 @@ accent_roughness = 0.3
 [growth]
 height = 0.135                      # top of the tallest stem (m)
 crown_radius = 0.2
-crown_base = 0.0
 trunk_radius = 0.0012                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.015
@@ -39,7 +38,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.052
 leaf_width = 0.027
-twig_length = 0.3
 summer_color = [0.058, 0.125, 0.026]
 spring_color = [0.1, 0.2, 0.04]
 autumn_color = [0.21, 0.055, 0.05]

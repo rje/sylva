@@ -44,10 +44,9 @@ impl Shoot<'_> {
         let (mut young, mut old) = (0.01f32, r.age);
         for _ in 0..9 {
             let age = (young * old).sqrt();
-            if sylva_growth::grow_plant(r, seed, age, r.season).height() < height { young = age } else { old = age }
+            if sylva_mesh::skeleton(r, seed, age, r.season).height() < height { young = age } else { old = age }
         }
-        let graph = sylva_growth::grow_plant(r, seed, old, r.season);
-        sylva_mesh::mesh_plant(graph, r, r.season, MeshOptions::hero_with_tex(2048).without_lods(), 0.0)
+        sylva_mesh::plant(r, seed, old, r.season, MeshOptions::hero_with_tex(2048).without_lods())
     }
 
     /// The same framing for any plant, from its size alone: all of it, or the near side of its middle.

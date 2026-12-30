@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Common Poppy (Papaver rhoeas) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "common_poppy"
 display_name = "Common Poppy (Papaver rhoeas)"
 family = "herbaceous"
@@ -12,9 +13,7 @@ accent_roughness = 0.5
 [growth]
 height = 0.48                      # top of the tallest stem (m)
 crown_radius = 0.2
-crown_base = 0.0
 trunk_radius = 0.0015                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.07
@@ -37,7 +36,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.08
 leaf_width = 0.04
-twig_length = 0.3
 summer_color = [0.095, 0.155, 0.06]
 spring_color = [0.105, 0.175, 0.06]
 autumn_color = [0.24, 0.19, 0.085]

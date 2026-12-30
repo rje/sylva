@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Echeveria Rosette (Echeveria elegans) (succulent family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "echeveria_rosette"
 display_name = "Echeveria Rosette (Echeveria elegans)"
 family = "succulent"              # botanical family taxonomy id
@@ -10,9 +11,7 @@ accent_color = [0.72, 0.17, 0.20] # blossom/fruit/cap accent linear RGB [0..1]
 [growth]
 height = 0.062                     # target height (m)
 crown_radius = 0.095               # target horizontal crown/footprint radius (m)
-crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.012               # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.0                        # how far the plant swings (m)
@@ -31,7 +30,6 @@ leaf_shape = "rhododendron_oblong" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.049                # individual leaf/blade length (m)
 leaf_width = 0.020                 # individual leaf/blade width (m)
-twig_length = 0.3                 # prototype twig length (m)
 summer_color = [0.36, 0.47, 0.41] # summer albedo linear RGB [0..1]
 spring_color = [0.35, 0.48, 0.41] # spring flush linear RGB [0..1]
 autumn_color = [0.37, 0.45, 0.40] # autumn albedo linear RGB [0..1]

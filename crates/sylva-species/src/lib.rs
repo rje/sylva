@@ -606,7 +606,7 @@ pub fn load_kinds() -> Result<Vec<SpeciesRecipe>> {
     }
     let mut kinds = std::collections::BTreeMap::<_, Vec<SpeciesRecipe>>::new();
     for r in all {
-        kinds.entry((format!("{:?}", r.solver), r.read_tables())).or_default().push(r);
+        kinds.entry(format!("{:?}", r.solver)).or_default().push(r);
     }
     let two = |mut k: Vec<SpeciesRecipe>| {
         let middle = k.len() / 2;
@@ -673,9 +673,9 @@ mod tests {
         for r in load_all_builtin().unwrap() {
             assert!(r.idle_tables().is_empty(), "{}: {:?}", r.id, r.idle_tables());
         }
-        let fir = include_str!("../../../recipes/silver_fir.toml");
-        let wrong = SpeciesRecipe::from_toml(&format!("{fir}\n[broadleaf.leaf]\nveins = [3.0, 1.0, 1.0]\n")).unwrap();
-        assert_eq!(wrong.idle_tables(), ["broadleaf"]);
+        let lotus = include_str!("../../../recipes/sacred_lotus.toml");
+        let wrong = SpeciesRecipe::from_toml(&format!("{lotus}\n[collar]\nacute = true\n")).unwrap();
+        assert_eq!(wrong.idle_tables(), ["collar"]);
     }
 
     #[test]

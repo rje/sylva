@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Porcini (Boletus edulis) (fungi family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/porcini.toml.
+recipe_version = 2
 id = "porcini"
 display_name = "Porcini (Boletus edulis)"
 family = "fungi"
@@ -14,9 +15,7 @@ season = "autumn"
 [growth]
 height = 0.165                    # top of the largest cap (m)
 crown_radius = 0.16
-crown_base = 0.0
 trunk_radius = 0.022
-exposed_roots = 0
 
 [wind]
 sway = 0.0
@@ -39,7 +38,6 @@ leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.1
 leaf_width = 0.05
-twig_length = 0.2
 summer_color = [0.4, 0.3, 0.15]
 spring_color = [0.4, 0.3, 0.15]
 autumn_color = [0.4, 0.3, 0.15]

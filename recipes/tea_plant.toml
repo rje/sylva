@@ -1,6 +1,7 @@
 # Tea Plant (Camellia sinensis). A low, dense, many-stemmed bush kept broad and flat-topped by plucking; glossy ribbed toothed leaves, and nodding white flowers full of yellow stamens in autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/tea_plant.toml.
 
+recipe_version = 2
 id = "tea_plant"
 display_name = "Tea Plant (Camellia sinensis)"
 family = "shrub"
@@ -14,10 +15,7 @@ accent_roughness = 0.5
 [growth]
 height = 1.35                      # target height (m)
 crown_radius = 0.82                # half the width (m)
-crown_base = 0.06                 # share of the height where foliage begins
 trunk_radius = 0.02               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.45                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -40,14 +38,11 @@ leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.066
 leaf_width = 0.027
-twig_length = 0.2                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.03, 0.085, 0.022]
 spring_color = [0.05, 0.125, 0.026]
 autumn_color = [0.028, 0.08, 0.022]
 sss_color = [0.14, 0.28, 0.06]    # light through a leaf
 roughness = 0.22
-twig_color = [0.2, 0.2, 0.07]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

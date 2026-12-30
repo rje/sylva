@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Garden Sage (Salvia officinalis) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_sage.toml.
+recipe_version = 2
 id = "garden_sage"
 display_name = "Garden Sage (Salvia officinalis)"
 family = "shrub"
@@ -13,10 +14,7 @@ accent_roughness = 0.6
 [growth]
 height = 0.37                      # target height (m)
 crown_radius = 0.36                # half the width (m)
-crown_base = 0.08                 # share of the height where foliage begins
 trunk_radius = 0.007              # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.5
 
 [wind]
 sway = 0.05
@@ -39,14 +37,11 @@ leaf_shape = "olive_narrow"
 deciduous = false
 leaf_length = 0.062
 leaf_width = 0.0205
-twig_length = 0.13                # length of a leafy shoot (m)
 summer_color = [0.155, 0.195, 0.12]
 spring_color = [0.165, 0.215, 0.12]
 autumn_color = [0.155, 0.185, 0.12]
 sss_color = [0.34, 0.42, 0.24]
 roughness = 0.85
-twig_color = [0.24, 0.26, 0.17]
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

@@ -1,5 +1,6 @@
 # Sylva Species Recipe — English Lavender (Lavandula angustifolia) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "lavender"
 display_name = "English Lavender (Lavandula angustifolia)"
 family = "herbaceous"             # botanical family taxonomy id
@@ -11,9 +12,7 @@ accent_color = [0.31, 0.17, 0.66] # blossom/fruit/cap accent linear RGB [0..1]
 [growth]
 height = 0.50                     # target height (m)
 crown_radius = 0.38               # target horizontal crown/footprint radius (m)
-crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.008              # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.12                       # how far the plant swings (m)
@@ -35,7 +34,6 @@ leaf_shape = "olive_narrow"       # unused by herbaceous solver (kept for schema
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.040               # individual leaf/blade length (m)
 leaf_width = 0.005                # individual leaf/blade width (m)
-twig_length = 0.4                 # unused by herbaceous solver (kept for schema uniformity)
 summer_color = [0.17, 0.22, 0.135] # summer albedo linear RGB [0..1]
 spring_color = [0.21, 0.28, 0.16] # spring flush linear RGB [0..1]
 autumn_color = [0.19, 0.23, 0.15] # autumn albedo linear RGB [0..1]

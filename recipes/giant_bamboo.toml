@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Giant Bamboo (Phyllostachys bambusoides) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "giant_bamboo"
 display_name = "Giant Bamboo (Phyllostachys bambusoides)"
 family = "grass"                  # botanical family taxonomy id
@@ -9,9 +10,7 @@ default_seed = 6099               # deterministic default RNG seed
 [growth]
 height = 15.0                     # target height (m)
 crown_radius = 2.4                # target horizontal crown/footprint radius (m)
-crown_base = 0.60                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.043              # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.12                       # how far the plant swings (m)
@@ -33,7 +32,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.110               # individual leaf/blade length (m)
 leaf_width = 0.0215               # individual leaf/blade width (m)
-twig_length = 0.6                 # prototype twig length (m)
 summer_color = [0.085, 0.175, 0.042] # summer albedo linear RGB [0..1]
 spring_color = [0.115, 0.220, 0.048] # spring flush linear RGB [0..1]
 autumn_color = [0.092, 0.172, 0.042] # autumn albedo linear RGB [0..1]

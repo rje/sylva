@@ -1,5 +1,6 @@
 # Sylva Species Recipe — English Ivy (Hedera helix) (vine family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "english_ivy"
 display_name = "English Ivy (Hedera helix)"
 family = "vine"                   # botanical family taxonomy id
@@ -9,9 +10,7 @@ default_seed = 5011               # deterministic default RNG seed
 [growth]
 height = 3.2                      # target height (m)
 crown_radius = 1.6                # half the width it covers (m)
-crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.014              # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -34,7 +33,6 @@ leaf_shape = "ivy_lobed"          # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.074               # individual leaf/blade length (m)
 leaf_width = 0.066                # individual leaf/blade width (m)
-twig_length = 0.6                 # prototype twig length (m)
 summer_color = [0.042, 0.100, 0.034] # summer albedo linear RGB [0..1]
 spring_color = [0.055, 0.125, 0.036] # spring flush linear RGB [0..1]
 autumn_color = [0.044, 0.095, 0.034] # autumn albedo linear RGB [0..1]

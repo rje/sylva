@@ -1,6 +1,7 @@
 # Bearded Iris (Iris germanica). Fans of stiff grey-green sword leaves, and branched stems with big violet flowers: three domed upright petals over three hanging ones, each with a yellow beard.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/bearded_iris.toml.
 
+recipe_version = 2
 id = "bearded_iris"
 display_name = "Bearded Iris (Iris germanica)"
 family = "grass"
@@ -13,9 +14,7 @@ season = "spring"
 [growth]
 height = 0.88                      # top of the tallest stem (m)
 crown_radius = 0.22
-crown_base = 0.0
 trunk_radius = 0.0065                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.08
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.42
 leaf_width = 0.034
-twig_length = 0.3
 summer_color = [0.115, 0.19, 0.125]
 spring_color = [0.135, 0.215, 0.12]
 autumn_color = [0.17, 0.21, 0.1]

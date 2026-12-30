@@ -1,6 +1,7 @@
 # ZZ Plant (Zamioculcas zamiifolia). Wands with swollen feet, each one leaf, that lean out to all sides with two rows of polished dark leaflets.
 # Sizes come from the sources in quality/species/zz_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "zz_plant"
 display_name = "ZZ Plant (Zamioculcas zamiifolia)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_roughness = 0.55
 [growth]
 height = 0.86
 crown_radius = 0.5
-crown_base = 0.0
 trunk_radius = 0.012
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -36,7 +35,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.092
 leaf_width = 0.043
-twig_length = 0.3
 summer_color = [0.03, 0.095, 0.02]
 spring_color = [0.03, 0.095, 0.02]
 autumn_color = [0.03, 0.095, 0.02]

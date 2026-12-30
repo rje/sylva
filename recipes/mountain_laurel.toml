@@ -1,6 +1,7 @@
 # Mountain Laurel (Kalmia latifolia). Crooked-stemmed evergreen bush with tufts of glossy narrow leaves under domes of shallow, five-sided, pale pink bowl flowers with ten dark dots.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/mountain_laurel.toml.
 
+recipe_version = 2
 id = "mountain_laurel"
 display_name = "Mountain Laurel (Kalmia latifolia)"
 family = "shrub"                  # botanical family taxonomy id
@@ -13,10 +14,7 @@ season = "summer"
 [growth]
 height = 2.4                      # target height (m)
 crown_radius = 1.35                # target horizontal crown/footprint radius (m)
-crown_base = 0.12                 # normalized height [0..1] where foliage begins
 trunk_radius = 0.036               # radius of a stem at the ground (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
-gnarl = 0.9                      # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "rhododendron_oblong" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.088               # individual leaf length (m)
 leaf_width = 0.031                # individual leaf width (m)
-twig_length = 0.13                # leafy shoot length (m)
 summer_color = [0.05, 0.115, 0.032]
 spring_color = [0.055, 0.125, 0.034]
 autumn_color = [0.05, 0.105, 0.03]
 sss_color = [0.22, 0.38, 0.09]    # backlit translucency linear RGB [0..1]
 roughness = 0.3                  # PBR roughness [0.2..1.0]
-twig_color = [0.2, 0.15, 0.07]   # young shoots linear RGB [0..1]
-leaves_per_prototype = 11         # this year's leaves at the end of a shoot
 
 [nodes]
 grown = "0.35 + 0.65 * age"

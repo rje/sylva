@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Green Alder (Alnus alnobetula) (shrub family)
 # Sizes come from the sources in quality/species/green_alder.toml.
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "green_alder"
 display_name = "Green Alder (Alnus alnobetula)"
 family = "shrub"
@@ -12,10 +13,7 @@ accent_roughness = 0.6          # flowers and fruit
 [growth]
 height = 2.5                      # target height (m)
 crown_radius = 1.65               # half the width (m)
-crown_base = 0.06                 # share of the height where foliage begins
 trunk_radius = 0.024               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.6                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -38,14 +36,11 @@ leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.068
 leaf_width = 0.053
-twig_length = 0.36                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.050, 0.112, 0.030]
 spring_color = [0.10, 0.19, 0.035]
 autumn_color = [0.17, 0.16, 0.04]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.52
-twig_color = [0.16, 0.085, 0.05]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

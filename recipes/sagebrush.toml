@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Desert Sagebrush (Artemisia tridentata) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "sagebrush"
 display_name = "Desert Sagebrush (Artemisia tridentata)"
 family = "shrub"                  # botanical family taxonomy id
@@ -11,10 +12,7 @@ accent_color = [0.45, 0.42, 0.18] # flower heads linear RGB [0..1]
 [growth]
 height = 1.15                     # target height without flower stalks (m)
 crown_radius = 0.52               # target horizontal crown/footprint radius (m)
-crown_base = 0.10                 # normalized height [0..1] where foliage begins
 trunk_radius = 0.023              # radius of a stem at the ground (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
-gnarl = 1.0                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -37,14 +35,11 @@ leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.0185              # individual leaf length (m)
 leaf_width = 0.0058               # individual leaf width (m)
-twig_length = 0.13                # leafy shoot length (m)
 summer_color = [0.30, 0.345, 0.30] # silver-grey felted leaves linear RGB [0..1]
 spring_color = [0.28, 0.35, 0.28] # spring albedo linear RGB [0..1]
 autumn_color = [0.27, 0.32, 0.25] # autumn linear RGB [0..1]
 sss_color = [0.42, 0.46, 0.39]    # backlit translucency linear RGB [0..1]
 roughness = 0.62                  # PBR roughness [0.2..1.0]
-twig_color = [0.30, 0.28, 0.22]   # young shoots linear RGB [0..1]
-leaves_per_prototype = 5          # leaves in a tuft
 
 [nodes]
 grown = "0.35 + 0.65 * age"

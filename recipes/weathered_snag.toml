@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Weathered Standing Snag (Deadwood)
 # Sizes come from the sources in quality/species/weathered_snag.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "weathered_snag"
 display_name = "Weathered Standing Snag (Deadwood)"
 family = "deadwood"
@@ -12,9 +13,7 @@ static = true
 [growth]
 height = 8.4
 crown_radius = 1.6
-crown_base = 0.0
 trunk_radius = 0.18
-exposed_roots = 0
 
 [wind]
 sway = 0
@@ -35,7 +34,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.1
 leaf_width = 0.05
-twig_length = 0.2
 summer_color = [0.2, 0.2, 0.18]
 spring_color = [0.2, 0.2, 0.18]
 autumn_color = [0.2, 0.2, 0.18]

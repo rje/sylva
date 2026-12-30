@@ -173,8 +173,7 @@ pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
 
 pub fn generate_as(r: &SpeciesRecipe, seed: u64, season: sylva_core::Season, opts: MeshOptions) -> GeneratedAsset {
     let r = &r.individual(seed);
-    let graph = sylva_growth::grow_plant(r, seed, r.age, season);
-    sylva_mesh::mesh_plant(graph, r, season, opts, 0.0)
+    sylva_mesh::plant(r, seed, r.age, season, opts)
 }
 
 /// Names in the recipe's `[individuals]` that its builder never asks for, in any season: misspelt, or meant for another builder.

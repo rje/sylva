@@ -39,7 +39,7 @@ To build it yourself: `cargo build --release`.
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | Clean copy | A fresh clone of 1.0.0 builds in 4 minutes; drawing, making a new species and exporting by the steps above work. The test suite passes in the working copy: 178 tests |
 | USD | `usdchecker` is run by hand, not for every version |
-| Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants |
+| Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants. Measured for 1.1.0; all plants were rebuilt as graphs since, and [the known flaws](quality/KNOWN_FLAWS.md) say which of them were checked again |
 | Repeatable (gate 3) | The six main species: two runs, 260 files, identical |
 | Speed | The 60 main plants export in 6.4 minutes on a laptop, with every detail level and compressed 2K textures |
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |

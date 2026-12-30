@@ -268,7 +268,7 @@ pub fn leaf(name: &str, rng: &mut LineageRng, length: f32, width: f32, lobes: f3
         m.indices.extend(if up { [a, b, c] } else { [a, c, b] });
     }
     m.recompute_normals();
-    crate::leaf_mesh::add_petiole(
+    add_petiole(
         &mut m,
         stalk,
         (width * 0.022).clamp(0.0008, 0.0028),
@@ -276,6 +276,37 @@ pub fn leaf(name: &str, rng: &mut LineageRng, length: f32, width: f32, lobes: f3
         l.uv[1],
     );
     Some(m)
+}
+
+/// Closed 3-sided petiole from inside the twig to just past the blade base (8 triangles), textured with one point.
+fn add_petiole(m: &mut MeshData, len: f32, r0: f32, color: Vec3, uv: Vec2) {
+    if len < 0.002 {
+        return;
+    }
+    let b = m.positions.len() as u32;
+    for (z, r, end) in [(-0.002, r0, -0.5), (len * 1.06, r0 * 0.7, 0.5)] {
+        for k in 0..3 {
+            let a = k as f32 * PI * 2.0 / 3.0;
+            let d = Vec3::new(a.cos(), a.sin(), 0.0);
+            push_vert(m, d * r + Vec3::Z * z, uv, color, 0.7);
+            // Rounded over the ends, so that the caps are lit from their own side.
+            *m.normals.last_mut().unwrap() = (d + Vec3::Z * end).normalize();
+        }
+    }
+    for k in 0..3u32 {
+        let n = (k + 1) % 3;
+        m.indices.extend_from_slice(&[b + k, b + n, b + 3 + n, b + k, b + 3 + n, b + 3 + k]);
+    }
+    m.indices.extend_from_slice(&[b, b + 2, b + 1, b + 3, b + 4, b + 5]);
+}
+
+fn push_vert(m: &mut MeshData, p: Vec3, uv: Vec2, c: Vec3, wind: f32) {
+    m.positions.push(p);
+    m.normals.push(Vec3::Y);
+    m.uvs.push(uv);
+    m.colors.push(c);
+    m.wind_weights.push(wind);
+    m.mat_ids.push(1);
 }
 
 /// A long narrow leaflet, from its foot (0) to its tip (1), as cross-sections in order.

@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Ember Tree (invented)
 # Sizes come from the sources in quality/species/ember_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "ember_tree"
 display_name = "Ember Tree (invented)"
 family = "succulent"
@@ -11,9 +12,7 @@ accent_roughness = 0.9
 [growth]
 height = 6.6
 crown_radius = 2.4
-crown_base = 0.0
 trunk_radius = 1.05
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -34,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 1.1
 leaf_width = 0.17
-twig_length = 2.2
 summer_color = [0.45, 0.43, 0.41]
 spring_color = [0.55, 0.54, 0.52]
 autumn_color = [0.4, 0.38, 0.36]

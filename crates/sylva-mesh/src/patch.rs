@@ -24,7 +24,7 @@ pub(crate) fn build(recipe: &SpeciesRecipe, params: &PatchParams, seed: u64, sea
             let seed = first + k;
             // Only the first one's textures are used.
             let opts = if k == 0 { opts } else { MeshOptions { texture_res: 128, ..opts } };
-            crate::mesh_plant(PlantGraph { species_seed: seed, ..Default::default() }, &one.individual(seed), season, opts.without_lods(), 0.0)
+            crate::plant(&one.individual(seed), seed, one.age, season, opts.without_lods())
         })
         .collect();
     let wide: Vec<f32> = plants.iter().map(spread).collect();

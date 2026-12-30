@@ -1,6 +1,7 @@
 # Betel Palm (Areca catechu). A very slim, straight, pale-ringed stem, a smooth green crownshaft and a small dense crown of broad-ribboned leaves, with bunches of egg-shaped orange nuts below it.
 # Sizes come from the sources in quality/species/betel_palm.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "betel_palm"
 display_name = "Betel Palm (Areca catechu)"
 family = "palm"
@@ -12,9 +13,7 @@ accent_roughness = 0.5
 [growth]
 height = 12.5                      # top of the grown plant (m)
 crown_radius = 1.7
-crown_base = 0.0
 trunk_radius = 0.07
-exposed_roots = 0
 
 [wind]
 sway = 0.09
@@ -34,7 +33,6 @@ leaf_shape = "willow_lanceolate" # only names the texture
 deciduous = false
 leaf_length = 0.6
 leaf_width = 0.052
-twig_length = 1.0
 summer_color = [0.045, 0.11, 0.026]
 spring_color = [0.045, 0.11, 0.026]
 autumn_color = [0.045, 0.11, 0.026]

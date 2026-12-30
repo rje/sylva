@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Creeping Thistle (Cirsium arvense) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "creeping_thistle"
 display_name = "Creeping Thistle (Cirsium arvense)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.95                      # top of the tallest stem (m)
 crown_radius = 0.28
-crown_base = 0.0
 trunk_radius = 0.0034                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.09
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.135
 leaf_width = 0.04
-twig_length = 0.3
 summer_color = [0.07, 0.13, 0.04]
 spring_color = [0.08, 0.15, 0.04]
 autumn_color = [0.24, 0.17, 0.075]

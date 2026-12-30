@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Silver Vase Bromeliad (Aechmea fasciata)
 # Sizes come from the sources in quality/species/tank_bromeliad.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "tank_bromeliad"
 display_name = "Silver Vase Bromeliad (Aechmea fasciata)"
 family = "succulent"
@@ -11,9 +12,7 @@ accent_roughness = 0.6
 [growth]
 height = 0.52
 crown_radius = 0.27
-crown_base = 0.0
 trunk_radius = 0.02
-exposed_roots = 0
 
 [wind]
 sway = 0
@@ -36,7 +35,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.42
 leaf_width = 0.062
-twig_length = 0.84
 summer_color = [0.115, 0.165, 0.095]
 spring_color = [0.115, 0.165, 0.095]
 autumn_color = [0.115, 0.165, 0.095]

@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Oilseed Rape (Brassica napus) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/oilseed_rape.toml.
+recipe_version = 2
 id = "oilseed_rape"
 display_name = "Oilseed Rape (Brassica napus)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 1.18                      # top of the tallest stem (m)
 crown_radius = 0.3
-crown_base = 0.0
 trunk_radius = 0.0078                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.08
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.27
 leaf_width = 0.112
-twig_length = 0.3
 summer_color = [0.068, 0.135, 0.075]
 spring_color = [0.078, 0.15, 0.078]
 autumn_color = [0.068, 0.135, 0.07]

@@ -77,7 +77,7 @@ pub(super) fn stems(plant: &mut Plant, out: &Thing) {
 
 /// Puts the whole thing into the plant, limb by limb.
 pub(super) fn put(plant: &mut Plant, out: &Thing, age: f32) {
-    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false, plumb: false };
+    let whole = Copied { piece: Arc::new(out.clone()), name: "Body".into(), at: Vec3::ZERO, turn: Quat::IDENTITY, size: Vec3::ONE, tint: 0.0, still: false, plumb: false, seat: None };
     let mut items = Vec::new();
     list(std::slice::from_ref(&whole), None, &mut items);
     let mut used: HashMap<*const Thing, usize> = HashMap::new();

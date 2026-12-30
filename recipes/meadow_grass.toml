@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Meadow Grass Clump (Festuca) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "meadow_grass"
 display_name = "Meadow Grass Clump (Festuca)"
 family = "grass"                  # botanical family taxonomy id
@@ -9,9 +10,7 @@ default_seed = 6011               # deterministic default RNG seed
 [growth]
 height = 0.90                     # target height (m)
 crown_radius = 0.085               # target horizontal crown/footprint radius (m)
-crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.0013               # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.12                       # how far the plant swings (m)
@@ -34,7 +33,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.24                # individual leaf/blade length (m)
 leaf_width = 0.0055                 # individual leaf/blade width (m)
-twig_length = 0.4                 # prototype twig length (m)
 summer_color = [0.095, 0.185, 0.042] # summer albedo linear RGB [0..1]
 spring_color = [0.15, 0.28, 0.055] # spring flush linear RGB [0..1]
 autumn_color = [0.46, 0.36, 0.09] # autumn albedo linear RGB [0..1]

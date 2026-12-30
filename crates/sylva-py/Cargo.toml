@@ -16,7 +16,6 @@ crate-type = ["cdylib"]
 anyhow = "1"
 pyo3 = { version = "0.30", features = ["extension-module"] }
 sylva-core = { path = "../sylva-core" }
-sylva-growth = { path = "../sylva-growth" }
 sylva-mesh = { path = "../sylva-mesh" }
 sylva-species = { path = "../sylva-species" }
 sylva-usd = { path = "../sylva-usd" }

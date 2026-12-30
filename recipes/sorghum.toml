@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Sorghum (Sorghum bicolor) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/sorghum.toml.
+recipe_version = 2
 id = "sorghum"
 display_name = "Sorghum (Sorghum bicolor)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 1.32                      # top of the tallest stem (m)
 crown_radius = 0.45
-crown_base = 0.0
 trunk_radius = 0.0105                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.08
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.64
 leaf_width = 0.0575
-twig_length = 0.3
 summer_color = [0.05, 0.108, 0.034]
 spring_color = [0.065, 0.14, 0.034]
 autumn_color = [0.062, 0.108, 0.034]

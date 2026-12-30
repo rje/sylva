@@ -182,8 +182,7 @@ mod tests {
     /// A slab of so many layers of level leaves, one above the other, each two metres wide.
     fn slab(leaves: usize) -> GeneratedAsset {
         let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../recipes/amanita_mushroom.toml")).unwrap();
-        let graph = sylva_growth::grow_plant(&recipe, 1, recipe.age, recipe.season);
-        let mut a = crate::mesh_plant(graph, &recipe, recipe.season, crate::MeshOptions::DRAFT, 0.0);
+        let mut a = crate::plant(&recipe, 1, recipe.age, recipe.season, crate::MeshOptions::DRAFT);
         (a.skeleton_mesh, a.prototypes, a.graph.organs) = Default::default();
         for i in 0..leaves {
             for k in 0..400 {

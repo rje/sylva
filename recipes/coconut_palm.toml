@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Coconut Palm (Cocos nucifera) (palm family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "coconut_palm"
 display_name = "Coconut Palm (Cocos nucifera)"
 family = "palm"                   # botanical family taxonomy id
@@ -10,10 +11,7 @@ accent_color = [0.62, 0.52, 0.26] # blossom/fruit/cap accent linear RGB [0..1]
 [growth]
 height = 15.0                     # target height (m)
 crown_radius = 4.3                # target horizontal crown/footprint radius (m)
-crown_base = 0.72                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.13               # trunk radius above the swollen foot (m)
-trunk_lean = [0.24, 0.0, 0.06]    # how far the crown stands from above the foot, as a share of the height
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.28                       # how far the plant swings (m)
@@ -33,7 +31,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.78                # leaflet length (m)
 leaf_width = 0.042                # leaflet width (m)
-twig_length = 1.0                 # prototype twig length (m)
 summer_color = [0.082, 0.145, 0.028] # summer albedo linear RGB [0..1]
 spring_color = [0.092, 0.160, 0.031] # spring flush linear RGB [0..1]
 autumn_color = [0.084, 0.142, 0.029] # autumn albedo linear RGB [0..1]

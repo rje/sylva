@@ -25,13 +25,14 @@ pub enum NodeInput {
 
 /// The operations that make and change things, and their inputs. `@` marks an input that takes a thing, `=` one that takes a word;
 /// all others take values. Every block also takes `when`.
-pub const OPS: [(&str, &[&str]); 18] = [
+pub const OPS: [(&str, &[&str]); 19] = [
     ("line", &["length", "steps", "rise", "veer", "start", "shift", "thick", "count", "wide", "low", "twist", "toward", "pull", "until", "@from", "way", "high", "stop"]),
     ("curve", &["through", "thick", "steps"]),
     ("project", &["@on", "along", "round", "side", "steps", "count", "thick"]),
     ("reach", &["@from", "@to", "thick", "split", "crook", "step", "low"]),
+    ("grow", &["@from", "@to", "step", "see", "near", "toward", "flat", "crook", "where", "sprout", "thick", "shoulder", "ease", "keep"]),
     ("points", &["@on", "at", "count", "spacing", "apart", "where", "from", "face"]),
-    ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section"]),
+    ("sweep", &["@line", "radius", "angle", "sides", "rings", "step", "panels", "dome", "open", "pace", "section", "join"]),
     ("revolve", &["@line", "radius", "angle", "sides", "panels", "thick", "open"]),
     ("sheet", &["@line", "left", "right", "fold", "across", "=scan", "ear", "back", "mirror", "columns", "pace", "ahead", "lift", "rings", "cuts", "cut", "gap", "tips", "droop"]),
     ("bend", &["@what", "@along"]),

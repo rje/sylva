@@ -18,8 +18,7 @@ use anyhow::Result;
 use glam::Vec3;
 use image::{Rgba, RgbaImage};
 use sylva_core::{GeneratedAsset, Season, SpeciesRecipe};
-use sylva_growth::grow_plant;
-use sylva_mesh::{mesh_plant, MeshOptions};
+use sylva_mesh::{plant, MeshOptions};
 
 use look::{across, frame, Look};
 
@@ -99,8 +98,7 @@ pub fn render_season_strip(
     let settings = RenderSceneSettings::default();
 
     // Compute camera ONCE from Summer so all 4 panels align pixel-for-pixel!
-    let sum_g = grow_plant(recipe, seed, recipe.age, Season::Summer);
-    let sum_asset = mesh_plant(sum_g, recipe, Season::Summer, MeshOptions::HERO.without_lods(), 0.0);
+    let sum_asset = plant(recipe, seed, recipe.age, Season::Summer, MeshOptions::HERO.without_lods());
     let look = Look::new(&sum_asset);
     let cam = frame(look.all(), look.corner());
 
@@ -108,8 +106,7 @@ pub fn render_season_strip(
         let asset = if season == Season::Summer {
             sum_asset.clone()
         } else {
-            let g = grow_plant(recipe, seed, recipe.age, season);
-            mesh_plant(g, recipe, season, MeshOptions::HERO.without_lods(), 0.0)
+            plant(recipe, seed, recipe.age, season, MeshOptions::HERO.without_lods())
         };
         let gpu = renderer.upload_asset(&asset);
         let mut img = renderer.render_to_image(&gpu, &cam, tile, tile, &settings)?;
@@ -147,8 +144,7 @@ pub fn render_seed_strip(
         .iter()
         .map(|&seed| {
             let recipe = &recipe.individual(seed);
-            let g = grow_plant(recipe, seed, recipe.age, recipe.season);
-            mesh_plant(g, recipe, recipe.season, MeshOptions::HERO.without_lods(), 0.0)
+            plant(recipe, seed, recipe.age, recipe.season, MeshOptions::HERO.without_lods())
         })
         .collect();
     // One camera for every tile, so differences in size show.

@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Big Bluestem (Andropogon gerardi) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/big_bluestem.toml.
+recipe_version = 2
 id = "big_bluestem"
 display_name = "Big Bluestem (Andropogon gerardi)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 1.75                      # top of the tallest stem (m)
 crown_radius = 0.45
-crown_base = 0.0
 trunk_radius = 0.0026                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.16
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.38
 leaf_width = 0.0082
-twig_length = 0.3
 summer_color = [0.085, 0.15, 0.062]
 spring_color = [0.085, 0.175, 0.075]
 autumn_color = [0.33, 0.125, 0.05]

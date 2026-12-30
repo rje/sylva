@@ -1,6 +1,7 @@
 # Common Morning Glory (Ipomoea purpurea). Thin hairy stems that wind up a garden stake, the part named post, soft heart-shaped leaves, and wide purple funnels with a white throat and five redder rays.
 # Sizes come from the sources in quality/species/common_morning_glory.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "common_morning_glory"
 display_name = "Common Morning Glory (Ipomoea purpurea)"
 family = "herbaceous"
@@ -12,9 +13,7 @@ accent_roughness = 0.55
 [growth]
 height = 2.35
 crown_radius = 0.34
-crown_base = 0.0
 trunk_radius = 0.012
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -34,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = true
 leaf_length = 0.098
 leaf_width = 0.094
-twig_length = 0.3
 summer_color = [0.06, 0.135, 0.034]
 spring_color = [0.08, 0.17, 0.04]
 autumn_color = [0.2, 0.2, 0.05]

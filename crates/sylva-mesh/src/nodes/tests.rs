@@ -215,8 +215,7 @@ fn parts_stay_on_their_limbs_in_a_gale() {
     ];
     for text in texts {
         let recipe = SpeciesRecipe::from_toml(text).unwrap();
-        let graph = PlantGraph { species_seed: recipe.default_seed, ..Default::default() };
-        let a = crate::mesh_plant(graph, &recipe, Season::Summer, crate::MeshOptions::hero_with_tex(64).without_lods(), 0.0);
+        let a = crate::plant(&recipe, recipe.default_seed, recipe.age, Season::Summer, crate::MeshOptions::hero_with_tex(64).without_lods());
         let block = a.wind.block();
         let pose = Pose::at_limit(&block, Wind { dir: Vec3::X, speed: 19.0, time: 3.0, delay: 0.0, size: 1.0, gain: 1.0, seed: 2 });
         let go = |p: Vec3, by: Address| move_point(Point { pos: p, nrm: Vec3::Y, tan: Vec3::X }, by.attributes(), &pose).pos;
@@ -413,4 +412,27 @@ fn fitted_lines_are_as_wide_as_asked() {
     let held = g("wide = 0.1\nsqueeze = [0.5, 2]\nlow = 0.01\nstop = \"(t > 0.3) * (y < 0.01)\"");
     assert!(far(&held) <= 0.1 + 1e-3);
     assert!(held.lines.iter().all(|l| l.at[0].y < 0.0 && l.at[2..].iter().all(|p| p.y >= 0.01 - 1e-5)));
+}
+
+#[test]
+fn a_grown_line_can_be_kept_whole() {
+    let grown = |keep: u32| {
+        // All the goals lie to one side of the lower half of the post.
+        let t = thing(&format!("post = {{ op = \"line\", length = 4, rise = 90, steps = 16 }}\ngoals = {{ op = \"points\", count = 60, at = {{ x = \"rand(1, 3)\", y = \"rand(1, 2)\", z = \"rand(-1, 1)\" }} }}\nout = {{ op = \"grow\", from = \"@post\", to = \"@goals\", step = 0.2, see = 5, near = 0.2, thick = 0.02, keep = {keep} }}")).unwrap();
+        assert!(t.lines.len() > 5, "{} lines", t.lines.len());
+        t.lines[0].at.last().unwrap().distance(Vec3::Y * 4.0)
+    };
+    assert!(grown(1) < 0.3, "the post ends {} m from its top", grown(1));
+    assert!(grown(0) > 0.5, "without `keep` it goes where most goals are");
+}
+
+#[test]
+fn a_thinner_crown_has_fewer_twigs_on_the_same_branches() {
+    let mut r = SpeciesRecipe::from_toml(include_str!("../../../../recipes/silver_birch.toml")).unwrap();
+    let full = crate::skeleton(&r, r.default_seed, 0.5, Season::Summer);
+    r.foliage.canopy_density = 0.5;
+    let thin = crate::skeleton(&r, r.default_seed, 0.5, Season::Summer);
+    assert_eq!(thin.branches.pos, full.branches.pos);
+    let share = thin.organs.len() as f32 / full.organs.len() as f32;
+    assert!((0.4..0.6).contains(&share), "{share}");
 }

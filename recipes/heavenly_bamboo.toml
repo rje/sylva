@@ -1,6 +1,7 @@
 # Heavenly Bamboo (Nandina domestica). Unbranched canes in a clump, each topped by layers of airy, twice to three times divided leaves; upright sprays of red berries in winter.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/heavenly_bamboo.toml.
 
+recipe_version = 2
 id = "heavenly_bamboo"
 display_name = "Heavenly Bamboo (Nandina domestica)"
 family = "shrub"
@@ -14,9 +15,7 @@ season = "winter"
 [growth]
 height = 1.75                     # top of the tallest spray (m)
 crown_radius = 0.6
-crown_base = 0.4
 trunk_radius = 0.0065
-exposed_roots = 0
 
 [wind]
 sway = 0.08
@@ -38,7 +37,6 @@ leaf_shape = "olive_narrow"       # only names the texture
 deciduous = false
 leaf_length = 0.058               # one leaflet (m)
 leaf_width = 0.0185
-twig_length = 0.3
 summer_color = [0.05, 0.12, 0.035]
 spring_color = [0.12, 0.13, 0.04]
 autumn_color = [0.12, 0.085, 0.03]

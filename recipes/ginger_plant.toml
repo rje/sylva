@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Ginger (Zingiber officinale) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/ginger_plant.toml.
+recipe_version = 2
 id = "ginger_plant"
 display_name = "Ginger (Zingiber officinale)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.85                      # top of the tallest stem (m)
 crown_radius = 0.38
-crown_base = 0.0
 trunk_radius = 0.0068                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.1
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.235
 leaf_width = 0.0195
-twig_length = 0.3
 summer_color = [0.05, 0.14, 0.026]
 spring_color = [0.1, 0.22, 0.04]
 autumn_color = [0.3, 0.3, 0.07]

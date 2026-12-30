@@ -1,6 +1,7 @@
 # Shagbark Hickory (Carya ovata). Tall oval tree with grey bark in long loose plates that curl away from the trunk; leaves of five leaflets, the end three largest; round green nuts.
 # Sizes come from the sources in quality/species/shagbark_hickory.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "shagbark_hickory"
 display_name = "Shagbark Hickory (Carya ovata)"
 family = "broadleaf"
@@ -12,9 +13,7 @@ accent_roughness = 0.7
 [growth]
 height = 22.0
 crown_radius = 4.8
-crown_base = 0.0
 trunk_radius = 0.28
-exposed_roots = 0
 
 [wind]
 sway = 0.12
@@ -34,7 +33,6 @@ leaf_shape = "birch_serrate"       # only names the texture
 deciduous = true
 leaf_length = 0.17
 leaf_width = 0.075
-twig_length = 0.4
 summer_color = [0.062, 0.135, 0.032]
 spring_color = [0.10, 0.20, 0.045]
 autumn_color = [0.50, 0.30, 0.035]

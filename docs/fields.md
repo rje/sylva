@@ -25,11 +25,8 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `growth` | [GrowthParams](#growthparams) |  |  |
 | `bark` | [BarkParams](#barkparams) |  |  |
 | `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
-| `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
-| `broadleaf` | [BroadleafForm](#broadleafform) |  | How a broadleaf tree differs from an oak. |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
 | `foliage` | [FoliageParams](#foliageparams) |  |  |
-| `conifer` | [ConiferParams](#coniferparams) |  |  |
 | `variant` | text |  |  |
 | `static` | true or false |  | Never moves: exported without bones, wind and seasonal tint. |
 | `wind` | [WindParams](#windparams) |  | Suggested motion for engines with a simple wind shader, passed on in the manifest. |
@@ -44,10 +41,8 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 
 ### GrowthSolver
 
-- `"palubicki_self_org"`
-- `"conifer_whorled"`
-- `"excurrent"`: One leader, tiers of boughs, hanging twigs (spruce, fir, larch).
-- `"decurrent"`: A short trunk dissolving into a spreading crown (oak, lime).
+- `"decurrent"`: A tree with a trunk that parts into a spreading crown.
+- `"excurrent"`: A tree with one leader.
 - `"palm"`
 - `"fern"`
 - `"shrub"`
@@ -106,25 +101,9 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 |---|---|---|---|
 | `height` | number |  | Total approximate mature height in meters. |
 | `crown_radius` | number |  | Approximate crown horizontal radius in meters. |
-| `crown_base` | number |  | Fraction of trunk height before main crown limbs begin. |
-| `trunk_radius` | number |  | Trunk base radius in meters (overridden/blended by Pipe Model). |
-| `pipe_exponent` | number | `2.25` | Pipe model exponent (typically 2.1 - 2.4). |
+| `trunk_radius` | number |  | Trunk base radius in meters. |
 | `root_flare` | number | `0.42` | Root buttress flare multiplier (0 = none, 0.55 = classic oak). |
 | `flare_lobes` | whole number | `6` | Number of harmonic buttress flutes around the base. |
-| `apical_dominance` | number | `0.56` | Apical dominance lambda for Extended Borchert-Honda (higher = taller leader). |
-| `phototropism` | number | `0.35` | Upward light-seeking bias. |
-| `gravitropism` | number | `0.12` | Gravity pull (+ = upward anti-gravity, - = downward weeping). |
-| `gnarl` | number | `0.38` | Trunk/limb crookedness and organic gnarl. |
-| `branch_angle_deg` | number | `44.0` | Lateral fork angle from parent in degrees. |
-| `branch_angle_var_deg` | number | `14.0` | Variation around fork angle in degrees. |
-| `epochs` | whole number | `10` | Number of self-organizing growth epochs. |
-| `max_branches` | whole number | `420` | Target maximum branch count for growth budget. |
-| `max_order` | whole number | `4` | Maximum branch hierarchy order. |
-| `self_prune_light` | number | `0.22` | Light threshold below which interior buds abort (creates natural sky holes). |
-| `trunk_lean` | 3 numbers |  | Slight lean vector (e.g., willow leaning over water). |
-| `pendulous_whips` | number |  | Adds drooping whip shoots (weeping willow, pendulous silver birch). |
-| `whip_length` | number | `3.6` | Average whip length in meters when `pendulous_whips > 0`. |
-| `exposed_roots` | whole number | `5` | Exposed root tendrils flaring out at base. |
 
 ### BarkParams
 
@@ -168,28 +147,6 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 | `second_order` | true or false | `false` | Whether second-order branches near the trunk are sculpted into the boughs they grow on. |
 | `upper` | [CollarUpper](#collarupper) |  | A second sculpted piece round the boughs higher up. |
 
-### CrownParams
-
-The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the top and the lift of the limbs' ends are in `conifer`. A `tiered` crown uses none of the other fields.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `habit` | [CrownHabit](#crownhabit) | `"tiered"` |  |
-| `rise` | 2 numbers | `[10.0, 50.0]` | Angle above level at which the lowest and the highest limbs of a full-grown tree leave the trunk, in degrees. |
-| `widest` | number | `0.35` | Where the crown is widest, as a share of its own height. |
-| `bare_when_young` | number | `0.05` | Share of a young tree's trunk that has no limbs; `conifer.bare_lower_fraction` is that of a full-grown one. |
-| `cushion` | number | `0.30` | Radius of a cushion of foliage in an `open` crown, as a share of the length of the limb that carries it. |
-| `needles` | [NeedleForm](#needleform) |  | Needles and scale leaves of conifer twigs |
-
-### BroadleafForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `crown` | [CrownForm](#crownform) |  | Lengths are shares of the tree's height or of its crown's radius. |
-| `twig` | [TwigForm](#twigform) |  | Slender or hanging twigs with leaves all along them; if absent, crooked ones with leaves bunched at their ends. |
-| `leaf` | [LeafForm](#leafform) |  | The leaves of `twig`. |
-| `fruit` | list of [FruitForm](#fruitform) |  | Flowers and fruit of `twig`. |
-
 ### FoliageParams
 
 | Field | Takes | Default | Meaning |
@@ -199,31 +156,14 @@ The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the
 | `veins` | [VeinStyle](#veinstyle) |  | How the picture of a leaf shows its veins, for leaves that a node graph makes. |
 | `side_veins` | 3 numbers |  | Side veins in the picture of a leaf: pairs, how much they lean forward, and their strength. On an ivy leaf the third is how pale the veins are, from 0 to 1. |
 | `deciduous` | true or false | `false` | Whether this species sheds leaves in winter (false for evergreen conifers). |
-| `prototype_count` | whole number | `0` | Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended). |
-| `leaves_per_prototype` | whole number | `0` | Leaves or needle clusters per twig prototype; for `excurrent` trees, needles per metre of shoot. |
 | `leaf_length` | number | `0.08` | Individual leaf/needle length in meters. |
 | `leaf_width` | number | `0.04` | Individual leaf width in meters. |
-| `twig_length` | number | `0.30` | Prototype twig overall length in meters. |
-| `twig_color` | 3 numbers |  | Bark of the youngest wood; the upper bark colour if absent. |
-| `canopy_density` | number | `1.0` | Instance density multiplier across terminal sockets. |
+| `canopy_density` | number | `1.0` | Share of its twigs that a tree keeps, from 0.1 to 1. |
 | `summer_color` | 3 numbers | `[0.22, 0.36, 0.14]` | Base summer foliage RGB. |
 | `spring_color` | 3 numbers | `[0.28, 0.44, 0.16]` | Spring fresh-shoot RGB. |
 | `autumn_color` | 3 numbers | `[0.42, 0.24, 0.08]` | Autumn senescence RGB. |
 | `sss_color` | 3 numbers | `[0.36, 0.52, 0.18]` | Backlit subsurface scattering tint RGB. |
 | `roughness` | number | `0.52` | After `sss_color`. |
-| `cone_chance` | number | `0.0` | Optional cone count ratio on conifer shoots (0 = none). |
-
-### ConiferParams
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `whorl_tiers` | whole number |  | Number of vertical whorl tiers along the live crown. |
-| `branches_per_whorl` | whole number |  | Branches per whorl (base count, jittered ±1). |
-| `crown_shape` | number |  | Envelope shape exponent: 1.0 = cone (spruce), 0.35 = flat-topped umbrella (scots pine). |
-| `droop_deg` | number |  | Downward droop angle of mid/lower whorls (degrees). |
-| `tip_upturn` | number |  | Phototropic upward curl at limb tips. |
-| `bare_lower_fraction` | number |  | Fraction of lower trunk with bare dead-branch stubs. |
-| `dead_stub_count` | whole number |  | Number of short deadwood stub branches along bare lower bole. |
 
 ### WindParams
 
@@ -355,134 +295,6 @@ A second sculpted piece round the boughs above the base.
 | `blend` | 3 numbers | `[1.85, 0.11, 0.24]` | Width of the blend between bough and trunk: share of the bough's radius, least and most in metres. |
 | `cell` | number | `0.028` | Size of the sculpting grid's cells in metres. |
 
-### CrownHabit
-
-- `"tiered"`: Rings of boughs that rise near the top and sag with age, twigs hanging from them (spruce, fir).
-- `"open"`: Rings of limbs when young; later a few crooked limbs, each holding up cushions of foliage (pine, cedar).
-- `"columnar"`: Thin limbs that run up beside the trunk, covered in upright tufts (columnar cypress, juniper).
-
-### NeedleForm
-
-Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a pine or a cypress, as the leaf shape says.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `flat` | number | `0.0` | 0 = all round the shoot, 1 = combed into two flat ranks; for scale leaves, shoots that fork in one plane. |
-| `opposite` | true or false | `false` | Needles and side shoots stand in opposite pairs, each pair a quarter turn from the last unless they are combed flat. |
-| `under` | 3 numbers |  | Colour of the underside of needles whose two sides differ. |
-| `bundle` | whole number | `0` | Needles that spring from one point; 0 = one, or two on a pine. |
-| `gap` | number | `0.01` | Distance between those points along the shoot (m); not used by pines. |
-| `spur` | number | `0.0` | Length of the spurs that carry them (m); 0 = they ring the shoot itself. |
-| `cone` | [ConeForm](#coneform) | `"hanging"` | After `spur`. |
-| `cones_from` | number | `0.62` | Height in the crown from which cones grow, as a share. |
-
-### CrownForm
-
-Lengths are shares of the tree's height or of its crown's radius.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `fork` | number | `0.62` | Height at which the trunk first forks, as a share of `growth.crown_base`. |
-| `trunks` | [whole number; 2] | `[1, 1]` | Fewest and most trunks that rise from one foot, spreading apart; `limbs` counts those of all of them. |
-| `part` | number | `0.02` | Height at which they part, as a share of the plant's; 0 = in the ground, so that each has a foot of its own. |
-| `leader` | number | `0.0` | Share of the height up to which one leading stem runs through the crown; 0 = the trunk dissolves into limbs. |
-| `taper` | number | `0.0` | How much thinner than the area rule the stem gets on its way to the top. |
-| `limbs` | [whole number; 2] | `[5, 7]` | Fewest and most main limbs. |
-| `limb_gap` | [whole number; 2] | `[1, 2]` | Fewest and most steps of the stem between two limbs, where it has no `leader`. |
-| `limb_rise` | 2 numbers | `[0.30, 1.1]` | Slope of the lowest limb where it leaves the stem, and how much steeper the topmost is. |
-| `limb_reach` | 2 numbers | `[0.42, 0.60]` | Least and most length of the lowest limb. |
-| `limb_taper` | number | `0.35` | How much shorter than that the topmost limb is. |
-| `limb_lift` | number | `0.05` | Lift at every step: more of it keeps limbs steep for longer. |
-| `limb_hold` | number | `0.20` | A limb that points lower than this rises again. |
-| `arch` | number | `0.0` | How far limbs and branches bend over toward the rim of the crown. |
-| `level` | number | `0.0` | How level outer branches and twigs lie: 0 = as they grow, 1 = flat. |
-| `belt` | number | `0.36` | Height of the widest part of the crown, as a share of its depth. |
-| `dome` | number | `0.42` | Roundness: below 0.5 the crown is a full dome, above it a cone or spindle. |
-| `billows` | whole number | `26` | The crown is heaped up from this many billows of foliage. |
-| `billow_size` | 2 numbers | `[0.17, 0.36]` | Least and most radius of a billow. |
-| `billow_flat` | number | `1.0` | Height of a billow against its width: well below 1 the foliage lies in tiers. |
-| `gaps` | number | `0.0` | Share of the billows that are missing and leave sky between the others. |
-| `inner` | number | `0.16` | Foliage inside the crown, against that in its billows. |
-| `skirt` | 2 numbers | `[1.6, 1.05]` | Lowest leafy wood in units of `growth.crown_base`: beside the stem, and how much lower at the rim. |
-| `tip_radius` | number | `0.0065` | Radius of the thinnest branches (m). |
-| `strands` | whole number | `0` | Strands of wood that wind up round the lower trunk, as on old olives. |
-| `strand_twist` | number | `1.6` | Turn of the strands between the ground and the fork, in radians. |
-| `props` | [PropForm](#propform) |  | Roots in the air that prop up trunk and limbs. |
-| `legs` | [LegForm](#legform) |  | A trunk that stands on several legs with air between them. |
-| `bowl` | number | `0.0` | Hollows the crown from above: 0 = a dome, near 1 = a thin layer of foliage lying in a bowl, highest at the rim and open in the middle. |
-
-### TwigForm
-
-Twigs with leaves along them. `foliage.leaves_per_prototype` counts leaves per metre of shoot.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `hanging` | number | `0.0` | Share of the twigs of a grown tree that are whips, hanging straight down. |
-| `whip` | number | `3.0` | Length of the longest whips, in units of `foliage.twig_length`. |
-| `clear` | 2 numbers | `[0.3, 1.5]` | Least and most height above the ground at which a long whip ends (m). |
-| `whip_shoots` | whole number | `3` | Side shoots of a whip. |
-| `shoots` | whole number | `5` | Side shoots of an ordinary twig. |
-| `shoot_length` | 2 numbers | `[0.25, 0.5]` | Least and most length of a side shoot as a share of its twig or, on whips, of `foliage.twig_length`. |
-| `radius` | 2 numbers | `[0.0035, 0.0012]` | Radius at the foot and at the tip (m). |
-| `wander` | number | `0.12` | How much shoots wander from a straight line. |
-| `opposite` | true or false | `false` | Leaves and side shoots stand in opposite pairs, otherwise one by one. |
-| `leaf_angle` | number | `50.0` | Angle between leaf and shoot in degrees. |
-| `leaf_hang` | number | `0.2` | 0 = leaves are held out from the shoot, 1 = they dangle. |
-| `flat` | number | `0.5` | 0 = leaves and side shoots all round the shoot, 1 = all in one plane. |
-| `bunched` | number | `0.0` | 0 = leaves stand all along the shoot, 1 = crowded in a rosette at its end. |
-| `cluster` | whole number | `1` | Leaves that spring from one point, on short spurs; 1 = single leaves (or pairs, if `opposite`). |
-| `spring_leaves` | number | `1.0` | Share of the summer's leaves that is out while the tree flowers in spring. |
-| `thorns` | [ThornForm](#thornform) |  | Sharp spines on the shoots. |
-
-### LeafForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `outline` | [LeafOutline](#leafoutline) | `"curve" { curve: "sine", power: 0.75, base: 1.0, gain: 0.0 }` |  |
-| `divided` | [LeafDivision](#leafdivision) |  | For leaves made of leaflets. |
-| `teeth` | [LeafTeeth](#leafteeth) |  | Saw teeth along the edge. |
-| `petiole` | number | `0.008` | Usual length of the stalk in metres; `individuals.petiole_length` overrides it. |
-| `petiole_color` | 3 numbers |  | Colour of the stalk; if absent, that of the leaf mixed with the twig's. |
-| `under` | 3 numbers |  | Colour of the lower side, for leaves whose two sides differ. In autumn both sides turn alike. |
-| `fold` | 2 numbers | `[0.05, 0.35]` | Least and most angle at which the halves rise from the midrib, as a slope. |
-| `sag` | 2 numbers | `[0.0, 0.25]` | Least and most sinking of the tip, as a share of the length. |
-| `veins` | 3 numbers | `[5.2, 1.0, 1.0]` | Side veins drawn on the leaf: pairs, how much they lean forward, and their strength (0 = hidden). |
-
-### FruitForm
-
-One kind of flower or fruit. It is there in the seasons that have a colour.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `kind` | [FruitKind](#fruitkind) |  |  |
-| `length` | number |  | Length and width of one catkin, seed with its wing, fruit or petal (m). `individuals.fruit_length` may give a range for the first `[[broadleaf.fruit]]`; its width follows. |
-| `width` | number |  | After `length`. |
-| `count` | [whole number; 2] |  | Fewest and most in a bunch. |
-| `stalk` | number |  | Length of the stalk (m). |
-| `hold` | [FruitHold](#fruithold) |  | If absent, a spray for blossom and loose for everything else. |
-| `upright` | true or false |  | It stands up instead of hanging down. |
-| `every` | number | `5.0` | Bunches per metre of shoot, besides the one at its end. |
-| `wood` | 2 numbers |  | They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch hangs straight down on one `stalk`, or if it is flowers with petals stands out from the bark, and `every` counts them per metre of that wood. |
-| `chance` | number | `0.75` | How likely each of those bunches is. |
-| `everywhere` | number |  | Share of the ordinary twigs that bear too; a quarter of all twigs bear anyway. |
-| `flat` | number | `1.0` | Thickness against width: well below 1 for pods and winged seeds. |
-| `bend` | number |  | How far a fruit is bent sideways, as a share of its length. |
-| `neck` | number |  | How far a fruit narrows toward its stalk: 0 = round, 0.8 = a pear. |
-| `tip` | number |  | Length of the nipple at its far end, as a share of the fruit's length: about 0.1 on a lemon. |
-| `furrow` | number |  | Depth of the furrow down one side, as on a peach, as a share of the radius. |
-| `blush` | 3 numbers |  | Colour of the side that ripened in the sun. On a flower, that of the feet of its petals. |
-| `cap` | (number, 3 numbers) |  | The cup of an acorn: its share of the length, and its colour. |
-| `spines` | (whole number, number) |  | Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers. |
-| `stout` | number |  | Width of those spines at their foot, as a share of their length: 0 = thin bristles, about 0.6 = the cones on a durian. |
-| `petals` | whole number | `4` | Petals of a blossom. |
-| `cup` | number |  | 0 = petals spread flat, 1 = they stand up in a cup. |
-| `tube` | number |  | Share of a blossom's length that is one closed tube, with its petals as lobes round the mouth: 0 = separate petals, about 0.75 = the bells of an empress tree. `length` is then the whole bell's, `width` that of its mouth. |
-| `center` | 3 numbers |  | Colour of a blossom's middle, and of the inside of its tube. |
-| `spring` | 3 numbers |  | After `center`. |
-| `summer` | 3 numbers |  | After `center`. |
-| `autumn` | 3 numbers |  | After `center`. |
-| `winter` | 3 numbers |  | After `center`. |
-
 ### LeafShape
 
 - `"oak_lobed"`
@@ -509,109 +321,3 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 - `"auto"`: For plants of 2.5 m and up.
 - `"always"`
 - `"never"`
-
-### ConeForm
-
-- `"hanging"`: Long cones of thin scales that hang (spruce).
-- `"upright"`: The same, standing on the boughs (fir, larch).
-- `"ball"`: Round ones made of a few shields, or berries.
-- `"berry"`: Many small smooth berries all along the shoots, on the outside of the crown too (junipers with scale leaves).
-
-### PropForm
-
-Roots that leave the wood above the ground and grow down into it. Lengths in metres.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `stilts` | whole number | `0` | Roots that arch out from the trunk like stilts. |
-| `stilt_from` | 2 numbers | `[0.8, 2.0]` | Least and most height at which they leave the trunk. |
-| `stilt_reach` | 2 numbers | `[1.0, 2.5]` | Least and most distance from the trunk at which they enter the ground. |
-| `stilt_radius` | number | `0.05` | After `stilt_reach`. |
-| `hanging` | whole number | `0` | Roots that hang down from the limbs. |
-| `rooted` | number | `0.7` | Share of those that have reached the ground and thickened into pillars. |
-| `hanging_radius` | 2 numbers | `[0.015, 0.08]` | Radius of a loose root and of the stoutest pillar. |
-
-### LegForm
-
-Legs that stand in a ring, lean or wind round the empty middle, and run together into one trunk. Lengths in metres.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | whole number | `5` |  |
-| `lanes` | whole number | `1` | Ribs of wood side by side in each leg: 1 = a round leg, 3 = a flat strap. |
-| `radius` | number | `0.15` | Radius of a rib. |
-| `join` | number | `3.0` | Height at which the legs come together. |
-| `top` | number | `3.5` | Height up to which they can be followed as ridges on the trunk. |
-| `ring` | 2 numbers | `[0.7, 0.3]` | Radius of the ring of legs on the ground, and from `join` upwards. |
-| `belly` | number | `0.0` | How far the ring bulges out half way up. |
-| `arch` | number | `1.5` | How late a leg turns in towards the trunk: 1 = a straight line, 2 = an arch. |
-| `turn` | number | `0.0` | Turn round the middle between ground and `join`, in degrees. |
-| `shoulder` | number | `0.4` | Radius with which limbs leave the trunk, as a share of the trunk's. |
-
-### ThornForm
-
-Sharp spines on the shoots.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `length` | 2 numbers |  | Least and most length (m). |
-| `every` | number |  | Thorns, or pairs of them, per metre of shoot. |
-| `pairs` | true or false |  | After `every`. |
-| `tip` | true or false |  | A shoot ends in a thorn. |
-| `color` | 3 numbers |  | After `tip`. |
-
-### LeafOutline
-
-The edge of a leaf. Lengths are shares of the leaf's own: 0 at the foot of the blade, 1 at its tip.
-
-- `"curve"`: Half width `sin(πt)^power · (base + gain·t)`, scaled to a widest point of 1.
-- `"rows"`: Points of the edge from foot to tip: [along the midrib, along the edge, half width]. A smooth line joins them.
-- `"lobes"`: Lobes that radiate from the stalk, from left to right: [angle in degrees, length, width]. Neighbours are joined for the share `web` of their length.
-
-### LeafDivision
-
-Leaflets of a compound leaf. `foliage.leaf_length` is then the whole leaf without its stalk, and the `outline` that of one leaflet.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `fingers` | true or false | `false` | Leaflets spread like fingers from the end of the stalk; otherwise they stand in pairs along it. |
-| `pairs` | [whole number; 2] | `[4, 5]` | Fewest and most pairs of leaflets, or of side stalks if the leaf is divided twice. With `fingers`, the number of leaflets. |
-| `end` | true or false | `true` | A single leaflet closes the end of the leaf. |
-| `twice` | [whole number; 2] | `[0, 0]` | Fewest and most pairs of leaflets on each side stalk; `[0, 0]` = divided once. |
-| `side` | number | `0.35` | Length of the longest side stalk as a share of the leaf's. |
-| `leaflet` | 2 numbers | `[0.07, 0.03]` | Usual length and width of a leaflet in metres; `individuals.leaflet_length` and `leaflet_width` override it. |
-| `angle` | number | `62.0` | Angle between leaflet or side stalk and the leaf's stalk, in degrees. With `fingers`, that of the outermost ones. |
-| `droop` | number | `0.15` | How far leaflets hang: 0 = level, 1 = steeply down. |
-| `taper` | number | `0.2` | How much smaller the leaflets nearest the foot are. |
-
-### LeafTeeth
-
-Saw teeth along the edge.
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `count` | whole number |  | Large teeth on each side of the leaf, or of each lobe. |
-| `depth` | number |  | Depth as a share of the half width. |
-| `lean` | number |  | How far a tooth points forward: 0 = straight out, 1 = its tip lies over the next notch. |
-| `double` | true or false |  | A small tooth sits on the back of each large one. |
-
-### FruitKind
-
-- `"catkin"`: Tassels of tiny flowers or seeds.
-- `"key"`: Pairs of winged seeds.
-- `"drupe"`: Fleshy fruit with a stone.
-- `"blossom"`: Flowers with `petals` petals.
-- `"pea"`: Flowers of the pea family: a broad standard folded back above a boat of wings and keel, in a cup of the colour `center`.
-
-### FruitHold
-
-How the flowers or fruit of one bunch are held.
-
-- `"spray"`: One after another along a common stalk.
-- `"umbel"`: Each on its own stalk from one point, spreading like the ribs of an umbrella.
-- `"panicle"`: A cone of side stalks round a common one.
-- `"loose"`: Each hangs on its own stalk.
-
-### LeafCurve
-
-- `"sine"`

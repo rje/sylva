@@ -1,6 +1,7 @@
 # Cast-iron Plant (Aspidistra elatior). A thicket of broad dark ribbed leaves, each on its own stiff stalk straight from the ground.
 # Sizes come from the sources in quality/species/cast_iron_plant.toml.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "cast_iron_plant"
 display_name = "Cast-iron Plant (Aspidistra elatior)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_roughness = 0.55
 [growth]
 height = 0.6
 crown_radius = 0.36
-crown_base = 0.0
 trunk_radius = 0.003
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate" # only names the texture
 deciduous = false
 leaf_length = 0.42
 leaf_width = 0.108
-twig_length = 0.3
 summer_color = [0.026, 0.08, 0.018]
 spring_color = [0.026, 0.08, 0.018]
 autumn_color = [0.026, 0.08, 0.018]

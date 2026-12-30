@@ -6,10 +6,10 @@ license.workspace = true
 
 [dependencies]
 sylva-core.workspace = true
+sylva-growth.workspace = true
 glam.workspace = true
 rayon.workspace = true
 image.workspace = true
 
 [dev-dependencies]
-sylva-growth.workspace = true
 toml.workspace = true

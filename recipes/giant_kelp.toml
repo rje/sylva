@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Giant Kelp (Macrocystis pyrifera)
 # Sizes come from the sources in quality/species/giant_kelp.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "giant_kelp"
 display_name = "Giant Kelp (Macrocystis pyrifera)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_roughness = 0.6
 [growth]
 height = 8.0
 crown_radius = 3.2
-crown_base = 0.0
 trunk_radius = 0.2
-exposed_roots = 0
 
 [wind]
 sway = 0.25
@@ -33,7 +32,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.32
 leaf_width = 0.062
-twig_length = 0.64
 summer_color = [0.21, 0.15, 0.03]
 spring_color = [0.21, 0.15, 0.03]
 autumn_color = [0.21, 0.15, 0.03]

@@ -1,149 +1,8 @@
 //! Reusable plant parts, and the assembly that places them.
 
-use glam::{Quat, Vec2, Vec3};
-use std::f32::consts::TAU;
+use glam::{Quat, Vec3};
 use sylva_core::wind::Stem;
-use sylva_core::{BoneId, BranchId, BranchRole, Hold, Limbs, LineageId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, SpeciesRecipe};
-
-/// One cross-section of a flat blade: `left` and `right` are the distances from the midrib to each margin.
-#[derive(Clone, Copy)]
-pub struct Row {
-    pub at: Vec3,
-    /// Unit vector toward the right margin.
-    pub side: Vec3,
-    /// Roughly the direction the upper surface faces.
-    pub up: Vec3,
-    pub left: f32,
-    pub right: f32,
-}
-
-/// A blade through `rows`, margins raised by `fold` of their width. `color(t, s)` takes the position along the
-/// blade and across it (-1, 0 or 1). A last row without width closes to a point.
-pub fn lamina(m: &mut MeshData, rows: &[Row], fold: f32, mat: u8, color: impl Fn(f32, f32) -> Vec3, wind: impl Fn(f32) -> f32) {
-    if rows.len() < 2 {
-        return;
-    }
-    let (v0, i0) = (m.positions.len(), m.indices.len());
-    let last = rows.len() - 1;
-    let pointed = rows[last].left + rows[last].right < 1e-6;
-    for (i, r) in rows.iter().enumerate() {
-        let t = i as f32 / last as f32;
-        let edge = [(-1.0, -r.left), (0.0, 0.0), (1.0, r.right)];
-        for (s, x) in if pointed && i == last { &edge[1..2] } else { &edge[..] } {
-            m.positions.push(r.at + r.side * *x + r.up * (x.abs() * fold));
-            m.normals.push(Vec3::ZERO);
-            m.uvs.push(Vec2::new(0.5 + 0.5 * s, t));
-            m.colors.push(color(t, *s));
-            m.wind_weights.push(wind(t));
-            m.mat_ids.push(mat);
-        }
-    }
-    // Rows run toward the tip; which way round the triangles go depends on the side `up` is on.
-    let along = rows[1].at - rows[0].at;
-    let flip = rows[1].side.cross(along).dot(rows[1].up) < 0.0;
-    let mut tri = |a: usize, b: usize, c: usize| {
-        let t = [a, b, c].map(|k| (v0 + k) as u32);
-        m.indices.extend(if flip { [t[0], t[2], t[1]] } else { t });
-    };
-    for i in 0..last {
-        let a = i * 3;
-        if pointed && i + 1 == last {
-            tri(a, a + 1, a + 3);
-            tri(a + 1, a + 2, a + 3);
-        } else {
-            for k in 0..2 {
-                tri(a + k, a + k + 1, a + k + 4);
-                tri(a + k, a + k + 4, a + k + 3);
-            }
-        }
-    }
-    smooth_normals(m, v0, i0);
-}
-
-/// A closed skin through `rings` loops of `sides` points, ending in a point at each end.
-/// `point` and `color` take the loop and the position around it.
-#[allow(clippy::too_many_arguments)]
-pub fn shell(
-    m: &mut MeshData,
-    rings: usize,
-    sides: usize,
-    ends: [Vec3; 2],
-    mat: u8,
-    point: impl Fn(usize, usize) -> Vec3,
-    color: impl Fn(usize, usize) -> Vec3,
-    uv: impl Fn(usize, usize) -> Vec2,
-    wind: impl Fn(usize) -> f32,
-) {
-    let (v0, i0, stride) = (m.positions.len(), m.indices.len(), sides + 1);
-    let mut push = |p: Vec3, c: Vec3, uv: Vec2, w: f32| {
-        m.positions.push(p);
-        m.normals.push(Vec3::ZERO);
-        m.uvs.push(uv);
-        m.colors.push(c);
-        m.wind_weights.push(w);
-        m.mat_ids.push(mat);
-    };
-    for r in 0..rings {
-        for s in 0..=sides {
-            push(point(r, s % sides), color(r, s % sides), uv(r, s), wind(r));
-        }
-    }
-    for (e, r) in [(0, 0), (1, rings - 1)] {
-        push(ends[e], color(r, 0), uv(r, sides / 2), wind(r));
-    }
-    let mut tris: Vec<[usize; 3]> = Vec::with_capacity(sides * rings * 2);
-    let poles = rings * stride;
-    for s in 0..sides {
-        tris.push([poles, s + 1, s]);
-        tris.push([poles + 1, (rings - 1) * stride + s, (rings - 1) * stride + s + 1]);
-        for r in 0..rings - 1 {
-            let a = r * stride + s;
-            tris.extend([[a, a + 1, a + stride + 1], [a, a + stride + 1, a + stride]]);
-        }
-    }
-    // Loops may run either way round; a closed skin faces outward when its volume is positive.
-    let at = |i: usize| m.positions[v0 + i] - ends[0];
-    let volume: f32 = tris.iter().map(|t| at(t[0]).dot(at(t[1]).cross(at(t[2])))).sum();
-    for t in tris {
-        let t = t.map(|i| (v0 + i) as u32);
-        m.indices.extend(if volume < 0.0 { [t[0], t[2], t[1]] } else { t });
-    }
-    add_normals(m, i0);
-    // Both sides of the seam count by their area, or a sliver on one side would outweigh the faces on the other.
-    for r in 0..rings {
-        let (a, b) = (v0 + r * stride, v0 + r * stride + sides);
-        let n = m.normals[a] + m.normals[b];
-        (m.normals[a], m.normals[b]) = (n, n);
-    }
-    m.normals[v0..].iter_mut().for_each(|n| *n = n.normalize_or(Vec3::Y));
-}
-
-/// A crumb of tissue: an irregular block with a sloping top, its foot sunk into the surface.
-#[allow(clippy::too_many_arguments)]
-pub fn crumb(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peaked: bool, color: Vec3, rng: &mut LineageRng) {
-    let x = out.any_orthonormal_vector();
-    let z = out.cross(x);
-    let n = 5 + (rng.next_f32() * 2.99) as usize;
-    let turn = rng.range(0.0, TAU);
-    let rim: Vec<(f32, f32)> = (0..n).map(|k| (turn + (k as f32 + rng.range(-0.3, 0.3)) * TAU / n as f32, r * rng.range(0.7, 1.15))).collect();
-    let lean = (x * rng.signed() + z * rng.signed()) * (r * 0.18);
-    let shrink = if peaked { 0.34 } else { rng.range(0.62, 0.80) };
-    let bumps: Vec<f32> = (0..n).map(|_| rng.range(0.75, 1.15)).collect();
-    let ring = |lift: f32, s: f32, k: usize| {
-        let (a, q) = rim[k];
-        (x * a.cos() + z * a.sin()) * (q * s) + out * lift
-    };
-    let point = |i: usize, k: usize| {
-        at + match i {
-            0 => ring(-r * 0.45, 0.92, k),
-            1 => ring(tall * 0.25, 1.0, k),
-            _ => ring(tall * bumps[k], shrink, k) + lean,
-        }
-    };
-    let shade = |i: usize, k: usize| color * ([0.62, 0.86, 1.04][i] + 0.06 * (bumps[k] - 0.95));
-    let top = tall * if peaked { 1.25 } else { 0.92 };
-    shell(m, 3, n, [at - out * (r * 0.5), at + out * top + lean], 2, point, shade, |i, k| Vec2::new(k as f32 / n as f32, i as f32 * 0.4), |_| 0.05);
-}
+use sylva_core::{BoneId, BranchId, BranchRole, Hold, Limbs, LineageId, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, SpeciesRecipe};
 
 /// Where a tube bends more tightly than it is thick, its loops cross on the inside of the bend and the skin there turns inside
 /// out. Draws the points that cross in toward the middle, as a crease, and those before and after them a little less.
@@ -252,23 +111,6 @@ pub fn unfold(points: &mut [Vec3], plain: &[Vec3], sides: usize, ends: [Vec3; 2]
     }
 }
 
-/// Area-weighted normals for everything added since `v0` and `i0`.
-pub fn smooth_normals(m: &mut MeshData, v0: usize, i0: usize) {
-    add_normals(m, i0);
-    m.normals[v0..].iter_mut().for_each(|n| *n = n.normalize_or(Vec3::Y));
-}
-
-fn add_normals(m: &mut MeshData, i0: usize) {
-    for k in (i0..m.indices.len()).step_by(3) {
-        let t = [0, 1, 2].map(|j| m.indices[k + j] as usize);
-        let [a, b, c] = t.map(|i| m.positions[i]);
-        let n = (b - a).cross(c - a);
-        for i in t {
-            m.normals[i] += n;
-        }
-    }
-}
-
 /// How a shoot bends: along a line up its middle, as stiff as one of its leaves.
 pub fn fan(wood: &MeshData, foliage: &MeshData) -> Stem {
     let all = || foliage.positions.iter().chain(&wood.positions);
@@ -330,7 +172,6 @@ impl Plant {
         let id = ProtoId(self.protos.len() as u16);
         let name = format!("{name}_{:02}", id.0);
         self.graph.prototypes.push(PrototypeSpec {
-            kind: Default::default(),
             id,
             name: name.clone(),
             light_exposure: 1.0,
@@ -509,10 +350,4 @@ fn loose(m: &MeshData, taken: &[bool]) -> Vec<Vec<u32>> {
         pieces.entry(top(&mut up, v)).or_default().push(v);
     }
     pieces.into_values().collect()
-}
-
-/// Dead plant matter: the living colour drained to straw or brown.
-pub fn withered(live: Vec3, amount: f32) -> Vec3 {
-    let straw = Vec3::new(0.34, 0.22, 0.105) * (0.55 + live.element_sum() * 0.6);
-    live.lerp(straw, amount)
 }

@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Soft Tree Fern (Dicksonia antarctica) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "tree_fern"
 display_name = "Soft Tree Fern (Dicksonia antarctica)"
 family = "fern"                   # botanical family taxonomy id
@@ -10,9 +11,7 @@ default_seed = 3099               # deterministic default RNG seed
 [growth]
 height = 4.2                      # target height (m)
 crown_radius = 2.4                # target horizontal crown/footprint radius (m)
-crown_base = 0.65                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.185              # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.10                       # how far the plant swings (m)
@@ -34,7 +33,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.045               # individual leaf/blade length (m)
 leaf_width = 0.010                # individual leaf/blade width (m)
-twig_length = 1.0                 # prototype twig length (m)
 summer_color = [0.040, 0.100, 0.026] # summer albedo linear RGB [0..1]
 spring_color = [0.060, 0.140, 0.032] # spring flush linear RGB [0..1]
 autumn_color = [0.040, 0.100, 0.026] # autumn albedo linear RGB [0..1]

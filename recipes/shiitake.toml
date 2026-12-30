@@ -1,6 +1,7 @@
 # Shiitake (Lentinula edodes). Dark brown, pale-flecked umbrellas on short tough curved stems, breaking out of the bark of a lying oak log.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/shiitake.toml.
 
+recipe_version = 2
 id = "shiitake"
 display_name = "Shiitake (Lentinula edodes)"
 family = "fungi"
@@ -14,9 +15,7 @@ season = "autumn"
 [growth]
 height = 0.24                     # the log with its caps (m)
 crown_radius = 0.42
-crown_base = 0.0
 trunk_radius = 0.065
-exposed_roots = 0
 
 [wind]
 sway = 0.0
@@ -39,7 +38,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.1
 leaf_width = 0.1
-twig_length = 0.3
 summer_color = [0.12, 0.05, 0.03]
 spring_color = [0.12, 0.05, 0.03]
 autumn_color = [0.12, 0.05, 0.03]

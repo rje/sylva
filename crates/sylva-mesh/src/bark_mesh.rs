@@ -1472,7 +1472,7 @@ mod tests {
             let recipe = SpeciesRecipe::from_toml(&toml(id)).unwrap();
             let seed = recipe.default_seed + k * 7919;
             let recipe = recipe.individual(seed);
-            let graph = sylva_growth::grow_plant(&recipe, seed, recipe.age, recipe.season);
+            let graph = crate::skeleton(&recipe, seed, recipe.age, recipe.season);
             let m = build_skeleton_mesh(&graph, &recipe, &WindTable::new(&graph, &[]), false);
             let wrong = m.indices.as_chunks::<3>().0.iter().filter(|t| {
                 let [a, b, c] = t.map(|v| m.positions[v as usize]);
@@ -1497,7 +1497,7 @@ mod tests {
         let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/twisted_hollow_tree.toml")).unwrap();
         let seed = recipe.default_seed + k * 7919;
         let recipe = recipe.individual(seed);
-        let graph = sylva_growth::grow_plant(&recipe, seed, recipe.age, recipe.season);
+        let graph = crate::skeleton(&recipe, seed, recipe.age, recipe.season);
         let bark = build_skeleton_mesh(&graph, &recipe, &WindTable::new(&graph, &[]), false).positions;
         (graph, bark)
     }
@@ -1545,7 +1545,7 @@ mod tests {
         let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/silver_birch.toml")).unwrap();
         let seed = recipe.default_seed + 3 * 7919;
         let recipe = recipe.individual(seed);
-        let graph = sylva_growth::grow_plant(&recipe, seed, recipe.age, recipe.season);
+        let graph = crate::skeleton(&recipe, seed, recipe.age, recipe.season);
         let (pts, rads) = (graph.branches.points(BranchId(0)), graph.branches.radii(BranchId(0)));
         let highest = pts.iter().fold(0.0f32, |top, p| top.max(p.y));
         assert!(highest > pts.last().unwrap().y + 1.0, "this birch no longer bends over");

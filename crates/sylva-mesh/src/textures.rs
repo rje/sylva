@@ -42,10 +42,7 @@ fn vein_style(recipe: &SpeciesRecipe) -> Option<VeinStyle> {
 
 /// Pairs, lean and strength of the side veins.
 fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
-    if let Some(v) = recipe.foliage.side_veins {
-        return v;
-    }
-    recipe.broadleaf.leaf.veins
+    recipe.foliage.side_veins.unwrap_or([5.2, 1.0, 1.0])
 }
 
 /// Main veins of a lobed leaf: angles from the direction of its tip, the same on both sides.

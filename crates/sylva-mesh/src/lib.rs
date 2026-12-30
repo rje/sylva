@@ -8,12 +8,8 @@ mod nodes;
 pub use nodes::graph_problem;
 pub mod families;
 pub mod impostor;
-pub mod leaf_mesh;
-mod leaf_compound;
-mod leaf_outline;
 pub mod lod;
 pub mod noise;
-pub mod prototypes;
 pub mod light;
 pub mod raster;
 mod simplify;
@@ -28,13 +24,11 @@ mod sky;
 mod state;
 pub mod surfaces;
 pub mod textures;
-mod twigs;
 mod patch;
 mod peel;
 mod knees;
 mod wrap;
 
-use rayon::prelude::*;
 use std::time::Instant;
 use sylva_core::{
     BuildTimingsMs, GeneratedAsset, PlantGraph, Season, SpeciesRecipe,
@@ -178,34 +172,19 @@ fn drop_broken_tris(mesh: &mut sylva_core::MeshData, turn: bool) {
     mesh.indices = clean;
 }
 
-/// Complete meshing pass converting a `PlantGraph` into a `GeneratedAsset`.
-pub fn mesh_plant(
-    graph: PlantGraph,
-    recipe: &SpeciesRecipe,
-    season: Season,
-    opts: MeshOptions,
-    growth_ms: f32,
-) -> GeneratedAsset {
+/// One plant of a recipe, with its textures and, if asked for, its detail levels. For the plant that a seed stands for, pass
+/// `recipe.individual(seed)`.
+pub fn plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, opts: MeshOptions) -> GeneratedAsset {
     let season = recipe.state.season(season);
-    let withered = state::recipe(recipe);
-    let recipe = withered.as_ref().unwrap_or(recipe);
-    // A sapling's shoots are shorter than its species' usual ones, with the same leaves.
-    let young = (graph.youth > 0.0).then(|| {
-        let mut r = recipe.clone();
-        r.foliage.twig_length *= 1.0 - graph.youth;
-        // Leaves counted per twig, not per metre, go down with its length.
-        if recipe.solver == sylva_core::GrowthSolver::Decurrent && recipe.broadleaf.twig.is_none() {
-            r.foliage.leaves_per_prototype = (recipe.foliage.leaves_per_prototype as f32 * (1.0 - graph.youth).powf(1.7)).ceil() as u32;
-        }
-        r
-    });
-    let recipe = young.as_ref().unwrap_or(recipe);
+    let mut own = state::recipe(recipe).unwrap_or_else(|| recipe.clone());
+    own.age = age.clamp(0.01, 1.5);
+    let recipe = &own;
     let mut asset = if let Some(p) = &recipe.patch {
-        patch::build(recipe, p, graph.species_seed, season, opts)
+        patch::build(recipe, p, seed, season, opts)
     } else if families::is_specialized(recipe.solver) {
-        families::build_specialized_asset(recipe, graph.species_seed, season, opts.draft, opts.texture_res)
+        families::build_specialized_asset(recipe, seed, season, opts.draft, opts.texture_res)
     } else {
-        build_tree_asset(graph, recipe, season, opts, growth_ms)
+        build_tree_asset(recipe, seed, season, opts)
     };
     if recipe.patch.is_none() {
         lod::apply_style_profile(&mut asset, recipe.style);
@@ -251,42 +230,25 @@ pub fn mesh_plant(
     asset
 }
 
-fn build_tree_asset(
-    mut graph: PlantGraph,
-    recipe: &SpeciesRecipe,
-    season: Season,
-    opts: MeshOptions,
-    growth_ms: f32,
-) -> GeneratedAsset {
-    let t_total = Instant::now();
+/// Only the branches of a plant and where its parts sit: much quicker than all of it.
+pub fn skeleton(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -> PlantGraph {
+    let (age, season) = (age.clamp(0.01, 1.5), recipe.state.season(season));
+    if recipe.patch.is_some() {
+        PlantGraph { species_id: recipe.id.clone(), species_seed: seed, ..Default::default() }
+    } else if families::is_specialized(recipe.solver) {
+        nodes::build(recipe, seed, age, season, true).0
+    } else {
+        nodes::tree(recipe, seed, age, season, false).0
+    }
+}
 
-    let t_proto = Instant::now();
-    let mut prototypes: Vec<_> = graph
-        .prototypes
-        .par_iter()
-        .map(|spec| match recipe.solver {
-            sylva_core::GrowthSolver::Excurrent | sylva_core::GrowthSolver::Decurrent if recipe.foliage.leaf_shape == sylva_core::LeafShape::PineNeedleFascicle => {
-                twigs::conifers::tufted(spec, recipe, season, opts.draft)
-            }
-            sylva_core::GrowthSolver::Excurrent | sylva_core::GrowthSolver::Decurrent if recipe.foliage.leaf_shape == sylva_core::LeafShape::CypressScale => {
-                twigs::conifers::scaled(spec, recipe, season, opts.draft)
-            }
-            sylva_core::GrowthSolver::Excurrent => twigs::needled(spec, recipe, season, opts.draft),
-            sylva_core::GrowthSolver::Decurrent if recipe.foliage.leaf_shape == sylva_core::LeafShape::SpruceNeedleSpray => {
-                twigs::needled(spec, recipe, season, opts.draft)
-            }
-            sylva_core::GrowthSolver::Decurrent => match &recipe.broadleaf.twig {
-                _ if let sylva_core::TwigKind::Pendant(kind) = spec.kind => twigs::along::pendant(kind as usize, spec, recipe, season, opts.draft),
-                Some(form) => twigs::along::leafy(form, spec, recipe, season, opts.draft),
-                None => twigs::leafy(spec, recipe, season, opts.draft),
-            },
-            _ => prototypes::build_twig_prototype(spec, recipe, season, opts.draft),
-        })
-        .collect();
+fn build_tree_asset(recipe: &SpeciesRecipe, seed: u64, season: Season, opts: MeshOptions) -> GeneratedAsset {
+    let t_total = Instant::now();
+    let (mut graph, mut prototypes) = nodes::tree(recipe, seed, recipe.age, season, opts.draft);
     state::strip(&mut graph, &mut prototypes, recipe);
     // How far a limb bends depends on the leaves it carries.
     let wind = carry::table(&graph, &mut prototypes);
-    let proto_ms = t_proto.elapsed().as_secs_f32() * 1000.0;
+    let growth_ms = t_total.elapsed().as_secs_f32() * 1000.0;
 
     let t_bark = Instant::now();
     let skeleton_mesh = bark_mesh::build_skeleton_mesh(&graph, recipe, &wind, opts.draft);
@@ -312,7 +274,7 @@ fn build_tree_asset(
         _ => glam::Vec3::from_array(recipe.foliage.sss_color),
     };
 
-    let total = growth_ms + t_total.elapsed().as_secs_f32() * 1000.0;
+    let total = t_total.elapsed().as_secs_f32() * 1000.0;
 
     // Populate fallen severed twig debris when PrunePlane has `emit_debris = true` (even in Draft!)
     let emit_debris = recipe.edits.iter().any(|e| matches!(e, sylva_core::EditOp::PrunePlane { emit_debris: true, .. }));
@@ -343,7 +305,7 @@ fn build_tree_asset(
             growth: growth_ms,
             pipe_model: 0.0,
             bark_mesh: bark_ms,
-            prototypes: proto_ms,
+            prototypes: 0.0,
             textures: tex_ms,
             total,
         },
@@ -399,10 +361,14 @@ mod tests {
     #[test]
     fn a_closed_skin_keeps_its_smallest_faces() {
         let mut m = sylva_core::MeshData::default();
-        let r = 0.00008;
-        let ends = [glam::Vec3::ZERO, glam::Vec3::Y * 0.0101];
-        let point = |i: usize, k: usize| glam::Vec3::new((k as f32 * 1.2566).cos() * r, i as f32 * 0.01, (k as f32 * 1.2566).sin() * r);
-        crate::parts::shell(&mut m, 2, 5, ends, 0, point, |_, _| glam::Vec3::ONE, |_, _| glam::Vec2::ZERO, |_| 0.0);
+        let (r, up) = (0.00008, glam::Vec3::Y * 0.01);
+        let round = [0.0f32, 1.2566, 2.5132, 3.7698, 5.0264].map(|a| glam::Vec3::new(a.cos(), 0.0, a.sin()) * r);
+        m.positions = round.into_iter().chain(round.map(|p| p + up)).chain([-up * 0.01, up * 1.01]).collect();
+        m.normals = m.positions.iter().map(|p| p.normalize_or(glam::Vec3::Y)).collect();
+        for k in 0..5u32 {
+            let n = (k + 1) % 5;
+            m.indices.extend([k, k + 5, n + 5, k, n + 5, n, k, n, 10, k + 5, 11, n + 5]);
+        }
         assert!(is_closed(&m));
         drop_broken_tris(&mut m, false);
         assert!(is_closed(&m));
@@ -429,74 +395,19 @@ mod tests {
     }
 
     #[test]
-    fn all_leaf_shapes_have_zero_degenerate_triangles() {
-        use sylva_core::LeafShape;
-        let shapes = [
-            LeafShape::OakLobed,
-            LeafShape::BirchSerrate,
-            LeafShape::WillowLanceolate,
-            LeafShape::PineNeedleFascicle,
-            LeafShape::SpruceNeedleSpray,
-            LeafShape::MaplePalmate,
-            LeafShape::OliveNarrow,
-            LeafShape::CypressScale,
-            LeafShape::IvyLobed,
-            LeafShape::RhododendronOblong,
-            LeafShape::BuxusOval,
-        ];
-        for draft in [false, true] {
-            for shape in shapes {
-                let m = leaf_mesh::build_opaque_leaf(shape, 0.14, 0.09, 0.16, 0.28, Vec3::ONE, draft);
-                let mut degen = 0usize;
-                for tri in m.indices.as_chunks::<3>().0 {
-                    let p0 = m.positions[tri[0] as usize];
-                    let p1 = m.positions[tri[1] as usize];
-                    let p2 = m.positions[tri[2] as usize];
-                    if (p1 - p0).cross(p2 - p0).length_squared() <= 1e-12 {
-                        degen += 1;
-                    }
-                }
-                assert_eq!(degen, 0, "LeafShape::{shape:?} (draft={draft}) emitted {degen} degenerate triangles");
-            }
-        }
-    }
-
-    #[test]
-    fn opaque_leaves_have_valid_normals() {
-        for shape in [
-            sylva_core::LeafShape::OakLobed,
-            sylva_core::LeafShape::BirchSerrate,
-            sylva_core::LeafShape::WillowLanceolate,
-            sylva_core::LeafShape::PineNeedleFascicle,
-            sylva_core::LeafShape::SpruceNeedleSpray,
-        ] {
-            let m = leaf_mesh::build_opaque_leaf(shape, 0.14, 0.08, 0.15, 0.3, Vec3::ONE, false);
-            assert!(!m.is_empty());
-            for n in &m.normals {
-                assert!(n.is_finite());
-            }
-            for &id in &m.mat_ids {
-                assert_eq!(id, 1);
-            }
-        }
-    }
-
-    #[test]
     fn lod_solver_converges_monotonically() {
         let mut graph = PlantGraph {
             bounds_min: Vec3::new(-3.0, 0.0, -3.0),
             bounds_max: Vec3::new(3.0, 8.0, 3.0),
             ..Default::default()
         };
-        let tri = leaf_mesh::build_opaque_leaf(
-            sylva_core::LeafShape::OakLobed, 0.14, 0.09, 0.15, 0.3, Vec3::ONE, false,
-        );
+        let mut rng = sylva_core::LineageRng::new(7);
+        let tri = surfaces::leaf("oak_leaves", &mut rng, 0.14, 0.09, 3.5, 0.15, Vec3::ONE).unwrap();
         let mut skel = tri.clone();
         for _ in 0..8 {
             skel.append(&tri);
         }
         graph.prototypes.push(sylva_core::PrototypeSpec {
-            kind: Default::default(),
             id: sylva_core::ProtoId(0),
             name: "Twig_00".into(),
             light_exposure: 1.0,

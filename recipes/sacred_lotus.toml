@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Sacred Lotus (Nelumbo nucifera)
 # Sizes come from the sources in quality/species/sacred_lotus.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "sacred_lotus"
 display_name = "Sacred Lotus (Nelumbo nucifera)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_roughness = 0.6
 [growth]
 height = 1.45
 crown_radius = 0.95
-crown_base = 0.0
 trunk_radius = 0.04
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -33,7 +32,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.58
 leaf_width = 0.58
-twig_length = 1.16
 summer_color = [0.105, 0.205, 0.115]
 spring_color = [0.105, 0.205, 0.115]
 autumn_color = [0.22, 0.17, 0.07]

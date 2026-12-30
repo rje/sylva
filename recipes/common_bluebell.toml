@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Common Bluebell (Hyacinthoides non-scripta) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "common_bluebell"
 display_name = "Common Bluebell (Hyacinthoides non-scripta)"
 family = "grass"
@@ -12,9 +13,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.33                      # top of the tallest stem (m)
 crown_radius = 0.18
-crown_base = 0.0
 trunk_radius = 0.0021                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -37,7 +36,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.35
 leaf_width = 0.0145
-twig_length = 0.3
 summer_color = [0.24, 0.24, 0.08]
 spring_color = [0.075, 0.155, 0.035]
 autumn_color = [0.33, 0.26, 0.12]

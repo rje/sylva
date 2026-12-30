@@ -1,6 +1,7 @@
 # Garden Pea (Pisum sativum), a low kind. A loose tangle of weak waxy stems that lean on each other and hold on with branched tendrils; big stipules clasp every joint, with white flowers above and plump pods below.
 # Sizes come from the sources in quality/species/garden_pea.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "garden_pea"
 display_name = "Garden Pea (Pisum sativum)"
 family = "herbaceous"
@@ -12,9 +13,7 @@ accent_roughness = 0.5
 [growth]
 height = 0.66
 crown_radius = 0.25
-crown_base = 0.0
 trunk_radius = 0.003
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -34,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = true
 leaf_length = 0.046
 leaf_width = 0.031
-twig_length = 0.15
 summer_color = [0.08, 0.15, 0.076]
 spring_color = [0.09, 0.18, 0.08]
 autumn_color = [0.36, 0.3, 0.11]

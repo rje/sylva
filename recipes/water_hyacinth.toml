@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Water Hyacinth (Pontederia crassipes)
 # Sizes come from the sources in quality/species/water_hyacinth.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "water_hyacinth"
 display_name = "Water Hyacinth (Pontederia crassipes)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_roughness = 0.6
 [growth]
 height = 0.78
 crown_radius = 0.42
-crown_base = 0.0
 trunk_radius = 0.03
-exposed_roots = 0
 
 [wind]
 sway = 0.01
@@ -36,7 +35,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.25
 leaf_width = 0.14
-twig_length = 0.25
 summer_color = [0.115, 0.255, 0.045]
 spring_color = [0.115, 0.255, 0.045]
 autumn_color = [0.115, 0.255, 0.045]

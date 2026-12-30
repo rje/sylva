@@ -6,8 +6,8 @@ How the code is laid out, and which decisions it rests on.
 
 ```mermaid
 flowchart LR
-    R["Recipe (TOML), seed, age, season"] --> G["sylva-growth: limbs and places for parts"]
-    G --> M["sylva-mesh: trunk, parts, textures"]
+    R["Recipe (TOML), seed, age, season"] --> G["sylva-mesh: runs the graph: limbs, places, parts"]
+    G --> M["sylva-mesh: bark, textures"]
     M --> L["sylva-mesh: detail levels, impostor"]
     L --> U["sylva-usd"]
     L --> T["sylva-gltf"]
@@ -20,8 +20,8 @@ flowchart LR
 | Crate | |
 |---|---|
 | `sylva-core` | Recipe, random numbers, `PlantGraph`, meshes, collision capsules, the wind model |
-| `sylva-growth` | Trees: limbs, thickness, light. For other plants the first rough skeleton |
-| `sylva-mesh` | Bark, leaves, parts, textures, detail levels, impostor, stored light. Builders of ferns, palms, grasses, herbs, shrubs, vines, succulents and fungi |
+| `sylva-growth` | What a tree gets after its graph has grown it: edits such as a pruning cut, and bones |
+| `sylva-mesh` | The node graph that builds every plant, bark, textures, detail levels, impostor, stored light |
 | `sylva-species` | The built-in recipes, compiled into the program |
 | `sylva-usd`, `sylva-gltf`, `sylva-ktx` | One export format each. `sylva-usd` also writes the manifest |
 | `sylva-render` | Preview with `wgpu`, and the measurements of detail levels |
@@ -36,7 +36,7 @@ No crate here contains C or C++. Dependencies: `glam`, `rayon`, `serde`, `toml`,
 
 ## The plant in between
 
-`PlantGraph` (`sylva-core/src/ir.rs`) is what growth hands to meshing. Its tables are arrays by column, linked by number:
+`PlantGraph` (`sylva-core/src/ir.rs`) is what the graph hands to meshing. Its tables are arrays by column, linked by number:
 
 - **branches**: parent, place on the parent, order, role, points and radii of the centre line;
 - **organs**: one row for each placed part, with its place, the part it is a copy of and the branch that carries it;

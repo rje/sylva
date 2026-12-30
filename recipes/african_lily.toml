@@ -1,5 +1,6 @@
 # African Lily (Agapanthus praecox). Fountain of arching green straps, bare stalks that carry round heads of blue funnels high above it.
 # Units: metres, degrees, linear RGB [0..1]. Sizes come from the sources in quality/species/african_lily.toml.
+recipe_version = 2
 id = "african_lily"
 display_name = "African Lily (Agapanthus praecox)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_roughness = 0.6
 [growth]
 height = 0.92
 crown_radius = 0.45
-crown_base = 0.0
 trunk_radius = 0.0062
-exposed_roots = 0
 
 [wind]
 sway = 0.1
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.55
 leaf_width = 0.037
-twig_length = 0.3
 summer_color = [0.055, 0.135, 0.032]
 spring_color = [0.065, 0.155, 0.036]
 autumn_color = [0.058, 0.135, 0.034]

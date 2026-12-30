@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Crystal Tree (invented)
 # Sizes come from the sources in quality/species/crystal_tree.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "crystal_tree"
 display_name = "Crystal Tree (invented)"
 family = "broadleaf"
@@ -12,9 +13,7 @@ static = true
 [growth]
 height = 6.4
 crown_radius = 3.2
-crown_base = 0.0
 trunk_radius = 0.18
-exposed_roots = 0
 
 [wind]
 sway = 0
@@ -34,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.3
 leaf_width = 0.3
-twig_length = 0.6
 summer_color = [0.6, 0.55, 0.42]
 spring_color = [0.6, 0.55, 0.42]
 autumn_color = [0.6, 0.55, 0.42]

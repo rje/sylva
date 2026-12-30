@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Papyrus (Cyperus papyrus) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/papyrus.toml.
+recipe_version = 2
 id = "papyrus"
 display_name = "Papyrus (Cyperus papyrus)"
 family = "grass"
@@ -12,9 +13,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 2.9                      # top of the tallest stem (m)
 crown_radius = 0.9
-crown_base = 0.0
 trunk_radius = 0.0125                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.16
@@ -37,7 +36,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.16
 leaf_width = 0.018
-twig_length = 0.3
 summer_color = [0.085, 0.185, 0.045]
 spring_color = [0.09, 0.195, 0.045]
 autumn_color = [0.1, 0.18, 0.045]

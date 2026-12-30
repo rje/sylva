@@ -1,6 +1,7 @@
 # Western Red Cedar (Thuja plicata). Broad cone on a flared fluted foot; boughs sweep down and up again, hung with flat ferny sprays.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
+recipe_version = 2
 id = "western_red_cedar"
 display_name = "Western Red Cedar (Thuja plicata)"
 family = "conifer"
@@ -13,29 +14,9 @@ accent_color = [0.2, 0.13, 0.07]
 [growth]
 height = 33.0                     # full height (m)
 crown_radius = 3.1                # horizontal crown radius (m)
-crown_base = 0.04                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.66               # base trunk radius (m)
 root_flare = 1.0                  # basal flare strength [0..1.2]
 flare_lobes = 8
-apical_dominance = 0.88
-gnarl = 0.14                      # crookedness [0..1]
-branch_angle_deg = 70.0
-max_branches = 480                # detail of the crown: about three points of light each
-max_order = 3
-trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
-exposed_roots = 7                 # buttress roots at the foot
-
-[conifer]
-whorl_tiers = 46                  # rings of boughs
-branches_per_whorl = 5            # boughs per ring
-crown_shape = 0.74                # bluntness of the top: low = flat, 1 = pointed
-droop_deg = 30.0                  # how far old boughs sag (deg)
-tip_upturn = 0.95                 # how far their ends turn up
-bare_lower_fraction = 0.05        # bare share of the trunk
-dead_stub_count = 4
-
-[crown]
-needles = { flat = 1.0 }          # how needles are set, and the cones
 
 [wind]
 sway = 0.18
@@ -64,19 +45,645 @@ seamless = 1.0                    # metres over which the plain trunk takes over
 [foliage]
 leaf_shape = "cypress_scale"      # which vein map and twig builder
 deciduous = false                 # true drops foliage in winter
-prototype_count = 16
-leaves_per_prototype = 95         # needles per metre of shoot
 leaf_length = 0.004               # leaf or needle length (m)
 leaf_width = 0.0024               # leaf or needle width (m)
-twig_length = 0.62                # length of a twig (m)
-canopy_density = 0.75             # twigs per fork of the outer branches
-twig_color = [0.19, 0.115, 0.07]
 summer_color = [0.048, 0.11, 0.03] # linear RGB [0..1]
 spring_color = [0.065, 0.14, 0.036]
 autumn_color = [0.05, 0.105, 0.03]
 sss_color = [0.16, 0.32, 0.09]    # light through the leaf, linear RGB [0..1]
 roughness = 0.38
-cone_chance = 0.3
+
+[nodes]
+grown = "mix(0.35 + 0.65 * age, 2.05 * age, age < 0.25)"
+whole = "min(grown, 1)"
+tall = "height * grown"
+share = "clamp(sqrt(1.6 * grown), 0.18, 1)"
+foot = "trunk_radius * grown ^ 1.12"
+mature = "sqrt(whole)"
+wide = "crown_radius * whole ^ -0.25 * grown"
+tiers = "max(5, round(46 * whole ^ 0.6))"
+sway_a = "draw(0, 6.2832)"
+sway_b = "draw(0, 6.2832)"
+round_ = "mix(0.95, 0.74, mature)"
+sunny = "draw(0, 6.2832)"
+lopsided = "draw(0.02, 0.14) + 0.16 * (1 - mature)"
+ragged = "draw(0.03, 0.12) + 0.1 * (1 - mature)"
+missing = "0.04 + 0.16 * (1 - mature)"
+b_tier = "floor(i / 6)"
+b_high = "0.05 + 0.942 * (max(0, b_tier + 0.76 * hash(b_tier, 1) - 0.38) / tiers) ^ 0.94"
+up_ = "clamp((p - 0.05) / 0.95)"
+az_ = "atan2(nz, nx)"
+old_ = "(1 - up_) ^ 1.3 * mature"
+luck = "1 + 1.4 * ragged * (2 * noise(0.45 * p * tiers, 3.3, 1.7) - 1)"
+reach_ = "(wide * (1 - up_) ^ round_ * (0.86 + 0.14 * min(1, 8 * up_)) * luck * (1 + lopsided * cos(az_ - sunny)) + 0.012 * tall * (1 - 0.75 * up_ ^ 6)) * 1.12 * rand(0.74 - 0.21 * (1 - mature), 1.06)"
+rise_ = "0.9076 - 1.196 * ((1 - up_) ^ 1.3 * (0.45 + 0.55 * mature)) ^ 0.75 + rand(-0.122, 0.122)"
+sag_ = "0.5236 * old_ * rand(0.8, 1.3)"
+lift_ = "0.95 * (0.35 + 0.65 * old_)"
+el_ = "rise_ - sag_ * min(1, 2.2 * t) + lift_ * (max(0, t - 0.45) / 0.55) ^ 2"
+yaw_ = "az_ + 0.308 * (1 + 3 * (1 - mature)) * (noise(3 * t, 7.3 * k, 2.1) - noise(0, 7.3 * k, 2.1))"
+b_long = "reach_"
+w_tier = "floor(i / 3)"
+w_high = "0.05 + 0.942 * (max(0, w_tier + 0.76 * hash(w_tier, 1) - 0.38) / tiers) ^ 0.94"
+w_long = "reach_ * rand(0.45, 0.75)"
+bole = "trunk_radius * grown"
+root_way = "draw(0, 6.2832) + 6.2832 * (k + rand(-0.3, 0.3)) / 7"
+root_r = "bole * rand(0.34, 0.52) * (1 - 0.35 * t)"
+root_out = "bole * (0.62 + rand(1.037, 2.074) * t ^ 1.25)"
+root_side = "bole * rand(-0.35, 0.35) * t * t"
+stub_way = "2.4 * k + rand(0, 3)"
+gap_ = "0.2667 * share"
+long_ = "v / max(t, 0.01)"
+bare_ = "min(0.06 + 0.1 * old_, 0.35 / max(0.8, v / max(t, 0.001)))"
+flat_ = "rgb(-way.z, 0, way.x) / max(0.05, length(way.x, way.z))"
+side_ = "2 * (i - 2 * floor(i / 2)) - 1"
+shine = "(0.7 + 0.3 * up_)"
+twig_ = "rgb(0.19, 0.115, 0.07)"
+tone = "mix(rgb(1, 1, 1), rgb(0.82, 0.86, 0.92), winter) * leaf * (rgb(1, 1, 1) + rgb(0.1, 0.03, -0.08) * (floor(rand(0, 5)) / 2 - 1)) * (1.0 + 0.055 * (floor(rand(0, 5)) - 2))"
+
+[nodes.stem]
+op = "line"
+length = 0
+steps = 28
+shift = "rgb(0.0014 * tall * (sin(5 * t + sway_a) - sin(sway_a)) + 0.005 * tall * t * (1.6 - t), t * tall, 0.0014 * tall * (sin(4 * t + sway_b) - sin(sway_b)))"
+thick = "max(foot * (1 - t) ^ 0.86 * (1 + 0.45 * exp(-1.6 * t * tall)), min(0.0068, 0.6 * foot))"
+
+[nodes.boughs_at]
+op = "points"
+on = "@stem"
+count = "6 * tiers"
+at = { t = "min(0.985, b_high + 0.942 / tiers * rand(-0.22, 0.22))", a = "fract(0.143 * b_tier + 0.127 * hash(b_tier, 2) + (i - 6 * b_tier) / 5 + rand(-0.04, 0.04))" }
+where = "(rand(0, 1) > missing * (t < 0.85)) * (i - 6 * b_tier < 5 - 0.5 + (hash(b_tier, 3) > 0.7) - (hash(b_tier, 3) < 0.3))"
+
+[nodes.boughs]
+op = "line"
+from = "@boughs_at"
+start = "-r * rgb(nx, 0, nz)"
+steps = 11
+length = "b_long + r"
+way = "rgb(cos(yaw_) * cos(el_), sin(el_), sin(yaw_) * cos(el_))"
+low = "(0.25 + 0.1 * t) * share * share"
+thick = "0.003 + max(0, min((0.0012 + 0.0058 * b_long ^ 1.12), 0.62 * r) - 0.003) * (1 - t) ^ 0.8"
+
+[nodes.between_at]
+op = "points"
+on = "@stem"
+count = "3 * tiers"
+at = { t = "min(0.985, w_high + 0.942 / tiers * rand(0.25, 0.8))", a = "fract(0.143 * w_tier + 0.127 * hash(w_tier, 2) + rand(0, 1))" }
+where = "(rand(0, 1) > missing * (t < 0.85)) * (t < 0.9)"
+
+[nodes.between]
+op = "line"
+from = "@between_at"
+start = "-r * rgb(nx, 0, nz)"
+steps = 7
+length = "w_long + r"
+way = "rgb(cos(yaw_) * cos(el_), sin(el_), sin(yaw_) * cos(el_))"
+low = "(0.25 + 0.1 * t) * share * share"
+thick = "0.003 + max(0, min(0.8 * (0.0012 + 0.0058 * w_long ^ 1.12), 0.62 * r) - 0.003) * (1 - t) ^ 0.8"
+
+[nodes.limbs]
+op = "merge"
+of = ["@boughs", "@between"]
+
+[nodes.root_at]
+op = "points"
+on = "@stem"
+at = { t = 0 }
+
+[nodes.roots]
+op = "line"
+from = "@root_at"
+count = 7
+steps = 11
+length = 0
+when = "grown > 0.3"
+thick = "root_r"
+shift = "rgb(cos(root_way) * root_out - sin(root_way) * root_side, bole * rand(1.83, 3.172) * (1 - t) ^ 1.9 - (root_r + 0.35 * bole) * t ^ 1.5, sin(root_way) * root_out + cos(root_way) * root_side)"
+
+[nodes.stubs_at]
+op = "points"
+on = "@stem"
+count = "round(4 * grown)"
+at = { t = "rand(0.035, 0.2)" }
+
+[nodes.stubs_]
+op = "line"
+from = "@stubs_at"
+steps = 2
+length = "r + rand(0.15, 0.6)"
+way = "rgb(cos(stub_way), rand(-0.45, 0.05) - 0.1 * t, sin(stub_way))"
+thick = "mix(0.02, 0.008, t)"
+
+[nodes.stubs]
+op = "part"
+what = "@stubs_"
+called = "dead"
+
+[nodes.wood]
+op = "merge"
+of = ["@stem", "@limbs", "@roots", "@stubs"]
+
+[nodes.bark]
+op = "sweep"
+line = "@wood"
+join = true
+
+[nodes.sprays_at]
+op = "points"
+on = "@limbs"
+face = "sky"
+spacing = "0.5 * gap_ * rand(0.85, 1.15)"
+from = 0.04
+where = "(t > bare_) * (t < 0.985)"
+
+[nodes.sprays]
+op = "copy"
+what = "@spray"
+at = "@sprays_at"
+frame = "way * 0.72 + side_ * rand(0.7, 0.95) * flat_ - (0.1 + 0.42 * old_) * rand(0.6, 1.3) * sky"
+spin = "rand(-14.3, 14.3)"
+size = "min(min(0.62 * long_ * (1 - t) + 0.24 * share, 0.42 * long_ + 0.16 * share), 1.25 * (0.62 * share)) * rand(0.82, 1.15) / (0.62 * share) * share"
+with = { light = "(floor(4 * clamp(shine * (0.7 + 0.3 * t * t), 0, 0.99)) + 0.5) / 4" }
+variants = 3
+
+[nodes.uppers_at]
+op = "points"
+on = "@limbs"
+face = "sky"
+spacing = "gap_ * rand(0.7, 1.3)"
+from = 0.12
+where = "(t < 0.97) * (rand(0, 1) < 0.75)"
+
+[nodes.uppers]
+op = "copy"
+what = "@spray"
+at = "@uppers_at"
+frame = "way + rand(-0.4, 0.4) * flat_ + rand(0.12, 0.34) * sky"
+spin = "rand(-23, 23)"
+size = "(0.26 * share + 0.05 * long_) * rand(0.8, 1.2) / (0.62 * share) * share"
+with = { light = "(floor(4 * clamp(shine * (0.7 + 0.3 * t * t), 0, 0.99)) + 0.5) / 4" }
+variants = 3
+
+[nodes.ends_at]
+op = "points"
+on = "@limbs"
+face = "sky"
+at = { t = 1 }
+
+[nodes.ends]
+op = "copy"
+what = "@spray"
+at = "@ends_at"
+frame = "way"
+size = "min(0.3 * share + 0.1 * long_, (0.62 * share)) / (0.62 * share) * share"
+with = { light = "(floor(4 * clamp(shine, 0, 0.99)) + 0.5) / 4" }
+variants = 3
+
+[nodes.tassels_at]
+op = "points"
+on = "@limbs"
+face = "flat_ * rand(-1, 1) + way * rand(-1, 1)"
+spacing = "gap_ * rand(0.7, 1.3)"
+from = "rand(0.06, 0.12)"
+where = "(t < 0.95) * (rand(0, 1) < (0.35 + 0.6 * old_) * mature)"
+
+[nodes.tassels]
+op = "copy"
+what = "@tassel"
+at = "@tassels_at"
+frame = "rgb(rand(-0.15, 0.15), -1, rand(-0.15, 0.15))"
+size = "share * min((0.45 + 0.75 * old_) * rand(0.7, 1.3), 0.35 + 0.25 * long_)"
+with = { light = "(floor(4 * clamp(0.2 + 0.45 * t, 0, 0.99)) + 0.5) / 4" }
+variants = 3
+
+[nodes.cones_at]
+op = "points"
+on = "@limbs"
+face = "flat_ * rand(-1, 1) + way"
+spacing = "gap_"
+from = 0.45
+where = "(up_ > 0.62) * (rand(0, 1) < 0.18)"
+when = "mature > 0.6"
+
+[nodes.cones]
+op = "copy"
+what = "@cone_twig"
+at = "@cones_at"
+frame = "-sky + 0.1 * way"
+size = "share"
+with = { light = "(floor(4 * clamp(0.9, 0, 0.99)) + 0.5) / 4" }
+variants = 3
+
+[nodes.top_at]
+op = "points"
+on = "@stem"
+face = "rgb(1, 0, 0)"
+at = { t = 1 }
+
+[nodes.top]
+op = "copy"
+what = "@tip"
+at = "@top_at"
+frame = "sky"
+size = "0.85 * share"
+with = { light = "(floor(4 * clamp(0.95, 0, 0.99)) + 0.5) / 4" }
+variants = 3
+
+[nodes.out]
+op = "merge"
+of = ["@bark", "@sprays", "@uppers", "@ends", "@tassels", "@cones", "@top"]
+
+# An upright tuft of thin cords that fork again and again, each hidden by pressed scales.
+[nodes.cone_twig]
+beside = "rgb(way.y, -way.x, 0) / max(0.05, length(way.x, way.y))"
+above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
+bend_ = "0.154 * rgb(rand(-1, 1) * t + rand(-1, 1) * sin(6 * t), rand(-1, 1) * sin(4 * t), rand(-1, 1) * t + rand(-1, 1) * sin(5 * t))"
+cord = "0.5 * leaf_width * mix(1.65, 1.15, light > 0.66)"
+fork_ = "1 - 2 * (k - 2 * floor(k / 2))"
+ahead_ = "way * rand(0.75, 1.05) + 0.7 * (mix(beside * cos(2.4 * k + rand(-0.3, 0.3)) + above * sin(2.4 * k + rand(-0.3, 0.3)), fork_ * beside, 1))"
+ahead2 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 1.3) + above * sin(2.4 * k + 1.3), fork_ * beside, 1)) + rgb(0, 0.15, 0)"
+ahead3 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 2.5) + above * sin(2.4 * k + 2.5), fork_ * beside, 1))"
+ring_ = "floor(v / 0.008 + 0.5)"
+odd_ = "ring_ - 2 * floor(ring_ / 2)"
+fresh_ = "mix(mix(rgb(1.4, 1.3, 1.05), rgb(1.7, 1.55, 1.2), spring), rgb(1.6, 1.1, 0.8), winter)"
+cone_way = "draw(0, 6.2832) + 2.1 * i"
+cone_out = "beside * cos(cone_way) + above * sin(cone_way) + 0.35 * way"
+
+[nodes.cone_twig.axis]
+op = "line"
+length = "0.372 * draw(0.9, 1.1)"
+steps = 9
+way = "rgb(0, 1, 0) + bend_"
+thick = "mix(0.0022, 1.1 * cord, t)"
+
+[nodes.cone_twig.sides_at]
+op = "points"
+on = "@axis"
+count = 7
+at = { t = "0.05 + 0.9 * max(0, i + rand(-0.3, 0.3)) / n" }
+
+[nodes.cone_twig.sides]
+op = "line"
+from = "@sides_at"
+steps = 5
+length = "0.372 * (0.12 + 0.4 * (1 - p)) * rand(0.75, 1.2)"
+way = "ahead_ / length(ahead_) + 0.52 * t * rgb(0, 1, 0)"
+thick = "cord * mix(1.45, 1.05, t)"
+
+[nodes.cone_twig.subs_at]
+op = "points"
+on = "@sides"
+count = "max(1, round(v * 95 * mix(0.6, 1, light > 0.66)))"
+at = { t = "min(0.97, 0.1 + 0.86 * (i + rand(0.2, 0.8)) / n)" }
+
+[nodes.cone_twig.subs]
+op = "line"
+from = "@subs_at"
+steps = 2
+length = "min(0.045, 0.42 * v / max(p, 0.05) * (1 - p) + 0.009) * rand(0.65, 1.2)"
+way = "ahead2 / length(ahead2) + rgb(0, 0.28 * t, 0)"
+thick = "cord * mix(1.15, 0.95, t)"
+
+[nodes.cone_twig.ends_at]
+op = "points"
+on = "@subs"
+count = "floor(v * 104.5) * (v > 0.016)"
+at = { t = "0.22 + 0.62 * (i + 0.5) / n" }
+
+[nodes.cone_twig.tips]
+op = "line"
+from = "@ends_at"
+steps = 1
+length = "rand(0.005, 0.011)"
+way = "ahead3 / length(ahead3)"
+thick = "cord"
+
+[nodes.cone_twig.cords]
+op = "merge"
+of = ["@axis", "@sides", "@subs", "@tips"]
+
+[nodes.cone_twig.cords_skin]
+op = "sweep"
+line = "@cords"
+sides = 3
+step = "0.008 * mix(2.5, 1, light > 0.66)"
+angle = "a + 0.1667 * odd_"
+
+[nodes.cone_twig.wood]
+op = "paint"
+what = "@cords_skin"
+to = "leaf"
+colour = "mix(tone * mix(rgb(1, 1, 1), fresh_, clamp((t - 0.55) / 0.45)), twig_, (r > 1.6 * cord) * 1) * mix(0.84, 1.12, odd_)"
+uv = ["0.35 + 0.2 * a", "0.15 + 0.7 * t"]
+
+[nodes.cone_twig.cones_at]
+op = "points"
+on = "@axis"
+count = "floor(draw(2, 4.99))"
+at = { t = "0.16 + 0.17 * i" }
+
+[nodes.cone_twig.cones]
+op = "copy"
+what = "@cone"
+at = "@cones_at"
+frame = "cone_out"
+size = "rand(0.9, 1.1)"
+with = { hue_ = "mix(rgb(0.2, 0.13, 0.07) * (0.85 + 0.1 * floor(rand(0, 4))), rgb(0.17, 0.21, 0.075), rand(0, 1) < 0.4)" }
+sink = 0
+variants = 2
+fuse = true
+
+[nodes.cone_twig.out]
+op = "merge"
+of = ["@wood", "@cones"]
+
+# A woody ball of shields.
+[nodes.cone]
+dir_ = "rgb(x, y - 0.46, z)"
+seam = { op = "pattern", kind = "cells", at = "dir_", frequency = "0.62 * sqrt(cone_scales)", give = "border", fit = [0, 0.16] }
+
+[nodes.cone.side]
+op = "curve"
+through = [[0, 0, 0], [0, 0.06, 0.22], [0, 0.2, 0.38], [0, 0.45, 0.46], [0, 0.72, 0.38], [0, 0.88, 0.22], [0, 0.94, 0]]
+steps = 16
+
+[nodes.cone.skin]
+op = "revolve"
+line = "@side"
+sides = 20
+radius = "0.93 + 0.09 * seam"
+
+[nodes.cone.paint_]
+op = "paint"
+what = "@skin"
+to = "flesh"
+colour = "hue_ * mix(0.3, 1.1, seam)"
+
+[nodes.cone.one]
+op = "points"
+count = 1
+
+[nodes.cone.out]
+op = "copy"
+what = "@paint_"
+at = "@one"
+size = "cone_length"
+fuse = true
+
+# An upright tuft of thin cords that fork again and again, each hidden by pressed scales.
+[nodes.spray]
+beside = "rgb(way.y, -way.x, 0) / max(0.05, length(way.x, way.y))"
+above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
+bend_ = "0.154 * rgb(rand(-1, 1) * t + rand(-1, 1) * sin(6 * t), rand(-1, 1) * sin(4 * t), rand(-1, 1) * t + rand(-1, 1) * sin(5 * t))"
+cord = "0.5 * leaf_width * mix(1.65, 1.15, light > 0.66)"
+fork_ = "1 - 2 * (k - 2 * floor(k / 2))"
+ahead_ = "way * rand(0.75, 1.05) + 0.7 * (mix(beside * cos(2.4 * k + rand(-0.3, 0.3)) + above * sin(2.4 * k + rand(-0.3, 0.3)), fork_ * beside, 1))"
+ahead2 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 1.3) + above * sin(2.4 * k + 1.3), fork_ * beside, 1)) + rgb(0, 0.15, 0)"
+ahead3 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 2.5) + above * sin(2.4 * k + 2.5), fork_ * beside, 1))"
+ring_ = "floor(v / 0.008 + 0.5)"
+odd_ = "ring_ - 2 * floor(ring_ / 2)"
+fresh_ = "mix(mix(rgb(1.4, 1.3, 1.05), rgb(1.7, 1.55, 1.2), spring), rgb(1.6, 1.1, 0.8), winter)"
+
+[nodes.spray.axis]
+op = "line"
+length = "0.62 * draw(0.9, 1.1)"
+steps = 9
+way = "rgb(0, 1, 0) + bend_"
+thick = "mix(0.0022, 1.1 * cord, t)"
+
+[nodes.spray.sides_at]
+op = "points"
+on = "@axis"
+count = 17
+at = { t = "0.05 + 0.9 * max(0, i + rand(-0.3, 0.3)) / n" }
+
+[nodes.spray.sides]
+op = "line"
+from = "@sides_at"
+steps = 5
+length = "0.62 * (0.12 + 0.4 * (1 - p)) * rand(0.75, 1.2)"
+way = "ahead_ / length(ahead_) + 0.52 * t * rgb(0, 1, 0)"
+thick = "cord * mix(1.45, 1.05, t)"
+
+[nodes.spray.subs_at]
+op = "points"
+on = "@sides"
+count = "max(1, round(v * 95 * mix(0.6, 1, light > 0.66)))"
+at = { t = "min(0.97, 0.1 + 0.86 * (i + rand(0.2, 0.8)) / n)" }
+
+[nodes.spray.subs]
+op = "line"
+from = "@subs_at"
+steps = 2
+length = "min(0.045, 0.42 * v / max(p, 0.05) * (1 - p) + 0.009) * rand(0.65, 1.2)"
+way = "ahead2 / length(ahead2) + rgb(0, 0.28 * t, 0)"
+thick = "cord * mix(1.15, 0.95, t)"
+
+[nodes.spray.ends_at]
+op = "points"
+on = "@subs"
+count = "floor(v * 104.5) * (v > 0.016)"
+at = { t = "0.22 + 0.62 * (i + 0.5) / n" }
+
+[nodes.spray.tips]
+op = "line"
+from = "@ends_at"
+steps = 1
+length = "rand(0.005, 0.011)"
+way = "ahead3 / length(ahead3)"
+thick = "cord"
+
+[nodes.spray.cords]
+op = "merge"
+of = ["@axis", "@sides", "@subs", "@tips"]
+
+[nodes.spray.cords_skin]
+op = "sweep"
+line = "@cords"
+sides = 3
+step = "0.008 * mix(2.5, 1, light > 0.66)"
+angle = "a + 0.1667 * odd_"
+
+[nodes.spray.wood]
+op = "paint"
+what = "@cords_skin"
+to = "leaf"
+colour = "mix(tone * mix(rgb(1, 1, 1), fresh_, clamp((t - 0.55) / 0.45)), twig_, (r > 1.6 * cord) * 1) * mix(0.84, 1.12, odd_)"
+uv = ["0.35 + 0.2 * a", "0.15 + 0.7 * t"]
+
+[nodes.spray.out]
+op = "merge"
+of = ["@wood"]
+
+# An upright tuft of thin cords that fork again and again, each hidden by pressed scales.
+[nodes.tassel]
+beside = "rgb(way.y, -way.x, 0) / max(0.05, length(way.x, way.y))"
+above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
+bend_ = "0.154 * rgb(rand(-1, 1) * t + rand(-1, 1) * sin(6 * t), rand(-1, 1) * sin(4 * t), rand(-1, 1) * t + rand(-1, 1) * sin(5 * t))"
+cord = "0.5 * leaf_width * mix(1.65, 1.15, light > 0.66)"
+fork_ = "1 - 2 * (k - 2 * floor(k / 2))"
+ahead_ = "way * rand(0.75, 1.05) + 0.7 * (mix(beside * cos(2.4 * k + rand(-0.3, 0.3)) + above * sin(2.4 * k + rand(-0.3, 0.3)), fork_ * beside, 1))"
+ahead2 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 1.3) + above * sin(2.4 * k + 1.3), fork_ * beside, 1)) + rgb(0, 0.15, 0)"
+ahead3 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 2.5) + above * sin(2.4 * k + 2.5), fork_ * beside, 1))"
+ring_ = "floor(v / 0.008 + 0.5)"
+odd_ = "ring_ - 2 * floor(ring_ / 2)"
+fresh_ = "mix(mix(rgb(1.4, 1.3, 1.05), rgb(1.7, 1.55, 1.2), spring), rgb(1.6, 1.1, 0.8), winter)"
+
+[nodes.tassel.axis]
+op = "line"
+length = "0.589 * draw(0.9, 1.1)"
+steps = 9
+way = "rgb(0, 1, 0) + bend_"
+thick = "mix(0.0022, 1.1 * cord, t)"
+
+[nodes.tassel.sides_at]
+op = "points"
+on = "@axis"
+count = 17
+at = { t = "0.05 + 0.9 * max(0, i + rand(-0.3, 0.3)) / n" }
+
+[nodes.tassel.sides]
+op = "line"
+from = "@sides_at"
+steps = 5
+length = "0.589 * (0.12 + 0.4 * (1 - p)) * rand(0.75, 1.2)"
+way = "ahead_ / length(ahead_) + 0.52 * t * rgb(0, 1, 0)"
+thick = "cord * mix(1.45, 1.05, t)"
+
+[nodes.tassel.subs_at]
+op = "points"
+on = "@sides"
+count = "max(1, round(v * 95 * mix(0.6, 1, light > 0.66)))"
+at = { t = "min(0.97, 0.1 + 0.86 * (i + rand(0.2, 0.8)) / n)" }
+
+[nodes.tassel.subs]
+op = "line"
+from = "@subs_at"
+steps = 2
+length = "min(0.045, 0.42 * v / max(p, 0.05) * (1 - p) + 0.009) * rand(0.65, 1.2)"
+way = "ahead2 / length(ahead2) + rgb(0, 0.28 * t, 0)"
+thick = "cord * mix(1.15, 0.95, t)"
+
+[nodes.tassel.ends_at]
+op = "points"
+on = "@subs"
+count = "floor(v * 104.5) * (v > 0.016)"
+at = { t = "0.22 + 0.62 * (i + 0.5) / n" }
+
+[nodes.tassel.tips]
+op = "line"
+from = "@ends_at"
+steps = 1
+length = "rand(0.005, 0.011)"
+way = "ahead3 / length(ahead3)"
+thick = "cord"
+
+[nodes.tassel.cords]
+op = "merge"
+of = ["@axis", "@sides", "@subs", "@tips"]
+
+[nodes.tassel.cords_skin]
+op = "sweep"
+line = "@cords"
+sides = 3
+step = "0.008 * mix(2.5, 1, light > 0.66)"
+angle = "a + 0.1667 * odd_"
+
+[nodes.tassel.wood]
+op = "paint"
+what = "@cords_skin"
+to = "leaf"
+colour = "mix(tone * mix(rgb(1, 1, 1), fresh_, clamp((t - 0.55) / 0.45)), twig_, (r > 1.6 * cord) * 1) * mix(0.84, 1.12, odd_)"
+uv = ["0.35 + 0.2 * a", "0.15 + 0.7 * t"]
+
+[nodes.tassel.out]
+op = "merge"
+of = ["@wood"]
+
+# An upright tuft of thin cords that fork again and again, each hidden by pressed scales.
+[nodes.tip]
+beside = "rgb(way.y, -way.x, 0) / max(0.05, length(way.x, way.y))"
+above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
+bend_ = "0.154 * rgb(rand(-1, 1) * t + rand(-1, 1) * sin(6 * t), rand(-1, 1) * sin(4 * t), rand(-1, 1) * t + rand(-1, 1) * sin(5 * t))"
+cord = "0.5 * leaf_width * mix(1.65, 1.15, light > 0.66)"
+fork_ = "1 - 2 * (k - 2 * floor(k / 2))"
+ahead_ = "way * rand(0.75, 1.05) + 0.7 * (mix(beside * cos(2.4 * k + rand(-0.3, 0.3)) + above * sin(2.4 * k + rand(-0.3, 0.3)), fork_ * beside, 1))"
+ahead2 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 1.3) + above * sin(2.4 * k + 1.3), fork_ * beside, 1)) + rgb(0, 0.15, 0)"
+ahead3 = "way * 0.95 + 0.75 * (mix(beside * cos(2.4 * k + 2.5) + above * sin(2.4 * k + 2.5), fork_ * beside, 1))"
+ring_ = "floor(v / 0.008 + 0.5)"
+odd_ = "ring_ - 2 * floor(ring_ / 2)"
+fresh_ = "mix(mix(rgb(1.4, 1.3, 1.05), rgb(1.7, 1.55, 1.2), spring), rgb(1.6, 1.1, 0.8), winter)"
+
+[nodes.tip.axis]
+op = "line"
+length = "0.62 * draw(0.9, 1.1)"
+steps = 9
+way = "rgb(0, 1, 0) + bend_"
+thick = "mix(0.0022, 1.1 * cord, t)"
+
+[nodes.tip.sides_at]
+op = "points"
+on = "@axis"
+count = 17
+at = { t = "0.05 + 0.9 * max(0, i + rand(-0.3, 0.3)) / n" }
+
+[nodes.tip.sides]
+op = "line"
+from = "@sides_at"
+steps = 5
+length = "0.62 * (0.12 + 0.4 * (1 - p)) * rand(0.75, 1.2)"
+way = "ahead_ / length(ahead_) + 0.52 * t * rgb(0, 1, 0)"
+thick = "cord * mix(1.45, 1.05, t)"
+
+[nodes.tip.subs_at]
+op = "points"
+on = "@sides"
+count = "max(1, round(v * 95 * mix(0.6, 1, light > 0.66)))"
+at = { t = "min(0.97, 0.1 + 0.86 * (i + rand(0.2, 0.8)) / n)" }
+
+[nodes.tip.subs]
+op = "line"
+from = "@subs_at"
+steps = 2
+length = "min(0.045, 0.42 * v / max(p, 0.05) * (1 - p) + 0.009) * rand(0.65, 1.2)"
+way = "ahead2 / length(ahead2) + rgb(0, 0.28 * t, 0)"
+thick = "cord * mix(1.15, 0.95, t)"
+
+[nodes.tip.ends_at]
+op = "points"
+on = "@subs"
+count = "floor(v * 104.5) * (v > 0.016)"
+at = { t = "0.22 + 0.62 * (i + 0.5) / n" }
+
+[nodes.tip.tips]
+op = "line"
+from = "@ends_at"
+steps = 1
+length = "rand(0.005, 0.011)"
+way = "ahead3 / length(ahead3)"
+thick = "cord"
+
+[nodes.tip.cords]
+op = "merge"
+of = ["@axis", "@sides", "@subs", "@tips"]
+
+[nodes.tip.cords_skin]
+op = "sweep"
+line = "@cords"
+sides = 3
+step = "0.008 * mix(2.5, 1, light > 0.66)"
+angle = "a + 0.1667 * odd_"
+
+[nodes.tip.wood]
+op = "paint"
+what = "@cords_skin"
+to = "leaf"
+colour = "mix(tone * mix(rgb(1, 1, 1), fresh_, clamp((t - 0.55) / 0.45)), twig_, (r > 1.6 * cord) * 1) * mix(0.84, 1.12, odd_)"
+uv = ["0.35 + 0.2 * a", "0.15 + 0.7 * t"]
+
+[nodes.tip.out]
+op = "merge"
+of = ["@wood"]
 
 [individuals]
 height = [25.0, 43.0]

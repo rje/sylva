@@ -1,6 +1,7 @@
 # Common Witch Hazel (Hamamelis virginiana). Open vase of crooked grey stems in level layers, broad wavy leaves, yellow ribbon flowers on bare twigs in late autumn.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/witch_hazel.toml.
 
+recipe_version = 2
 id = "witch_hazel"
 display_name = "Common Witch Hazel (Hamamelis virginiana)"
 family = "shrub"
@@ -13,10 +14,7 @@ season = "autumn"
 [growth]
 height = 4.8                      # target height (m)
 crown_radius = 2.4                # half the width (m)
-crown_base = 0.22                 # share of the height where foliage begins
 trunk_radius = 0.045               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.75                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.108
 leaf_width = 0.082
-twig_length = 0.42                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.06, 0.13, 0.036]
 spring_color = [0.1, 0.19, 0.04]
 autumn_color = [0.62, 0.42, 0.04]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.45
-twig_color = [0.25, 0.2, 0.14]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

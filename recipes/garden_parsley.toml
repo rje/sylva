@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Garden parsley (Petroselinum crispum) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/garden_parsley.toml.
+recipe_version = 2
 id = "garden_parsley"
 display_name = "Garden parsley (Petroselinum crispum)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.33                      # top of the tallest stem (m)
 crown_radius = 0.17
-crown_base = 0.0
 trunk_radius = 0.0022                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.04
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.125
 leaf_width = 0.118
-twig_length = 0.3
 summer_color = [0.04, 0.122, 0.022]
 spring_color = [0.06, 0.175, 0.026]
 autumn_color = [0.075, 0.16, 0.03]

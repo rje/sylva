@@ -2,6 +2,7 @@
 # from the tallest a bare stalk rises high above the leaves, with a plume of cream bells in early summer and woody seed cases after.
 # Sizes come from the sources in quality/species/soaptree_yucca.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "soaptree_yucca"
 display_name = "Soaptree Yucca (Yucca elata)"
 family = "palm"
@@ -13,9 +14,7 @@ accent_roughness = 0.6
 [growth]
 height = 4.0
 crown_radius = 0.9
-crown_base = 0.0
 trunk_radius = 0.09
-exposed_roots = 0
 
 [wind]
 sway = 0.03
@@ -35,7 +34,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.60
 leaf_width = 0.0084
-twig_length = 0.54
 summer_color = [0.16, 0.215, 0.115]
 spring_color = [0.16, 0.215, 0.115]
 autumn_color = [0.16, 0.215, 0.115]

@@ -761,6 +761,7 @@ dependencies = [
  "image",
  "rayon",
  "sylva-core",
+ "sylva-growth",
 ]
 
 [[package]]
@@ -771,7 +772,6 @@ dependencies = [
  "pyo3",
  "pyo3-build-config",
  "sylva-core",
- "sylva-growth",
  "sylva-mesh",
  "sylva-species",
  "sylva-usd",

@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Pincushion Moss (Leucobryum glaucum)
 # Units: lengths/heights/radii in meters; angles in radians; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/forest_moss_cushion.toml.
+recipe_version = 2
 id = "forest_moss_cushion"
 display_name = "Forest Moss Cushion (Leucobryum)"
 family = "fungi"                  # botanical family taxonomy id
@@ -12,9 +13,7 @@ accent_roughness = 0.55
 [growth]
 height = 0.050                    # top of the cushion (m)
 crown_radius = 0.080              # half the cushion's width (m)
-crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.03               # radius of the axis that rigs use (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.0                        # how far the plant swings (m)
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"  # only names the texture; the shape is in [cus
 deciduous = false                 # evergreen: only the colour follows the weather
 leaf_length = 0.0065              # individual leaf/blade length (m)
 leaf_width = 0.0012               # leaf laid flat (m)
-twig_length = 0.01                # prototype twig length (m)
 summer_color = [0.27, 0.38, 0.105] # dry: pale grey-green
 spring_color = [0.23, 0.39, 0.070] # wet: apple green
 autumn_color = [0.22, 0.36, 0.075] # wet again

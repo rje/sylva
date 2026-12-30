@@ -10,7 +10,7 @@ use toml::Table;
 pub const AGE_MIN: f32 = 0.25;
 pub const AGE_MAX: f32 = 1.50;
 pub const CANOPY_DENSITY_MIN: f32 = 0.10;
-pub const CANOPY_DENSITY_MAX: f32 = 3.20;
+pub const CANOPY_DENSITY_MAX: f32 = 1.0;
 pub const LEAF_LEN_MIN: f32 = 0.015;
 pub const LEAF_LEN_MAX: f32 = 0.35;
 pub const LEAF_WIDTH_MIN: f32 = 0.005;
@@ -36,15 +36,6 @@ impl Season {
             Season::Summer => "summer",
             Season::Autumn => "autumn",
             Season::Winter => "winter",
-        }
-    }
-
-    pub fn leaf_density_mult(self) -> f32 {
-        match self {
-            Season::Spring => 0.78,
-            Season::Summer => 1.0,
-            Season::Autumn => 0.88,
-            Season::Winter => 0.0,
         }
     }
 }
@@ -120,12 +111,10 @@ pub enum TargetProfile {
 #[serde(rename_all = "snake_case")]
 pub enum GrowthSolver {
     #[default]
-    PalubickiSelfOrg,
-    ConiferWhorled,
-    /// One leader, tiers of boughs, hanging twigs (spruce, fir, larch).
-    Excurrent,
-    /// A short trunk dissolving into a spreading crown (oak, lime).
+    /// A tree with a trunk that parts into a spreading crown.
     Decurrent,
+    /// A tree with one leader.
+    Excurrent,
     Palm,
     Fern,
     Shrub,
@@ -239,19 +228,11 @@ pub struct SpeciesRecipe {
     /// Where roots and boughs grow out of the trunk of a tree.
     #[serde(default, skip_serializing_if = "CollarParams::is_default")]
     pub collar: CollarParams,
-    /// Shape of an `excurrent` tree's crown.
-    #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
-    pub crown: crate::CrownParams,
-    /// How a broadleaf tree differs from an oak.
-    #[serde(default, skip_serializing_if = "is_default")]
-    pub broadleaf: crate::BroadleafForm,
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
     #[serde(default)]
     pub foliage: FoliageParams,
-    #[serde(default)]
-    pub conifer: Option<ConiferParams>,
     #[serde(default)]
     pub variant: Option<String>,
     /// Never moves: exported without bones, wind and seasonal tint.
@@ -341,7 +322,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb", "shrub", "vine"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb", "shrub", "vine", "conifer", "crown", "broadleaf"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -374,45 +355,12 @@ impl SpeciesRecipe {
         if self.nodes.is_some() {
             return None;
         }
-        let solver = match self.solver {
-            GrowthSolver::Fern => "fern",
-            GrowthSolver::Shrub => "shrub",
-            GrowthSolver::Vine => "vine",
-            GrowthSolver::Grass => "grass",
-            GrowthSolver::Palm => "palm",
-            GrowthSolver::Fungi => "fungi",
-            GrowthSolver::Succulent => "succulent",
-            GrowthSolver::Herbaceous => "herbaceous",
-            GrowthSolver::Deadwood => "deadwood",
-            _ => return None,
-        };
-        Some(format!("nothing says how to build this plant: solver = \"{solver}\" needs [nodes]"))
+        Some("nothing says how to build this plant: it needs [nodes]".into())
     }
 
-    /// The tables this plant's builder reads, the most telling one first. None for a builder that knows sizes and colours only.
-    pub fn read_tables(&self) -> &'static [&'static str] {
-        use GrowthSolver::*;
-        // In the order in which a builder is chosen; the first that fits builds the plant.
-        match self.solver {
-            Excurrent => &["conifer", "crown", "collar"],
-            Decurrent => &["broadleaf", "crown", "collar"],
-            ConiferWhorled => &["conifer", "collar"],
-            PalubickiSelfOrg => &["collar"],
-            _ if self.nodes.is_some() => &["nodes"],
-            _ => &[],
-        }
-    }
-
-    /// Tables that say how another kind of plant is built. This plant's builder does not read them.
+    /// Tables that this plant's builder does not read.
     pub fn idle_tables(&self) -> Vec<&'static str> {
-        let read = self.read_tables();
-        let written = [
-            ("conifer", self.conifer.is_some()),
-            ("crown", !crate::CrownParams::is_default(&self.crown)),
-            ("collar", !CollarParams::is_default(&self.collar)),
-            ("broadleaf", !is_default(&self.broadleaf)),
-        ];
-        written.into_iter().filter(|(name, on)| *on && !read.contains(name)).map(|(name, _)| name).collect()
+        if self.is_tree() || CollarParams::is_default(&self.collar) { Vec::new() } else { vec!["collar"] }
     }
 
     pub fn to_toml(&self) -> Result<String, toml::ser::Error> {
@@ -423,7 +371,7 @@ impl SpeciesRecipe {
     pub fn is_tree(&self) -> bool {
         matches!(
             self.solver,
-            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::Excurrent | GrowthSolver::Decurrent
+            GrowthSolver::Excurrent | GrowthSolver::Decurrent
         )
     }
 
@@ -470,28 +418,7 @@ impl SpeciesRecipe {
         g.height *= vigour * build;
         g.crown_radius *= vigour / build * vary(0.08);
         g.trunk_radius *= vigour * vary(0.12);
-        g.crown_base = (g.crown_base * vary(0.30)).clamp(0.02, 0.75);
         g.root_flare *= vary(0.30);
-        g.apical_dominance = (g.apical_dominance * vary(0.20)).clamp(0.10, 0.95);
-        g.gnarl = (g.gnarl * vary(0.35)).clamp(0.0, 1.0);
-        g.branch_angle_deg = (g.branch_angle_deg * vary(0.16)).clamp(18.0, 78.0);
-        g.gravitropism *= vary(0.30);
-        g.self_prune_light = (g.self_prune_light * vary(0.25)).clamp(0.05, 0.60);
-        g.max_branches = (g.max_branches as f32 * vary(0.15)).round() as u32;
-        if is_tree {
-            let lean = 0.10 * (0.3 + self.growth.gnarl);
-            g.trunk_lean[0] += (vary(1.0) - 1.0) * lean;
-            g.trunk_lean[2] += (vary(1.0) - 1.0) * lean;
-        }
-        if let Some(c) = &mut r.conifer {
-            c.whorl_tiers = (c.whorl_tiers as f32 * vary(0.14)).round().max(4.0) as u32;
-            // Keeps umbrella (< 0.6) and conical crowns on their own side.
-            let shape = c.crown_shape * vary(0.18);
-            c.crown_shape = if c.crown_shape < 0.6 { shape.min(0.59) } else { shape.max(0.61) };
-            c.droop_deg *= vary(0.28);
-            c.tip_upturn *= vary(0.25);
-            c.bare_lower_fraction = (c.bare_lower_fraction * vary(0.30)).clamp(0.02, 0.72);
-        }
         for name in self.individuals.keys() {
             if let (Some(to), Some(from)) = (r.field(name), drawn.clone().field(name)) {
                 *to = *from;
@@ -505,7 +432,6 @@ impl SpeciesRecipe {
         Some(match name {
             "height" => &mut self.growth.height,
             "crown_radius" => &mut self.growth.crown_radius,
-            "crown_base" => &mut self.growth.crown_base,
             "trunk_radius" => &mut self.growth.trunk_radius,
             "leaf_length" => &mut self.foliage.leaf_length,
             "leaf_width" => &mut self.foliage.leaf_width,
@@ -515,7 +441,6 @@ impl SpeciesRecipe {
 
     /// Settles every range in `individuals` on this seed's own value.
     fn draw_individual(&mut self, seed: u64, authored: bool) {
-        let (tall, leaf_area) = (self.growth.height, self.foliage.leaf_length * self.foliage.leaf_width);
         let shared = |salt: u64| crate::LineageId::root(seed ^ salt).rng(0x5A3E).next_f32();
         // Large plants are large in every part, and long leaves are wide ones.
         let (vigour, leaf) = (shared(0x51), shared(0x1EAF));
@@ -534,13 +459,6 @@ impl SpeciesRecipe {
             *range = [v; 2];
         }
         self.individuals = ranges;
-        // Plants with small leaves carry more of them, and a taller conifer is an older one, with more yearly rings of boughs.
-        let area = self.foliage.leaf_length * self.foliage.leaf_width;
-        let count = &mut self.foliage.leaves_per_prototype;
-        *count = (*count as f32 * (leaf_area / area.max(1e-9)).clamp(0.6, 1.8)).round() as _;
-        if let Some(c) = &mut self.conifer {
-            c.whorl_tiers = (c.whorl_tiers as f32 * self.growth.height / tall.max(1e-3)).round() as _;
-        }
     }
 
     /// This individual's value for a trait its builder knows, or `usual` if the recipe gives no range for it.
@@ -603,97 +521,18 @@ pub struct GrowthParams {
     pub height: f32,
     /// Approximate crown horizontal radius in meters.
     pub crown_radius: f32,
-    /// Fraction of trunk height before main crown limbs begin.
-    pub crown_base: f32,
-    /// Trunk base radius in meters (overridden/blended by Pipe Model).
+    /// Trunk base radius in meters.
     pub trunk_radius: f32,
-    /// Pipe model exponent (typically 2.1 - 2.4).
-    #[serde(default = "default_pipe_exp")]
-    pub pipe_exponent: f32,
     /// Root buttress flare multiplier (0 = none, 0.55 = classic oak).
     #[serde(default = "default_flare")]
     pub root_flare: f32,
     /// Number of harmonic buttress flutes around the base.
     #[serde(default = "default_flare_lobes")]
     pub flare_lobes: u32,
-    /// Apical dominance lambda for Extended Borchert-Honda (higher = taller leader).
-    #[serde(default = "default_apical")]
-    pub apical_dominance: f32,
-    /// Upward light-seeking bias.
-    #[serde(default = "default_photo")]
-    pub phototropism: f32,
-    /// Gravity pull (+ = upward anti-gravity, - = downward weeping).
-    #[serde(default = "default_gravi")]
-    pub gravitropism: f32,
-    /// Trunk/limb crookedness and organic gnarl.
-    #[serde(default = "default_gnarl")]
-    pub gnarl: f32,
-    /// Lateral fork angle from parent in degrees.
-    #[serde(default = "default_branch_angle")]
-    pub branch_angle_deg: f32,
-    /// Variation around fork angle in degrees.
-    #[serde(default = "default_branch_angle_var")]
-    pub branch_angle_var_deg: f32,
-    /// Number of self-organizing growth epochs.
-    #[serde(default = "default_epochs")]
-    pub epochs: u32,
-    /// Target maximum branch count for growth budget.
-    #[serde(default = "default_max_branches")]
-    pub max_branches: u32,
-    /// Maximum branch hierarchy order.
-    #[serde(default = "default_max_order")]
-    pub max_order: u8,
-    /// Light threshold below which interior buds abort (creates natural sky holes).
-    #[serde(default = "default_prune_light")]
-    pub self_prune_light: f32,
-    /// Slight lean vector (e.g., willow leaning over water).
-    #[serde(default)]
-    pub trunk_lean: [f32; 3],
-    /// Adds drooping whip shoots (weeping willow, pendulous silver birch).
-    #[serde(default)]
-    pub pendulous_whips: f32,
-    /// Average whip length in meters when `pendulous_whips > 0`.
-    #[serde(default = "default_whip_len")]
-    pub whip_length: f32,
-    /// Exposed root tendrils flaring out at base.
-    #[serde(default = "default_root_count")]
-    pub exposed_roots: u32,
 }
 
-fn default_pipe_exp() -> f32 { 2.25 }
 fn default_flare() -> f32 { 0.42 }
 fn default_flare_lobes() -> u32 { 6 }
-fn default_apical() -> f32 { 0.56 }
-fn default_photo() -> f32 { 0.35 }
-fn default_gravi() -> f32 { 0.12 }
-fn default_gnarl() -> f32 { 0.38 }
-fn default_branch_angle() -> f32 { 44.0 }
-fn default_branch_angle_var() -> f32 { 14.0 }
-fn default_epochs() -> u32 { 10 }
-fn default_max_branches() -> u32 { 420 }
-fn default_max_order() -> u8 { 4 }
-fn default_prune_light() -> f32 { 0.22 }
-fn default_whip_len() -> f32 { 3.6 }
-fn default_root_count() -> u32 { 5 }
-
-#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct ConiferParams {
-    /// Number of vertical whorl tiers along the live crown.
-    pub whorl_tiers: u32,
-    /// Branches per whorl (base count, jittered ±1).
-    pub branches_per_whorl: u32,
-    /// Envelope shape exponent: 1.0 = cone (spruce), 0.35 = flat-topped umbrella (scots pine).
-    pub crown_shape: f32,
-    /// Downward droop angle of mid/lower whorls (degrees).
-    pub droop_deg: f32,
-    /// Phototropic upward curl at limb tips.
-    pub tip_upturn: f32,
-    /// Fraction of lower trunk with bare dead-branch stubs.
-    pub bare_lower_fraction: f32,
-    /// Number of short deadwood stub branches along bare lower bole.
-    pub dead_stub_count: u32,
-}
 
 #[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
@@ -1009,22 +848,11 @@ pub struct FoliageParams {
     /// Whether this species sheds leaves in winter (false for evergreen conifers).
     #[serde(default = "default_deciduous")]
     pub deciduous: bool,
-    /// Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended).
-    #[serde(default = "default_proto_count")]
-    pub prototype_count: u16,
-    /// Leaves or needle clusters per twig prototype; for `excurrent` trees, needles per metre of shoot.
-    #[serde(default = "default_leaves_per_proto")]
-    pub leaves_per_prototype: u32,
     /// Individual leaf/needle length in meters.
     pub leaf_length: f32,
     /// Individual leaf width in meters.
     pub leaf_width: f32,
-    /// Prototype twig overall length in meters.
-    pub twig_length: f32,
-    /// Bark of the youngest wood; the upper bark colour if absent.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub twig_color: Option<[f32; 3]>,
-    /// Instance density multiplier across terminal sockets.
+    /// Share of its twigs that a tree keeps, from 0.1 to 1.
     #[serde(default = "default_density")]
     pub canopy_density: f32,
     /// Base summer foliage RGB.
@@ -1037,14 +865,9 @@ pub struct FoliageParams {
     pub sss_color: [f32; 3],
     #[serde(default = "default_leaf_rough")]
     pub roughness: f32,
-    /// Optional cone count ratio on conifer shoots (0 = none).
-    #[serde(default)]
-    pub cone_chance: f32,
 }
 
 fn default_deciduous() -> bool { true }
-fn default_proto_count() -> u16 { 18 }
-fn default_leaves_per_proto() -> u32 { 28 }
 fn default_density() -> f32 { 1.0 }
 fn default_leaf_rough() -> f32 { 0.44 }
 
@@ -1056,19 +879,14 @@ impl Default for FoliageParams {
             veins: None,
             side_veins: None,
             deciduous: false,
-            prototype_count: 0,
-            leaves_per_prototype: 0,
             leaf_length: 0.08,
             leaf_width: 0.04,
-            twig_length: 0.30,
-            twig_color: None,
             canopy_density: 1.0,
             summer_color: [0.22, 0.36, 0.14],
             spring_color: [0.28, 0.44, 0.16],
             autumn_color: [0.42, 0.24, 0.08],
             sss_color: [0.36, 0.52, 0.18],
             roughness: 0.52,
-            cone_chance: 0.0,
         }
     }
 }
@@ -1098,14 +916,6 @@ impl FoliageParams {
         }
         let (a, b) = (self.color_for_season(from), self.color_for_season(to));
         (b / a.max(Vec3::splat(0.02))).clamp(Vec3::splat(0.1), Vec3::splat(8.0))
-    }
-
-    pub fn effective_density(&self, season: Season) -> f32 {
-        if !self.deciduous {
-            self.canopy_density
-        } else {
-            self.canopy_density * season.leaf_density_mult()
-        }
     }
 }
 
@@ -1187,18 +997,20 @@ mod tests {
         id = "t"
         display_name = "T"
         family = "broadleaf"
-        solver = "palubicki_self_org"
+        solver = "decurrent"
         default_seed = 7
         [growth]
         height = 10.0
         crown_radius = 4.0
-        crown_base = 0.3
         trunk_radius = 0.4
         [bark]
         style = "furrowed_oak"
         base_color = [0.2, 0.2, 0.2]
         crevice_color = [0.1, 0.1, 0.1]
         upper_color = [0.2, 0.2, 0.2]
+        [nodes.out]
+        op = "line"
+        length = "height"
     "#;
 
     #[test]
@@ -1217,15 +1029,16 @@ mod tests {
 
     #[test]
     fn a_recipe_that_no_builder_can_make_is_refused() {
-        let with = |solver: &str| SpeciesRecipe::from_toml(&TOML.replacen("solver = \"palubicki_self_org\"", solver, 1));
-        for wrong in ["solver = \"shrub\"", "solver = \"vine\"", "solver = \"palm\"", "solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
+        let bare = TOML.split("[nodes.out]").next().unwrap();
+        let with = |solver: &str| SpeciesRecipe::from_toml(&bare.replacen("solver = \"decurrent\"", solver, 1));
+        for wrong in ["solver = \"decurrent\"", "solver = \"shrub\"", "solver = \"vine\"", "solver = \"palm\"", "solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
             assert!(with(wrong).unwrap_err().to_string().contains("[nodes]"), "{wrong}");
         }
     }
 
     #[test]
     fn old_tables_are_told_what_became_of_them() {
-        for old in ["[[assembly.part]]\nname = \"plant\"", "[forb]\nfoot = 0.1", "[forb.leaf.blade]\nbend = 20.0", "[cane]\nculms = 9", "[shrub.canes]\nrods = 3", "[vine]\nstems = 3"] {
+        for old in ["[[assembly.part]]\nname = \"plant\"", "[forb]\nfoot = 0.1", "[forb.leaf.blade]\nbend = 20.0", "[cane]\nculms = 9", "[shrub.canes]\nrods = 3", "[vine]\nstems = 3", "[broadleaf.twig]\npairs = 3", "[conifer]\nwhorl_tiers = 9"] {
             let e = SpeciesRecipe::from_toml(&format!("{TOML}\n{old}\n")).unwrap_err();
             assert!(e.to_string().contains("[nodes]"), "{e}");
         }

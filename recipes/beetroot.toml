@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Beetroot (Beta vulgaris) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/beetroot.toml.
+recipe_version = 2
 id = "beetroot"
 display_name = "Beetroot (Beta vulgaris)"
 family = "herbaceous"
@@ -14,9 +15,7 @@ accent_roughness = 0.5
 [growth]
 height = 0.38                      # top of the tallest stem (m)
 crown_radius = 0.2
-crown_base = 0.0
 trunk_radius = 0.012                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.03
@@ -39,7 +38,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.175
 leaf_width = 0.102
-twig_length = 0.3
 summer_color = [0.04, 0.082, 0.026]
 spring_color = [0.05, 0.105, 0.03]
 autumn_color = [0.13, 0.05, 0.03]

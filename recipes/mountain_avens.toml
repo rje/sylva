@@ -1,5 +1,6 @@
 # Mountain Avens (Dryas octopetala). A flat evergreen mat of small oak-like leaves under single white flowers with eight petals.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
+recipe_version = 2
 id = "mountain_avens"
 display_name = "Mountain Avens (Dryas octopetala)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ season = "summer"
 [growth]
 height = 0.085
 crown_radius = 0.23
-crown_base = 0.0
 trunk_radius = 0.0008
-exposed_roots = 0
 
 [wind]
 sway = 0.01
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = false
 leaf_length = 0.024
 leaf_width = 0.0105
-twig_length = 0.3
 summer_color = [0.024, 0.062, 0.02]
 spring_color = [0.03, 0.078, 0.022]
 autumn_color = [0.034, 0.06, 0.02]

@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Lady Fern (Athyrium filix-femina) (fern family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/lady_fern.toml.
+recipe_version = 2
 id = "lady_fern"
 display_name = "Lady Fern (Athyrium filix-femina)"
 family = "fern"
@@ -12,9 +13,7 @@ season = "summer"                 # when people know it
 [growth]
 height = 0.72                     # top of the tallest frond (m)
 crown_radius = 0.09               # the fronds stand this close together: one shuttlecock from a short upright stem
-crown_base = 0.0
 trunk_radius = 0.010              # the stem at the foot, under the ground
-exposed_roots = 0
 
 [wind]
 sway = 0.08
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"  # not used: fronds are drawn by the graph
 deciduous = true
 leaf_length = 0.020
 leaf_width = 0.0055
-twig_length = 0.8
 summer_color = [0.066, 0.150, 0.028]
 spring_color = [0.110, 0.225, 0.040]
 autumn_color = [0.270, 0.190, 0.060]

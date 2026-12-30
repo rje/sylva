@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Broadleaf Cattail (Typha latifolia) (grass family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "broadleaf_cattail"
 display_name = "Broadleaf Cattail (Typha latifolia)"
 family = "grass"
@@ -12,9 +13,7 @@ accent_roughness = 0.95
 [growth]
 height = 2.2                      # top of the tallest stem (m)
 crown_radius = 0.4
-crown_base = 0.0
 trunk_radius = 0.0072                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.14
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 1.85
 leaf_width = 0.017
-twig_length = 0.3
 summer_color = [0.115, 0.185, 0.08]
 spring_color = [0.14, 0.24, 0.07]
 autumn_color = [0.3, 0.26, 0.1]

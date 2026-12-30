@@ -6,7 +6,9 @@ mod arrange;
 mod limbs;
 mod picture;
 mod probe;
+mod grow;
 mod reach;
+mod tree;
 mod shape;
 mod solid;
 
@@ -24,6 +26,8 @@ use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Seas
 pub(crate) struct Thing {
     points: Vec<Point>,
     lines: Vec<Line>,
+    /// Lines that get one common bark.
+    wood: Vec<Line>,
     skin: Skin,
     solid: Option<Arc<solid::Solid>>,
     copies: Vec<Copied>,
@@ -56,10 +60,21 @@ struct Point {
     place: Place,
     /// The room it has, around it and seen from outside; `edge` reads it.
     outline: Option<Arc<Vec<Vec2>>>,
+    /// The line it is on, and where, as a share of the length.
+    seat: Option<(u64, f32)>,
 }
 
 #[derive(Clone, Default)]
 struct Line {
+    /// No other line has the same.
+    id: u64,
+    /// The line that it leaves, and where.
+    on: Option<(u64, f32)>,
+    called: Option<String>,
+    /// How many ends each of its points feeds, if it is known; `n` for what stands there.
+    load: Vec<f32>,
+    /// Places on older lines that it runs through: the line, where on that one, and where on this one.
+    was: Vec<(u64, f32, f32)>,
     at: Vec<Vec3>,
     /// The side that a sheet along it turns up.
     up: Vec<Vec3>,
@@ -99,6 +114,7 @@ struct Copied {
     still: bool,
     /// Hangs straight, whichever way what carries it is turned.
     plumb: bool,
+    seat: Option<(u64, f32)>,
 }
 
 type Res<T> = Result<T, String>;
@@ -300,6 +316,7 @@ impl Block<'_> {
             "curve" => shape::curve,
             "project" => shape::project,
             "reach" => reach::reach,
+            "grow" => grow::grow,
             "sweep" => shape::sweep,
             "revolve" => shape::revolve,
             "sheet" => shape::sheet,
@@ -402,7 +419,7 @@ pub(crate) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season,
 /// What is wrong with a graph, if it cannot be built. Quick: it is built coarsely.
 pub fn graph_problem(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -> Option<String> {
     recipe.nodes.as_ref()?;
-    make(recipe, seed, age, season, true).err()
+    run(recipe, seed, age, season, true).err()
 }
 
 /// Pictures that the graph painted itself, in place of the recipe's bark.
@@ -427,11 +444,23 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
     given
 }
 
-fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Built> {
+/// Runs the whole graph.
+fn run(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Arc<Thing>> {
     let group = recipe.nodes.as_ref().ok_or("there is no graph")?;
     let world = World { recipe, draft, needs: Mutex::default() };
     let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
-    let out = scope.thing("out")?;
+    scope.thing("out")
+}
+
+/// The skeleton of a tree, with its twigs and what else sits on it. Its bark is made later.
+pub(crate) fn tree(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, Vec<PrototypeMesh>) {
+    let out = run(recipe, seed, age, season, draft).unwrap_or_else(|e| panic!("{}: {e}", recipe.id));
+    let (graph, parts) = tree::build(recipe, seed, age, &out);
+    (sylva_growth::finish(graph, recipe), parts)
+}
+
+fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Built> {
+    let out = run(recipe, seed, age, season, draft)?;
     let mut plant = Plant::new(recipe, seed, age);
     if !out.limbs.is_empty() {
         limbs::stems(&mut plant, &out);
@@ -481,7 +510,7 @@ impl Copied {
         } else {
             self.turn
         };
-        Copied { at: self.at + self.turn * (inner.at * self.size), turn: turn * inner.turn, size: inner.size * self.size.x, still: self.still || self.piece.still || inner.still, ..inner.clone() }
+        Copied { at: self.at + self.turn * (inner.at * self.size), turn: turn * inner.turn, size: inner.size * self.size.x, still: self.still || self.piece.still || inner.still, seat: self.seat, ..inner.clone() }
     }
 
     /// Itself and all that it carries, each a copy of its own.

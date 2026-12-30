@@ -1,6 +1,7 @@
 # Moso Bamboo (Phyllostachys edulis). A grove of very thick, straight, matt grey-green culms with close-set single rings at the foot; plumes of tiny leaves only in the upper half.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/moso_bamboo.toml.
 
+recipe_version = 2
 id = "moso_bamboo"
 display_name = "Moso Bamboo (Phyllostachys edulis)"
 family = "grass"
@@ -12,9 +13,7 @@ season = "summer"
 [growth]
 height = 17.5                     # target height (m)
 crown_radius = 2.6                # target horizontal crown/footprint radius (m)
-crown_base = 0.5
 trunk_radius = 0.06              # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.12                       # how far the plant swings (m)
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.088               # individual leaf/blade length (m)
 leaf_width = 0.0095               # individual leaf/blade width (m)
-twig_length = 0.6                 # prototype twig length (m)
 summer_color = [0.085, 0.18, 0.045]
 spring_color = [0.17, 0.23, 0.05]
 autumn_color = [0.092, 0.172, 0.042] # autumn albedo linear RGB [0..1]

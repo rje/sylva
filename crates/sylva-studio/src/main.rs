@@ -14,8 +14,7 @@ use std::path::PathBuf;
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::time::Instant;
 use sylva_core::{EditOp, GeneratedAsset, LeafShape, Season, SpeciesRecipe, StyleProfile, TargetProfile};
-use sylva_growth::grow_plant;
-use sylva_mesh::{mesh_plant, MeshOptions};
+use sylva_mesh::MeshOptions;
 use sylva_render::{Camera, DiagMode, GpuAsset, RenderSceneSettings, Representation, SylvaRenderer, ViewportTarget};
 use sylva_species::{list_builtin_ids, load_builtin, load_from_path_or_id};
 use sylva_usd::{export_asset_with_options, ExportOptions};
@@ -246,7 +245,6 @@ struct StudioState {
     scissor_cut_y: f32,
     spawn_regrowth: bool,
     emit_debris: bool,
-    selected_dag_node: usize,
     proto_lab_idx: usize,
     lock_leaf_aspect: bool,
     diag_mode: DiagMode,
@@ -354,7 +352,6 @@ impl StudioState {
             scissor_cut_y: 0.44,
             spawn_regrowth: true,
             emit_debris: true,
-            selected_dag_node: 2,
             proto_lab_idx: 0,
             lock_leaf_aspect: true,
             diag_mode: DiagMode::PbrSss,
@@ -668,16 +665,7 @@ fn generate_sync(
     r.season = season;
     r.foliage.canopy_density = density;
     r.style = style;
-    let t0 = Instant::now();
-    let g = grow_plant(&r, seed, age, season);
-    let gms = t0.elapsed().as_secs_f32() * 1000.0;
-    mesh_plant(
-        g,
-        &r,
-        season,
-        if draft { MeshOptions::DRAFT } else { MeshOptions::HERO },
-        gms,
-    )
+    sylva_mesh::plant(&r, seed, age, season, if draft { MeshOptions::DRAFT } else { MeshOptions::HERO })
 }
 
 #[derive(Default)]
@@ -1038,7 +1026,7 @@ fn draw_studio_ui(
                             }
                             if !has_prune {
                                 ui.checkbox(&mut state.spawn_regrowth, "Regrowth");
-                                let has_trees = matches!(state.recipe.solver, sylva_core::GrowthSolver::PalubickiSelfOrg | sylva_core::GrowthSolver::ConiferWhorled);
+                                let has_trees = state.recipe.is_tree();
                                 ui.add_enabled(has_trees, egui::Checkbox::new(&mut state.emit_debris, "Debris"))
                                     .on_disabled_hover_text("Branch debris is emitted for broadleaf/conifer trees");
                             }
@@ -1081,7 +1069,7 @@ fn draw_studio_ui(
                                 ui.horizontal(|ui| {
                                     ui.label(RichText::new(label).small().color(Color32::from_rgb(212, 228, 214)));
                                     if let EditOp::PrunePlane { spawn_regrowth, emit_debris, .. } = op {
-                                        let has_trees = matches!(state.recipe.solver, sylva_core::GrowthSolver::PalubickiSelfOrg | sylva_core::GrowthSolver::ConiferWhorled);
+                                        let has_trees = state.recipe.is_tree();
                                         if ui.small_button("-").on_hover_text("Lower cut 0.04").clicked() {
                                             nudge = Some((i, -0.04));
                                         }
@@ -1447,10 +1435,6 @@ fn draw_studio_ui(
                     let cr = ui.add(slider(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2));
                     record_shape(state, &cr, &before_shape, &mut act);
                     ui.end_row();
-                    ui.label("Crown Base");
-                    let cbr = ui.add(slider(&mut state.recipe.growth.crown_base, 0.0..=0.92).fixed_decimals(2));
-                    record_shape(state, &cbr, &before_shape, &mut act);
-                    ui.end_row();
                     ui.label("Bark Style");
                     let prev_bs = state.recipe.bark.style;
                     let mut picked_bs = prev_bs;
@@ -1778,8 +1762,6 @@ fn draw_studio_ui(
                     ui.spacing_mut().slider_width = (panel_w * 0.44).clamp(112.0, 155.0);
                     let before_lab = state.recipe.clone();
                     let prev_ll = state.recipe.foliage.leaf_length;
-                    let r_tl = ui.add(slider(&mut state.recipe.foliage.twig_length, 0.35..=2.2).text("Twig Len (m)"));
-                    let r_lp = ui.add(slider(&mut state.recipe.foliage.leaves_per_prototype, 12..=240).text("Leaves/Proto"));
                     let prev_lw = state.recipe.foliage.leaf_width;
                     let r_ll = ui.add(slider(&mut state.recipe.foliage.leaf_length, sylva_core::LEAF_LEN_MIN..=sylva_core::LEAF_LEN_MAX).text("Leaf Len (m)"));
                     if r_ll.changed() && state.lock_leaf_aspect && prev_ll > 1e-4 {
@@ -1795,13 +1777,11 @@ fn draw_studio_ui(
                     }
                     ui.checkbox(&mut state.lock_leaf_aspect, "Lock Aspect")
                         .on_hover_text("When enabled, scaling Leaf Len updates Leaf Width proportionally.");
-                    let any_drag = (r_tl.dragged() && r_tl.changed())
-                        || (r_lp.dragged() && r_lp.changed())
-                        || (r_ll.dragged() && r_ll.changed())
+                    let any_drag = (r_ll.dragged() && r_ll.changed())
                         || (r_lw.dragged() && r_lw.changed());
-                    let any_stop = r_tl.drag_stopped() || r_lp.drag_stopped() || r_ll.drag_stopped() || r_lw.drag_stopped();
-                    let any_chg = r_tl.changed() || r_lp.changed() || r_ll.changed() || r_lw.changed();
-                    let any_drg = r_tl.dragged() || r_lp.dragged() || r_ll.dragged() || r_lw.dragged();
+                    let any_stop = r_ll.drag_stopped() || r_lw.drag_stopped();
+                    let any_chg = r_ll.changed() || r_lw.changed();
+                    let any_drg = r_ll.dragged() || r_lw.dragged();
                     if any_drag {
                         if state.pre_drag_recipe.is_none() { state.pre_drag_recipe = Some(before_lab.clone()); }
                         act.changed_draft = true;
@@ -1847,96 +1827,6 @@ fn draw_studio_ui(
                         .color(Color32::from_rgb(186, 198, 192)),
                 );
 
-                if state.recipe.nodes.is_some() {
-                    // A graph has no use for the numbers below.
-                    return;
-                }
-                ui.add_space(8.0);
-                ui.separator();
-                ui.heading(RichText::new("Macro Profile (Base->Tip)").size(13.0))
-                    .on_hover_text("Interactive profile curves — drag vertically to adjust scalar shape parameter.");
-                let mut curve_done = false;
-                let before_curve = state.recipe.clone();
-                let pipe_val = state.recipe.growth.pipe_exponent;
-                // Natural upward-drag = thicker/higher curve (inverse of pipe_exponent so curve & mouse move together!)
-                let pipe_vis_norm = 1.0 - ((pipe_val - 2.0) / 0.6).clamp(0.0, 1.0);
-                let (d1, done1) = draw_curve_widget(
-                    ui,
-                    panel_w,
-                    "Radius Taper (Pipe Model)",
-                    &format!("{pipe_val:.2}  (2.0–2.6)"),
-                    0.35,
-                    pipe_vis_norm,
-                    |t| (1.0 - t * 0.85).powf(pipe_val * 0.45),
-                );
-                if let Some(v) = d1 {
-                    if state.pre_drag_recipe.is_none() { state.pre_drag_recipe = Some(before_curve.clone()); }
-                    state.recipe.growth.pipe_exponent = (2.6 - v * 0.6).clamp(2.0, 2.6);
-                    act.changed_draft = true;
-                }
-                curve_done |= done1;
-
-                let flare_val = state.recipe.growth.root_flare;
-                let (d2, done2) = draw_curve_widget(
-                    ui,
-                    panel_w,
-                    "Root Buttress Flare",
-                    &format!("{flare_val:.2}  (0.0–1.2)"),
-                    0.14,
-                    flare_val / 1.2,
-                    |t| (-t * 4.2).exp() * (flare_val / 1.2).clamp(0.0, 1.0),
-                );
-                if let Some(v) = d2 {
-                    if state.pre_drag_recipe.is_none() { state.pre_drag_recipe = Some(before_curve.clone()); }
-                    state.recipe.growth.root_flare = (v * 1.2).clamp(0.0, 1.2);
-                    act.changed_draft = true;
-                }
-                curve_done |= done2;
-
-                let ang_val = state.recipe.growth.branch_angle_deg;
-                let (d3, done3) = draw_curve_widget(
-                    ui,
-                    panel_w,
-                    "Fork Angle vs. Height",
-                    &format!("{ang_val:.0}°  (18–78°)"),
-                    0.45,
-                    (ang_val - 18.0) / 60.0,
-                    |t| (ang_val / 90.0 * (1.0 - 0.35 * t)).clamp(0.08, 0.95),
-                );
-                if let Some(v) = d3 {
-                    if state.pre_drag_recipe.is_none() { state.pre_drag_recipe = Some(before_curve.clone()); }
-                    state.recipe.growth.branch_angle_deg = (18.0 + v * 60.0).clamp(18.0, 78.0);
-                    act.changed_draft = true;
-                }
-                curve_done |= done3;
-
-                let llen_val = state.recipe.foliage.leaf_length;
-                let aspect = (state.recipe.foliage.leaf_width / llen_val.max(0.01)).clamp(0.05, 1.5);
-                let lspan = sylva_core::LEAF_LEN_MAX - sylva_core::LEAF_LEN_MIN;
-                ui.add_enabled_ui(shape_active, |ui| {
-                    let (d4, done4) = draw_curve_widget(
-                        ui,
-                        panel_w,
-                        "Leaf Scale Distribution",
-                        &format!("{llen_val:.3}m  ({:.3}–{:.2})", sylva_core::LEAF_LEN_MIN, sylva_core::LEAF_LEN_MAX),
-                        0.50,
-                        ((llen_val - sylva_core::LEAF_LEN_MIN) / lspan).clamp(0.0, 1.0),
-                        |t| (t * std::f32::consts::PI).sin().powf(0.55) * (0.45 + 0.55 * ((llen_val - sylva_core::LEAF_LEN_MIN) / lspan).clamp(0.0, 1.0)),
-                    );
-                    if let Some(v) = d4 {
-                        if state.pre_drag_recipe.is_none() { state.pre_drag_recipe = Some(before_curve.clone()); }
-                        let new_len = (sylva_core::LEAF_LEN_MIN + v * lspan).clamp(sylva_core::LEAF_LEN_MIN, sylva_core::LEAF_LEN_MAX);
-                        state.recipe.foliage.leaf_length = new_len;
-                        state.recipe.foliage.leaf_width = (new_len * aspect).clamp(sylva_core::LEAF_WIDTH_MIN, sylva_core::LEAF_WIDTH_MAX);
-                        act.changed_draft = true;
-                    }
-                    curve_done |= done4;
-                });
-                if curve_done {
-                    state.commit_drag_snapshot();
-                    state.mark_carousel_dirty();
-                    act.changed_hero = true;
-                }
             });
         });
     }
@@ -2161,24 +2051,6 @@ fn human_leaf_shape(s: sylva_core::LeafShape) -> &'static str {
     }
 }
 
-fn human_solver_name(s: sylva_core::GrowthSolver) -> &'static str {
-    match s {
-        sylva_core::GrowthSolver::PalubickiSelfOrg => "Palubicki Self-Organizing",
-        sylva_core::GrowthSolver::ConiferWhorled => "Whorled Conifer",
-        sylva_core::GrowthSolver::Excurrent => "Single Leader",
-        sylva_core::GrowthSolver::Decurrent => "Spreading Crown",
-        sylva_core::GrowthSolver::Palm => "Palm Frond Rosette",
-        sylva_core::GrowthSolver::Fern => "Fern Circinate Frond",
-        sylva_core::GrowthSolver::Shrub => "Multi-Stem Shrub / SDF",
-        sylva_core::GrowthSolver::Vine => "BVH Climbing Vine",
-        sylva_core::GrowthSolver::Grass => "Grass / Bamboo Culm",
-        sylva_core::GrowthSolver::Herbaceous => "Herbaceous / Vogel Disc",
-        sylva_core::GrowthSolver::Succulent => "Phyllotaxis Succulent",
-        sylva_core::GrowthSolver::Fungi => "Fungi / Moss Colony",
-        sylva_core::GrowthSolver::Deadwood => "Weathered Deadwood",
-    }
-}
-
 /// The node graph of a recipe that has one, under the picture of the plant.
 fn draw_graph_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut UiActions) {
     let mut next = None;
@@ -2257,321 +2129,9 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
     });
     ui.separator();
 
-    if state.recipe.nodes.is_some() {
-        if let Some(r) = state.graph.inputs(ui, &state.recipe, state.seed, state.age, state.season) {
-            state.apply_fields(r, false, act);
-        }
-        return;
+    if let Some(r) = state.graph.inputs(ui, &state.recipe, state.seed, state.age, state.season) {
+        state.apply_fields(r, false, act);
     }
-    ui.label(RichText::new("This species still has a builder of its own. These are its steps, not a graph that can be rewired.").small().color(Color32::from_rgb(174, 198, 184)));
-
-    // Family-aware DAG node labels + side-channel Forces & Edits modifier branch!
-    let (n0_t, n1_t, n2_t, n4_t, n6_t) = match state.recipe.solver {
-        sylva_core::GrowthSolver::Fungi => ("Mycelium Base", "Stipe / Mound", "Cap & Gill Solver", "Colony Layout", "3D Sporocarps / Moss"),
-        sylva_core::GrowthSolver::Palm => ("Root Bole", "Ringed Trunk", "Crownshaft", "Arching Rachises", "3D Frond Modules"),
-        sylva_core::GrowthSolver::Grass => ("Rhizome Base", "Culms / Nodes", "Blade Solver", "Clump Arch", "3D Blades & Plumes"),
-        sylva_core::GrowthSolver::Vine => ("Anchor Base", "Climbing Stems", "Surface Hugger", "Lateral Shoots", "3D Leaves & Racemes"),
-        sylva_core::GrowthSolver::Succulent => ("Basal Rosette", "Ribbed / Fleshy Stem", "Phyllotaxis", "Areoles / Spines", "3D Succulent Geometry"),
-        _ => ("Root Flare", "Trunk", "Primary Boughs", "Branches & Twigs", "3D Opaque Leaves"),
-    };
-    let nodes = [
-        (n0_t, format!("{} flutes | flare {:.2}", state.recipe.growth.flare_lobes, state.recipe.growth.root_flare), Color32::from_rgb(138, 108, 76)),
-        (n1_t, format!("r={:.2}m | {} bones", state.recipe.growth.trunk_radius, state.last_asset.graph.skeleton.len()), Color32::from_rgb(112, 86, 62)),
-        (n2_t, human_solver_name(state.recipe.solver).to_string(), Color32::from_rgb(92, 128, 78)),
-        ("Forces & Edits", format!("{} active edits (modifier)", state.recipe.edits.len()), Color32::from_rgb(164, 122, 72)),
-        (n4_t, format!("{} total branches", state.last_asset.graph.branches.len()), Color32::from_rgb(76, 148, 86)),
-        ("Twig Prototypes", format!("{}/{} active modules", state.last_asset.prototypes.len(), state.recipe.foliage.prototype_count), Color32::from_rgb(64, 164, 112)),
-        (n6_t, format!("{} placed", state.last_asset.organs().len()), Color32::from_rgb(96, 192, 116)),
-    ];
-
-    let dag_w = (ui.available_width() - 8.0).max(160.0);
-    let node_w = (dag_w - 32.0).max(132.0);
-    let (canvas_rect, _) = ui.allocate_exact_size(EguiVec2::new(dag_w, 286.0), egui::Sense::hover());
-    let mut rects = Vec::with_capacity(nodes.len());
-    {
-        let painter = ui.painter();
-        // Precompute compact node rects so Crown Base stays completely above 1440x860 scroll fold!
-        let mut node_rects: Vec<Rect> = Vec::with_capacity(nodes.len());
-        for i in 0..nodes.len() {
-            let y = canvas_rect.top() + 4.0 + i as f32 * 40.0;
-            let x = canvas_rect.left() + 10.0 + if i == 3 { 22.0 } else { 0.0 };
-            let w_card = if i == 3 { (node_w - 22.0).max(116.0) } else { node_w };
-            node_rects.push(Rect::from_min_size(Pos2::new(x, y), EguiVec2::new(w_card, 32.0)));
-        }
-        // Pass 1: Draw all DAG connectors cleanly routed behind node cards
-        let spine_col = Color32::from_rgb(96, 122, 108);
-        for i in 1..nodes.len() {
-            if i == 3 {
-                // Dashed side-channel modifier input from Forces & Edits into Primary Boughs
-                let p_src = Pos2::new(node_rects[3].center().x, node_rects[3].top());
-                let p_dst = Pos2::new(node_rects[3].center().x, node_rects[2].bottom());
-                let col = Color32::from_rgb(164, 122, 72);
-                for s in 0..3 {
-                    let a = p_src.lerp(p_dst, s as f32 / 3.0);
-                    let b = p_src.lerp(p_dst, (s as f32 + 0.55) / 3.0);
-                    painter.line_segment([a, b], Stroke::new(1.8, col));
-                }
-            } else if i == 4 {
-                // Route Primary Boughs -> Branches & Twigs cleanly along the LEFT channel outside Forces & Edits!
-                let x_rail = canvas_rect.left() + 4.0;
-                let p0 = Pos2::new(node_rects[2].left() + 14.0, node_rects[2].bottom());
-                let p1 = Pos2::new(x_rail, node_rects[2].bottom() + 6.0);
-                let p2 = Pos2::new(x_rail, node_rects[4].top() - 6.0);
-                let p3 = Pos2::new(node_rects[4].left() + 14.0, node_rects[4].top());
-                painter.add(egui::Shape::line(vec![p0, p1, p2, p3], Stroke::new(2.0, spine_col)));
-            } else {
-                let p0 = Pos2::new(node_rects[i - 1].center().x, node_rects[i - 1].bottom());
-                let p1 = Pos2::new(node_rects[i].center().x, node_rects[i].top());
-                painter.line_segment([p0, p1], Stroke::new(2.0, spine_col));
-            }
-        }
-        // Pass 2: Paint node cards cleanly on top
-        for (i, (title, sub, accent)) in nodes.iter().enumerate() {
-            let rect = node_rects[i];
-            let selected = state.selected_dag_node == i;
-            let fill = if selected { Color32::from_rgb(44, 58, 52) } else { Color32::from_rgb(34, 40, 47) };
-            let border = if selected { Color32::from_rgb(132, 224, 140) } else { *accent };
-            painter.rect_filled(rect, 6.0, fill);
-            painter.rect_stroke(rect, 6.0, Stroke::new(if selected { 2.0 } else { 1.2 }, border), egui::StrokeKind::Inside);
-            painter.circle_filled(Pos2::new(rect.left() + 12.0, rect.center().y), 4.0, *accent);
-            painter.text(Pos2::new(rect.left() + 24.0, rect.top() + 3.0), egui::Align2::LEFT_TOP, *title, egui::FontId::proportional(12.0), Color32::from_rgb(232, 240, 234));
-            painter.text(Pos2::new(rect.left() + 24.0, rect.top() + 17.0), egui::Align2::LEFT_TOP, sub, egui::FontId::proportional(9.5), Color32::from_rgb(174, 190, 180));
-            rects.push((i, rect));
-        }
-    }
-    for (i, rect) in rects {
-        if ui.put(rect, egui::Label::new("").sense(egui::Sense::click())).clicked() {
-            state.selected_dag_node = i;
-        }
-    }
-
-    // Live editable Node Inspector bound to selected DAG node!
-    ui.separator();
-    let sel_title = nodes.get(state.selected_dag_node).map(|n| n.0).unwrap_or("Node");
-    ui.heading(RichText::new(format!("{sel_title} Properties")).size(13.0).color(Color32::from_rgb(142, 218, 152)));
-    // Pre-mutation snapshot so Undo/Redo restores the TRUE value prior to drag or typed edit!
-    let before_dag = state.recipe.clone();
-    let mut any_drag = false;
-    let mut any_stop = false;
-    let mut any_typed = false;
-    let mut any_button_commit = false;
-    let track = |resp: egui::Response, d: &mut bool, s: &mut bool, ty: &mut bool| {
-        if resp.dragged() && resp.changed() { *d = true; }
-        if resp.drag_stopped() { *s = true; }
-        if resp.changed() && !resp.dragged() { *ty = true; }
-    };
-    match state.selected_dag_node {
-        0 => {
-            track(ui.add(slider(&mut state.recipe.growth.root_flare, 0.0..=1.2).text("Flare")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.flare_lobes, 3..=12).text("Lobes")), &mut any_drag, &mut any_stop, &mut any_typed);
-        }
-        1 => {
-            track(ui.add(slider(&mut state.recipe.growth.trunk_radius, 0.05..=1.2).text("Radius (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.pipe_exponent, 2.0..=2.6).text("Pipe Exp")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.bark.displacement_amp, 0.0..=0.08).fixed_decimals(3).text("Bark Disp")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.bark.roughness, 0.25..=1.0).fixed_decimals(2).text("Bark Rough")), &mut any_drag, &mut any_stop, &mut any_typed);
-        }
-        2 => {
-            let ar = ui.add(slider(&mut state.age, sylva_core::AGE_MIN..=sylva_core::AGE_MAX).fixed_decimals(2).text("Age"));
-            if ar.dragged() && ar.changed() { state.recipe.age = state.age; any_drag = true; }
-            if ar.drag_stopped() { state.recipe.age = state.age; any_stop = true; }
-            if ar.changed() && !ar.dragged() { state.recipe.age = state.age; any_typed = true; }
-            let real_h = state.last_asset.graph.height();
-            track(ui.add(slider(&mut state.recipe.growth.height, 0.25..=32.0).fixed_decimals(2).text(format!("H (apex {real_h:.1}m)"))).on_hover_text("Target scaffold height; parentheses show realized apex height including crown overshoot."), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.branch_angle_deg, 18.0..=78.0).fixed_decimals(2).text("Angle (deg)")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.gnarl, 0.0..=1.0).fixed_decimals(2).text("Gnarl")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.apical_dominance, 0.1..=0.95).fixed_decimals(2).text("Apical")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.phototropism, 0.0..=1.0).fixed_decimals(2).text("Phototrop.")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.gravitropism, -0.5..=0.8).fixed_decimals(2).text("Gravitrop.")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2).text("Crown Rad (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.crown_base, 0.0..=0.92).fixed_decimals(2).text("Crown Base")), &mut any_drag, &mut any_stop, &mut any_typed);
-        }
-        3 => {
-            ui.label(RichText::new(format!("Active edits: {}", state.recipe.edits.len())).small());
-            ui.horizontal(|ui| {
-                if ui.button("+ Prune").clicked() {
-                    state.push_undo();
-                    state.recipe.edits.push(EditOp::PrunePlane {
-                        lineage: "0".into(), t: state.scissor_cut_y, plane_normal: [0.0, 1.0, 0.0],
-                        spawn_regrowth: state.spawn_regrowth, emit_debris: state.emit_debris,
-                    });
-                    any_button_commit = true;
-                }
-                if ui.button("+ Topiary").clicked() {
-                    state.push_undo();
-                    let h = state.last_asset.graph.height() * 0.5;
-                    let r = (state.recipe.growth.crown_radius * 0.72).max(0.8);
-                    state.recipe.edits.push(EditOp::ForceVolume {
-                        kind: sylva_core::ForceVolumeKind::TopiarySdf, center: [0.0, h, 0.0], half_extents: [r, h * 0.7, r],
-                    });
-                    any_button_commit = true;
-                }
-                if !state.recipe.edits.is_empty() && ui.button("Clear").clicked() {
-                    state.push_undo();
-                    state.recipe.edits.clear();
-                    any_button_commit = true;
-                }
-            });
-        }
-        4 => {
-            track(ui.add(slider(&mut state.recipe.growth.max_branches, 80..=800).text("Max Br.")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.growth.self_prune_light, 0.05..=0.6).text("Prune Light")), &mut any_drag, &mut any_stop, &mut any_typed);
-        }
-        5 => {
-            track(ui.add(slider(&mut state.recipe.foliage.prototype_count, 4..=32).text("Proto Count")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(slider(&mut state.recipe.foliage.twig_length, 0.35..=2.2).text("Twig Len (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
-        }
-        _ => {
-            let shape_active = state.recipe.is_tree() || matches!(state.recipe.solver, sylva_core::GrowthSolver::Shrub | sylva_core::GrowthSolver::Vine);
-            let dr = ui.add(slider(&mut state.canopy_density, sylva_core::CANOPY_DENSITY_MIN..=sylva_core::CANOPY_DENSITY_MAX).text("Density"));
-            if dr.dragged() && dr.changed() { state.recipe.foliage.canopy_density = state.canopy_density; any_drag = true; }
-            if dr.drag_stopped() { state.recipe.foliage.canopy_density = state.canopy_density; any_stop = true; }
-            if dr.changed() && !dr.dragged() { state.recipe.foliage.canopy_density = state.canopy_density; any_typed = true; }
-            ui.add_enabled_ui(shape_active, |ui| {
-                ui.checkbox(&mut state.lock_leaf_aspect, "Lock Aspect")
-                    .on_hover_text("Keep Leaf Len / Leaf Width aspect ratio locked while adjusting either slider");
-                let prev_ll = state.recipe.foliage.leaf_length;
-                let prev_lw = state.recipe.foliage.leaf_width;
-                let r_ll = ui.add(slider(&mut state.recipe.foliage.leaf_length, sylva_core::LEAF_LEN_MIN..=sylva_core::LEAF_LEN_MAX).text("Leaf Len (m)"));
-                if r_ll.changed() && state.lock_leaf_aspect && prev_ll > 1e-4 {
-                    let ratio = state.recipe.foliage.leaf_length / prev_ll;
-                    state.recipe.foliage.leaf_width = (state.recipe.foliage.leaf_width * ratio)
-                        .clamp(sylva_core::LEAF_WIDTH_MIN, sylva_core::LEAF_WIDTH_MAX);
-                }
-                track(r_ll, &mut any_drag, &mut any_stop, &mut any_typed);
-                let r_lw = ui.add(slider(&mut state.recipe.foliage.leaf_width, sylva_core::LEAF_WIDTH_MIN..=sylva_core::LEAF_WIDTH_MAX).text("Leaf Width (m)"));
-                if r_lw.changed() && state.lock_leaf_aspect && prev_lw > 1e-4 {
-                    let ratio = state.recipe.foliage.leaf_width / prev_lw;
-                    state.recipe.foliage.leaf_length = (state.recipe.foliage.leaf_length * ratio)
-                        .clamp(sylva_core::LEAF_LEN_MIN, sylva_core::LEAF_LEN_MAX);
-                }
-                track(r_lw, &mut any_drag, &mut any_stop, &mut any_typed);
-            });
-            let is_conifer = state.recipe.solver == sylva_core::GrowthSolver::ConiferWhorled;
-            if is_conifer {
-                track(ui.add(slider(&mut state.recipe.foliage.cone_chance, 0.0..=1.0).fixed_decimals(2).text("Cone Chance")), &mut any_drag, &mut any_stop, &mut any_typed);
-            }
-            let lin_to_srgb_u8 = |v: f32| -> u8 {
-                let c = v.clamp(0.0, 1.0);
-                let s = if c <= 0.003_130_8 { c * 12.92 } else { 1.055 * c.powf(1.0 / 2.4) - 0.055 };
-                (s.clamp(0.0, 1.0) * 255.0).round() as u8
-            };
-            let srgb_u8_to_lin = |b: u8| -> f32 {
-                let s = b as f32 / 255.0;
-                if s <= 0.04045 { s / 12.92 } else { ((s + 0.055) / 1.055).powf(2.4) }
-            };
-            let mut sss_rgb = [
-                lin_to_srgb_u8(state.recipe.foliage.sss_color[0]),
-                lin_to_srgb_u8(state.recipe.foliage.sss_color[1]),
-                lin_to_srgb_u8(state.recipe.foliage.sss_color[2]),
-            ];
-            ui.horizontal(|ui| {
-                ui.label("SSS Color");
-                let sr = ui.color_edit_button_srgb(&mut sss_rgb);
-                if sr.changed() {
-                    if state.pre_drag_recipe.is_none() {
-                        state.pre_drag_recipe = Some(before_dag.clone());
-                    }
-                    state.recipe.foliage.sss_color = [
-                        srgb_u8_to_lin(sss_rgb[0]),
-                        srgb_u8_to_lin(sss_rgb[1]),
-                        srgb_u8_to_lin(sss_rgb[2]),
-                    ];
-                    state.refresh_dirty();
-                    state.mark_carousel_dirty();
-                    any_drag = true;
-                }
-                if sr.lost_focus() && state.pre_drag_recipe.is_some() {
-                    any_stop = true;
-                }
-            });
-        }
-    }
-    if any_drag {
-        if state.pre_drag_recipe.is_none() {
-            state.pre_drag_recipe = Some(before_dag.clone());
-        }
-        act.changed_draft = true;
-    }
-    if any_stop {
-        state.commit_drag_snapshot();
-        state.mark_carousel_dirty();
-        act.changed_hero = true;
-    } else if any_typed {
-        state.undo_stack.push(before_dag);
-        if state.undo_stack.len() > 40 { state.undo_stack.remove(0); }
-        state.redo_stack.clear();
-        state.dirty = true;
-        state.mark_carousel_dirty();
-        act.changed_hero = true;
-    }
-    if any_button_commit {
-        state.mark_carousel_dirty();
-        act.changed_hero = true;
-    }
-}
-
-fn draw_curve_widget(
-    ui: &mut egui::Ui,
-    width: f32,
-    label: &str,
-    readout: &str,
-    handle_x: f32,
-    cur_norm: f32,
-    f: impl Fn(f32) -> f32,
-) -> (Option<f32>, bool) {
-    ui.allocate_ui(EguiVec2::new(width, 16.0), |ui| {
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(label).small().color(Color32::from_rgb(198, 212, 202)));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.label(RichText::new(readout).small().color(Color32::from_rgb(142, 168, 152)));
-            });
-        });
-    });
-    let widget_h = if ui.clip_rect().height() < 700.0 { 32.0 } else { 54.0 };
-    let (rect, resp) = ui.allocate_exact_size(EguiVec2::new(width, widget_h), egui::Sense::click_and_drag());
-    let p = ui.painter();
-    p.rect_filled(rect, 4.0, Color32::from_rgb(20, 24, 29));
-    p.rect_stroke(rect, 4.0, Stroke::new(1.0, Color32::from_rgb(48, 58, 66)), egui::StrokeKind::Inside);
-    p.line_segment([Pos2::new(rect.left() + 8.0, rect.center().y), Pos2::new(rect.right() - 8.0, rect.center().y)], Stroke::new(0.6, Color32::from_rgb(40, 48, 54)));
-    let mut pts = Vec::with_capacity(24);
-    for i in 0..24 {
-        let t = i as f32 / 23.0;
-        let y = f(t).clamp(0.0, 1.0);
-        pts.push(Pos2::new(
-            rect.left() + 8.0 + t * (rect.width() - 16.0),
-            rect.bottom() - 8.0 - y * (rect.height() - 16.0),
-        ));
-    }
-    p.add(egui::Shape::line(pts, Stroke::new(2.0, Color32::from_rgb(122, 214, 134))));
-    // Snap handle dot directly ON the rendered curve f(handle_x)!
-    let hx_n = handle_x.clamp(0.05, 0.95);
-    let hx = rect.left() + 8.0 + hx_n * (rect.width() - 16.0);
-    let hy = rect.bottom() - 8.0 - f(hx_n).clamp(0.0, 1.0) * (rect.height() - 16.0);
-    p.circle_filled(Pos2::new(hx, hy), 4.2, Color32::from_rgb(186, 246, 194));
-    p.circle_stroke(Pos2::new(hx, hy), 4.2, Stroke::new(1.0, Color32::from_rgb(28, 42, 32)));
-    ui.add_space(3.0);
-    // Zero-jump relative dragging from `cur_norm` (Shift = fine 0.25x precision, dbl-click = reset!)
-    let mut val = if resp.double_clicked() {
-        Some(0.5)
-    } else if resp.dragged() {
-        let dy = resp.drag_delta().y;
-        if dy.abs() > 0.01 {
-            let fine = if ui.input(|i| i.modifiers.shift) { 0.25 } else { 1.0 };
-            let track_h = (rect.height() - 16.0).max(24.0);
-            Some((cur_norm - (dy * fine) / track_h).clamp(0.0, 1.0))
-        } else {
-            None
-        }
-    } else {
-        None
-    };
-    let done = resp.drag_stopped() || resp.double_clicked();
-    if resp.hovered() {
-        let _ = &mut val;
-        resp.on_hover_text(format!("{label}: {readout} (Drag Y / Shift=fine / Dbl-Click=reset)"));
-    }
-    (val, done)
 }
 
 fn build_lab_gpu_asset(renderer: &SylvaRenderer, asset: &GeneratedAsset, idx: usize) -> (GpuAsset, Camera) {
@@ -2684,7 +2244,7 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, args: &Args, out_path: &PathB
     }
     if mode == "seed_carousel" {
         for i in 1..6 {
-            let g = grow_plant(&state.recipe.individual(state.carousel_seeds[i]), state.carousel_seeds[i], state.age, state.season);
+            let g = sylva_mesh::skeleton(&state.recipe.individual(state.carousel_seeds[i]), state.carousel_seeds[i], state.age, state.season);
             state.carousel_stats[i] = (g.organs.len(), g.height());
             state.carousel_thumbs[i] = build_seed_thumb(&g);
         }
@@ -3113,7 +2673,7 @@ fn main() -> Result<()> {
                         stats[i] = (a.organs().len(), a.graph.height());
                         thumbs[i] = build_seed_thumb(&a.graph);
                     } else {
-                        let g = grow_plant(&req.recipe.individual(seeds[i]), seeds[i], req.age, req.season);
+                        let g = sylva_mesh::skeleton(&req.recipe.individual(seeds[i]), seeds[i], req.age, req.season);
                         stats[i] = (g.organs.len(), g.height());
                         thumbs[i] = build_seed_thumb(&g);
                     }

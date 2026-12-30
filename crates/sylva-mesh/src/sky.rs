@@ -121,8 +121,7 @@ mod tests {
         let recipe = sylva_core::SpeciesRecipe::from_toml(&std::fs::read_to_string(root).unwrap()).unwrap();
         let mut opts = crate::MeshOptions::hero_with_tex(64);
         opts.lods = false;
-        let graph = sylva_growth::grow_plant(&recipe, recipe.default_seed, recipe.age, sylva_core::Season::Summer);
-        let mut asset = crate::mesh_plant(graph, &recipe, sylva_core::Season::Summer, opts, 0.0);
+        let mut asset = crate::plant(&recipe, recipe.default_seed, recipe.age, sylva_core::Season::Summer, opts);
         measure(&mut asset);
         let (scene, sky, org) = (Scene::new(&asset, true), sky(), &asset.graph.organs);
         let sums = (0..60_000usize)
@@ -168,8 +167,7 @@ mod tests {
         let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../recipes/banana_plant.toml")).unwrap();
         let mut opts = crate::MeshOptions::hero_with_tex(64);
         opts.lods = false;
-        let graph = sylva_growth::grow_plant(&recipe, recipe.default_seed, recipe.age, sylva_core::Season::Summer);
-        let mut asset = crate::mesh_plant(graph, &recipe, sylva_core::Season::Summer, opts, 0.0);
+        let mut asset = crate::plant(&recipe, recipe.default_seed, recipe.age, sylva_core::Season::Summer, opts);
         let measured = measure(&mut asset);
         let org = &asset.graph.organs;
         assert!(org.len() <= FEW && org.sky.len() == org.len());

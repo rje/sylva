@@ -24,12 +24,8 @@ pub fn table_of(r: &SpeciesRecipe) -> Result<Value, toml::ser::Error> {
         add("wind", Value::try_from(r.wind)?);
         add("lod", Value::try_from(r.lod)?);
         add("static", Value::Boolean(r.is_static));
-        add("collar", Value::try_from(&r.collar)?);
-        // The rest only shapes plants of its own kind.
-        match r.solver {
-            sylva_core::GrowthSolver::Excurrent => add("crown", Value::try_from(&r.crown)?),
-            sylva_core::GrowthSolver::Decurrent => add("broadleaf", Value::try_from(&r.broadleaf)?),
-            _ => {}
+        if r.is_tree() {
+            add("collar", Value::try_from(&r.collar)?);
         }
     }
     Ok(v)

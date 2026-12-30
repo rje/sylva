@@ -1,6 +1,7 @@
 # Garden Delphinium (Delphinium elatum). Tall stiff spires crowded with spurred blue flowers, each with a dark eye, over a clump of deeply cut leaves like hands.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/garden_delphinium.toml.
 
+recipe_version = 2
 id = "garden_delphinium"
 display_name = "Garden Delphinium (Delphinium elatum)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 1.55                      # top of the tallest stem (m)
 crown_radius = 0.38
-crown_base = 0.0
 trunk_radius = 0.0068                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.07
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.105
 leaf_width = 0.066
-twig_length = 0.3
 summer_color = [0.06, 0.135, 0.035]
 spring_color = [0.08, 0.17, 0.04]
 autumn_color = [0.22, 0.21, 0.06]

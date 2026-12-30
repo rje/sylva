@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Creosote Bush (Larrea tridentata) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
 # Sizes come from the sources in quality/species/creosote_bush.toml.
+recipe_version = 2
 id = "creosote_bush"
 display_name = "Creosote Bush (Larrea tridentata)"
 family = "shrub"
@@ -13,10 +14,7 @@ accent_roughness = 0.6
 [growth]
 height = 1.65                     # target height (m)
 crown_radius = 1.0                # half the width (m)
-crown_base = 0.25                 # share of the height where foliage begins
 trunk_radius = 0.012              # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.6
 
 [wind]
 sway = 0.07
@@ -39,14 +37,11 @@ leaf_shape = "olive_narrow"
 deciduous = false
 leaf_length = 0.0135              # one of the two leaflets
 leaf_width = 0.0066
-twig_length = 0.17                # length of a leafy shoot (m)
 summer_color = [0.125, 0.145, 0.028]
 spring_color = [0.135, 0.165, 0.032]
 autumn_color = [0.105, 0.13, 0.03]
 sss_color = [0.26, 0.36, 0.07]
 roughness = 0.3
-twig_color = [0.20, 0.13, 0.08]
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

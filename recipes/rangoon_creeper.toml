@@ -1,6 +1,7 @@
 # Rangoon Creeper (Combretum indicum). Thick curtain of pointed opposite leaves on a wall, hung with clusters of long-tubed stars, white, pink and red at once.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/rangoon_creeper.toml.
 
+recipe_version = 2
 id = "rangoon_creeper"
 display_name = "Rangoon Creeper (Combretum indicum)"
 family = "vine"
@@ -13,10 +14,7 @@ season = "summer"
 [growth]
 height = 3.6                      # target height (m)
 crown_radius = 1.4                # half the width (m)
-crown_base = 0.0                 # share of the height where foliage begins
 trunk_radius = 0.015               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.5                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "birch_serrate"
 deciduous = false
 leaf_length = 0.115
 leaf_width = 0.055
-twig_length = 0.42                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.055, 0.135, 0.032]
 spring_color = [0.08, 0.175, 0.038]
 autumn_color = [0.07, 0.135, 0.034]
 sss_color = [0.28, 0.46, 0.09]    # light through a leaf
 roughness = 0.42
-twig_color = [0.2, 0.18, 0.08]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 spread = "min(1, 0.22 + 0.78 * age)"

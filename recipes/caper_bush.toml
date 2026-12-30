@@ -1,6 +1,7 @@
 # Caper Bush (Capparis spinosa). Low sprawling heap of long arching shoots with round grey-green leaves in two rows, hooked spines at their feet, and big white flowers with a brush of violet stamens.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/caper_bush.toml.
 
+recipe_version = 2
 id = "caper_bush"
 display_name = "Caper Bush (Capparis spinosa)"
 family = "shrub"
@@ -13,10 +14,7 @@ season = "summer"
 [growth]
 height = 0.72                      # target height (m)
 crown_radius = 1.05                # half the width (m)
-crown_base = 0.02                 # share of the height where foliage begins
 trunk_radius = 0.007               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.5                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.041
 leaf_width = 0.036
-twig_length = 0.3                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.095, 0.17, 0.1]
 spring_color = [0.14, 0.23, 0.11]
 autumn_color = [0.17, 0.2, 0.09]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.5
-twig_color = [0.26, 0.17, 0.12]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

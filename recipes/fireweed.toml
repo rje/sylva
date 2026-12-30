@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Fireweed (Chamaenerion angustifolium) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "fireweed"
 display_name = "Fireweed (Chamaenerion angustifolium)"
 family = "herbaceous"
@@ -11,9 +12,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 1.45                      # top of the tallest stem (m)
 crown_radius = 0.24
-crown_base = 0.0
 trunk_radius = 0.0048                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.1
@@ -36,7 +35,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.135
 leaf_width = 0.0235
-twig_length = 0.3
 summer_color = [0.095, 0.175, 0.05]
 spring_color = [0.13, 0.18, 0.05]
 autumn_color = [0.4, 0.12, 0.03]

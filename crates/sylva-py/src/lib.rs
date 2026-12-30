@@ -5,8 +5,7 @@ use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use std::path::PathBuf;
 use sylva_core::{Season, TargetProfile};
-use sylva_growth::grow_plant;
-use sylva_mesh::{mesh_plant, MeshOptions};
+use sylva_mesh::MeshOptions;
 use sylva_species::{list_builtin_ids, load_from_path_or_id};
 use sylva_usd::{export_asset_with_options, ExportOptions};
 
@@ -95,11 +94,8 @@ fn run_generate(
 
     let out_path = PathBuf::from(out_dir);
     py.detach(|| {
-        let t_grow = std::time::Instant::now();
         let recipe = recipe.individual(s);
-        let graph = grow_plant(&recipe, s, a, sea);
-        let growth_ms = t_grow.elapsed().as_secs_f32() * 1000.0;
-        let asset = mesh_plant(graph, &recipe, sea, MeshOptions::hero_with_tex(tex_res), growth_ms);
+        let asset = sylva_mesh::plant(&recipe, s, a, sea, MeshOptions::hero_with_tex(tex_res));
         let include_impostor = if no_impostor {
             false
         } else if force_impostor {

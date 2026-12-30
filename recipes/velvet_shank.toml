@@ -1,6 +1,7 @@
 # Sylva Species Recipe — Velvet Shank (Flammulina velutipes) (fungi family)
 # Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
 # Sizes come from the sources in quality/species/velvet_shank.toml. The parts and what grows on them are in [assembly].
+recipe_version = 2
 id = "velvet_shank"
 display_name = "Velvet Shank (Flammulina velutipes)"
 family = "fungi"
@@ -14,9 +15,7 @@ season = "winter"
 [growth]
 height = 0.17
 crown_radius = 0.3
-crown_base = 0.0
 trunk_radius = 0.06
-exposed_roots = 0
 
 [wind]
 sway = 0.0
@@ -39,7 +38,6 @@ leaf_shape = "rhododendron_oblong"
 deciduous = false
 leaf_length = 0.1
 leaf_width = 0.05
-twig_length = 0.2
 summer_color = [0.45, 0.17, 0.02]
 spring_color = [0.45, 0.17, 0.02]
 autumn_color = [0.45, 0.17, 0.02]

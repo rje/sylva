@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Wood Anemone (Anemonoides nemorosa) (herbaceous family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "wood_anemone"
 display_name = "Wood Anemone (Anemonoides nemorosa)"
 family = "herbaceous"
@@ -12,9 +13,7 @@ accent_color = [0.8, 0.8, 0.8]
 [growth]
 height = 0.165                      # top of the tallest stem (m)
 crown_radius = 0.16
-crown_base = 0.0
 trunk_radius = 0.0009                # foot of a stem (m)
-exposed_roots = 0
 
 [wind]
 sway = 0.03
@@ -37,7 +36,6 @@ leaf_shape = "willow_lanceolate"
 deciduous = true
 leaf_length = 0.044
 leaf_width = 0.04
-twig_length = 0.3
 summer_color = [0.13, 0.17, 0.045]
 spring_color = [0.085, 0.165, 0.04]
 autumn_color = [0.34, 0.26, 0.1]

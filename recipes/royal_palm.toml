@@ -1,6 +1,7 @@
 # Royal Palm (Roystonea regia). Sizes come from the sources in quality/species/royal_palm.toml.
 # Built from parts: a smooth pale column that swells below its middle, a green crownshaft, a full crown of plumes, flower heads under the crownshaft.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "royal_palm"
 display_name = "Royal Palm (Roystonea regia)"
 family = "palm"
@@ -11,9 +12,7 @@ accent_roughness = 0.6
 [growth]
 height = 20.0                     # tip of the highest leaves (m)
 crown_radius = 3.6
-crown_base = 0.0
 trunk_radius = 0.25
-exposed_roots = 0
 
 [wind]
 sway = 0.2
@@ -33,7 +32,6 @@ leaf_shape = "willow_lanceolate"  # only names the texture
 deciduous = false
 leaf_length = 0.88
 leaf_width = 0.04
-twig_length = 1.0
 summer_color = [0.052, 0.125, 0.026]
 spring_color = [0.052, 0.125, 0.026]
 autumn_color = [0.052, 0.125, 0.026]

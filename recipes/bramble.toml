@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Bramble (Rubus fruticosus) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "bramble"
 display_name = "Bramble (Rubus fruticosus)"
 family = "shrub"
@@ -11,10 +12,7 @@ accent_roughness = 0.25          # flowers and fruit
 [growth]
 height = 2.15                      # target height (m)
 crown_radius = 1.95                # half the width (m)
-crown_base = 0.02                 # share of the height where foliage begins
 trunk_radius = 0.0095               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.5                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -37,14 +35,11 @@ leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.076
 leaf_width = 0.051
-twig_length = 0.19                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.045, 0.105, 0.032]
 spring_color = [0.09, 0.17, 0.045]
 autumn_color = [0.1, 0.11, 0.03]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.45
-twig_color = [0.24, 0.12, 0.075]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 grown = "0.35 + 0.65 * age"

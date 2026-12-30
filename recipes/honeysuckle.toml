@@ -1,5 +1,6 @@
 # Sylva Species Recipe — Honeysuckle (Lonicera periclymenum) (shrub family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+recipe_version = 2
 id = "honeysuckle"
 display_name = "Honeysuckle (Lonicera periclymenum)"
 family = "vine"
@@ -11,10 +12,7 @@ accent_roughness = 0.45          # flowers and fruit
 [growth]
 height = 3.7                      # target height (m)
 crown_radius = 0.88                # half the width (m)
-crown_base = 0.0                 # share of the height where foliage begins
 trunk_radius = 0.011               # radius of a stem at the ground (m)
-exposed_roots = 0
-gnarl = 0.5                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -37,14 +35,11 @@ leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.06
 leaf_width = 0.0345
-twig_length = 0.29                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.06, 0.125, 0.045]
 spring_color = [0.09, 0.175, 0.05]
 autumn_color = [0.24, 0.23, 0.06]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.45
-twig_color = [0.24, 0.1, 0.08]   # young shoots
-leaves_per_prototype = 10
 
 [nodes]
 spread = "min(1, 0.22 + 0.78 * age)"

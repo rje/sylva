@@ -1,6 +1,7 @@
 # African Violet (Streptocarpus ionanthus). A flat rosette of round velvety leaves on thick stalks, a posy of violet flowers with yellow anthers over its middle.
 # Sizes come from the sources in quality/species/african_violet.toml.
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "african_violet"
 display_name = "African Violet (Streptocarpus ionanthus)"
 family = "herbaceous"
@@ -13,9 +14,7 @@ accent_roughness = 0.55
 [growth]
 height = 0.125
 crown_radius = 0.12
-crown_base = 0.0
 trunk_radius = 0.0013
-exposed_roots = 0
 
 [wind]
 sway = 0.05
@@ -38,7 +37,6 @@ leaf_shape = "willow_lanceolate" # only names the texture
 deciduous = false
 leaf_length = 0.08
 leaf_width = 0.064
-twig_length = 0.3
 summer_color = [0.038, 0.085, 0.028]
 spring_color = [0.038, 0.085, 0.028]
 autumn_color = [0.038, 0.085, 0.028]

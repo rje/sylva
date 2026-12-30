@@ -1,6 +1,7 @@
 # Vanilla (Vanilla planifolia). A thick, juicy, jointed green stem that climbs a small tree trunk, the part named post, holds on with pale roots and hangs down again in loops, with one flat fleshy leaf at every joint, greenish-yellow orchid flowers and bunches of long green pods.
 # Sizes come from the sources in quality/species/vanilla_orchid.toml. The parts and what grows on them are in [assembly].
 # Units: metres, degrees, linear RGB [0..1].
+recipe_version = 2
 id = "vanilla_orchid"
 display_name = "Vanilla (Vanilla planifolia)"
 family = "vine"
@@ -12,9 +13,7 @@ accent_roughness = 0.45
 [growth]
 height = 2.45
 crown_radius = 0.45
-crown_base = 0.0
 trunk_radius = 0.007
-exposed_roots = 0
 
 [wind]
 sway = 0.03
@@ -34,7 +33,6 @@ leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
 leaf_length = 0.168
 leaf_width = 0.058
-twig_length = 0.3
 summer_color = [0.055, 0.135, 0.028]
 spring_color = [0.055, 0.135, 0.028]
 autumn_color = [0.055, 0.135, 0.028]

@@ -1,6 +1,7 @@
 # Lavender Cotton (Santolina chamaecyparissus). A tight low cushion of silver-white, finely knobbed foliage, dotted with bright yellow buttons on thin bare stalks.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/lavender_cotton.toml.
 
+recipe_version = 2
 id = "lavender_cotton"
 display_name = "Lavender Cotton (Santolina chamaecyparissus)"
 family = "shrub"                  # botanical family taxonomy id
@@ -13,10 +14,7 @@ accent_roughness = 0.75
 [growth]
 height = 0.36                     # target height without flower stalks (m)
 crown_radius = 0.34               # target horizontal crown/footprint radius (m)
-crown_base = 0.10                 # normalized height [0..1] where foliage begins
 trunk_radius = 0.0052              # radius of a stem at the ground (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
-gnarl = 0.5                       # crookedness of stems and branches [0..1]
 
 [wind]
 sway = 0.08                       # how far the plant swings (m)
@@ -39,14 +37,11 @@ leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.027              # individual leaf length (m)
 leaf_width = 0.0042               # individual leaf width (m)
-twig_length = 0.11                # leafy shoot length (m)
 summer_color = [0.33, 0.385, 0.31] # silver-grey felted leaves linear RGB [0..1]
 spring_color = [0.31, 0.38, 0.27] # spring albedo linear RGB [0..1]
 autumn_color = [0.31, 0.36, 0.29] # autumn linear RGB [0..1]
 sss_color = [0.46, 0.52, 0.38]    # backlit translucency linear RGB [0..1]
 roughness = 0.75                  # PBR roughness [0.2..1.0]
-twig_color = [0.46, 0.48, 0.41]   # young shoots linear RGB [0..1]
-leaves_per_prototype = 4          # leaves in a tuft
 
 [nodes]
 grown = "0.35 + 0.65 * age"
