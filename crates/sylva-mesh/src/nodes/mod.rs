@@ -153,6 +153,8 @@ struct World<'a> {
     draft: bool,
     /// The names that each block or group uses, however indirectly; by its address.
     needs: Mutex<HashMap<usize, Arc<BTreeSet<String>>>>,
+    /// How often the names in each group, those within included, are used; by the group's address.
+    users: Mutex<HashMap<usize, Arc<HashMap<String, u32>>>>,
 }
 
 /// How a group stands in the whole: where its middle is, how it is turned, and how large one of its metres is.
@@ -199,6 +201,8 @@ struct Block<'a> {
     scope: &'a Scope<'a>,
     inputs: &'a NodeGraph,
     seed: u64,
+    /// Whether it runs only once in its scope, as its result is kept.
+    once: bool,
 }
 
 struct Seeds<'a>(&'a Scope<'a>, u64);
@@ -246,7 +250,7 @@ impl<'a> Scope<'a> {
                     Some((op, inputs)) => {
                         // Each input draws from a seed of its own, and is not bound a second time with the block.
                         let of = |input: &str, n: &NodeInput| read_again(n).and_then(|f| f.bind(&Seeds(self, splitmix64(seed ^ hash_str(input))))).map_err(|e| format!("{input}: {e}")).map(shared);
-                        sylva_core::form_nodes::value(op, inputs, &of, &|what| probe::ask(&Block { scope: self, inputs, seed }, what))
+                        sylva_core::form_nodes::value(op, inputs, &of, &|what| probe::ask(&Block { scope: self, inputs, seed, once: false }, what))
                     }
                     None => read_again(node).map(|f| (*f).clone()),
                 };
@@ -274,9 +278,26 @@ impl<'a> Scope<'a> {
         if let Some(hit) = home.made.lock().unwrap().get(name) {
             return Ok(hit.clone());
         }
-        let out = Arc::new(home.run(name, splitmix64(home.seed ^ hash_str(name)), HashMap::new(), None, self.deep, self.stand)?);
+        let out = Arc::new(home.run(name, splitmix64(home.seed ^ hash_str(name)), HashMap::new(), None, self.deep, self.stand, true)?);
         home.made.lock().unwrap().insert(name.into(), out.clone());
         Ok(out)
+    }
+
+    /// How often a name is used in this group and those within.
+    fn users(&self, name: &str) -> u32 {
+        fn all(node: &NodeInput, out: &mut HashMap<String, u32>) {
+            match node {
+                NodeInput::Table(t) if op_of(node).is_none() => t.values().for_each(|n| all(n, out)),
+                _ => sylva_core::form_nodes::uses(node).into_iter().for_each(|n| *out.entry(n).or_default() += 1),
+            }
+        }
+        let count = |out: &mut HashMap<String, u32>| self.group.values().for_each(|n| all(n, out));
+        let known = self.world.users.lock().unwrap().entry(std::ptr::from_ref(self.group) as usize).or_insert_with(|| {
+            let mut out = HashMap::new();
+            count(&mut out);
+            Arc::new(out)
+        }).clone();
+        known.get(name).copied().unwrap_or(0)
     }
 
     /// Every name that the thing `name` of this scope uses, itself or through others.
@@ -317,19 +338,21 @@ impl<'a> Scope<'a> {
     }
 
     /// Runs a block or group of this scope with values of its own.
-    fn run(&self, name: &str, seed: u64, given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>, deep: u32, stand: Stand) -> Res<Thing> {
+    fn run(&self, name: &str, seed: u64, given: HashMap<String, Vec3>, outline: Option<Arc<Vec<Vec2>>>, deep: u32, stand: Stand, once: bool) -> Res<Thing> {
         let node = self.group.get(name).ok_or("gone")?;
         let NodeInput::Table(table) = node else { return Err(format!("`{name}` is a number, not a thing")) };
         if let Some((op, inputs)) = op_of(node) {
             if given.is_empty() && outline.is_none() {
-                return Block { scope: self, inputs, seed }.run(op).map_err(|e| format!("{name}: {e}"));
+                return Block { scope: self, inputs, seed, once }.run(op).map_err(|e| format!("{name}: {e}"));
             }
             let given = self.given.clone().into_iter().chain(given).collect();
             let own = Scope { world: self.world, group: self.group, given, outline, seed, deep, stand, above: self.above, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
-            return Block { scope: &own, inputs, seed }.run(op).map_err(|e| format!("{name}: {e}"));
+            return Block { scope: &own, inputs, seed, once: true }.run(op).map_err(|e| format!("{name}: {e}"));
         }
         let inner = Scope { world: self.world, group: table, given, outline, seed, deep, stand, above: Some(self), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
         let out = inner.thing("out").map_err(|e| format!("{name}.{e}"))?;
+        // It holds the thing as well, which would have to be copied.
+        drop(inner);
         Ok(Arc::unwrap_or_clone(out))
     }
 }
@@ -373,6 +396,9 @@ impl Block<'_> {
     }
 
     fn bound(&self, input: &str, node: &NodeInput) -> Res<Formula> {
+        if let NodeInput::Number(v) = node {
+            return Ok(num(*v));
+        }
         let seed = splitmix64(self.seed ^ hash_str(input));
         read_again(node).and_then(|f| f.bind(&Seeds(self.scope, seed))).map_err(|e| format!("{input}: {e}"))
     }
@@ -436,6 +462,16 @@ impl Block<'_> {
         list.iter().map(|n| { one(n)?; Ok(match n { NodeInput::Text(t) => &t[1..], _ => "" }) }).collect()
     }
 
+    /// A thing of its own to change. What nothing else uses is taken over, not copied.
+    fn own(&self, input: &str) -> Res<Thing> {
+        let name = self.names(input)?[0];
+        let out = self.scope.thing(name)?;
+        if self.once && self.scope.group.contains_key(name) && self.scope.users(name) == 1 {
+            self.scope.made.lock().unwrap().remove(name);
+        }
+        Ok(Arc::unwrap_or_clone(out))
+    }
+
     fn thing(&self, input: &str) -> Res<Arc<Thing>> {
         self.scope.thing(self.names(input)?[0])
     }
@@ -485,7 +521,7 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
 /// Runs the whole graph.
 fn run(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Arc<Thing>> {
     let group = recipe.nodes.as_ref().ok_or("there is no graph")?;
-    let world = World { recipe, draft, needs: Mutex::default() };
+    let world = World { recipe, draft, needs: Mutex::default(), users: Mutex::default() };
     let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     scope.thing("out")
 }
@@ -574,6 +610,16 @@ impl Copied {
 /// The part of a surface that is of one material, its corners in the order they were made.
 fn only(m: &MeshData, mat: u8) -> MeshData {
     let mut out = MeshData::default();
+    if !m.mat_ids.contains(&mat) {
+        return out;
+    }
+    if m.mat_ids.iter().all(|k| *k == mat) {
+        let mut used = vec![false; m.positions.len()];
+        m.indices.iter().for_each(|&i| used[i as usize] = true);
+        if used.iter().all(|u| *u) {
+            return MeshData { positions: m.positions.clone(), normals: m.normals.clone(), uvs: m.uvs.clone(), colors: m.colors.clone(), wind_weights: m.wind_weights.clone(), mat_ids: m.mat_ids.clone(), indices: m.indices.clone(), ..out };
+        }
+    }
     let tris: Vec<&[u32; 3]> = m.indices.as_chunks::<3>().0.iter().filter(|t| m.mat_ids[t[0] as usize] == mat).collect();
     let mut new = vec![u32::MAX; m.positions.len()];
     tris.iter().copied().flatten().for_each(|&i| new[i as usize] = 0);

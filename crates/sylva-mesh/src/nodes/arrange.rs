@@ -346,7 +346,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
                 return Err(format!("`{name}` copies itself for ever; let `count` or `when` end it"));
             }
             let Some(kind) = kind else {
-                return home.run(name, splitmix64(b.seed ^ p.place.element), given, p.outline.clone(), b.scope.deep + 1, here).map(Arc::new);
+                return home.run(name, splitmix64(b.seed ^ p.place.element), given, p.outline.clone(), b.scope.deep + 1, here, false).map(Arc::new);
             };
             if let Some(hit) = home.pieces.lock().unwrap().get(&kind) {
                 return Ok(hit.clone());
@@ -355,7 +355,7 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
             for (k, v) in &kind.1 {
                 seed = v.iter().fold(splitmix64(seed ^ hash_str(k)), |s, x| splitmix64(s ^ u64::from(*x)));
             }
-            let made = Arc::new(home.run(name, seed, given, None, b.scope.deep + 1, here)?);
+            let made = Arc::new(home.run(name, seed, given, None, b.scope.deep + 1, here, false)?);
             // Another thread may have made the same one meanwhile.
             Ok(home.pieces.lock().unwrap().entry(kind).or_insert(made).clone())
         })
@@ -419,7 +419,7 @@ fn title(name: &str) -> String {
 
 /// Says what a thing is in an export, and whether its copies keep still in the wind.
 pub(super) fn part(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     let called: Vec<&str> = match b.inputs.get("called") {
         Some(NodeInput::Text(t)) => vec![t],
         Some(NodeInput::List(l)) => l.iter().filter_map(|n| if let NodeInput::Text(t) = n { Some(t.as_str()) } else { None }).collect(),

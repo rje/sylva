@@ -4,7 +4,7 @@ fn thing(text: &str) -> Res<Thing> {
     let group: NodeGraph = toml::from_str(text).unwrap();
     let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
     sylva_core::form_nodes::check(&group, std::iter::empty())?;
-    let world = World { recipe: &recipe, draft: false, needs: Mutex::default() };
+    let world = World { recipe: &recipe, draft: false, needs: Mutex::default(), users: Mutex::default() };
     let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     scope.thing("out").map(Arc::unwrap_or_clone)
 }
@@ -174,7 +174,7 @@ fn values(text: &str) -> Vec<f32> {
     let group: NodeGraph = toml::from_str(&format!("{text}\nout = {{ op = \"line\" }}")).unwrap();
     let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
     sylva_core::form_nodes::check(&group, std::iter::empty()).unwrap();
-    let world = World { recipe: &recipe, draft: false, needs: Mutex::default() };
+    let world = World { recipe: &recipe, draft: false, needs: Mutex::default(), users: Mutex::default() };
     let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let f = Field::new(&scope.value("val").unwrap());
     (0..40).map(|k| f.num(&Place { element: k, ..Default::default() }.at(Vec3::X * k as f32 * 0.1).facing(Vec3::Y).with(0, k as f32 / 40.0))).collect()

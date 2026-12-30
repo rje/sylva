@@ -109,41 +109,66 @@ struct Held {
 }
 
 /// Points in cells, each with what holds it, to find the nearest one.
-struct Near {
+struct Near<'a> {
+    way: &'a Way<'a>,
     cell: f32,
-    cells: HashMap<IVec3, (Vec<Vec3>, Vec<Held>)>,
+    /// The first and last point of each cell.
+    cells: HashMap<IVec3, [u32; 2]>,
+    /// Each with what holds it, unless that is its place on the way, and the next in its cell.
+    points: Vec<(Vec3, Option<Held>, u32)>,
+    /// The cell of the last one: the next is mostly in it as well.
+    last: (IVec3, u32),
     lo: IVec3,
     hi: IVec3,
 }
 
-impl Near {
-    fn new(cell: f32) -> Self {
-        Self { cell, cells: HashMap::default(), lo: IVec3::MAX, hi: IVec3::MIN }
+const END: u32 = u32::MAX;
+
+impl<'a> Near<'a> {
+    fn new(way: &'a Way<'a>, cell: f32) -> Self {
+        Self { way, cell, cells: HashMap::default(), points: Vec::new(), last: (IVec3::MIN, END), lo: IVec3::MAX, hi: IVec3::MIN }
     }
 
     fn at(&self, p: Vec3) -> IVec3 {
         (p / self.cell).floor().as_ivec3()
     }
 
-    fn add(&mut self, p: Vec3, held: Held) {
-        let c = self.at(p);
+    fn add(&mut self, p: Vec3, held: Option<Held>) {
+        let (c, new) = (self.at(p), self.points.len() as u32);
+        self.points.push((p, held, END));
+        if c == self.last.0 && self.last.1 != END {
+            self.points[self.last.1 as usize].2 = new;
+            self.last.1 = new;
+            return;
+        }
+        // Where the cell that was left ends now.
+        if self.last.1 != END {
+            self.cells.get_mut(&self.last.0).unwrap()[1] = self.last.1;
+        }
         (self.lo, self.hi) = (self.lo.min(c), self.hi.max(c));
-        let here = self.cells.entry(c).or_default();
-        here.0.push(p);
-        here.1.push(held);
+        let here = self.cells.entry(c).or_insert([new, END]);
+        if here[1] != END {
+            self.points[here[1] as usize].2 = new;
+        }
+        here[1] = new;
+        self.last = (c, new);
+    }
+
+    /// The points of a cell, in the order they came.
+    fn of(&self, first: u32) -> impl Iterator<Item = &(Vec3, Option<Held>, u32)> {
+        let get = |k: u32| self.points.get(k as usize);
+        std::iter::successors(get(first), move |p| get(p.2))
     }
 
     /// Adds a mesh, with points along its longer edges.
-    fn add_mesh(&mut self, m: &MeshData, held: &[Held], way: &Way, step: f32) {
-        for (p, h) in m.positions.iter().zip(held) {
-            self.add(*p, *h);
-        }
+    fn add_mesh(&mut self, m: &MeshData, step: f32) {
+        m.positions.iter().for_each(|p| self.add(*p, None));
         for t in m.indices.as_chunks::<3>().0 {
             for (a, b) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])].into_iter().filter(|(a, b)| a < b) {
                 let [a, b] = [a, b].map(|i| m.positions[i as usize]);
                 let n = (a.distance(b) / step) as usize;
                 for p in (1..=n).map(|i| a.lerp(b, i as f32 / (n + 1) as f32)) {
-                    self.add(p, Held { at: way.at(p), stroke: 0.0 });
+                    self.add(p, None);
                 }
             }
         }
@@ -164,14 +189,14 @@ impl Near {
             if 24 * (r as usize).pow(2) > self.cells.len() {
                 // So far out a ring has more cells than hold anything: go through those. Of equals the one that the rings find first.
                 let mut first = (0, IVec3::ZERO);
-                for (at, points) in &self.cells {
+                for (at, [start, _]) in &self.cells {
                     let off = *at - c;
                     let ring = off.abs().max_element();
-                    for (q, held) in points.0.iter().zip(&points.1).filter(|_| ring >= r) {
+                    for (q, held, _) in self.of(*start).filter(|_| ring >= r) {
                         let (d, turn) = (q.distance(p), (ring, off));
                         let sooner = found.is_some() && first.0 > 0 && d == best && (turn.0, turn.1.to_array()) < (first.0, first.1.to_array());
                         if d < best || sooner {
-                            (best, first, found) = (d, turn, Some((d, *held)));
+                            (best, first, found) = (d, turn, Some((d, *q, *held)));
                         }
                     }
                 }
@@ -187,19 +212,19 @@ impl Near {
                         if gap.length_squared() >= best * best {
                             continue;
                         }
-                        let Some((at, held)) = self.cells.get(&(c + off)) else { continue };
-                        for (k, q) in at.iter().enumerate() {
+                        let Some([start, _]) = self.cells.get(&(c + off)) else { continue };
+                        for (q, held, _) in self.of(*start) {
                             let d = q.distance_squared(p);
                             if d < best * best && d.sqrt() < best {
                                 best = d.sqrt();
-                                found = Some((best, held[k]));
+                                found = Some((best, *q, *held));
                             }
                         }
                     }
                 }
             }
         }
-        found
+        found.map(|(d, q, held)| (d, held.unwrap_or_else(|| Held { at: self.way.at(q), stroke: 0.0 })))
     }
 }
 
@@ -256,9 +281,12 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
     if p.stem.as_ref().is_some_and(|s| s.fan) {
         return out;
     }
-    let cell = (way.reach / 40.0).max(1e-3);
-    let mut near = Near::new(cell);
-    near.add_mesh(&p.wood, &out[0], &way, (way.reach / 500.0).max(5e-4));
+    if p.foliage.positions.is_empty() && p.accent.positions.is_empty() {
+        return out;
+    }
+    let cell = (way.reach / 80.0).max(1e-3);
+    let mut near = Near::new(&way, cell);
+    near.add_mesh(&p.wood, (way.reach / 500.0).max(5e-4));
     let mut loose: Vec<Piece> = Vec::new();
     for mesh in [1, 2] {
         let mut slot: HashMap<u32, usize> = HashMap::default();
@@ -275,7 +303,7 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
         }
     }
     if p.wood.is_empty() {
-        near.add(Vec3::ZERO, Held { at: way.at(Vec3::ZERO), stroke: 0.0 });
+        near.add(Vec3::ZERO, None);
     }
     if p.wood.is_empty() && p.stem.is_some() {
         // Without wood, what starts at its foot or runs along it is what bends: a stalk, and the blade that goes on from it.
@@ -285,7 +313,7 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
             let along = lo < 0.01 || hi - lo > 0.25;
             if along {
                 for &i in &piece.corners {
-                    near.add(meshes[piece.mesh].positions[i as usize], out[piece.mesh][i as usize]);
+                    near.add(meshes[piece.mesh].positions[i as usize], Some(out[piece.mesh][i as usize]));
                 }
             }
             !along
@@ -309,7 +337,7 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
             fresh = None;
             continue;
         }
-        let mut last = Near::new(cell);
+        let mut last = Near::new(&way, cell);
         let mut rest = Vec::new();
         for (piece, foot) in loose.into_iter().zip(feet) {
             let Some((_, on, foot)) = foot else {
@@ -328,8 +356,8 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
                 let stroke = if flutters { rate * (v - foot).dot(long).max(0.0) } else { on.stroke };
                 let held = Held { at: leaf, stroke };
                 out[piece.mesh][i as usize] = held;
-                near.add(v, held);
-                last.add(v, held);
+                near.add(v, Some(held));
+                last.add(v, Some(held));
             }
         }
         loose = rest;

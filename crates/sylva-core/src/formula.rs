@@ -191,7 +191,12 @@ impl Formula {
         let out = match self {
             Is(_) | Var(_) | Shared(_) | Ask(_) => return Ok(self.clone()),
             Name(n) => return names.named(n),
-            Op(o, a) => Op(*o, all(a)?),
+            Op(o, a) => {
+                let a = all(a)?;
+                // What is known of the parts has been worked out already.
+                let known: Vec<Known> = a.iter().map_while(|f| if let Is(v) = f { Some((*v, 0.0)) } else { None }).collect();
+                return Ok(if known.len() == a.len() { Is(op(*o, &known).0) } else { Op(*o, a) });
+            }
             Pattern(p, site, a) => Pattern(*p, (splitmix64(mix(*site)) >> 32) as u32, all(a)?),
             Rand(site, a) => return Ok(Rand((splitmix64(mix(*site)) >> 32) as u32, two(a)?)),
             Draw(site, a) => {
@@ -252,7 +257,7 @@ impl Formula {
 }
 
 /// A bound formula, laid out as a list of steps in which nothing is worked out twice.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct Field {
     steps: Vec<Step>,
     /// How far each step moves on along `u` and `v`, by the metre, apart from what comes back after each tile. Not a number where that
@@ -263,6 +268,8 @@ pub struct Field {
     /// Whose width a pattern asks for, directly or not.
     wide: Vec<bool>,
     out: Vec<u32>,
+    /// What it gives everywhere, if that is one known value. Then it has no steps.
+    only: Option<Vec3>,
 }
 
 #[derive(Clone, Debug)]
@@ -304,6 +311,7 @@ impl Lanes {
 
 thread_local! {
     static ROOM: std::cell::RefCell<Vec<Vec<Known>>> = const { std::cell::RefCell::new(Vec::new()) };
+    static MAPS: std::cell::RefCell<Vec<(HashMap<*const Formula, u32>, HashMap<Alike, u32>)>> = const { std::cell::RefCell::new(Vec::new()) };
     static ROWS: std::cell::RefCell<Vec<Vec<Lanes>>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
@@ -314,9 +322,18 @@ impl Field {
 
     /// Several formulas that share what they have in common.
     pub fn several(all: &[Formula]) -> Self {
-        let mut field = Self { steps: vec![], runs: vec![], plain: vec![], wide: vec![], out: vec![] };
-        let (mut shared, mut same) = (HashMap::default(), HashMap::default());
+        if let [Is(v)] = all {
+            return Self { only: Some(*v), ..Default::default() };
+        }
+        let mut field = Self::default();
+        let (mut shared, mut same) = MAPS.with_borrow_mut(|m| m.pop()).unwrap_or_default();
         field.out = all.iter().map(|f| field.lay(f, &mut shared, &mut same)).collect();
+        shared.clear();
+        same.clear();
+        MAPS.with_borrow_mut(|m| m.push((shared, same)));
+        if let [Step::Is(v)] = field.steps[..] {
+            return Self { only: Some(v), ..Default::default() };
+        }
         field.wide = vec![false; field.steps.len()];
         for k in (0..field.steps.len()).rev() {
             let asks = matches!(field.steps[k], Step::Pattern(..) | Step::Seen(..));
@@ -441,7 +458,7 @@ impl Field {
 
     /// The first `N` of its formulas at a place.
     pub fn all<const N: usize>(&self, p: &Place) -> [Vec3; N] {
-        if let [Step::Is(v)] = self.steps[..] {
+        if let Some(v) = self.only {
             return [v; N];
         }
         let mut room = ROOM.with_borrow_mut(|r| r.pop()).unwrap_or_default();
@@ -460,10 +477,29 @@ impl Field {
 pub const ROW: usize = 64;
 
 impl Field {
+    /// The first of its formulas at each of any number of places.
+    pub fn many(&self, places: &[Place]) -> Vec<Vec3> {
+        self.many_of::<1>(places).into_iter().map(|[v]| v).collect()
+    }
+
+    /// The first `N` of its formulas at each of any number of places.
+    pub fn many_of<const N: usize>(&self, places: &[Place]) -> Vec<[Vec3; N]> {
+        use rayon::prelude::*;
+        match self.only {
+            Some(v) => vec![[v; N]; places.len()],
+            _ if places.len() < 4 => places.iter().map(|p| self.all(p)).collect(),
+            _ if places.len() < 8 * ROW => places.chunks(ROW).flat_map(|p| self.row(p)).collect(),
+            _ => places.par_chunks(ROW).flat_map_iter(|p| self.row(p)).collect(),
+        }
+    }
+
     /// The first `N` of its formulas at each of up to [`ROW`] places. Much faster than one place after the other.
     pub fn row<const N: usize>(&self, places: &[Place]) -> Vec<[Vec3; N]> {
         let n = places.len();
         assert!(n <= ROW);
+        if let Some(v) = self.only {
+            return vec![[v; N]; n];
+        }
         let mut room = ROWS.with_borrow_mut(|r| r.pop()).unwrap_or_default();
         if room.len() < self.steps.len() {
             room.resize(self.steps.len(), Lanes([[0.0; ROW]; 4]));
@@ -544,6 +580,22 @@ impl Step {
                 let (from, mut to): ([Known; ROW], _) = (std::array::from_fn(|i| known(*at, i)), [(Vec3::ZERO, 0.0); ROW]);
                 q.row(&from[..n], &mut to[..n]);
                 to[..n].iter().enumerate().for_each(|(i, v)| out.put(i, *v));
+            }
+            Step::Rows(s, count, width) => {
+                // Neighbours mostly stand before the same row.
+                let asked: Vec<usize> = (0..VARS.len()).filter(|v| *v != K && width.asks(*v)).collect();
+                let (mut wide, mut last): (Vec<f32>, usize) = (vec![], 0);
+                for (i, p) in places.iter().enumerate() {
+                    let (s, count) = (known(*s, i).0.x, known(*count, i).0.x.round().max(1.0) as usize);
+                    let q = &places[last];
+                    if wide.len() != count || p.element != q.element || p.cell != q.cell || p.wrap != q.wrap || p.chart != q.chart || asked.iter().any(|v| p.of[*v] != q.of[*v]) {
+                        let row: Vec<Place> = (0..count).map(|k| p.with(K, k as f32)).collect();
+                        wide = row.chunks(ROW).flat_map(|r| width.row::<1>(r)).map(|[v]| v.x.max(0.0)).collect();
+                        last = i;
+                    }
+                    let (before, all) = wide.iter().enumerate().fold((0.0, 0.0), |(b, a), (k, w)| (b + w * (s - k as f32).clamp(0.0, 1.0), a + w));
+                    out.put(i, (Vec3::splat(before / f32::max(all, 1e-9)), 0.0));
+                }
             }
             Step::Var(v) => places.iter().enumerate().for_each(|(i, p)| (out.0[0][i], out.0[3][i]) = (p.of[*v], p.change(*v))),
             _ => places.iter().enumerate().for_each(|(i, p)| out.put(i, self.run(&|k| known(k, i), p))),

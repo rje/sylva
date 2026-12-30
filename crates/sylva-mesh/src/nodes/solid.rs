@@ -3,6 +3,7 @@
 use super::*;
 use glam::IVec3;
 use rayon::prelude::*;
+use sylva_core::formula::ROW;
 
 pub(crate) struct Solid {
     low: Vec3,
@@ -18,7 +19,10 @@ pub(super) fn solid(b: &Block) -> Res<Thing> {
     let inside = b.formula("inside", 0.0)?;
     let (low, high) = (b.vector("low", Vec3::splat(-1.0))?, b.vector("high", Vec3::ONE)?);
     let cell = b.number("cell", 0.05)?.max(1e-4) * if b.scope.world.draft { 2.5 } else { 1.0 };
-    let s = Solid::fill(low, high, cell, |p| inside.num(&Place { cell, ..Default::default() }.at(p)))?;
+    let s = Solid::fill(low, high, cell, |at| {
+        let places: Vec<Place> = at.iter().map(|p| Place { cell, ..Default::default() }.at(*p)).collect();
+        inside.row::<1>(&places).into_iter().map(|[v]| v.x).collect()
+    })?;
     Ok(Thing { solid: Some(Arc::new(s)), ..Default::default() })
 }
 
@@ -35,11 +39,11 @@ pub(super) fn blend(b: &Block) -> Res<Thing> {
     let solids = |all: &[Arc<Thing>]| all.iter().map(|t| of_thing(t, cell, band)).collect::<Res<Vec<_>>>();
     let (of, cut, within) = (solids(&of)?, solids(&cut)?, solids(&within)?);
     let more = |a: f32, b: f32| more(a, b, soft.max(1.5 * cell));
-    let s = Solid::fill(low - 0.25 * soft, high + 0.25 * soft, cell, |p| {
+    let s = Solid::fill(low - 0.25 * soft, high + 0.25 * soft, cell, each(|p| {
         let mut d = of.iter().map(|s| s.deep_at(p)).reduce(more).unwrap_or(-band);
         d = cut.iter().fold(d, |d, s| -more(-d, s.deep_at(p)));
         within.iter().fold(d, |d, s| -more(-d, -s.deep_at(p)))
-    })?;
+    }))?;
     Ok(Thing { solid: Some(Arc::new(s)), ..Default::default() })
 }
 
@@ -92,7 +96,7 @@ pub(super) fn fracture(b: &Block) -> Res<Thing> {
         if lo.x > hi.x {
             return Ok(None);
         }
-        let mut s = Solid::fill(lo, hi, cell, |p| less(whole.deep_at(p), room(k, p)))?;
+        let mut s = Solid::fill(lo, hi, cell, each(|p| less(whole.deep_at(p), room(k, p))))?;
         let (sum, n) = (0..s.deep.len()).filter(|i| s.deep[*i] > 0.0).fold((Vec3::ZERO, 0u32), |(sum, n), i| (sum + s.at(i), n + 1));
         // Crumbs of a few cells have no shape.
         if n < 8 {
@@ -136,7 +140,7 @@ fn of_thing(t: &Thing, cell: f32, band: f32) -> Res<Solid> {
     let m = &skin.m;
     let Some((low, high)) = reach(t) else { return Err("a thing without a surface has no inside".into()) };
     let round = super::probe::Inside::new(t);
-    let mut s = Solid::fill(low - band, high + band, cell, |p| if round.count(p) > 0 { band } else { -band })?;
+    let mut s = Solid::fill(low - band, high + band, cell, each(|p| if round.count(p) > 0 { band } else { -band }))?;
     // Near the skin the distance is exact.
     let [nx, ny, nz] = s.size;
     let mut near = vec![band; s.deep.len()];
@@ -178,7 +182,7 @@ fn off(p: Vec3, a: Vec3, b: Vec3, c: Vec3) -> f32 {
 
 /// What stands out is lost first: each step moves the skin toward the middle of what is around it.
 pub(super) fn wear(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     let Some(s) = out.solid.take() else { return Err("what: only a solid can wear".into()) };
     let steps = b.number("steps", 10.0)?.round().max(0.0) as usize;
     let (soft, hollows) = (b.formula("soft", 1.0)?, b.number("hollows", 0.2)?);
@@ -209,20 +213,32 @@ pub(super) fn wear(b: &Block) -> Res<Thing> {
     Ok(out)
 }
 
+/// For what is worked out one spot after the other.
+fn each(deep: impl Fn(Vec3) -> f32 + Sync) -> impl Fn(&[Vec3]) -> Vec<f32> + Sync {
+    move |at| at.iter().map(|p| deep(*p)).collect()
+}
+
 impl Solid {
     /// A box of cells. Outside of it there is nothing, so that the solid closes.
-    fn fill(low: Vec3, high: Vec3, cell: f32, deep: impl Fn(Vec3) -> f32 + Sync) -> Res<Self> {
+    fn fill(low: Vec3, high: Vec3, cell: f32, deep: impl Fn(&[Vec3]) -> Vec<f32> + Sync) -> Res<Self> {
         let size = ((high - low) / cell).ceil().max(Vec3::ONE).to_array().map(|n| n as usize + 3);
         if size.iter().product::<usize>() > MOST {
             return Err(format!("{} by {} by {} cells are too many; make `cell` larger or the thing smaller", size[0], size[1], size[2]));
         }
         let mut s = Self { low: low - cell, cell, size, deep: vec![] };
-        s.deep = (0..size.iter().product()).into_par_iter().map(|i| {
-            let p = [i % size[0], i / size[0] % size[1], i / size[0] / size[1]];
-            let rim = (0..3).any(|k| p[k] == 0 || p[k] + 1 == size[k]);
-            let v = deep(s.at(i));
-            if rim { v.min(-0.5 * cell) } else { v }
-        }).collect();
+        s.deep = vec![0.0; size.iter().product()];
+        let empty = Self { low: s.low, cell, size, deep: vec![] };
+        s.deep.par_chunks_mut(ROW).enumerate().for_each(|(k, out)| {
+            let at: Vec<Vec3> = (0..out.len()).map(|j| empty.at(k * ROW + j)).collect();
+            out.copy_from_slice(&deep(&at));
+            for (j, v) in out.iter_mut().enumerate() {
+                let i = k * ROW + j;
+                let p = [i % size[0], i / size[0] % size[1], i / size[0] / size[1]];
+                if (0..3).any(|k| p[k] == 0 || p[k] + 1 == size[k]) {
+                    *v = v.min(-0.5 * cell);
+                }
+            }
+        });
         Ok(s)
     }
 

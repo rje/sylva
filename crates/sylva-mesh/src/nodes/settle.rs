@@ -36,7 +36,7 @@ struct Pose {
 
 /// The copies of `what` fall one after the other, the lowest first, onto the ground, onto `on` and onto each other. Each tips and slides to where it lies lower, until there is no such place near by.
 pub(super) fn settle(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     if out.copies.is_empty() {
         return Err("what: only copies can fall; put the thing somewhere with `copy` first".into());
     }

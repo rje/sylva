@@ -169,7 +169,7 @@ pub(super) fn line(b: &Block) -> Res<Thing> {
 /// Lines and points stretched outward and upward from the origin, so that the farthest is `wide` from the upright and the highest `high` up.
 /// `squeeze` is the least and most they are stretched outward: below the least only the far ends come in, and the shape near the middle stays.
 pub(super) fn fit(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     if !out.skin.m.positions.is_empty() || !out.copies.is_empty() || out.solid.is_some() {
         return Err("what: only lines and points can be fitted".into());
     }
@@ -360,29 +360,31 @@ fn skin_of(b: &Block, turned: bool) -> Res<Thing> {
             p.element = l.place.element.wrapping_mul(0x1_0001) ^ (s % around) as u64 ^ ((row.v * 1e5) as u64) << 12;
             p
         };
-        let size = |row: &Row, s: usize| {
-            let p = place(row, s).at(row.at);
-            let p = if turned { p } else { p.with(R, l.at(&run, row.t).3) };
-            (match row.out {
-                Some(z) => z * radius.num(&p.with(R, z)),
-                None if given => radius.num(&p),
-                None => l.at(&run, row.t).3,
-            }) * row.share
+        let lie: Vec<_> = rows.iter().map(|row| l.at(&run, row.t)).collect();
+        let spots = |f: &dyn Fn(usize, Place) -> Place| -> Vec<Place> { rows.iter().enumerate().flat_map(|(i, row)| (0..around).map(move |s| f(i, place(row, s)))).collect() };
+        let mut loops: Vec<Vec3> = if let Some([x, y]) = &section {
+            let at = spots(&|i, p| p.at(rows[i].at).with(R, lie[i].3));
+            x.many(&at).into_iter().zip(y.many(&at)).enumerate().map(|(k, (x, y))| {
+                let (_, way, up, _) = lie[k / around];
+                rows[k / around].at + up.cross(way) * x.x + up * y.x
+            }).collect()
+        } else {
+            // A share of what the line says, or a radius of its own.
+            let size: Vec<f32> = if given || rows.iter().any(|r| r.out.is_some()) {
+                let at = spots(&|i, p| {
+                    let p = p.at(rows[i].at);
+                    match rows[i].out { Some(z) => p.with(R, z), None if turned => p, None => p.with(R, lie[i].3) }
+                });
+                radius.many(&at).into_iter().enumerate().map(|(k, v)| match rows[k / around].out { Some(z) => z * v.x, None if given => v.x, None => lie[k / around].3 }).collect()
+            } else {
+                (0..rows.len() * around).map(|k| lie[k / around].3).collect()
+            };
+            let turn: Vec<f32> = if b.has("angle") { angle.many(&spots(&|_, p| p)).into_iter().map(|a| a.x).collect() } else { (0..rows.len() * around).map(|k| (k % around) as f32 / around as f32).collect() };
+            turn.into_iter().zip(size).enumerate().map(|(k, (a, size))| {
+                let (row, a) = (&rows[k / around], a * TAU);
+                row.at + (row.frame[0] * a.cos() + row.frame[1] * a.sin()) * (size * row.share)
+            }).collect()
         };
-        let mut loops: Vec<Vec3> = rows
-            .par_iter()
-            .flat_map_iter(|row| {
-                (0..around).map(|s| {
-                    if let Some([x, y]) = &section {
-                        let (_, way, up, _) = l.at(&run, row.t);
-                        let p = place(row, s).at(row.at).with(R, l.at(&run, row.t).3);
-                        return row.at + up.cross(way) * x.num(&p) + up * y.num(&p);
-                    }
-                    let a = if b.has("angle") { angle.num(&place(row, s)) } else { s as f32 / around as f32 } * TAU;
-                    row.at + (row.frame[0] * a.cos() + row.frame[1] * a.sin()) * size(row, s)
-                }).collect::<Vec<_>>()
-            })
-            .collect();
         if !turned && section.is_none() {
             uncross(&mut loops, &rows.iter().map(|r| r.at).collect::<Vec<_>>());
         }
@@ -541,7 +543,7 @@ fn left_right(b: &Block, p: &Place) -> Res<f32> {
 
 /// A sheet with several columns on either side of its line: it can hang, wave, and reach ahead at its edges.
 fn broad(b: &Block, source: &Thing) -> Res<Thing> {
-    let (left, right, fold, ahead, lift) = (b.formula("left", 0.0)?, b.formula("right", 0.0)?, b.formula("fold", 0.0)?, b.formula("ahead", 0.0)?, b.formula("lift", 0.0)?);
+    let (width, form) = (b.several(&[("left", 0.0), ("right", 0.0)])?, b.several(&[("ahead", 0.0), ("fold", 0.0), ("lift", 0.0)])?);
     let few = if b.scope.world.draft { 0.5 } else { 1.0 };
     let pace = b.has("pace").then(|| b.formula("pace", 0.0)).transpose()?;
     // Where the columns stand between the line (0) and the edge (1).
@@ -567,23 +569,26 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
         let (first, weld) = (skin.m.positions.len() as u32, skin.weld.last().map_or(0, |w| w + 1));
         let all = 2 * side + 1;
         let mut grid = Grid { rows: vec![], across: all - 1, panels: 1 };
-        for i in 0..=rings {
-            let t = i as f32 / rings as f32;
-            let t = pace.as_ref().map_or(t, |f| f.num(&l.place.with(T, t)).clamp(0.0, 1.0));
+        let mut ts: Vec<f32> = (0..=rings).map(|i| i as f32 / rings as f32).collect();
+        if let Some(f) = &pace {
+            ts = f.many(&ts.iter().map(|t| l.place.with(T, *t)).collect::<Vec<_>>()).into_iter().map(|t| t.x.clamp(0.0, 1.0)).collect();
+        }
+        let rows: Vec<Place> = ts.iter().enumerate().map(|(i, t)| Place { element: splitmix64(l.place.element ^ (i as u64) << 20), ..l.place }.with(T, *t).with(V, t * total).with(SIDE, under)).collect();
+        let wides: Vec<[f32; 2]> = width.many_of::<2>(&rows).into_iter().map(|w| w.map(|v| v.x.max(0.0))).collect();
+        let over = |j: usize| across[j.abs_diff(side)] * if j < side { -1.0 } else { 1.0 };
+        let spots: Vec<Place> = rows.iter().zip(&wides).flat_map(|(p, wide)| (0..all).map(move |j| (p, wide, over(j)))).map(|(p, wide, s)| p.with(U, s * wide[usize::from(s > 0.0)]).with(Q, 0.5 + 0.5 * s)).collect();
+        let forms = form.many_of::<3>(&spots);
+        for (i, (t, wide)) in ts.into_iter().zip(wides).enumerate() {
             grid.rows.push((0.0, t, skin.m.positions.len() as u32));
-            let mut p = l.place.with(T, t).with(V, t * total).with(SIDE, under);
-            p.element = splitmix64(l.place.element ^ (i as u64) << 20);
-            let wide = [left.num(&p).max(0.0), right.num(&p).max(0.0)];
             for j in 0..all {
-                let s = across[j.abs_diff(side)] * if j < side { -1.0 } else { 1.0 };
-                let x = s * wide[usize::from(s > 0.0)];
-                let q = p.with(U, x).with(Q, 0.5 + 0.5 * s);
+                let (s, q) = (over(j), spots[i * all + j]);
+                let (x, [ahead, fold, lift]) = (q.of[U], forms[i * all + j].map(|v| v.x));
                 // Beyond an end the line goes on straight.
-                let far = t * total + ahead.num(&q);
+                let far = t * total + ahead;
                 let (at, way, up, _) = l.at(&run, (far / total).clamp(0.0, 1.0));
                 let at = at + way * (far - far.clamp(0.0, total));
-                let a = fold.num(&q).to_radians();
-                let at = at + up.cross(way) * (x * a.cos()) + up * (x.abs() * a.sin() + lift.num(&q) - under * back * (1.0 - s.abs()));
+                let a = fold.to_radians();
+                let at = at + up.cross(way) * (x * a.cos()) + up * (x.abs() * a.sin() + lift - under * back * (1.0 - s.abs()));
                 skin.corner(at, Vec2::new(0.5 + 0.5 * s, t), 1, Place { chart: [2.0 * wide[0].max(wide[1]), total], ..q }.at(at), weld + (i * all + j) as u32);
             }
         }
@@ -806,7 +811,7 @@ pub(super) fn sheet(b: &Block) -> Res<Thing> {
 
 /// Lays a thing that stands upright along a line. What lies beyond an end goes on straight.
 pub(super) fn bend(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     let along = b.thing("along")?;
     let Some(l) = along.lines.first() else { return Ok(out) };
     if out.solid.is_some() && out.skin.m.positions.is_empty() {
@@ -846,7 +851,7 @@ pub(super) fn bend(b: &Block) -> Res<Thing> {
 }
 
 pub(super) fn displace(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     if !out.wood.is_empty() {
         // The skin of a tree is made last, so it takes the formula along.
         if b.has("lift") || b.has("along") {
@@ -863,13 +868,8 @@ pub(super) fn displace(b: &Block) -> Res<Thing> {
     }
     let (by, lift, along) = (b.formula("by", 0.0)?, b.formula("lift", 0.0)?, b.has("along").then(|| b.formula("along", 0.0)).transpose()?);
     let s = &mut out.skin;
-    let mut moved: Vec<Vec3> = (0..s.place.len())
-        .into_par_iter()
-        .map(|i| {
-            let p = &s.place[i];
-            along.as_ref().map_or(s.m.normals[i], |a| a.at(p)) * by.num(p) + Vec3::Y * lift.num(p)
-        })
-        .collect();
+    let ways = along.map_or_else(|| s.m.normals.clone(), |a| a.many(&s.place));
+    let mut moved: Vec<Vec3> = ways.into_iter().zip(by.many(&s.place)).zip(lift.many(&s.place)).map(|((way, by), lift)| way * by.x + Vec3::Y * lift.x).collect();
     // Corners at one place, such as those of a seam or in the middle of a lid, go the same way.
     let mut sum = vec![(Vec3::ZERO, 0.0f32); s.welds as usize];
     for (w, by) in s.weld.iter().zip(&moved) {
@@ -883,7 +883,7 @@ pub(super) fn displace(b: &Block) -> Res<Thing> {
 }
 
 pub(super) fn paint(b: &Block) -> Res<Thing> {
-    let mut out = Arc::unwrap_or_clone(b.thing("what")?);
+    let mut out = b.own("what")?;
     if !out.wood.is_empty() {
         if let Some(colour) = b.inputs.get("colour").map(|n| b.bound("colour", n)).transpose()? {
             out.bark.colour = Some(colour);
@@ -914,10 +914,11 @@ pub(super) fn paint(b: &Block) -> Res<Thing> {
     if b.has("colour") {
         // A picture holds the colour already; the corners only shift it. Nothing reflects more light than it gets.
         let tint = b.formula("tint", 1.0)?;
-        s.m.colors = if painted { s.place.par_iter().map(|p| base * tint.at(p)).collect() } else { s.place.par_iter().map(|p| colour.at(p).clamp(Vec3::ZERO, Vec3::ONE)).collect() };
+        s.m.colors = if painted { tint.many(&s.place) } else { colour.many(&s.place) };
+        s.m.colors.iter_mut().for_each(|c| *c = if painted { base * *c } else { c.clamp(Vec3::ZERO, Vec3::ONE) });
     }
     if b.has("uv") {
-        s.m.uvs = s.place.par_iter().map(|p| Vec2::new(uv[0].num(p), uv[1].num(p))).collect();
+        s.m.uvs = uv[0].many(&s.place).into_iter().zip(uv[1].many(&s.place)).map(|(u, v)| Vec2::new(u.x, v.x)).collect();
     } else if tile > 0.0 {
         boxed(s, tile);
     }

@@ -329,7 +329,7 @@ pub fn strips(name: &str) -> Option<&'static [Strip]> {
     static SETS: OnceLock<Sets> = OnceLock::new();
     let mut sets = SETS.get_or_init(Default::default).lock().unwrap();
     if let Some(hit) = sets.get(name) {
-        return Some(hit);
+        return Some(*hit).filter(|s| !s.is_empty());
     }
     let mut all: Vec<Strip> = Vec::new();
     for line in outlines(name)?.lines() {
@@ -359,12 +359,10 @@ pub fn strips(name: &str) -> Option<&'static [Strip]> {
         s.rows[0].along = 0.0;
         s.rows[0].bow = 0.0;
     }
-    if all.is_empty() {
-        return None;
-    }
+    // Most scans have none, which is worth remembering too.
     let set: &'static [Strip] = Box::leak(all.into_boxed_slice());
     sets.insert(name.into(), set);
-    Some(set)
+    Some(set).filter(|s| !s.is_empty())
 }
 
 /// Straightened blades side by side in one picture.

@@ -263,7 +263,8 @@ pub fn check<'a>(graph: &'a NodeGraph, own: impl Iterator<Item = &'a str>) -> Re
         return Err("nodes: a graph needs a block `out`".into());
     }
     look(graph, &mut vec![], &given, "nodes")?;
-    graph.iter().try_for_each(|(name, node)| loops(graph, &[], &mut Vec::new(), node).map_err(|e| format!("nodes.{name}: {e}")))
+    let mut fine = Default::default();
+    graph.iter().try_for_each(|(name, node)| loops(graph, &[], &mut Vec::new(), &mut fine, node).map_err(|e| format!("nodes.{name}: {e}")))
 }
 
 fn handed<'a>(group: &'a NodeGraph, out: &mut Vec<&'a str>) {
@@ -342,9 +343,9 @@ fn texts(value: &NodeInput, above: &[&NodeGraph], given: &[&str]) -> Res<()> {
         NodeInput::Flag(_) | NodeInput::Number(_) => Ok(()),
         NodeInput::List(l) => l.iter().try_for_each(|v| texts(v, above, given)),
         NodeInput::Table(t) => t.values().try_for_each(|v| texts(v, above, given)),
-        NodeInput::Text(t) => {
+        NodeInput::Text(_) => {
             let mut names = Vec::new();
-            let f = Formula::parse(t)?;
+            let f = read_again(value)?;
             f.names(&mut names);
             for name in names {
                 match above.iter().rev().find_map(|g| g.get(name)) {
@@ -363,8 +364,8 @@ fn texts(value: &NodeInput, above: &[&NodeGraph], given: &[&str]) -> Res<()> {
 pub fn uses(node: &NodeInput) -> Vec<String> {
     fn texts(n: &NodeInput, out: &mut Vec<String>) {
         match n {
-            NodeInput::Text(t) => {
-                if let Ok(f) = Formula::parse(t) {
+            NodeInput::Text(_) => {
+                if let Ok(f) = read_again(n) {
                     let mut names = Vec::new();
                     f.names(&mut names);
                     out.extend(names.into_iter().map(String::from));
@@ -391,16 +392,19 @@ pub fn uses(node: &NodeInput) -> Vec<String> {
 }
 
 /// Every block's references, so that blocks which need each other are refused and not run for ever.
-fn loops(group: &NodeGraph, above: &[(&str, &NodeGraph)], path: &mut Vec<*const NodeInput>, node: &NodeInput) -> Res<()> {
+fn loops(group: &NodeGraph, above: &[(&str, &NodeGraph)], path: &mut Vec<*const NodeInput>, fine: &mut std::collections::HashSet<*const NodeInput>, node: &NodeInput) -> Res<()> {
     if path.contains(&std::ptr::from_ref(node)) {
         return Err("blocks need each other in a circle".into());
+    }
+    if fine.contains(&std::ptr::from_ref(node)) {
+        return Ok(());
     }
     path.push(node);
     let mut inside: Vec<(&str, &NodeGraph)> = above.to_vec();
     inside.push(("", group));
     if let NodeInput::Table(t) = node && op_of(node).is_none() {
         for n in t.values() {
-            loops(t, &inside, path, n)?;
+            loops(t, &inside, path, fine, n)?;
         }
     } else {
         for name in uses(node) {
@@ -410,10 +414,11 @@ fn loops(group: &NodeGraph, above: &[(&str, &NodeGraph)], path: &mut Vec<*const 
                 if op_of(node).is_some_and(|(op, _)| op == "copy") && op_of(next).is_none() && path.contains(&std::ptr::from_ref(next)) {
                     continue;
                 }
-                loops(inside[at].1, &inside[..at], path, &inside[at].1[&name])?;
+                loops(inside[at].1, &inside[..at], path, fine, &inside[at].1[&name])?;
             }
         }
     }
     path.pop();
+    fine.insert(node);
     Ok(())
 }

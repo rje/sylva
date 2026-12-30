@@ -94,14 +94,14 @@ pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season:
 pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, sort: Sort, seed: u64, season: Season, res: u32, m: Option<&mut MeshData>) -> Res<Option<[ImageBuf; 5]>> {
     let mut path = Vec::new();
     let Some(inputs) = painter(group, sort, &mut path) else { return Ok(None) };
-    let world = World { recipe, draft: false, needs: Mutex::default() };
+    let world = World { recipe, draft: false, needs: Mutex::default(), users: Mutex::default() };
     let mut given = root(recipe, recipe.age, season);
     // Inside a group, values that callers hand in do not exist here; the picture is the same for all of them.
     let scope = Scope { world: &world, group, given: std::mem::take(&mut given), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
     let name = path.pop().unwrap_or("paint");
     let own = path.iter().try_fold(group, |g, n| match g.get(*n) { Some(NodeInput::Table(t)) => Ok(t), _ => Err("lost") })?;
     let inner = Scope { world: &world, group: own, given: HashMap::new(), outline: None, seed: scope.seed, deep: 0, stand: Stand::HOME, above: Some(&scope), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
-    let b = Block { scope: if path.is_empty() { &scope } else { &inner }, inputs, seed: splitmix64(scope.seed ^ hash_str(name)) };
+    let b = Block { scope: if path.is_empty() { &scope } else { &inner }, inputs, seed: splitmix64(scope.seed ^ hash_str(name)), once: false };
     let rough = match sort { Sort::Wood => recipe.bark.roughness, Sort::Leaf => recipe.foliage.roughness, Sort::Flesh => recipe.accent_roughness };
     let n = res as usize;
     let tile = b.number("tile", 0.0)?;

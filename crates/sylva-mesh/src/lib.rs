@@ -127,18 +127,22 @@ fn sanitize_tris(mesh: &mut sylva_core::MeshData) {
 
 /// Whether every edge has a triangle on each side that agree about the outside. Points at one place count as one.
 fn is_closed(mesh: &sylva_core::MeshData) -> bool {
-    let at = |i: u32| (mesh.positions[i as usize] * 2e4).round().as_i64vec3();
-    let mut open: std::collections::HashMap<(glam::I64Vec3, glam::I64Vec3), i32> = std::collections::HashMap::new();
+    use sylva_core::splitmix64;
+    let at: Vec<u64> = mesh.positions.iter().map(|p| (*p * 2e4).round().as_i64vec3().to_array().into_iter().fold(0, |h, v| splitmix64(h ^ v as u64))).collect();
+    // Each edge has a number of its own, which its two triangles add and take away. Only if all have both is nothing left.
+    let mut left = 0u64;
     for t in mesh.indices.as_chunks::<3>().0 {
         for k in 0..3 {
-            let (a, b) = (at(t[k]), at(t[(k + 1) % 3]));
-            if a != b {
-                let forward = (a.x, a.y, a.z) < (b.x, b.y, b.z);
-                *open.entry(if forward { (a, b) } else { (b, a) }).or_default() += if forward { 1 } else { -1 };
-            }
+            let (a, b) = (at[t[k] as usize], at[t[(k + 1) % 3] as usize]);
+            let edge = splitmix64(a.min(b) ^ a.max(b).rotate_left(23));
+            left = match a.cmp(&b) {
+                std::cmp::Ordering::Less => left.wrapping_add(edge),
+                std::cmp::Ordering::Equal => left,
+                std::cmp::Ordering::Greater => left.wrapping_sub(edge),
+            };
         }
     }
-    open.values().all(|n| *n == 0)
+    left == 0
 }
 
 /// With `turn` off, winding stays as built: closed bark knows its outside, while its normals are blended at forks.
