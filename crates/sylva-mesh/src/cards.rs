@@ -1317,6 +1317,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, parts: &[PrototypeMesh], recipe: 
     };
     let tex = MipTex::colour(&atlas.albedo);
     let (mut target, mut high, mut near, mut frame) = (1.0f32, 1.0f32, [1.0f32; 2], (Vec3::ZERO, 1.0f32));
+    let mut kept = 1.0f32;
     for (li, &budget) in budgets.iter().enumerate() {
         let share = BARK_SHARE[li];
         let mut mesh = MeshData::default();
@@ -1379,7 +1380,9 @@ pub fn build_card_lods(asset: &GeneratedAsset, parts: &[PrototypeMesh], recipe: 
             }
         }
         let total = count(choice.0, choice.1).max(1);
-        let frac = if asset.graph.patch.is_some() { 1.0 } else { (avail as f32 / total as f32).min(1.0) };
+        // What a level leaves out does not come back farther away, even where cheaper cards leave room for it.
+        let frac = if asset.graph.patch.is_some() { 1.0 } else { (avail as f32 / total as f32).min(kept) };
+        kept = frac;
         let keep = ((n_org as f32 * frac) as usize).min(n_org);
         let occ_thr = 1.0 - frac;
         let max_grow = [1.4f32, 1.9, 2.6, 3.4][li];

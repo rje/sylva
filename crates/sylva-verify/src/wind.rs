@@ -461,6 +461,12 @@ impl Drawn {
         self.tris[tri].map(of).into_iter().max().unwrap_or(0)
     }
 
+    /// The same, with a row apart for what stands still. Its address is the foot of the first row, but it is no part of that limb.
+    fn row_or_none(&self, tri: usize, table: &WindTable, size: f32) -> u32 {
+        let still = |v: u32| matches!(self.by[v as usize], Carrier::By(a) if a == Address::STILL);
+        if self.tris[tri].into_iter().all(still) { u32::MAX } else { self.row(tri, table, size) }
+    }
+
     /// Where on its row a card is held that moves as one.
     fn held(&self, tri: usize, table: &WindTable, size: f32) -> Option<f32> {
         let [a, b, c] = self.tris[tri].map(|v| if let Carrier::By(a) = self.by[v as usize] { Some(table.holder(a.row, a.g, size)) } else { None });
@@ -685,10 +691,10 @@ impl Plant {
         let pairs = |(k, w): (usize, &[Drawn])| {
             let (fine, coarse, size) = (&w[0], &w[1], LOD_SCREEN_SIZES[k + 1]);
             let all = Surface::of(fine);
-            let fine_rows: Vec<u32> = (0..fine.tris.len()).map(|k| fine.row(k, &self.table, size)).collect();
+            let fine_rows: Vec<u32> = (0..fine.tris.len()).map(|k| fine.row_or_none(k, &self.table, size)).collect();
             let one = |i: usize| {
                 let of = INSIDE.map(|s| (coarse.tris[i], s));
-                let (row, held) = (coarse.row(i, &self.table, size), coarse.held(i, &self.table, size));
+                let (row, held) = (coarse.row_or_none(i, &self.table, size), coarse.held(i, &self.table, size));
                 let long = self.table.rows.get(row as usize).map_or(0.0, |r| r.length);
                 let near = |at: Hold| {
                     let p = blend(&coarse.positions, at);

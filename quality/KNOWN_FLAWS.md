@@ -17,7 +17,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **World tree, detail levels:** LOD1 covers 0.84 of the full plant (limit 0.88) and is a little dark (0.89, limit 0.90).
 - **Giant sequoia:** one limb bends a little tighter than it is thick (0.97 of its radius), in 3 of 36 plants. **Coast redwood:** the impostor has a colour or brightness just outside the limit (luma 0.90).
 - **Silk floss tree** stands still in the wind.
-- **Tufts in the wind:** `lavender` stretches by 10% at the limit and its feet part from the wood by 3 pixels; cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
+- **Tufts in the wind:** `lavender` stretches by up to 12% at the limit and changes by up to 17 pixels between levels, though 18 of 24 plants keep every limit (1.1: 1 of 24); `acai_palm` stretches by up to 36% (1.1: 23%); cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
 - **Geometry.** The 278 plants that became graphs on 29 December 2026 were checked that day, 36 plants each: 270 are clean (about a hundred of them were checked before the last small changes). The others:
   `forest_floor_debris`: leaves lie on leaves, and the check looks for what holds each one only at its foot; to the eye it is fine. `spore_shrub` (417, in 3 of 36): stalks that end short of what carries them.
