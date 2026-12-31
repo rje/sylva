@@ -1212,6 +1212,35 @@ fn ribbon(way: &Way, points: &[Vec3], q: &CardQuad, (cuts, sideways): (usize, bo
     strips
 }
 
+/// A card that does not follow its stem is held at each corner by the nearest place on it. Where the stem arches, those lie far apart,
+/// and the card would stretch. Its corners then move closer together on the stem: about which place, and to what share.
+fn eased(way: &Way, q: &CardQuad, Strips(rungs, sideways, _): &Strips, grow: f32) -> (f32, f32) {
+    /// Of the 5 % that gate 15 allows.
+    const MOST: f32 = 0.042;
+    if !way.bends() {
+        return (0.0, 1.0);
+    }
+    let at = |r: &Rung, side: f32| {
+        let (x, y) = if *sideways { (r.t, side) } else { (side, r.t) };
+        let p = q.center + (q.ax * x + q.ay * y) * grow;
+        (p, way.at(p).g)
+    };
+    let lines: Vec<[(Vec3, f32); 2]> = rungs.iter().map(|r| [at(r, -1.0), at(r, 1.0)]).collect();
+    let strain = |(a, g): (Vec3, f32), (b, h): (Vec3, f32)| {
+        (g - h).abs() * sylva_core::wind::LIMB_LIMIT * (0.5 * (a + b)).distance(way.on(0.5 * (g + h))) / a.distance(b).max(1e-6)
+    };
+    let across = lines.iter().map(|l| strain(l[0], l[1]));
+    let along = lines.windows(2).flat_map(|w| [(0, 0), (1, 1), (0, 1), (1, 0)].map(|(i, k)| strain(w[0][i], w[1][k])));
+    let worst = across.chain(along).fold(0.0, f32::max);
+    if worst <= MOST {
+        return (0.0, 1.0);
+    }
+    let all = || lines.iter().flatten().map(|l| l.1);
+    // A foot stays on what carries it.
+    let foot = all().fold(1.0, f32::min);
+    (if foot < 0.02 { foot } else { all().sum::<f32>() / (2 * lines.len()) as f32 }, MOST / worst)
+}
+
 /// How far a level's cards may stray from the real motion, in metres: 0.6 px at the size where the level takes over, of the 1 px that
 /// gate 15 allows. The finest level is compared with the next at that one's size.
 pub(crate) fn stray(level: usize, graph: &sylva_core::PlantGraph) -> f32 {
@@ -1430,7 +1459,13 @@ pub fn build_card_lods(asset: &GeneratedAsset, parts: &[PrototypeMesh], recipe: 
                 for (k, q) in cards.iter().enumerate().skip(skip).take(planes) {
                     let strips = &cut(set)[oi][k];
                     let grow = grow + (grow_level - grow) * level(q, xf);
-                    push_quad(mesh, q, strips, xf, grow, color, bone, |p, on| placed.vertex(on.unwrap_or_else(|| ways[pi].at(p))));
+                    let (about, share) = if strips.0[0].held.is_some() { (0.0, 1.0) } else { eased(&ways[pi], q, strips, grow) };
+                    push_quad(mesh, q, strips, xf, grow, color, bone, |p, on| {
+                        placed.vertex(on.unwrap_or_else(|| {
+                            let at = ways[pi].at(p);
+                            if share < 1.0 { Address { g: about + (at.g - about) * share, ..at } } else { at }
+                        }))
+                    });
                 }
             };
             cut(set);

@@ -73,6 +73,11 @@ impl<'a> Way<'a> {
         })
     }
 
+    /// Whether a part bends along a line.
+    pub fn bends(&self) -> bool {
+        self.stem.is_some_and(|s| !s.fan)
+    }
+
     /// Whether a part bends along a line, and a card that reaches along `long` runs beside it.
     pub fn beside(&self, long: Vec3) -> bool {
         self.stem.filter(|s| !s.fan).is_some_and(|s| (s.line[s.line.len() - 1] - s.line[0]).normalize_or_zero().dot(long.normalize_or_zero()).abs() > 0.7)

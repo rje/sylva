@@ -206,6 +206,7 @@ If a gate is still red after two fundamentally different methods, you may start 
 - Engines (gates 13 and 14): pictures side by side decide. Percentages only show where to look, and none of them fails a plant.
 - Full gates (all seeds, all 60 plants): once, at 1.0. A milestone closes when its gates pass on a sample. A gate that has passed is not run again unless the code it covers changed.
 - One heavy job at a time. Any check that takes over 10 minutes is a bug: make it faster or make its sample smaller before running it again.
+- After a change to a rule, check only the plants the rule can touch, the worst first, one per call so that each result is kept, and stop after 6 minutes. All 60 main plants are measured only when a milestone asks for it.
 
 **Each round**
 1. Run `sylva verify` and look at the renders. Choose the defect that most hurts someone using the plant in a game, not the easiest one.

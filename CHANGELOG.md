@@ -4,6 +4,12 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.3.4 (30 December 2026)
+
+- **Flat cards no longer stretch where a shoot arches.** At the detail levels, a card that lies across a strongly bent shoot had its corners held far apart on it and was pulled long in the most extreme wind. Now its corners are held closer together. The wisteria stretches by 8.2% instead of 18.6% (1.1: 7.6%), the fan palm by 5.1% instead of 12.2% (1.1: 23%).
+
+Checked on 19 of the 60 main plants, those that stretched most; the bilberry improves a little too, and the other 16 measure the same as before. Shapes and pictures are the same.
+
 ## 1.3.3 (30 December 2026)
 
 - **Stalks that lean are bent along their own line again.** Since they became graphs, green stalks that stand turned and carry something were held by a line that lay beside them, up to their whole length away, so parts of them stretched and shifted in strong wind. 44 plants had it: papaya, royal and walking palm, lotus, the water lilies, hops, cucumber, pea, beans and other climbers. Over 41 of them the typical stretch in the most extreme pose falls from 11.5% to 5.2%, and none stretches more than before.
