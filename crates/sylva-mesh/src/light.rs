@@ -464,7 +464,7 @@ impl Stage {
                 }
                 let i = organ as usize;
                 let p = &parts[org.proto_id[i].0 as usize];
-                let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
+                let tint = org.colour(i);
                 gb.paint(hit, [&p.wood, &p.foliage, &p.accent][part as usize], org.matrix(i), tint, mats[part as usize]);
             }
         }

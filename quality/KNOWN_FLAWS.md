@@ -46,3 +46,9 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Unreal, wind:** plants with needles stand still beyond about their own height, because they are voxels there and Unreal 5.7 moves those only with bones. Without Nanite Foliage in the project they keep swaying but look thin. The same goes for the willow, olive and Japanese maple, which are leafy trees and would better sway.
 - **World tree in Unreal** brings 6792 collision capsules, one or more for each hanging root.
 - **Pale undersides from afar:** leaves have a sheet for each side, and engines cannot tell from far away which lies in front. Where the underside is much paler (`olive_tree`, `weeping_willow`) the crown looks a little paler than in Sylva.
+
+## Looks (1.4)
+- **Clumped looks** (`painted_anime`, `low_poly`, `inked_cartoon`) take away what is special about hanging crowns (willow), climbers on a wall (ivy: gaps between the clumps) and tree yuccas (Joshua tree).
+- **Detail levels with a look:** on leafy clumps LOD2 and LOD3 show their round cores. The far stand-in is softer than the near levels, and pink blossom comes out greyer in it.
+- **Small plants:** the horizon behind them is a hard line in Sylva's own pictures. Exports are not concerned.
+- **Speed and wind with a look** were not measured. The look's light was tried in Sylva's own renderer only, not in an engine.

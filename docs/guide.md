@@ -1,6 +1,6 @@
 # Guide: from nothing to a plant in your engine
 
-Every command here is run from Sylva's own folder. Lengths are in metres, angles in degrees, colours are linear RGB from 0 to 1.
+The `sylva` commands work in any folder, and `sylva guide` prints these texts without the repository. Paths such as `engines/` and `packs/` are folders of the repository. Lengths are in metres, angles in degrees, colours are linear RGB from 0 to 1.
 
 | Step | |
 |---|---|
@@ -103,7 +103,7 @@ as it reads them, so yours go on working. A recipe from a newer Sylva than yours
 **First look whether it is there already**, perhaps under another name: `sylva list-species` prints name, group and full name with the Latin one.
 A near relative of your plant is the best start, better than the general advice below.
 
-Look at a candidate with `sylva render <name>`, and read its recipe: `recipes/<name>.toml`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
+Look at a candidate with `sylva render <name>`, and read its recipe with `sylva recipe <name>`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
 lists every field with its type, its default and what it does; Sylva Studio shows them all too, and draws the graph. Every plant is built by its graph, in `[nodes]`.
 
 | Your plant | Start from |
@@ -208,7 +208,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
   `fracture` breaks one into pieces of about `size` with a `gap` between. `settle` lets the copies in `what` fall on the ground or `on` something, until they rest. `coat` lays a layer `deep` where the formula `where` says, such as snow on what faces up. `cell` is how fine the result is.
   They take skins as well as solids, and what they make can go into the next one. [docs/plans/nodes](plans/nodes) has a boulder, a cliff, a drystone wall and a pile of stones.
 - **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`, `image` (a scan: `of` is its name, `give` is `"colour"`, `"slope"` or `"height"`). Any formula uses them by name, without `@`.
-- **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it every copy may differ. `with = { stage = "rand(0, 1)" }`
+- **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it copies that are handed different values by `with` differ, and all others are one piece. `with = { stage = "rand(0, 1)" }`
   hands values in. `apart = [reach, share]` leaves out copies that come too close to one of the same kind, anywhere on the plant: `reach` is how large one is, and at a `share` of 1 they just touch.
   `sink` pushes a copy back along the way it faces; one that should start in the middle of a line needs no `sink`, only points without `a`. A group may copy itself, for limbs on limbs, as long as something ends it: hand in `deep = "deep + 1"` and let the `count` become 0.
 - **Shared groups** are parts of graphs that many recipes use: the picture of a leaf with netted veins, a forking twig with leaves, a bunch of fruit, a cone, a stone wall. `sylva shared` lists all 44, `sylva shared netted_leaf` prints one.
@@ -224,8 +224,8 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
   ```
 
   Your own go into a folder `shared` next to your recipe, one file for each, `shared/my_leaf.toml`; a shared group may start from another one. A file there with the name of a built-in one is taken instead of it.
-  `sylva export` writes a recipe with everything filled in, so what you hand on needs no other file.
-- **Lines from points.** `line` with `from = "@places"` starts one line at every point, and with `way` it heads where a formula says. `p` is then how far along its bearer it stands, `v` how long that one is, and `r` how thick.
+  The `recipe.toml` in an export has everything filled in, so it needs no other file.
+- **Lines from points.** `line` with `from = "@places"` starts one line at every point, and with `way` it heads where a formula says. `p` is then how far along its bearer it stands, from 0 to 1, `v` the same in metres, and `r` how thick the bearer is there.
 - **Any number may be a formula.** It can use the place (`t` along, `a` round in turns, `x y z`, `r`, `nx ny nz`, `way` for the direction of a line), which one (`i` of `n`, `rand(lo, hi)` for each, `draw(lo, hi)` once per group or plant), and what
   every group knows: `height`, `trunk_radius`, `crown_radius`, `age`, `spring summer autumn winter` and `dead` (1 or 0), the recipe's colours `base crevice upper_bark leaf accent`, `sky` (the way up, seen from inside the group), and every
   name in `[individuals]`.
@@ -246,7 +246,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - `[nodes.stem]` is a stem with its `leaves`, `branches` and `head`; `[nodes.<flower>]` is a flower, bud or fruit, from `petals`, `body` (cups, pods, spikes) and `florets` (stamens, hairs, the disc of a daisy).
 - Petals are in metres, not in shares: a daisy's is 0.0175 long.
 
-The inputs of every block stand in `OPS` and `VALUES` in `crates/sylva-core/src/form_nodes.rs`. An unknown operation, input or name is refused, with the closest known one. Good ones to read: `amanita_mushroom` (written by hand,
+[The reference](blocks.md) has every block, every input and everything a formula may say (`sylva guide blocks`). An unknown operation, input or name is refused, with the closest known one. Good ones to read: `amanita_mushroom` (written by hand,
 with comments), `papaya`, `golden_barrel_cactus`, `joshua_tree` (limbs that copy themselves).
 
 Mistakes: a group called `leaf` hides the colour `leaf` and is refused as a circle: choose another name. Many small things without `variants` make the plant slow and large; `fuse = true` puts tiny ones (stamens, spines) into the model that carries them. `growth.height` only counts where a formula says `height`.
@@ -261,6 +261,8 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 - Palms with one trunk: `trunk` with its leaf scars, `frond` (a feather of `leaflet`s or a fan of `pleat`s), `boot` (the foot of an old leaf), `rag` (fibre) and `cluster` (flowers, fruit). How many leaves, how long and how much of the trunk wears old feet stands in the values at the top and in `[individuals]`.
 
 ### Leaf outlines
+
+`sylva guide leaf` and `sylva guide bark` ([leaf](guide/leaf.md), [bark](guide/bark.md)) go through both from the outline to the picture, and `sylva guide photo` ([photo](guide/photo.md)) shows how to match a photograph.
 
 A leaf is a `sheet` along a line, and its half width at each place from foot to tip is a ramp. This is much like a birch:
 
@@ -287,10 +289,10 @@ If `watch` says `these values cannot be grown`, the file is well formed, but a b
 
 ## 4. Look for mistakes
 
-    sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants; only works in Sylva's own folder
+    sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants
     sylva lodcheck downy_oak.toml                    # each detail level against the full plant
 
-`verify` reads its limits from `quality/gates.toml`. The line that counts is `4  Geometry  PASS` or `FAIL`; the other lines say NOT RUN, because they are checks of Sylva itself. The 36 plants are the grown plant
+The line that counts is `4  Geometry  PASS` or `FAIL`; the other lines say NOT RUN, because they are checks of Sylva itself. The 36 plants are the grown plant
 from many seeds and a few young ones. A small plant takes seconds, a palm two minutes. The table shows, for the worst of them:
 
 | Column | What it means | Usual cause |
@@ -515,6 +517,12 @@ The first run of the pack `boreal`, 25 plants with 2048 pixel textures and glTF,
 
 `--tex-res` (2048 if absent), `--gltf`, `--ktx2`, `--usdz`, `--reference` and `--target` mean the same as for `build`.
 
+### Art styles
+
+    sylva render english_oak --look painted_anime
+
+One small file restyles any plant: its colours, its shapes and how light falls on it. Four come with Sylva, and [looks](looks.md) shows how to write one (`sylva guide look`).
+
 ## 13. Sylva Studio
 
     cargo run --release -p sylva-studio -- --species english_oak
@@ -525,6 +533,7 @@ A window with sliders, every field of the recipe, undo, wind, detail levels, six
 
 ## 14. Letting an AI agent do it
 
+The program brings its own instructions: `sylva guide start` is where an agent begins, and `sylva guide skill` prints a skill file for it.
 Every command works without a window and reports mistakes as text. [Sylva for AI agents](agents.md) has the commands and what works well.
 
 ## 15. Known limits

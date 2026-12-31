@@ -4,6 +4,17 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.4.0
+
+An agent, or you, can match a photo or an art style with nothing but the installed program.
+
+- **`sylva guide`**: the instructions are in the program. Topics for matching a photo, making a leaf, a bark and an art style, and a reference of every block of a graph, every input and everything a formula may say. `sylva guide skill` prints a skill file for AI agents.
+- **Looks**: one small file restyles any plant, `--look NAME_OR_FILE`. It repaints the plant's own colours, makes leaves larger or gathers them into clumps, gives everything flat faces, and says how light falls. Four come along: `painted_anime`, `low_poly`, `inked_cartoon`, `watercolour`. Detail levels, the far stand-in, packs and exports follow; the light is a wish to the engine's shader, `look_light` in the manifest (schema 2.5), with a shader to copy in [docs/looks.md](docs/looks.md). `sylva looks` lists and prints them. `--style` still works but is hidden: it hardly showed.
+- **`sylva compare FILE photo.jpg`**: the photo and the plant beside each other, in the same shape and size.
+- **`sylva colour photo.jpg 0.4,0.6`**: the colour at a place as a recipe wants it, or the main colours of a picture. `--white` takes the light out of a photo.
+- **`sylva recipe NAME`** prints a built-in recipe. `sylva verify` works in any folder.
+- Fixed: `sylva shared | head` ended with a crash.
+
 ## 1.3.4 (30 December 2026)
 
 - **Flat cards no longer stretch where a shoot arches.** At the detail levels, a card that lies across a strongly bent shoot had its corners held far apart on it and was pulled long in the most extreme wind. Now its corners are held closer together. The wisteria stretches by 8.2% instead of 18.6% (1.1: 7.6%), the fan palm by 5.1% instead of 12.2% (1.1: 23%).

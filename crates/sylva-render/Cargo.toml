@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+rayon.workspace = true
 sylva-core.workspace = true
 sylva-mesh.workspace = true
 glam = { workspace = true, features = ["bytemuck"] }

@@ -153,6 +153,9 @@ pub struct SpeciesRecipe {
     pub style: StyleProfile,
     #[serde(default)]
     pub target: TargetProfile,
+    /// An art style: the name of a look that comes with Sylva, a look file as seen from this one, or the look itself.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub look: Option<Look>,
 
     pub growth: GrowthParams,
     pub bark: BarkParams,
@@ -189,6 +192,14 @@ pub struct SpeciesRecipe {
     pub authored_seed: Option<u64>,
     #[serde(default)]
     pub edits: Vec<EditOp>,
+}
+
+/// A look by its name, or read. Once a recipe is loaded it is always read.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum Look {
+    Named(String),
+    Read(Box<crate::LookFile>),
 }
 
 fn is_default<T: Default + PartialEq>(v: &T) -> bool {
@@ -251,7 +262,7 @@ impl SpeciesRecipe {
     pub fn from_toml_in(text: &str, home: Option<&std::path::Path>) -> Result<Self, toml::de::Error> {
         for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock", "palm", "herb", "shrub", "vine", "conifer", "crown", "broadleaf"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
-                let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
+                let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (`sylva guide plant`), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
             }
         }
@@ -259,12 +270,43 @@ impl SpeciesRecipe {
         if let Some(wrong) = r.unbuildable() {
             return Err(serde::de::Error::custom(wrong));
         }
+        let tree = r.is_tree();
         if let Some(graph) = &mut r.nodes {
             crate::shared::fill(graph, home).map_err(serde::de::Error::custom)?;
             crate::form_nodes::check(graph, r.individuals.keys().map(String::as_str)).map_err(serde::de::Error::custom)?;
+            // The wood of a tree is one skin, and only trees have one.
+            let wrong = match (tree, joins(graph)) {
+                (true, false) => "this solver builds a tree, and its graph needs a `sweep` with `join = true` for the wood",
+                (false, true) => "a `sweep` with `join = true` is the wood of a tree and needs solver = \"decurrent\" or \"excurrent\": leave `join` out",
+                _ => "",
+            };
+            if !wrong.is_empty() {
+                return Err(serde::de::Error::custom(wrong));
+            }
         }
+        r.look = match r.look.take() {
+            Some(Look::Named(name)) => Some(Look::Read(Box::new(crate::LookFile::find(&name, home).map_err(serde::de::Error::custom)?))),
+            Some(Look::Read(look)) => {
+                look.check().map_err(serde::de::Error::custom)?;
+                Some(Look::Read(look))
+            }
+            None => None,
+        };
         r.authored_seed.get_or_insert(r.default_seed);
         Ok(r)
+    }
+
+    /// The look it is drawn in, if not its own.
+    pub fn look(&self) -> Option<&crate::LookFile> {
+        match &self.look {
+            Some(Look::Read(l)) => Some(l),
+            _ => None,
+        }
+    }
+
+    pub fn with_look(mut self, look: crate::LookFile) -> Self {
+        self.look = Some(Look::Read(Box::new(look)));
+        self
     }
 
     /// Why no builder can make a plant of this recipe, if so.
@@ -388,6 +430,12 @@ impl SpeciesRecipe {
         self.individuals.get(name).map_or(usual, |r| 0.5 * (r[0] + r[1]))
     }
 
+    /// Names in `individuals` that the graph also gives a value of its own, which is never read.
+    pub fn hidden_values(&self) -> Vec<&str> {
+        let own = |n: &&str| self.nodes.as_ref().and_then(|g| g.get(*n)).is_some_and(crate::form_nodes::is_value);
+        self.individuals.keys().map(String::as_str).filter(own).collect()
+    }
+
     /// Names in `individuals` that no formula of the graph uses: misspelt, or left over.
     pub fn unused_ranges(&self) -> Vec<&str> {
         fn all(graph: &crate::NodeGraph, out: &mut std::collections::BTreeSet<String>) {
@@ -403,6 +451,14 @@ impl SpeciesRecipe {
         let known = |name: &str| ["height", "crown_radius", "trunk_radius", "leaf_length", "leaf_width"].contains(&name);
         self.individuals.keys().map(String::as_str).filter(|n| !used.contains(*n) && !known(n)).collect()
     }
+}
+
+/// Whether a graph or one of its groups makes the one skin of a tree's wood.
+fn joins(graph: &crate::NodeGraph) -> bool {
+    graph.values().any(|node| match crate::form_nodes::op_of(node) {
+        Some((op, inputs)) => op == "sweep" && inputs.get("join").is_some_and(|j| !matches!(j, crate::NodeInput::Flag(false) | crate::NodeInput::Number(0.0))),
+        None => matches!(node, crate::NodeInput::Table(t) if joins(t)),
+    })
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -652,6 +708,10 @@ mod tests {
         crevice_color = [0.1, 0.1, 0.1]
         upper_color = [0.2, 0.2, 0.2]
         [nodes.out]
+        op = "sweep"
+        line = "@stem"
+        join = true
+        [nodes.stem]
         op = "line"
         length = "height"
     "#;

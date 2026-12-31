@@ -12,6 +12,11 @@ struct Globals {
     crown_c: vec4<f32>,        // xyz crown centre, w = extinction per metre
     crown_h: vec4<f32>,        // xyz crown half extents, w = 1 when the plant has a canopy
     imp: vec4<f32>,            // xyz impostor sphere centre, w = radius
+    look: vec4<f32>,           // x = 1 with a look, y = tones, z = softness of their edges, w = how dark hollows are
+    look_shade: vec4<f32>,     // w = how dark the plant's own shadows on it are
+    look_sun: vec4<f32>,
+    look_sky: array<vec4<f32>, 2>,
+    look_ground: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> g: Globals;
@@ -40,7 +45,7 @@ struct InstIn {
     @location(6) m1: vec4<f32>,
     @location(7) m2: vec4<f32>,
     @location(8) m3: vec4<f32>,
-    @location(9) tint_phase: vec4<f32>, // x = tint shift, y = wind_phase, z = occ_rank, w = proto_id
+    @location(9) tint: vec4<f32>, // rgb = what its colour is multiplied by, w = proto_id + 0.999 * occ_rank
     @location(11) sky: vec4<f32>,
     @location(14) wind: vec4<f32>, // row, g, twig share at the foot and what is gained along the part; below 0 for a mesh in the plant's space
 };
@@ -124,11 +129,9 @@ fn vs_main(v: VertIn, inst: InstIn) -> VertOut {
     out.world_n = wn;
     out.uv = vec2<f32>(v.uv.x, 1.0 - v.uv.y); // textures and UVs are v-up
 
-    let tj = inst.tint_phase.x;
-    let shift = vec3<f32>(1.0 + tj * 0.16, 1.0 + tj * 0.07, 1.0 - tj * 0.10);
-    out.color = v.color * shift;
-    out.occ = clamp(inst.tint_phase.z, 0.0, 1.0);
-    out.proto_id = inst.tint_phase.w;
+    out.color = v.color * inst.tint.rgb;
+    out.occ = fract(inst.tint.w);
+    out.proto_id = floor(inst.tint.w);
     out.wind_w = v.wind_w;
     out.sky = v.sky;
     out.inst_sky = inst.sky;
@@ -357,6 +360,10 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         n = perturb_normal(n, in.world_pos, in.uv, vec3<f32>(raw_n.x, -raw_n.y, raw_n.z), 1.0);
     }
 
+    if diag_mode == 6 {
+        // The ground hides what is below it, but nothing stands before it for the ink to go round: it is told by its sign.
+        return vec4<f32>(n * 0.5 + 0.5, length(in.world_pos - g.cam_pos.xyz) * select(1.0, -1.0, is_ground));
+    }
     if diag_mode == 5 {
         return vec4<f32>(expose(albedo, 0.0), 1.0);
     }
@@ -368,6 +375,14 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
     let sky = clamp(vec2<f32>(open_to_sky(in.sky, surface_n) * open_to_sky(in.inst_sky, surface_n), open_to_sky(in.sky, -surface_n) * open_to_sky(in.inst_sky, -surface_n)), vec2<f32>(0.0), vec2<f32>(1.0));
     let lit = shade(albedo, n, v, ao, sky, rough, sss_mask, shadow, kind);
 
+    if g.look.x > 0.5 && g.sun_dir.w > 0.0 {
+        if is_ground {
+            let far = smoothstep(14.0, 60.0, length(in.world_pos.xz));
+            let lit = g.look_ground.rgb * mix(g.look_shade.rgb, g.look_sun.rgb, mix(0.25, 1.0, shadow));
+            return vec4<f32>(flat_shown(mix(lit, g.look_sky[0].rgb, far)), 1.0);
+        }
+        return vec4<f32>(flat_shown(lit), 1.0);
+    }
     if is_ground {
         let g_fade = smoothstep(26.0, 62.0, length(in.world_pos.xz));
         return vec4<f32>(expose(lit, g_fade), 1.0);
@@ -399,11 +414,36 @@ fn sky_light(y: f32) -> vec3<f32> {
     return mix(SKY_DOWN, SKY_UP, y * 0.5 + 0.5);
 }
 
+/// Light as a look wants it: from the colour of shade to the colour of sun, smoothly or in steps. `docs/looks.md` explains it for engines.
+fn looked(albedo: vec3<f32>, n: vec3<f32>, l: vec3<f32>, open: f32, through: f32, shadow: f32) -> vec3<f32> {
+    let front = mean_sun(n, l);
+    let back = mean_sun(-n, l) * 0.6 * through;
+    var tone = clamp(max(front, back) * 1.25 * mix(1.0, open, 0.35 * g.look.w), 0.0, 1.0) * mix(1.0, shadow, g.look_shade.w);
+    // Under the open sky even shade is not all one tone.
+    tone = mix(0.30 * (0.5 + 0.5 * n.y) * mix(1.0, open, g.look.w), 1.0, tone);
+    if g.look.y > 0.5 {
+        let s = tone * g.look.y;
+        let at = floor(s);
+        let half = max(0.5 * g.look.z, 0.5 * fwidth(s));
+        let into = smoothstep(1.0 - 2.0 * half, 1.0, s - at);
+        tone = clamp((at + into) / g.look.y, 0.0, 1.0);
+    }
+    return albedo * mix(g.look_shade.rgb, g.look_sun.rgb, tone) * mix(1.0, open, 0.5 * g.look.w);
+}
+
+/// A look's colours are those of the screen: no tone curve may change them.
+fn flat_shown(c: vec3<f32>) -> vec3<f32> {
+    return shown(pow(max(c, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2)));
+}
+
 // The metallic-roughness material of glTF, as Bevy, Blender and other engines draw it: matte below, a clear skin with 4% reflection
 // above, and leaves that also pass light. Nothing here may be prettier than that, or the plant looks different in the game.
 // `sylva-mesh/src/light.rs` holds the same on the CPU. kind: 0 = bark, 1 = foliage, 2 = accent, 3 = ground
 fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky: vec2<f32>, rough: f32, sss_mask: f32, shadow: f32, kind: i32) -> vec3<f32> {
     let l = normalize(g.sun_dir.xyz);
+    if g.look.x > 0.5 && g.sun_dir.w > 0.0 {
+        return looked(albedo, n, l, sky.x * ao, sss_mask * select(0.0, 1.0, kind == 1), shadow);
+    }
     let sun = vec3<f32>(1.0, 0.93, 0.80) * g.sun_dir.w * 0.92 * shadow;
     let open = ao * sky.x;
     let agree = min(length(n), 1.0);
@@ -602,7 +642,8 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
     }
     let lit = shade(col * k, n, v, ao, vec2<f32>(1.0), orm.g * k, mask, shadow, select(0, 1, mask > 0.25));
     let clip = g.view_proj * vec4<f32>(wp, 1.0);
-    return ImpFragOut(vec4<f32>(finish(lit, wp), 1.0), clamp(clip.z / clip.w, 0.0, 1.0));
+    let seen = select(finish(lit, wp), flat_shown(lit), g.look.x > 0.5 && g.sun_dir.w > 0.0);
+    return ImpFragOut(vec4<f32>(seen, 1.0), clamp(clip.z / clip.w, 0.0, 1.0));
 }
 
 // Shadow casting: one sun-facing quad showing the nearest baked view.
@@ -650,6 +691,9 @@ fn vs_sky(@builtin(vertex_index) idx: u32) -> SkyOut {
 @fragment
 fn fs_sky(in: SkyOut) -> @location(0) vec4<f32> {
     let t = clamp(in.uv.y, 0.0, 1.0);
+    if g.look.x > 0.5 {
+        return vec4<f32>(flat_shown(mix(g.look_sky[0].rgb, g.look_sky[1].rgb, smoothstep(0.35, 1.0, t))), 1.0);
+    }
     let horizon = vec3<f32>(0.50, 0.60, 0.72);
     let zenith = vec3<f32>(0.18, 0.32, 0.52);
     let ground = vec3<f32>(0.36, 0.42, 0.48);

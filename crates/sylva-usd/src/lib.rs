@@ -600,7 +600,7 @@ fn build_manifest_json(
     let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };
     let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
     let mut manifest = serde_json::json!({
-        "schema_version": "2.4",
+        "schema_version": "2.5",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
@@ -668,6 +668,10 @@ fn build_manifest_json(
         // Seasons whose impostor has colours of its own. The others look like summer.
         "season_maps": impostor.iter().flat_map(|i| i.maps.keys()).collect::<Vec<_>>(),
     });
+    if let Some(light) = &asset.light {
+        // How the look wants to be lit: docs/looks.md.
+        manifest["look_light"] = serde_json::to_value(light)?;
+    }
     if !asset.wind.is_still() {
         // docs/05-delivery-contract.md, section 12.
         manifest["wind"] = serde_json::json!({
@@ -2394,7 +2398,7 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
         add_attr(&mut data, &inst_path, "positions", "point3f[]", Value::Vec3fVec(positions.clone()), false, &mut iprops)?;
         add_attr(&mut data, &inst_path, "orientations", "quath[]", Value::QuathVec(orientations), false, &mut iprops)?;
         add_attr(&mut data, &inst_path, "scales", "float3[]", Value::Vec3fVec(scales), false, &mut iprops)?;
-        let tints = org.seasonal_tint.iter().map(|&t| sylva_core::instance_tint(t)).map(|c| gf::vec3f(c.x, c.y, c.z)).collect();
+        let tints = (0..org.len()).map(|i| org.colour(i)).map(|c| gf::vec3f(c.x, c.y, c.z)).collect();
         add_attr_with_interp(&mut data, &inst_path, "primvars:sylva:instanceTint", "color3f[]", Value::Vec3fVec(tints), "varying", &mut iprops)?;
         if org.sky.len() == org.len() {
             add_attr_with_interp(&mut data, &inst_path, "primvars:sylva:sky", "float4[]", Value::Vec4fVec(sky_values(&org.sky)), "varying", &mut iprops)?;
@@ -2939,6 +2943,7 @@ fn write_root_entry_layer(
         Value::TokenVec(seasons_of(asset, recipe).iter().map(|s| tf::Token::from(s.as_str())).collect()),
     );
 
+    let seen = recipe.look().map(|l| l.seen(recipe));
     for s in seasons_of(asset, recipe).iter().copied() {
         let vpath = format!("{rpath}{{season={}}}", s.as_str());
         data.create_spec(sdf::Path::new(&vpath).unwrap(), SpecType::Variant);
@@ -2952,7 +2957,7 @@ fn write_root_entry_layer(
         let col = if s == Season::Winter && recipe.foliage.deciduous {
             asset.bark_tint
         } else {
-            recipe.foliage.color_for_season(s)
+            seen.as_ref().unwrap_or(recipe).foliage.color_for_season(s)
         };
         add_attr(&mut data, &vpath, "sylva:season", "string", Value::String(s.as_str().to_string()), true, &mut vp)?;
         add_attr(&mut data, &vpath, "sylva:seasonT", "float", Value::Float(t), true, &mut vp)?;
@@ -3331,6 +3336,7 @@ mod tests {
                 accent_normal: img.clone(),
                 accent_orm: img,
             },
+            light: None,
             bark_tint: Vec3::new(0.2, 0.16, 0.12),
             bark_upper_tint: Vec3::new(0.22, 0.18, 0.14),
             leaf_tint: Vec3::new(0.2, 0.35, 0.1),
@@ -3380,6 +3386,7 @@ mod tests {
             state: Default::default(),
             wind: Default::default(),
             lod: Default::default(),
+            look: None,
             accent_color: None,
             accent_roughness: 0.72,
             variation: 1.0,
@@ -3527,6 +3534,7 @@ mod tests {
             state: Default::default(),
             wind: Default::default(),
             lod: Default::default(),
+            look: None,
             accent_color: None,
             accent_roughness: 0.72,
             variation: 1.0,

@@ -33,7 +33,7 @@ struct Instance {
     m1: [f32; 4],
     m2: [f32; 4],
     m3: [f32; 4],
-    tint_phase: [f32; 4],
+    tint: [f32; 4],
     sky: [f32; 4],
     /// How the wind carries a placed part. Below 0 for a mesh whose vertices know that themselves.
     wind: [f32; 4],
@@ -61,20 +61,20 @@ impl Instance {
             m1: [0.0, 1.0, 0.0, 0.0],
             m2: [0.0, 0.0, 1.0, 0.0],
             m3: [0.0, 0.0, 0.0, 1.0],
-            tint_phase: [0.0, 0.0, 1.0, 0.0],
+            tint: [1.0, 1.0, 1.0, 0.999],
             sky: [0.0, 0.0, 0.0, 1.0],
             wind: [-1.0, 0.0, 0.0, 0.0],
         }
     }
 
-    fn from_mat4_proto(m: Mat4, tint: f32, phase: f32, occ: f32, proto_id: f32, sky: glam::Vec4) -> Self {
+    fn from_mat4_proto(m: Mat4, tint: Vec3, occ: f32, proto_id: f32, sky: glam::Vec4) -> Self {
         let cols = m.to_cols_array_2d();
         Self {
             m0: cols[0],
             m1: cols[1],
             m2: cols[2],
             m3: cols[3],
-            tint_phase: [tint, phase, occ, proto_id],
+            tint: [tint.x, tint.y, tint.z, proto_id + 0.999 * occ.clamp(0.0, 1.0)],
             sky: sky.to_array(),
             wind: [-1.0, 0.0, 0.0, 0.0],
         }
@@ -95,6 +95,28 @@ struct GlobalsUniform {
     crown_c: [f32; 4],
     crown_h: [f32; 4],
     imp: [f32; 4],
+    look: LookUniform,
+}
+
+/// `LookLight` as the shader reads it.
+#[repr(C)]
+#[derive(Clone, Copy, Default, Pod, Zeroable)]
+struct LookUniform {
+    /// 1 with a look, tones, softness of their edges, how dark hollows are.
+    how: [f32; 4],
+    shade: [f32; 4],
+    sun: [f32; 4],
+    low_sky: [f32; 4],
+    high_sky: [f32; 4],
+    ground: [f32; 4],
+}
+
+impl LookUniform {
+    fn of(light: Option<&sylva_core::LookLight>) -> Self {
+        let Some(l) = light else { return Self::default() };
+        let four = |c: [f32; 3]| [c[0], c[1], c[2], 0.0];
+        Self { how: [1.0, l.steps as f32, l.edge, l.hollow], shade: [l.shade[0], l.shade[1], l.shade[2], l.cast], sun: four(l.sun), low_sky: four(l.sky[0]), high_sky: four(l.sky[1]), ground: four(l.ground) }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -107,6 +129,8 @@ pub enum DiagMode {
     VoxelLightOcclusion = 4,
     /// The surface's own colour, without any light.
     Albedo = 5,
+    /// Direction of the surface and distance from the eye, to find edges in.
+    Edges = 6,
 }
 
 /// Which representation of the plant to draw.
@@ -176,6 +200,7 @@ struct GpuMesh {
 type GpuProto = (Option<GpuMesh>, Option<GpuMesh>, Option<GpuMesh>, wgpu::Buffer, u32);
 
 pub struct GpuAsset {
+    light: Option<sylva_core::LookLight>,
     /// Tells uploads apart, for as long as the program runs.
     id: u64,
     /// By material. The builders of soft plants mark some of a body as leaf; it is drawn with the bark all the same.
@@ -476,6 +501,7 @@ impl SylvaRenderer {
             crown_c: [0.0; 4],
             crown_h: [0.0; 4],
             imp: [0.0, 0.0, 0.0, 1.0],
+            look: LookUniform::default(),
         };
         let mk_gbuf = |label| {
             device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
@@ -556,7 +582,7 @@ impl SylvaRenderer {
         });
         let sky_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
             label: Some("sky_pl"),
-            bind_group_layouts: &[],
+            bind_group_layouts: &[Some(&globals_bgl)],
             immediate_size: 0,
         });
 
@@ -911,8 +937,7 @@ impl SylvaRenderer {
             if pid < pcount {
                 let part = Instance::from_mat4_proto(
                     org.matrix(i),
-                    org.seasonal_tint[i] * 2.0 - 1.0,
-                    org.wind_phase[i],
+                    org.colour(i),
                     org.occlusion_rank[i],
                     pid as f32,
                     org.sky.get(i).copied().or(crown.map(|c| glam::Vec4::W * c.ambient(org.position[i]))).unwrap_or(glam::Vec4::W),
@@ -956,7 +981,7 @@ impl SylvaRenderer {
         let m_mat = Mat4::from_translation(m_pos);
         let mannequin_inst = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("mannequin_inst"),
-            contents: bytemuck::bytes_of(&Instance::from_mat4_proto(m_mat, 0.0, 0.0, 1.0, 0.0, glam::Vec4::W)),
+            contents: bytemuck::bytes_of(&Instance::from_mat4_proto(m_mat, Vec3::ONE, 1.0, 0.0, glam::Vec4::W)),
             usage: wgpu::BufferUsages::VERTEX,
         });
 
@@ -1024,6 +1049,7 @@ impl SylvaRenderer {
         static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         GpuAsset {
             id: NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+            light: asset.light,
             wind_bind,
             wind_buf,
             crown,
@@ -1101,6 +1127,7 @@ impl SylvaRenderer {
         });
         let imp = gpu.impostor.as_ref().map_or([0.0, 0.0, 0.0, 1.0], |i| i.1);
         let iso = if settings.isolate { 1.0 } else { 0.0 };
+        let look = LookUniform::of(gpu.light.as_ref());
         let write_g = |buf: &wgpu::Buffer, is_fol: f32, is_gnd: f32, is_acc: f32| {
             let ref_col = if is_acc > 0.5 { Vec3::splat(sylva_core::ACCENT_REF) } else if is_fol > 0.5 { gpu.leaf_tint } else { gpu.bark_tint };
             let g = GlobalsUniform {
@@ -1115,6 +1142,7 @@ impl SylvaRenderer {
                 crown_c,
                 crown_h,
                 imp,
+                look,
             };
             self.queue.write_buffer(buf, 0, bytemuck::bytes_of(&g));
         };
@@ -1135,6 +1163,7 @@ impl SylvaRenderer {
             crown_c: [0.0; 4],
             crown_h: [0.0; 4],
             imp,
+            look,
         };
         self.queue.write_buffer(&self.globals_buf_ref, 0, bytemuck::bytes_of(&g_ref));
 
@@ -1251,11 +1280,12 @@ impl SylvaRenderer {
             // Sky backdrop (suppressed for high-contrast dark slate Leaf/Prototype Lab!)
             if !settings.dark_backdrop && !settings.isolate {
                 rp.set_pipeline(&self.sky_pipe);
+                rp.set_bind_group(0, &self.globals_bg_ground, &[]);
                 rp.draw(0..3, 0..1);
             }
 
             // Ground plane with 1m grid
-            if settings.show_ground && !settings.isolate {
+            if settings.show_ground && (!settings.isolate || settings.diag_mode == DiagMode::Edges) {
                 rp.set_pipeline(&self.main_pipe);
                 rp.set_bind_group(0, &self.globals_bg_ground, &[]);
                 rp.set_bind_group(1, &self.white_bind, &[]);
@@ -1379,7 +1409,14 @@ impl SylvaRenderer {
         anyhow::ensure!(self.target_format == HDR_FORMAT, "only a renderer made with new_headless can average samples");
         let target = self.create_target(width, height);
         self.render_to_target(gpu, cam, &target, settings);
-        Ok(Samples { width, height, raw: self.read_texture(&target.color_tex, width, height, 8)? })
+        let mut raw = self.read_texture(&target.color_tex, width, height, 8)?;
+        if let (Some(light), DiagMode::PbrSss) = (gpu.light.filter(|l| l.line > 0.0), settings.diag_mode) {
+            let bare = RenderSceneSettings { diag_mode: DiagMode::Edges, isolate: true, show_mannequin: false, ..settings.clone() };
+            self.render_to_target(gpu, cam, &target, &bare);
+            let edges = self.read_texture(&target.color_tex, width, height, 8)?;
+            crate::ink::draw(&mut raw, &edges, width as usize, height as usize, &light, gpu.bounds_max.y - gpu.bounds_min.y);
+        }
+        Ok(Samples { width, height, raw })
     }
 
     pub fn read_texture_to_image(
@@ -1556,13 +1593,20 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
 }
 
 /// The shader's exposure, tone curve and display encoding.
+/// Scene light that comes out as this linear colour of the screen. The shader has the same.
+pub(crate) fn from_display(c: f32) -> f32 {
+    let y = c.clamp(0.0, 0.989);
+    let (a, b) = (2.43 * y - 2.51, 0.59 * y - 0.03);
+    (-b - (b * b - 0.56 * a * y).max(0.0).sqrt()) / (2.0 * a)
+}
+
 fn to_display(light: f32) -> f32 {
     let x = light.max(0.0);
     ((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)).clamp(0.0, 1.0).powf(1.0 / 2.2)
 }
 
 /// A finite 16-bit float.
-fn half_to_f32(h: u16) -> f32 {
+pub(crate) fn half_to_f32(h: u16) -> f32 {
     let (sign, exp, frac) = (u32::from(h >> 15) << 31, u32::from(h >> 10 & 31), u32::from(h & 1023));
     if exp == 0 {
         return f32::from_bits(sign | (frac as f32 / 16_777_216.0).to_bits());

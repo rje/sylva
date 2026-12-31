@@ -5,7 +5,7 @@
 //! neighbouring twigs, a few typical groups are baked from the real twigs, and every group is drawn with the most similar
 //! one, fitted to its own place, heading and proportions.
 
-use crate::cards::{cluster, eigen_sym, instance_tint, outer};
+use crate::cards::{cluster, eigen_sym, outer};
 use glam::{Mat3, Mat4, Vec3};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
@@ -424,7 +424,7 @@ fn place(asset: &GeneratedAsset, groups: Vec<Group>, level: usize, cards: usize,
                 Placed {
                     template: first + slot[c],
                     xf: Mat4::from_translation(g.center) * Mat4::from_mat3(g.frame) * Mat4::from_scale(stretch),
-                    tint: g.organs.iter().map(|&i| instance_tint(org.seasonal_tint[i])).sum::<Vec3>() / g.organs.len() as f32,
+                    tint: g.organs.iter().map(|&i| org.colour(i)).sum::<Vec3>() / g.organs.len() as f32,
                     lead: g.organs[0],
                     held: held(asset, &g.organs, level),
                 }

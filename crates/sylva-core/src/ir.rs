@@ -190,7 +190,7 @@ pub fn curve_at(pts: &[Vec3], i: usize, t: f32) -> (Vec3, Vec3) {
     (p, d)
 }
 
-/// What the colour of a placed part, its wood included, is multiplied by. `shader.wgsl` has the same.
+/// What the season's chance does to the colour of a placed part, its wood included.
 pub fn instance_tint(seasonal_tint: f32) -> Vec3 {
     let t = seasonal_tint * 2.0 - 1.0;
     Vec3::new(1.0 + t * 0.16, 1.0 + t * 0.07, 1.0 - t * 0.10)
@@ -213,9 +213,16 @@ pub struct OrganInstanceTable {
     pub bone_id: Vec<BoneId>,
     /// Share of the open sky's light that arrives, see `open_to_sky`. Empty where it was not measured.
     pub sky: Vec<glam::Vec4>,
+    /// What a look multiplies the colour of each part by, beside `seasonal_tint`. Empty without a look.
+    pub tint: Vec<Vec3>,
 }
 
 impl OrganInstanceTable {
+    /// What the colour of a placed part is multiplied by.
+    pub fn colour(&self, i: usize) -> Vec3 {
+        instance_tint(self.seasonal_tint[i]) * self.tint.get(i).copied().unwrap_or(Vec3::ONE)
+    }
+
     pub fn len(&self) -> usize {
         self.lineage.len()
     }
@@ -262,6 +269,9 @@ impl OrganInstanceTable {
         pick!(lineage proto_id host_branch host_t position orientation scale age seasonal_tint wind_phase occlusion_rank bone_id);
         if !self.sky.is_empty() {
             pick!(sky);
+        }
+        if !self.tint.is_empty() {
+            pick!(tint);
         }
     }
 

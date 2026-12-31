@@ -44,6 +44,7 @@ fn run_generate(
     style: Option<&str>,
     no_impostor: bool,
     force_impostor: bool,
+    look: Option<&str>,
     py: Python<'_>,
 ) -> PyResult<GenerateStats> {
     if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
@@ -87,6 +88,9 @@ fn run_generate(
             "voxel" => sylva_core::StyleProfile::Voxel,
             other => return Err(PyValueError::new_err(format!("Unknown style '{other}' (expected nanite_realistic, realtime_cards, stylized_painterly, toon, low_poly, or voxel)"))),
         };
+    }
+    if let Some(name) = look {
+        recipe = recipe.with_look(sylva_core::LookFile::find(name, None).map_err(PyValueError::new_err)?);
     }
     recipe.age = a;
     recipe.season = sea;
@@ -157,12 +161,13 @@ fn run_generate(
 ///     tex_res: Power-of-two bark texture resolution in `128..=8192` (default `4096`).
 ///     write_usdz: Bundle a `.usdz` archive alongside the `.usda` package.
 ///     density: Optional canopy density multiplier override.
-///     style: Optional style profile (`nanite_realistic`, `realtime_cards`, `stylized_painterly`, `toon`, `low_poly`, `voxel`).
+///     look: Optional art style: `painted_anime`, `low_poly`, `inked_cartoon`, `watercolour`, or a look file.
+///     style: Older than looks. Optional style profile (`nanite_realistic`, `realtime_cards`, `stylized_painterly`, `toon`, `low_poly`, `voxel`).
 ///     no_impostor: Force-skip hemi-octahedral impostor baking (mutually exclusive with `force_impostor`).
 ///     force_impostor: Force hemi-octahedral impostor baking even on small understory flora.
 #[expect(clippy::too_many_arguments, reason = "one per Python keyword argument")]
 #[pyfunction]
-#[pyo3(signature = (recipe_or_id, out_dir, seed=None, age=None, season=None, target=None, tex_res=4096, write_usdz=false, density=None, style=None, no_impostor=false, force_impostor=false))]
+#[pyo3(signature = (recipe_or_id, out_dir, seed=None, age=None, season=None, target=None, tex_res=4096, write_usdz=false, density=None, style=None, no_impostor=false, force_impostor=false, look=None))]
 fn generate(
     py: Python<'_>,
     recipe_or_id: &str,
@@ -177,9 +182,10 @@ fn generate(
     style: Option<&str>,
     no_impostor: bool,
     force_impostor: bool,
+    look: Option<&str>,
 ) -> PyResult<String> {
     let st = run_generate(
-        recipe_or_id, out_dir, seed, age, season, target, tex_res, write_usdz, density, style, no_impostor, force_impostor, py,
+        recipe_or_id, out_dir, seed, age, season, target, tex_res, write_usdz, density, style, no_impostor, force_impostor, look, py,
     )?;
     Ok(st.report.root_usda.display().to_string())
 }
@@ -194,7 +200,7 @@ fn generate(
 ///     `generation_ms` (float, includes growth + meshing), `bytes_total` (int).
 #[expect(clippy::too_many_arguments, reason = "one per Python keyword argument")]
 #[pyfunction]
-#[pyo3(signature = (recipe_or_id, out_dir, seed=None, age=None, season=None, target=None, tex_res=4096, write_usdz=false, density=None, style=None, no_impostor=false, force_impostor=false))]
+#[pyo3(signature = (recipe_or_id, out_dir, seed=None, age=None, season=None, target=None, tex_res=4096, write_usdz=false, density=None, style=None, no_impostor=false, force_impostor=false, look=None))]
 fn generate_with_stats<'py>(
     py: Python<'py>,
     recipe_or_id: &str,
@@ -209,9 +215,10 @@ fn generate_with_stats<'py>(
     style: Option<&str>,
     no_impostor: bool,
     force_impostor: bool,
+    look: Option<&str>,
 ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     let st = run_generate(
-        recipe_or_id, out_dir, seed, age, season, target, tex_res, write_usdz, density, style, no_impostor, force_impostor, py,
+        recipe_or_id, out_dir, seed, age, season, target, tex_res, write_usdz, density, style, no_impostor, force_impostor, look, py,
     )?;
     let d = pyo3::types::PyDict::new(py);
     d.set_item("root_usda", st.report.root_usda.display().to_string())?;

@@ -197,7 +197,8 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     let solo = asset.graph.branches.len() <= 1 && !patch;
     let direct = asset.prototypes.is_empty()
         || (asset.graph.organs.len() <= 64 && !patch && 2 * crate::cards::blade_count(asset) <= DIRECT_MAX[0])
-        || (solo && crate::cards::main_blades(asset) <= FEW_BLADES);
+        || (solo && crate::cards::main_blades(asset) <= FEW_BLADES)
+        || asset.prototypes.iter().any(crate::restyle::is_lump);
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
     let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset, &bounds) };
@@ -234,7 +235,9 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let [lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss] = atlas.map_or_else(Default::default, |a| [a.albedo, a.normal, a.orm, a.sss].map(Some));
         return LodSet { levels, lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss, uses_alpha_cards, ..Default::default() };
     }
-    let imp = bake_impostor(asset, &far, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine));
+    // The other seasons are the picture of this one in other colours, and those are the look's.
+    let seen = recipe.and_then(|r| Some(r.look()?.seen(r)));
+    let imp = bake_impostor(asset, &far, seen.as_ref().or(recipe), &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine));
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),
@@ -292,7 +295,7 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
         asset.skeleton_mesh.clone()
     } else {
         // Leaves keep their own texture, and a level has only one.
-        if levels.iter().any(|l| l.mesh.mat_ids.contains(&1)) {
+        if levels.iter().any(|l| l.mesh.mat_ids.contains(&1)) || asset.prototypes.iter().any(crate::restyle::is_lump) {
             return;
         }
         let full = whole_mesh(asset);
@@ -550,6 +553,11 @@ pub(crate) fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
 
 /// The plant's body with some of its placed parts joined on.
 pub(crate) fn body_with(asset: &GeneratedAsset, organs: &[usize]) -> MeshData {
+    body_of(asset, &asset.prototypes, organs)
+}
+
+/// The same with these shapes for its parts.
+fn body_of(asset: &GeneratedAsset, prototypes: &[PrototypeMesh], organs: &[usize]) -> MeshData {
     let mut full = asset.skeleton_mesh.clone();
     let n_skel = full.positions.len();
     full.wind.resize(n_skel, Address::STILL);
@@ -563,8 +571,8 @@ pub(crate) fn body_with(asset: &GeneratedAsset, organs: &[usize]) -> MeshData {
     full.sky.resize(n_skel, Vec4::W);
     let org = &asset.graph.organs;
     for &oi in organs {
-        let Some(proto) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
-        let tint = org.seasonal_tint.get(oi).map_or(Vec3::ONE, |t| sylva_core::instance_tint(*t));
+        let Some(proto) = prototypes.get(org.proto_id[oi].0 as usize) else { continue };
+        let tint = org.colour(oi);
         let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
         let p0 = asset.graph.skeleton.parents.get(b0 as usize).copied().filter(|&p| p >= 0).map_or(b0, |p| p as u16);
         for (mat, m) in [&proto.wood, &proto.foliage, &proto.accent].into_iter().enumerate() {
@@ -635,6 +643,18 @@ fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
     let last = if parts > 64 { DIRECT_MAX[3].max(EACH * crate::cards::main_blades(asset)).min(DIRECT_MAX[2] * 4 / 5) } else { DIRECT_MAX[3] };
     let budgets = [cap(100, DIRECT_MAX[0]), cap(58, DIRECT_MAX[1]), cap(34, DIRECT_MAX[2]), cap(18, last)];
     let names = [("LOD0", 0.0), ("LOD1", 0.28), ("LOD2", 0.52), ("LOD3", 0.72)];
+    if asset.prototypes.iter().any(crate::restyle::is_lump) {
+        // Leaves on lumps are all outside, and all are seen.
+        return [cap(100, 60_000), cap(100, 30_000), cap(100, 14_000), cap(100, 8_000)]
+            .into_par_iter()
+            .zip(names)
+            .map(|(target_tris, (name, occ_threshold))| {
+                let all: Vec<usize> = (0..parts).collect();
+                let few = body_of(asset, &crate::restyle::coarser(asset, target_tris), &all);
+                LodLevel { name: name.into(), target_tris, occ_threshold, mesh: crate::simplify::simplify_chain(&few, &[target_tris]).remove(0) }
+            })
+            .collect();
+    }
     crate::simplify::simplify_chain(&full, &budgets)
         .into_iter()
         .zip(budgets)

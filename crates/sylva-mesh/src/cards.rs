@@ -137,7 +137,6 @@ pub fn leaf_ref(asset: &GeneratedAsset) -> Vec3 {
     asset.leaf_tint.max(Vec3::splat(0.025))
 }
 
-pub(crate) use sylva_core::instance_tint;
 
 /// Eigenvectors (columns, ascending eigenvalue) of a symmetric 3x3 matrix by Jacobi rotation.
 pub(crate) fn eigen_sym(m: Mat3) -> [Vec3; 3] {
@@ -1379,7 +1378,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, parts: &[PrototypeMesh], recipe: 
             let grown = asset.graph.standing.as_ref().map_or(&asset.graph, |s| &s.graph);
             let build = |c: &BarkCfg, min_r: f32| {
                 let drawn = crate::bark_mesh::build_lod_bark_mesh(grown, r, &asset.wind, c.0, c.1, min_r, c.2).0;
-                crate::state::bark(drawn, &asset.graph, r, false)
+                crate::restyle::bark(crate::state::bark(drawn, &asset.graph, r, false), &asset.graph, r)
             };
             let fits = |t: usize| t as f32 <= budget as f32 * share && t <= prev_bark;
             for cfg in &BARK[li.min(BARK.len() - 1)..] {
@@ -1452,7 +1451,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, parts: &[PrototypeMesh], recipe: 
                 let parent = asset.graph.skeleton.parents.get(b0 as usize).copied().unwrap_or(-1);
                 let p0 = if parent >= 0 { parent as u16 } else { b0 };
                 let bone = (b0, p0, if b0 == p0 { 1.0 } else { 0.85 });
-                let color = reference * instance_tint(org.seasonal_tint[oi]);
+                let color = reference * org.colour(oi);
                 let cards = &p.sets[set];
                 // With a single plane per twig, alternate which one so no view goes edge-on everywhere.
                 let skip = if planes == 1 && cards.len() > 1 { (org.lineage[oi].0 >> 7) as usize % 2 } else { 0 };

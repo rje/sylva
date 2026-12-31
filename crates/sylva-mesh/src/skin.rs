@@ -102,7 +102,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
                 if d.dot(c.view.right).abs() > half.x + r || d.dot(c.view.up).abs() > half.y + r {
                     continue;
                 }
-                let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
+                let tint = org.colour(i);
                 let sky = Some(org.sky.get(i).copied().unwrap_or(Vec4::W));
                 pieces.extend([&p.wood, &p.foliage, &p.accent].into_iter().zip(mats).filter(|m| !m.0.is_empty()).map(|(mesh, mat)| Piece { mesh, xf: org.matrix(i), tint, mat, sky }));
             }

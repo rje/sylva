@@ -115,6 +115,17 @@
     "lod": {
       "$ref": "#/definitions/LodParams"
     },
+    "look": {
+      "description": "An art style: the name of a look that comes with Sylva, a look file as seen from this one, or the look itself.",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Look"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "nodes": {
       "description": "A plant or thing built by a graph of general operations.",
       "type": [
@@ -573,6 +584,216 @@
       },
       "additionalProperties": false
     },
+    "Look": {
+      "description": "A look by its name, or read. Once a recipe is loaded it is always read.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/definitions/LookFile"
+        }
+      ]
+    },
+    "LookFile": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "description": "What it looks like, in a sentence.",
+          "type": "string",
+          "default": ""
+        },
+        "accent": {
+          "description": "Flowers, fruit, cones, caps.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Paint"
+            }
+          ],
+          "default": {
+            "detail": 1.0,
+            "relief": 1.0,
+            "through": 1.0
+          }
+        },
+        "bark": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Paint"
+            }
+          ],
+          "default": {
+            "detail": 1.0,
+            "relief": 1.0,
+            "through": 1.0
+          }
+        },
+        "leaf": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Paint"
+            }
+          ],
+          "default": {
+            "detail": 1.0,
+            "relief": 1.0,
+            "through": 1.0
+          }
+        },
+        "light": {
+          "description": "How light falls. The files of an export hold only surfaces, so this is a wish to the engine's shader, passed on in the manifest.\nSylva's own pictures follow it.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LookLight"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/Shape"
+            }
+          ],
+          "default": {
+            "leaf_wide": 0.0,
+            "lump_leaves": 0,
+            "soft": 0.0
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "LookLight": {
+      "description": "How light falls. Colours are linear, as everywhere.",
+      "type": "object",
+      "properties": {
+        "cast": {
+          "description": "How dark the shadows are that the plant casts on itself: 0 none, 1 as they are. Without them clumps stay clean, as if painted.",
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        },
+        "edge": {
+          "description": "How soft the step from one tone to the next is: 0 is a hard edge, 1 as wide as the tone.",
+          "type": "number",
+          "format": "float",
+          "default": 0.20000000298023224
+        },
+        "ground": {
+          "type": "array",
+          "default": [
+            0.3499999940395355,
+            0.4000000059604645,
+            0.25
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "hollow": {
+          "description": "How dark the hollows inside the plant get: 0 not at all, 1 as they are.",
+          "type": "number",
+          "format": "float",
+          "default": 0.5
+        },
+        "line": {
+          "description": "Width of the ink line, as a share of the picture's height. 0 draws none.",
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "line_colour": {
+          "type": "array",
+          "default": [
+            0.009999999776482582,
+            0.009999999776482582,
+            0.014999999664723873
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "line_gap": {
+          "description": "A line is drawn where one thing stands this far before another, as a share of the plant's height.",
+          "type": "number",
+          "format": "float",
+          "default": 0.029999999329447746
+        },
+        "shade": {
+          "description": "What the surface's colour is multiplied by in full shade, and in full sun.",
+          "type": "array",
+          "default": [
+            0.3499999940395355,
+            0.4000000059604645,
+            0.550000011920929
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        },
+        "sky": {
+          "description": "The sky at the horizon and above, and the ground, behind the plant in Sylva's pictures.",
+          "type": "array",
+          "default": [
+            [
+              0.6000000238418579,
+              0.75,
+              0.8500000238418579
+            ],
+            [
+              0.18000000715255737,
+              0.41999998688697815,
+              0.75
+            ]
+          ],
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "float"
+            },
+            "maxItems": 3,
+            "minItems": 3
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "steps": {
+          "description": "Tones from shade to sun. 0 is a smooth change.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "sun": {
+          "type": "array",
+          "default": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 3,
+          "minItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
     "NodeInput": {
       "anyOf": [
         {
@@ -600,6 +821,60 @@
           }
         }
       ]
+    },
+    "Paint": {
+      "description": "How one kind of surface is repainted.",
+      "type": "object",
+      "properties": {
+        "colour": {
+          "description": "The new colour. It may use `own` (the plant's own colour there), `light` (how bright that is), `high` (0 at the foot of the plant,\n1 at its top), `out` (0 in the middle of the plant, 1 at its rim) and `rand(a, b)`, another number for every placed part.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detail": {
+          "description": "How much of the picture's own detail stays: 0 is one plain colour, 1 is all of it.",
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        },
+        "picture": {
+          "description": "Multiplies the picture of the surface; `u` and `v` run from 0 to 1 across it, and it repeats.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relief": {
+          "description": "How much of its bumps stays.",
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        },
+        "rough": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "float"
+        },
+        "through": {
+          "description": "Times as much light passes through.",
+          "type": "number",
+          "format": "float",
+          "default": 1.0
+        }
+      },
+      "additionalProperties": false
     },
     "PatchParams": {
       "description": "A square of ground cover. Squares of all seeds fit beside each other in any order, all turned the same way.",
@@ -661,6 +936,18 @@
         }
       ]
     },
+    "Says": {
+      "description": "A number or a formula.",
+      "anyOf": [
+        {
+          "type": "number",
+          "format": "float"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Season": {
       "type": "string",
       "enum": [
@@ -669,6 +956,97 @@
         "autumn",
         "winter"
       ]
+    },
+    "Shape": {
+      "description": "How shapes are made simpler. Lengths are in metres; formulas may use `tall`, the height of the plant, and `long`, the length of its\nusual leaf or needle.",
+      "type": "object",
+      "properties": {
+        "facet": {
+          "description": "Size of the flat faces that everything is made of. 0 leaves surfaces smooth.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fruit_share": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fruit_size": {
+          "description": "The same for fruit and flowers, where they are not most of the crown. `long` is then the size of the usual one.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leaf_share": {
+          "description": "Share of the leaves that stay. It may use `size`, what `leaf_size` says.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leaf_size": {
+          "description": "Times as large each leaf is.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leaf_wide": {
+          "description": "The least width of a leaf, as a share of its length: needles become blades that can cover something.",
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        },
+        "lump": {
+          "description": "Radius of the lumps that the leaves are gathered into. 0 leaves them on their twigs.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Says"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lump_leaves": {
+          "description": "Leaves on the outside of each lump. 0 makes the lumps solid.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "soft": {
+          "description": "How far leaves are lit as if they were one soft ball: 0 not at all, 1 wholly.",
+          "type": "number",
+          "format": "float",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
     },
     "StyleProfile": {
       "type": "string",

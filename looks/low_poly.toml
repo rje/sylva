@@ -1,0 +1,35 @@
+about = "Flat faces in clear colours, as in small mobile games: a few solid lumps for a crown, no pictures on anything."
+
+[leaf]
+colour = "own / max(light, 0.02) * 0.95 * light ^ 0.6 * mix(rgb(0.75, 0.90, 0.95), rgb(1.15, 1.10, 0.85), high) * rand(0.88, 1.12)"
+detail = 0.0
+relief = 0.0
+rough = 1.0
+
+[bark]
+colour = "own / max(light, 0.02) * 0.8 * light ^ 0.7"
+detail = 0.0
+relief = 0.0
+rough = 1.0
+
+[accent]
+colour = "own / max(light, 0.02) * 1.0 * light ^ 0.7"
+detail = 0.0
+relief = 0.0
+rough = 1.0
+
+[shape]
+lump = "0.15 * tall * (long < 0.04 * tall)"
+leaf_size = "max(1, 0.06 * tall / long)"
+fruit_size = "max(1, 0.03 * tall / long)"
+fruit_share = "0.5 / (size * size)"
+leaf_share = "1 / (size * size)"
+facet = "0.06 * tall"
+
+[light]
+shade = [0.26, 0.36, 0.52]
+sun = [1.40, 1.32, 1.10]
+hollow = 0.4
+cast = 0.8
+sky = [[0.75, 0.88, 0.92], [0.35, 0.65, 0.85]]
+ground = [0.42, 0.55, 0.25]

@@ -499,6 +499,8 @@ pub struct GeneratedAsset {
     pub lods: Option<LodSet>,
     /// The limbs that `MeshData::wind` speaks of.
     pub wind: WindTable,
+    /// How its look wants it lit.
+    pub light: Option<crate::LookLight>,
 }
 
 impl GeneratedAsset {

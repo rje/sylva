@@ -21,6 +21,7 @@ pub struct Shot {
     pub season: Option<Season>,
     pub state: Option<sylva_core::PlantState>,
     pub patch: Option<f32>,
+    pub look: Option<String>,
 }
 
 /// Grows a plant without its detail levels. A recipe can ask for something no builder can make; that is an error, not the end.
@@ -29,6 +30,7 @@ pub fn grow(recipe: &SpeciesRecipe, shot: &Shot) -> Result<GeneratedAsset> {
     r.age = shot.age.unwrap_or(r.age);
     crate::set_state(&mut r, shot.state)?;
     crate::set_patch(&mut r, shot.patch)?;
+    crate::set_look(&mut r, shot.look.as_deref())?;
     let season = shot.season.unwrap_or(r.season);
     let opts = MeshOptions::hero_with_tex(shot.tex_res).without_lods();
     caught(|| sylva_verify::generate_as(&r, shot.seed.unwrap_or(r.default_seed), season, opts))
@@ -72,7 +74,9 @@ pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
     loop {
         // Editors may remove the file for a moment while they save.
         let text = std::fs::read_to_string(file).ok();
-        if text.is_some() && text != last {
+        // A look file that is being written counts as well.
+        let look = shot.look.as_ref().and_then(|l| std::fs::read_to_string(l).ok());
+        if text.is_some() && last.as_ref() != Some(&(text.clone(), look.clone())) {
             let start = Instant::now();
             let drawn = parse(text.as_deref().unwrap_or(""), file.parent()).and_then(|r| {
                 let asset = grow(&r, shot)?;
@@ -90,7 +94,7 @@ pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
                 Err(e) if once => return Err(e.context(format!("{}", file.display()))),
                 Err(e) => println!("\n{}: {e:#}\nThe picture is still the last good one.\n", file.display()),
             }
-            last = text;
+            last = Some((text, look));
         }
         if once {
             return Ok(());

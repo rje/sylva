@@ -61,6 +61,8 @@ struct Pack {
     title: String,
     /// For every plant that names none. Without it each recipe's own.
     season: Option<Season>,
+    /// One art style for all of them: the name of a look, or a look file as seen from the pack file.
+    look: Option<String>,
     plants: Vec<Entry>,
 }
 
@@ -254,12 +256,16 @@ fn plan(pack: &str, options: &Options, program: &str) -> Result<(Listing, Vec<Jo
     let (text, home) = text_of(pack)?;
     let asked: Pack = toml::from_str(&text).with_context(|| format!("{pack} is not a pack"))?;
     ensure!(!asked.plants.is_empty(), "{pack} lists no plants");
+    let look = asked.look.as_ref().map(|l| sylva_core::LookFile::find(l, Some(&home))).transpose().map_err(anyhow::Error::msg)?;
     let (mut plants, mut jobs, mut folders) = (Vec::new(), Vec::new(), HashSet::new());
     for (plant, entry) in asked.plants.iter().enumerate() {
         let mut read = || -> Result<()> {
             let (text, mut recipe) = entry.recipe(&home)?;
             recipe.season = entry.season.or(asked.season).unwrap_or(recipe.season);
             recipe.target = options.target.unwrap_or(recipe.target);
+            if let Some(look) = &look {
+                recipe = recipe.with_look(look.clone());
+            }
             for recipe in entry.states(recipe.clone())? {
                 for age in entry.ages(&recipe)? {
                     for seed in entry.seeds(&recipe)? {
@@ -271,7 +277,7 @@ fn plan(pack: &str, options: &Options, program: &str) -> Result<(Listing, Vec<Jo
                         };
                         let folder = format!("{}_seed{seed}_age{:03.0}_{season}{state}", recipe.id, age * 100.0);
                         ensure!(folders.insert(folder.clone()), "{folder} is in the pack twice");
-                        let made_from = hex(format!("{program}\n{options:?}\n{seed}\n{age:?}\n{season}{state}\n{text}").as_bytes());
+                        let made_from = hex(format!("{program}\n{options:?}\n{seed}\n{age:?}\n{season}{state}\n{text}{}", recipe.look().map_or(String::new(), |l| format!("\n{l:?}"))).as_bytes());
                         jobs.push(Job { plant, folder, seed, recipe: SpeciesRecipe { age, ..recipe.clone() }, made_from });
                     }
                 }

@@ -2036,6 +2036,7 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
 fn build_lab_gpu_asset(renderer: &SylvaRenderer, asset: &GeneratedAsset, idx: usize) -> (GpuAsset, Camera) {
     let proto = asset.prototypes.get(idx).or_else(|| asset.prototypes.first()).cloned();
     let mut lab = GeneratedAsset {
+        light: None,
         species_id: asset.species_id.clone(),
         display_name: asset.display_name.clone(),
         seed: asset.seed,

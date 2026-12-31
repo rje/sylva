@@ -25,6 +25,7 @@ mod state;
 pub mod surfaces;
 pub mod textures;
 mod patch;
+mod restyle;
 mod set;
 mod wrap;
 
@@ -205,6 +206,7 @@ pub fn plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, opts: 
             set::add(&mut asset, recipe);
         }
         state::apply(&mut asset, recipe);
+        restyle::paint(&mut asset, recipe);
     }
     if opts.lods && !opts.draft {
         let t = std::time::Instant::now();
@@ -243,6 +245,7 @@ fn build_tree_asset(recipe: &SpeciesRecipe, seed: u64, season: Season, opts: Mes
     let t_total = Instant::now();
     let (mut graph, mut prototypes) = nodes::tree(recipe, seed, recipe.age, season, opts.draft);
     state::strip(&mut graph, &mut prototypes, recipe);
+    restyle::shape(&mut graph, &mut prototypes, recipe);
     // How far a limb bends depends on the leaves it carries.
     let wind = carry::table(&graph, &mut prototypes, recipe.is_static);
     let growth_ms = t_total.elapsed().as_secs_f32() * 1000.0;
@@ -309,6 +312,7 @@ fn build_tree_asset(recipe: &SpeciesRecipe, seed: u64, season: Season, opts: Mes
         debris_mesh,
         lods: None,
         wind,
+        light: None,
     }
 }
 
@@ -468,6 +472,7 @@ mod tests {
             debris_mesh: sylva_core::MeshData::default(),
             lods: None,
             wind: Default::default(),
+            light: None,
         };
         let sky = sky::measure(&mut asset);
         let lods = lod::build_lod_set(&asset, None, &sky, true);
@@ -603,6 +608,7 @@ mod tests {
             debris_mesh: sylva_core::MeshData::default(),
             lods: None,
             wind: Default::default(),
+            light: None,
         };
         let sky = sky::measure(&mut asset);
         let lods = lod::build_lod_set(&asset, None, &sky, true);

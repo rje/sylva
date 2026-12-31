@@ -5,6 +5,7 @@ pub mod visible;
 pub use visible::use_gpu;
 mod font;
 pub mod lodcheck;
+mod ink;
 mod look;
 pub mod pipeline;
 

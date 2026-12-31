@@ -1,8 +1,10 @@
 //! The `sylva` command.
 
 mod export;
+mod guide;
 mod new;
 mod pack;
+mod pictures;
 mod reference;
 mod review;
 mod speed;
@@ -23,7 +25,8 @@ use sylva_species::{load_all_builtin, load_builtin, load_from_path_or_id, GALLER
 use sylva_usd::{export_asset_with_options, ExportOptions};
 
 #[derive(Parser)]
-#[command(name = "sylva", version, about = "Grows plants from recipes and exports them for game engines, Blender and USD")]
+#[command(name = "sylva", version, about = "Grows plants from recipes and exports them for game engines, Blender and USD",
+    after_help = "New here, or an AI agent? `sylva guide start` says how to work with it.")]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -80,8 +83,11 @@ enum Cmd {
         /// Override canopy density multiplier [0.10..3.20].
         #[arg(long)]
         density: Option<f32>,
-        /// Override visual style (`nanite_realistic`, `realtime_cards`, `stylized_painterly`, `toon`, `low_poly`, `voxel`).
-        #[arg(long)]
+        /// An art style: painted_anime, low_poly, inked_cartoon, watercolour, or a look file of yours.
+        #[arg(long, value_name = "NAME_OR_FILE")]
+        look: Option<String>,
+        /// Older than looks, and hardly shows. Use `--look`.
+        #[arg(long, hide = true)]
         style: Option<String>,
         /// Run `usdchecker` after exporting to verify OpenUSD compliance.
         #[arg(long)]
@@ -129,8 +135,11 @@ enum Cmd {
         /// Override canopy density multiplier [0.10..3.20].
         #[arg(long)]
         density: Option<f32>,
-        /// Override visual style profile.
-        #[arg(long)]
+        /// An art style: painted_anime, low_poly, inked_cartoon, watercolour, or a look file of yours.
+        #[arg(long, value_name = "NAME_OR_FILE")]
+        look: Option<String>,
+        /// Older than looks, and hardly shows. Use `--look`.
+        #[arg(long, hide = true)]
         style: Option<String>,
         /// Bark texture resolution for rendered assets (default 2048; leaf caps at min(tex_res, 2048)).
         #[arg(long, default_value_t = 2048)]
@@ -241,6 +250,9 @@ enum Cmd {
         /// Age from 0 to 1, in place of the recipe's own.
         #[arg(long)]
         age: Option<f32>,
+        /// An art style: painted_anime, low_poly, inked_cartoon, watercolour, or a look file of yours.
+        #[arg(long, value_name = "NAME_OR_FILE")]
+        look: Option<String>,
         #[arg(long)]
         season: Option<String>,
         /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
@@ -288,6 +300,9 @@ enum Cmd {
         seed: Option<u64>,
         #[arg(long)]
         age: Option<f32>,
+        /// An art style: painted_anime, low_poly, inked_cartoon, watercolour, or a look file of yours.
+        #[arg(long, value_name = "NAME_OR_FILE")]
+        look: Option<String>,
         #[arg(long)]
         season: Option<String>,
         /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
@@ -322,6 +337,73 @@ enum Cmd {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// How to work with Sylva: match a photo, make a leaf or a bark, write an art style. Without a topic, lists them.
+    Guide {
+        /// Such as `start`, `photo` or `look`.
+        topic: Option<String>,
+    },
+    /// Put a photo and the plant beside each other, in the same shape and size.
+    Compare {
+        /// Recipe file, or built-in species ID.
+        recipe: String,
+        /// PNG or JPEG.
+        photo: PathBuf,
+        /// A view of `sylva views`: plant, above, below, leaf_0.5m, leaf_3m, bark_0.5m, bark_3m, fork_3m.
+        #[arg(long, default_value = "plant")]
+        view: String,
+        /// The part of the photo to use: left,top,right,bottom from 0 to 1, such as `0.2,0.1,0.8,0.9`.
+        #[arg(long, value_name = "L,T,R,B")]
+        crop: Option<pictures::Part>,
+        /// The part of the plant's picture to use, in the same way.
+        #[arg(long, value_name = "L,T,R,B")]
+        part: Option<pictures::Part>,
+        /// Height of the picture in pixels.
+        #[arg(long, default_value_t = 900)]
+        size: u32,
+        /// Walk around the plant by this many degrees.
+        #[arg(long, default_value_t = 35.0)]
+        turn: f32,
+        /// front, back or overcast.
+        #[arg(long, default_value = "front")]
+        light: String,
+        #[arg(long, default_value_t = 1024)]
+        tex_res: u32,
+        #[arg(long)]
+        seed: Option<u64>,
+        #[arg(long)]
+        age: Option<f32>,
+        /// An art style: painted_anime, low_poly, inked_cartoon, watercolour, or a look file of yours.
+        #[arg(long, value_name = "NAME_OR_FILE")]
+        look: Option<String>,
+        #[arg(long)]
+        season: Option<String>,
+        /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
+        #[arg(long, value_parser = sylva_core::PlantState::parse)]
+        state: Option<sylva_core::PlantState>,
+        #[arg(long, default_value = "compare.png")]
+        out: PathBuf,
+    },
+    /// Read colours off a picture as a recipe wants them: linear, ready to paste.
+    #[command(alias = "color")]
+    Colour {
+        /// PNG or JPEG.
+        picture: PathBuf,
+        /// Places as x,y from the top left corner, 0 to 1, such as `0.4,0.6`; with a third number, how far round it to look. Without any: the main colours.
+        spots: Vec<pictures::Spot>,
+        /// A place that is white in truth, such as paper or a pale stone. Takes the light out of the photo.
+        #[arg(long, value_name = "X,Y")]
+        white: Option<pictures::Spot>,
+    },
+    /// Print a built-in recipe.
+    Recipe {
+        /// Its species ID, such as `english_oak`.
+        species: String,
+    },
+    /// List the art styles that come with Sylva, or print one as a start for your own.
+    Looks {
+        /// The one to print, such as `painted_anime`.
+        name: Option<String>,
+    },
     /// List the shared groups that a recipe can start a part of its graph from, or print one of them.
     Shared {
         /// The one to print, such as `netted_leaf`.
@@ -348,6 +430,16 @@ fn parse_season(s: &str) -> Result<Season> {
     }
 }
 
+fn parse_light(s: &str) -> Result<sylva_verify::views::Light> {
+    use sylva_verify::views::Light;
+    match s {
+        "front" => Ok(Light::Front),
+        "back" => Ok(Light::Back),
+        "overcast" => Ok(Light::Overcast),
+        other => anyhow::bail!("Unknown light '{other}' (expected front/back/overcast)"),
+    }
+}
+
 fn parse_target(s: &str) -> Result<TargetProfile> {
     TargetProfile::parse(s)
         .ok_or_else(|| anyhow::anyhow!("Unknown target '{s}' (expected standard/lod/ue5.7)"))
@@ -363,6 +455,13 @@ fn set_state(r: &mut SpeciesRecipe, state: Option<sylva_core::PlantState>) -> Re
 fn set_patch(r: &mut SpeciesRecipe, metres: Option<f32>) -> Result<()> {
     if let Some(metres) = metres {
         *r = r.clone().as_patch(metres).map_err(anyhow::Error::msg)?;
+    }
+    Ok(())
+}
+
+fn set_look(r: &mut SpeciesRecipe, look: Option<&str>) -> Result<()> {
+    if let Some(name) = look {
+        *r = r.clone().with_look(sylva_core::LookFile::find(name, None).map_err(anyhow::Error::msg)?);
     }
     Ok(())
 }
@@ -396,6 +495,9 @@ fn warn_unread(r: &SpeciesRecipe) {
     if r.state != sylva_core::PlantState::Living {
         return;
     }
+    for name in r.hidden_values() {
+        eprintln!("warning: {}: `{name}` in [nodes] does nothing, because [individuals] has a range of that name, which wins. Remove one of them.", r.id);
+    }
     for name in r.unused_ranges() {
         eprintln!("warning: {}: `{name}` in [individuals] does nothing. No formula of the graph uses it; is it misspelt?", r.id);
     }
@@ -407,6 +509,11 @@ fn schema_text() -> Result<String> {
 }
 
 fn main() -> Result<()> {
+    // `sylva shared | head` ends quietly, as other commands do.
+    #[cfg(unix)]
+    unsafe {
+        libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+    }
     let cli = Cli::parse();
     sylva_render::use_gpu();
     match cli.cmd {
@@ -532,14 +639,9 @@ fn main() -> Result<()> {
                 review::make(&dir, &limits.exemplars, &only, trial)?;
             }
         }
-        Cmd::Views { species, only, light, seed, age, season, state, patch, turn, size, tex_res, out } => {
-            use sylva_verify::views::{Light, fixed};
-            let light = match light.as_str() {
-                "front" => Light::Front,
-                "back" => Light::Back,
-                "overcast" => Light::Overcast,
-                other => anyhow::bail!("Unknown light '{other}' (expected front/back/overcast)"),
-            };
+        Cmd::Views { species, only, light, seed, age, look, season, state, patch, turn, size, tex_res, out } => {
+            use sylva_verify::views::fixed;
+            let light = parse_light(&light)?;
             std::fs::create_dir_all(&out)?;
             let renderer = SylvaRenderer::new_headless()?;
             for id in &species {
@@ -547,6 +649,7 @@ fn main() -> Result<()> {
                 r.age = age.unwrap_or(r.age);
                 set_state(&mut r, state)?;
                 set_patch(&mut r, patch)?;
+                set_look(&mut r, look.as_deref())?;
                 let season = season.as_deref().map(parse_season).transpose()?.unwrap_or(r.season);
                 let opts = MeshOptions::hero_with_tex(tex_res).without_lods();
                 let asset = sylva_verify::generate_as(&r, seed.unwrap_or(r.default_seed), season, opts);
@@ -570,12 +673,12 @@ fn main() -> Result<()> {
             println!("  sylva verify {f} --gates 4 looks for holes and loose pieces");
             println!("  sylva build {f} --gltf     exports it to out/{name}\n");
             println!("Start with [growth] height and crown_radius. [individuals], if there is one, holds the ranges that other seeds draw from:");
-            println!("change both. The comments in the file explain the fields; docs/guide.md shows the whole way.");
+            println!("change both. The comments in the file explain the fields; `sylva guide plant` shows the whole way.");
         }
-        Cmd::Watch { recipe, view, size, tex_res, seed, age, season, state, patch, out, once } => {
+        Cmd::Watch { recipe, view, size, tex_res, seed, age, look, season, state, patch, out, once } => {
             anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
             anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");
-            let shot = watch::Shot { view, size, tex_res, seed, age, state, patch, season: season.as_deref().map(parse_season).transpose()? };
+            let shot = watch::Shot { view, size, tex_res, seed, age, state, patch, look, season: season.as_deref().map(parse_season).transpose()? };
             watch::run(&recipe, &out.unwrap_or_else(|| recipe.with_extension("png")), &shot, once)?;
         }
         Cmd::Speed { species, tex_res, write, one } => {
@@ -590,6 +693,26 @@ fn main() -> Result<()> {
             Some(file) => std::fs::write(&file, schema_text()?).with_context(|| format!("cannot write {}", file.display()))?,
             None => print!("{}", schema_text()?),
         },
+        Cmd::Guide { topic } => guide::print(topic.as_deref())?,
+        Cmd::Compare { recipe, photo, view, crop, part, size, turn, light, tex_res, seed, age, look, season, state, out } => {
+            anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
+            anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");
+            let shot = watch::Shot { view, size, tex_res, seed, age, state, patch: None, look, season: season.as_deref().map(parse_season).transpose()? };
+            let whole = pictures::Part::WHOLE;
+            let how = pictures::Beside { shot: &shot, crop: crop.unwrap_or(whole), part: part.unwrap_or(whole), turn, light: parse_light(&light)? };
+            pictures::compare(&load_from_path_or_id(&recipe)?, &photo, &out, &how)?;
+        }
+        Cmd::Colour { picture, spots, white } => pictures::colours(&picture, &spots, white)?,
+        Cmd::Recipe { species } => print!("{}", new::text_of(&species)?),
+        Cmd::Looks { name: None } => {
+            for (name, _) in sylva_core::LOOKS {
+                println!("{name:14} {}", sylva_core::LookFile::find(name, None).map_err(anyhow::Error::msg)?.about);
+            }
+        }
+        Cmd::Looks { name: Some(name) } => {
+            let found = sylva_core::LOOKS.iter().find(|l| l.0 == name);
+            print!("{}", found.with_context(|| format!("there is no look `{name}`; `sylva looks` lists them"))?.1);
+        }
         Cmd::Shared { name: None } => {
             for (name, text) in sylva_core::shared::SHARED {
                 println!("{name:16} {}", sylva_core::shared::about(text));
@@ -629,7 +752,7 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, plant_only, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, plant_only, ue_external_refs, density, look, style, check, out } => {
             check_tex_res(tex_res)?;
             if no_impostor && force_impostor {
                 anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
@@ -637,6 +760,7 @@ fn main() -> Result<()> {
             let mut recipe = load_from_path_or_id(&species)?;
             set_state(&mut recipe, state)?;
             set_patch(&mut recipe, patch)?;
+            set_look(&mut recipe, look.as_deref())?;
             let s = seed.unwrap_or(recipe.default_seed);
             let a = if let Some(raw_a) = age {
                 let c = raw_a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);
@@ -739,7 +863,7 @@ fn main() -> Result<()> {
             let done = pack::run(&pack, &out.unwrap_or_else(|| PathBuf::from("out/packs").join(name)), &options, &pack::program()?)?;
             anyhow::ensure!(done.failed.is_empty(), "{} not built: {}", done.failed.len(), done.failed.join(", "));
         }
-        Cmd::Render { plant, species, all, seed, age, season, state, patch, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
+        Cmd::Render { plant, species, all, seed, age, season, state, patch, density, look, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
             check_tex_res(tex_res)?;
             let species = species.or(plant);
             let apply_render_overrides = |r: &mut SpeciesRecipe| -> Result<()> {
@@ -753,6 +877,7 @@ fn main() -> Result<()> {
                 if let Some(ref st) = season { r.season = parse_season(st)?; }
                 set_state(r, state)?;
                 set_patch(r, patch)?;
+                set_look(r, look.as_deref())?;
                 if let Some(d) = density {
                     let c = d.clamp(sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
                     if (c - d).abs() > 1e-5 {

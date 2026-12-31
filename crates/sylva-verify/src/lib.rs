@@ -100,7 +100,11 @@ impl GeometryGate {
 
 impl Limits {
     pub fn load(path: &Path) -> Result<Self> {
-        let text = std::fs::read_to_string(path).with_context(|| format!("read {}: run this in Sylva's own folder, or name the file with --limits", path.display()))?;
+        // Outside Sylva's own folder the published limits count.
+        let text = match std::fs::read_to_string(path) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound && path == Path::new("quality/gates.toml") => include_str!("../../../quality/gates.toml").to_string(),
+            other => other.with_context(|| format!("read {}", path.display()))?,
+        };
         toml::from_str(&text).with_context(|| format!("parse {}", path.display()))
     }
 }

@@ -1,0 +1,42 @@
+about = "The painted background of an animated film: soft clumps of large leaves, warm light tops over cool green shade."
+
+[leaf]
+# The plant's own hue, brighter, and from cool below to warm on top.
+colour = "own / max(light, 0.02) * 0.9 * light ^ 0.55 * mix(rgb(0.45, 0.75, 0.80), rgb(1.35, 1.25, 0.80), smooth(0.75 * high + 0.35 * out)) * rand(0.9, 1.1)"
+detail = 0.15
+relief = 0.0
+rough = 1.0
+
+[bark]
+colour = "own / max(light, 0.02) * 0.75 * light ^ 0.6 * mix(rgb(0.75, 0.80, 1.0), rgb(1.2, 1.05, 0.85), high)"
+picture = "0.82 + 0.36 * noise(5 * u, 1.5 * v)"
+detail = 0.35
+relief = 0.2
+rough = 1.0
+
+[accent]
+colour = "own / max(light, 0.02) * 1.1 * light ^ 0.6"
+detail = 0.2
+relief = 0.0
+rough = 1.0
+
+[shape]
+# Only where leaves are small beside the plant.
+lump = "0.115 * tall * (long < 0.04 * tall)"
+lump_leaves = 340
+leaf_size = "max(1, 0.036 * tall / long)"
+fruit_size = "max(1, 0.014 * tall / long)"
+fruit_share = "1 / (size * size)"
+leaf_share = "1 / (size * size)"
+leaf_wide = 0.5
+soft = 0.8
+
+[light]
+steps = 3
+edge = 0.7
+shade = [0.20, 0.36, 0.48]
+sun = [1.45, 1.35, 1.05]
+hollow = 0.8
+cast = 0.45
+sky = [[0.62, 0.82, 0.92], [0.10, 0.36, 0.75]]
+ground = [0.30, 0.48, 0.14]

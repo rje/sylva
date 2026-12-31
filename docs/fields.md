@@ -22,6 +22,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `patch` | [PatchParams](#patchparams) |  | Ground cover: a square full of these plants that fits beside itself. |
 | `style` | [StyleProfile](#styleprofile) |  |  |
 | `target` | [TargetProfile](#targetprofile) |  |  |
+| `look` | [Look](#look) |  | An art style: the name of a look that comes with Sylva, a look file as seen from this one, or the look itself. |
 | `growth` | [GrowthParams](#growthparams) |  |  |
 | `bark` | [BarkParams](#barkparams) |  |  |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
@@ -93,6 +94,13 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 - `"nanite"`
 - `"lod"`
 - `"ue57"`
+
+### Look
+
+A look by its name, or read. Once a recipe is loaded it is always read.
+
+- `"named"`
+- `"read"`
 
 ### GrowthParams
 

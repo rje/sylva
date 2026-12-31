@@ -204,7 +204,7 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Optio
         let phase = doc.floats(of.iter().map(|&k| org.wind_phase[k]), "SCALAR", None, false);
         let mut attributes = json!({ "TRANSLATION": t, "ROTATION": r, "SCALE": s, "_WIND_PHASE": phase });
         // Four numbers like `_SKY`: Blender mixes up custom attributes of different width.
-        attributes["_TINT"] = json!(doc.floats(of.iter().flat_map(|&k| sylva_core::instance_tint(org.seasonal_tint[k]).extend(1.0).to_array()), "VEC4", None, false));
+        attributes["_TINT"] = json!(doc.floats(of.iter().flat_map(|&k| org.colour(k).extend(1.0).to_array()), "VEC4", None, false));
         if !asset.wind.is_still() {
             attributes["_WIND"] = json!(doc.floats(of.iter().flat_map(|&k| asset.wind.organ(k).to_vec4().to_array()), "VEC4", None, false));
         }

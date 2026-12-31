@@ -50,6 +50,7 @@ pub fn build_specialized_asset(
         graph.skeleton = rig;
     }
     crate::state::strip(&mut graph, &mut prototypes, recipe);
+    crate::restyle::shape(&mut graph, &mut prototypes, recipe);
     let wind = crate::carry::table(&graph, &mut prototypes, recipe.is_static);
     crate::carry::body(&mut skeleton_mesh, &wind, &mut graph);
     let build_ms = t0.elapsed().as_secs_f32() * 1000.0;
@@ -100,5 +101,6 @@ pub fn build_specialized_asset(
         debris_mesh: MeshData::default(),
         lods: None,
         wind,
+        light: None,
     }
 }

@@ -2509,6 +2509,7 @@ dependencies = [
  "glam",
  "image",
  "pollster 0.4.0",
+ "rayon",
  "sylva-core",
  "sylva-mesh",
  "wgpu",

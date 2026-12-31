@@ -1,7 +1,7 @@
 # Delivery contract
 
 What `sylva build` writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
-Describes `schema_version` **2.4**.
+Describes `schema_version` **2.5**.
 
 - **Not engine-tested** marks what no engine has confirmed. Section 13 lists all of it.
 - "Share" means a number from 0 to 1.
@@ -145,14 +145,14 @@ Size = drawn height of the plant ÷ height of the picture.
 
 ## 5. Manifest fields
 
-`manifest.json` is one JSON object. Fields marked **2.1**, **2.2**, **2.3** or **2.4** are new in that version. All others exist since 2.0 or earlier.
+`manifest.json` is one JSON object. Fields marked **2.1**, **2.2**, **2.3**, **2.4** or **2.5** are new in that version. All others exist since 2.0 or earlier.
 Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.
 
 ### Identity
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | `"2.4"` |
+| `schema_version` | string | `"2.5"` |
 | `species_id` | string | Also the base of file names |
 | `display_name` | string | For people |
 | `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood`, `prop` |
@@ -163,6 +163,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `patch_size_m` | number or null | **2.3**. Ground cover: side of the square in metres. Squares of the same recipe and size fit beside each other for all seeds. Place them that far apart, unturned |
 | `age` | number | 0.25 to 1.5 |
 | `target` | string | Value of `--target` |
+| `look_light` | object | **2.5**. Only on plants built with `--look`: how the art style wants light to fall. Shapes, colours and textures are already in that style. Fields and a shader: [looks](looks.md#in-an-engine) |
 | `root_usda` | string | File name of the USD root |
 
 ### Size
@@ -807,9 +808,9 @@ Readers must:
 
 - accept every `2.x` and refuse other first numbers;
 - ignore fields, files and attributes they do not know;
-- treat every field marked 2.1 to 2.4 as optional, since older folders lack it.
+- treat every field marked 2.1 to 2.5 as optional, since older folders lack it.
 
-A reader written for 2.0 works with 2.1 to 2.4. Versions below 2.0 have other texture and tint rules: build those plants again.
+A reader written for 2.0 works with 2.1 to 2.5. Versions below 2.0 have other texture and tint rules: build those plants again.
 
 The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.
 
