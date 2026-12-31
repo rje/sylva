@@ -2,7 +2,7 @@
 
 <pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), big/ (trees for the opening
 scene), var/ (seeds, ages, seasons) and engine/ (the birch in Sylva and in Unreal). Needs the Python packages markdown and pillow."""
-import html, json, pathlib, re, shutil, sys
+import hashlib, html, json, pathlib, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 import markdown
 from PIL import Image
@@ -173,3 +173,9 @@ for name, path, title in DOCS:
         f'<div class="paper"><aside class="side"><nav aria-label="Documents">{side}</nav></aside><article>{body}</article></div>{foot("../")}</body></html>')
 total = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
 print(f"{len(plants)} plants, {len(grove)} of {len(BEHIND | GROVE)} in the opening scene, {total / 1e6:.1f} MB in {OUT}")
+
+# Browsers keep these two for a while. A new address after each change keeps an old one from meeting a new page.
+for file in ("style.css", "site.js"):
+    mark = hashlib.sha256((OUT / file).read_bytes()).hexdigest()[:8]
+    for page in OUT.rglob("*.html"):
+        page.write_text(re.sub(rf'((?:href|src)="(?:\.\./)?{re.escape(file)})(?:\?\w+)?"', rf'\1?{mark}"', page.read_text()))
