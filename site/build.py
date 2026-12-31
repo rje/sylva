@@ -1,6 +1,6 @@
 """Builds the project page into a folder: python3 site/build.py <pictures> <out>
 
-<pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), looks/ (STYLE-PLANT.png from `sylva views PLANT --only plant --look STYLE`), big/ (trees for the opening
+<pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), agent/catalpa.png (a photo and a plant from `sylva compare`), looks/ (STYLE-PLANT.png from `sylva views PLANT --only plant --look STYLE`), big/ (trees for the opening
 scene), var/ (seeds, ages, seasons) and engine/ (the birch in Sylva and in Unreal). Needs the Python packages markdown and pillow."""
 import hashlib, html, json, pathlib, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -95,6 +95,7 @@ for name in ("birch-sylva", "birch-unreal"):
     shrink(PICS / "engine" / f"{name}.png", OUT / "img" / f"{name}.webp", 1100, 900, 86)
 for picture in sorted((PICS / "parts").glob("*.png")):
     shrink(picture, OUT / "img/parts" / f"{picture.stem}.webp", 640, 520, 84)
+shrink(PICS / "agent/catalpa.png", OUT / "img/agent-catalpa.webp", 900, 1800, 84)
 for picture in sorted((PICS / "looks").glob("*.png")):
     shrink(picture, OUT / "img/looks" / f"{picture.stem}.webp", 560, 560, 82)
 icon = Image.open(PICS / "raw/amanita_mushroom.png")
