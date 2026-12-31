@@ -3725,7 +3725,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-core"
-version = "1.3.2"
+version = "1.3.3"
 dependencies = [
  "glam 0.34.4",
  "image",
@@ -3736,7 +3736,7 @@ dependencies = [
 
 [[package]]
 name = "sylva_bevy"
-version = "1.3.2"
+version = "1.3.3"
 dependencies = [
  "bevy",
  "half",

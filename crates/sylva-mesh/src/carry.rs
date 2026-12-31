@@ -19,7 +19,9 @@ pub(crate) fn table(graph: &PlantGraph, prototypes: &mut [PrototypeMesh], still:
     let limb = |p: usize| {
         let organs = &graph.limbs.as_ref()?.organs;
         let k = graph.organs.proto_id.iter().position(|id| id.0 as usize == p).filter(|&k| organs[k].2 == Hold::Limb)?;
-        table.line(organs[k].0?)
+        // The table is in the plant's space, the part in its own.
+        let back = graph.organs.matrix(k).inverse();
+        Some(table.line(organs[k].0?)?.into_iter().map(|p| back.transform_point3(p)).collect())
     };
     for (i, (p, held)) in prototypes.iter_mut().zip(held).enumerate() {
         // A limb with a skin of its own. It is one piece with its row, so it counts from where that starts.

@@ -4,6 +4,13 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.3.3 (30 December 2026)
+
+- **Stalks that lean are bent along their own line again.** Since they became graphs, green stalks that stand turned and carry something were held by a line that lay beside them, up to their whole length away, so parts of them stretched and shifted in strong wind. 44 plants had it: papaya, royal and walking palm, lotus, the water lilies, hops, cucumber, pea, beans and other climbers. Over 41 of them the typical stretch in the most extreme pose falls from 11.5% to 5.2%, and none stretches more than before.
+- **No crash with very small textures.** With `--tex-res 128`, climbers with hundreds of cards, such as the runner bean, stopped the export. The atlas now grows until all cards fit.
+
+Shapes and pictures are the same as in 1.3.2.
+
 ## 1.3.2 (30 December 2026)
 
 - **Flat leaves bend like flat leaves again.** How firm a stalk or leaf is now comes from its real cross-section, over its weak side, as in 1.1; since 1.2.0 it came from the thickness of its line alone. Pineapple, tree euphorbia, welwitschia, snake plant and the nikau, sago starch and traveller's palms move more for it, most of them as in 1.1.

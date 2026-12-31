@@ -131,3 +131,30 @@ fn only_a_trunk_can_be_cut() {
     }
     assert!(PlantState::parse("burnt").unwrap_err().contains("felled"));
 }
+
+/// A stalk that stands turned is bent along its own line, not along that line as it lies in the plant.
+#[test]
+fn turned_stalks_lie_on_the_line_they_bend_along() {
+    let mut seen = 0;
+    for id in ["white_water_lily", "papaya"] {
+        let r = sylva_species::load_builtin(id).unwrap();
+        let g = sylva_verify::generate_as(&r, r.default_seed, r.season, sylva_mesh::MeshOptions::hero_with_tex(64).without_lods());
+        let held = &g.graph.limbs.as_ref().unwrap().organs;
+        for k in (0..held.len()).filter(|&k| held[k].2 == sylva_core::Hold::Limb) {
+            let p = &g.prototypes[g.graph.organs.proto_id[k].0 as usize];
+            let line = &p.stem.as_ref().unwrap().line;
+            let foot = [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| &m.positions).map(|v| v.distance(line[0])).fold(f32::MAX, f32::min);
+            assert!(foot < 0.1, "{id}: {} starts {foot} m from its line", p.name);
+            seen += 1;
+        }
+    }
+    assert!(seen > 10);
+}
+
+/// The smallest textures leave room for every card, also on a climber with hundreds of them.
+#[test]
+fn small_textures_have_room_for_all_cards() {
+    let r = sylva_species::load_builtin("runner_bean").unwrap();
+    let g = sylva_verify::generate_as(&r, r.default_seed, r.season, MeshOptions::hero_with_tex(64));
+    assert_eq!(g.lods.unwrap().levels.len(), 4);
+}
