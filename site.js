@@ -107,3 +107,10 @@ if (other) {
   $('#q').addEventListener('input', fill);
 }
 fill();
+
+// The same plants in another look.
+document.querySelectorAll('#style button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#style button').forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.querySelectorAll('#styled img').forEach(i => i.src = `img/looks/${b.dataset.l}-${i.dataset.p}.webp`);
+  $('#lookname').parentElement.innerHTML = b.dataset.l === 'real' ? '<b>sylva render english_oak</b> <span id="lookname"></span>' : `<b>sylva render english_oak --look</b> <span id="lookname">${b.dataset.l}</span>`;
+});

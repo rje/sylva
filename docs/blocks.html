@@ -1,0 +1,1960 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Every block | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css?974a128a"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="photo.html">Match a photo</a><a href="leaf.html">Make a leaf</a><a href="bark.html">Make a bark</a><a href="looks.html">Art styles</a><a href="blocks.html" aria-current=page>Every block</a><div class="toc"><a href="#how-a-graph-works">How a graph works</a><a href="#what-a-formula-may-say">What a formula may say</a><a href="#lines-and-points">Lines and points</a><a href="#shapes-from-lines">Shapes from lines</a><a href="#changing-shapes">Changing shapes</a><a href="#solids">Solids</a><a href="#arranging-and-finishing">Arranging and finishing</a><a href="#values">Values</a><a href="#complete-examples">Complete examples</a></div><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="every-block-of-a-graph">Every block of a graph</h1>
+<p>This is the whole language of <code>[nodes]</code>: every block, every input, and everything a formula may say. Lengths are in metres, angles in degrees, colours are linear RGB from 0 to 1.</p>
+<p>The parts: how a graph works; what a formula may say; the blocks (lines and points, shapes from lines, changing shapes, solids, arranging and finishing, values); complete examples.
+In the tables an empty default means that the input does nothing unless you give it.</p>
+<h2 id="how-a-graph-works">How a graph works</h2>
+<p>A graph is the table <code>[nodes]</code> of a recipe: a set of named entries. Their order does not matter.</p>
+<ul>
+<li><strong>A block</strong> is a table with an <code>op</code>, which says what it does. The other keys are its inputs. Most blocks make a <em>thing</em>: points, lines, surfaces, solids, copies, or several of these at once. Six make a <em>value</em>.</li>
+<li><strong>A wire</strong> is <code>"@name"</code> in an input: the thing that the block <code>name</code> makes. The inputs marked with <strong>@</strong> below take wires. <code>of</code>, <code>cut</code>, <code>within</code>, the <code>from</code> of <code>grow</code> and the <code>what</code> of <code>copy</code> may take several, as <code>["@a", "@b"]</code>; the others use only the first.</li>
+<li><strong>A named value</strong> is a number, a formula or a list: <code>long = "0.4 * height"</code>. Formulas use it by its name, without <code>@</code>.</li>
+<li><strong>The block <code>out</code></strong> is the result. Every graph needs one, and so does every group.</li>
+<li><strong>A group</strong> is a table without <code>op</code>: a small graph inside the graph, with blocks and values of its own. <code>[nodes.foil]</code> is a group called <code>foil</code>. <code>copy</code> runs it, or a wire takes it as it is. It can use all names of the groups around it; names inside it are not seen from outside.</li>
+<li><strong>A shared group</strong> starts from a part that comes with the program: <code>shared = "netted_leaf"</code> in a group. What stands beside that comes on top: a number, one input of a block, or a whole block with its own <code>op</code>. <code>sylva shared</code> lists them, <code>sylva shared netted_leaf</code> prints one. Files of your own lie in a folder <code>shared</code> next to the recipe.</li>
+<li><strong><code>when</code></strong> can be given to every block that makes a thing. If it is 0 or less, the block makes nothing. It cannot differ from place to place.</li>
+</ul>
+<p>Any number in an input may be written in one of these ways:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.3</code>, <code>true</code></td>
+<td>A number; <code>true</code> is 1 and <code>false</code> is 0</td>
+</tr>
+<tr>
+<td><code>"0.3 * height"</code></td>
+<td>A formula</td>
+</tr>
+<tr>
+<td><code>[2, 4]</code></td>
+<td>One number between the two, drawn once for the plant or group. The same as <code>draw(2, 4)</code></td>
+</tr>
+<tr>
+<td><code>[0.1, 0.2, 0.03]</code></td>
+<td>A colour, a place or a direction. Each part may be a formula</td>
+</tr>
+<tr>
+<td><code>[[0, 0], [0.4, 1], [1, 0]]</code></td>
+<td>Values along <code>t</code>, eased between them; see <code>ramp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Some inputs take two separate values, not a range: <code>apart</code> of <code>copy</code>; <code>size</code> and <code>piece</code> of <code>voronoi</code>; <code>panels</code>, <code>section</code> and <code>high</code> of <code>sweep</code>; <code>squeeze</code>; <code>uv</code>; <code>fit</code> of the value blocks. The tables say so.</p>
+<p><strong>Directions.</strong> Y is up. A <code>line</code> with <code>rise = 0</code> runs along +Z, and with <code>rise = 90</code> straight up. A thing grows from its origin along its own +Y, and its upper side looks to -Z. A line has an upper side too, which decides how a sheet lies: for <code>rise = 0</code> it is up, for <code>rise = 90</code> it is -Z.</p>
+<p><strong>The solver decides how <code>out</code> is read.</strong> With <code>solver = "decurrent"</code> or <code>"excurrent"</code> (trees) <code>out</code> must hold a <code>sweep</code> with <code>join = true</code>, which is the wood; without one the plant cannot be built. All other solvers (<code>herbaceous</code>, <code>shrub</code>, <code>vine</code>, <code>palm</code>, <code>fern</code>, <code>grass</code>, <code>succulent</code>, <code>fungi</code>, <code>deadwood</code>, <code>prop</code>) must not use <code>join</code>: such a sweep has no surface there.</p>
+<p><strong>Wind</strong> needs nothing: what is swept along a line bends along it, and what stands on it goes along. See <code>part</code> for exceptions.</p>
+<h2 id="what-a-formula-may-say">What a formula may say</h2>
+<p>A formula is a text such as <code>"0.02 * (1 - t) + rand(0, 0.01)"</code>. Every value has three parts, so it can also be a colour or a place; a plain number has three equal parts. <code>.x</code>, <code>.y</code> and <code>.z</code> after a name, a call or a bracket take one part.</p>
+<p><strong>Operators</strong>, the strongest first. There is no <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>not</code> or <code>%</code>, and numbers are written without an exponent (<code>0.001</code>, not <code>1e-3</code>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a ^ b</code></td>
+<td>Power. Of a number below 0 only whole powers exist; others give 0. <code>-2 ^ 2</code> is -4</td>
+</tr>
+<tr>
+<td><code>-a</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>a * b</code>, <code>a / b</code></td>
+<td>Colours part by part. Dividing by 0 gives a huge number, no error</td>
+</tr>
+<tr>
+<td><code>a + b</code>, <code>a - b</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>a &lt; b</code>, <code>a &gt; b</code></td>
+<td>1 if true, 0 if not. So <code>(t &gt; 0.5) * 3</code> is 3 on the upper half</td>
+</tr>
+<tr>
+<td><code>a and b</code></td>
+<td>1 if both are above 0</td>
+</tr>
+<tr>
+<td><code>a or b</code></td>
+<td>1 if one of them is above 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Variables</strong> are about the place or thing that the formula is worked out for. A variable that has no meaning there is 0, without a warning.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Means</th>
+<th>Has a value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t</code></td>
+<td>How far along the line or surface, from 0 to 1</td>
+<td>on lines, swept surfaces, sheets, and points on them</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>How far round, in turns, from 0 to 1</td>
+<td>on surfaces of <code>sweep</code> and <code>revolve</code>, on bark, on points round a line</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>Metres round; on a sheet metres from the middle, below 0 on the left; in a picture across it</td>
+<td>on surfaces, in pictures</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td>Metres along; in a picture up from its foot</td>
+<td>on surfaces, points on lines, in pictures</td>
+</tr>
+<tr>
+<td><code>x</code>, <code>y</code>, <code>z</code></td>
+<td>The place, as seen from inside the group</td>
+<td>nearly everywhere; not in pictures that repeat</td>
+</tr>
+<tr>
+<td><code>nx</code>, <code>ny</code>, <code>nz</code></td>
+<td>Which way the surface faces. <code>ny</code> is 1 on top, -1 below</td>
+<td>on finished surfaces, and points on them or round a line</td>
+</tr>
+<tr>
+<td><code>i</code>, <code>n</code></td>
+<td>Which one, counted from 0, and how many there are</td>
+<td>for points, lines and copies, and on surfaces of several lines</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>The number of the line or panel; in <code>points</code> a helper value of your own; in <code>rows</code> the member</td>
+<td>see the blocks</td>
+</tr>
+<tr>
+<td><code>panel</code>, <code>q</code></td>
+<td>Which panel round a sweep, and how far across it, 0 to 1. On a sheet <code>q</code> is 0 at the left edge, 0.5 in the middle, 1 at the right. On the bark of a tree <code>q</code> is how near the foot of another limb is, 0 to 1</td>
+<td>on surfaces</td>
+</tr>
+<tr>
+<td><code>band</code>, <code>p</code></td>
+<td>Which band along a sweep, and how far along it</td>
+<td>on sweeps</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>On a line that starts at a point: how far along its bearer that point stands. In <code>reach</code> and <code>grow</code>: 0 for a line that feeds one end, 1 for the one that feeds most</td>
+<td>on such lines</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>0 on the outer or upper side, 1 on the inner or lower. In a sheet with <code>cuts</code> -1 left, 1 right</td>
+<td>on surfaces</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>0 for the trunk or first line, 1 for what leaves it, and so on</td>
+<td>in <code>reach</code> and <code>grow</code>, on bark</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Thickness of the line (a radius), or distance of the surface from its middle line</td>
+<td>on lines with a thickness, their points, surfaces</td>
+</tr>
+<tr>
+<td><code>way</code></td>
+<td>Direction in which the line or limb runs on, as a vector; <code>way.y</code> is its upward part</td>
+<td>on points on lines, on bark, in <code>grow</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>wayx</code>, <code>wayy</code> and <code>wayz</code> are the three parts of <code>way</code> by another name. Inside a group that is copied, the <code>i</code>, <code>t</code> and so on of the copy are <em>not</em> known: hand them in by <code>with</code>.</p>
+<p><strong>Functions</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min(a, b, ...)</code>, <code>max(a, b, ...)</code></td>
+<td>The smallest or largest of 2 to 9</td>
+</tr>
+<tr>
+<td><code>clamp(x)</code>, <code>clamp(x, low, high)</code></td>
+<td><code>x</code> held between 0 and 1, or between the two</td>
+</tr>
+<tr>
+<td><code>mix(a, b, by)</code></td>
+<td><code>a</code> where <code>by</code> is 0, <code>b</code> where it is 1. Not held to that range</td>
+</tr>
+<tr>
+<td><code>smooth(x)</code>, <code>smooth(from, to, x)</code></td>
+<td>0 to 1 with a soft start and end. <code>from</code> may be larger than <code>to</code>: then it falls</td>
+</tr>
+<tr>
+<td><code>abs(x)</code>, <code>floor(x)</code>, <code>round(x)</code>, <code>fract(x)</code></td>
+<td>Part by part. <code>fract</code> is what is left above the next lower whole number</td>
+</tr>
+<tr>
+<td><code>sqrt(x)</code>, <code>exp(x)</code></td>
+<td>The root of less than 0 is 0</td>
+</tr>
+<tr>
+<td><code>sin(x)</code>, <code>cos(x)</code>, <code>atan2(y, x)</code></td>
+<td>In radians: one turn is 6.2832</td>
+</tr>
+<tr>
+<td><code>wave(x)</code></td>
+<td>A sine that takes turns: <code>wave(5 * a)</code> makes five waves round a stem, from -1 to 1</td>
+</tr>
+<tr>
+<td><code>length(v)</code>, <code>length(x, y)</code>, <code>length(x, y, z)</code></td>
+<td>Length of a vector, or of two or three numbers</td>
+</tr>
+<tr>
+<td><code>rgb(a, b, c)</code></td>
+<td>A colour, place or direction</td>
+</tr>
+<tr>
+<td><code>rand(low, high)</code></td>
+<td>Random, another one for each element</td>
+</tr>
+<tr>
+<td><code>draw(low, high)</code></td>
+<td>Random, one for the whole run of a group</td>
+</tr>
+<tr>
+<td><code>noise(x)</code>, <code>noise(x, y)</code>, <code>noise(x, y, z)</code></td>
+<td>Lumps of several sizes, 0 to 1, mostly near 0.5. The largest are about 1 wide: <code>noise(8 * x, 8 * y, 8 * z)</code> makes lumps of 1/8 m</td>
+</tr>
+<tr>
+<td><code>ridged(x, y, z)</code></td>
+<td>Sharp crests between round hollows, 0 to 1. Takes one to three values as well</td>
+</tr>
+<tr>
+<td><code>ring(a, along, lumps)</code></td>
+<td>Noise that closes after a turn: <code>ring(a, 5 * v, 7)</code> has 7 lumps round</td>
+</tr>
+<tr>
+<td><code>cells(x, y, z)</code></td>
+<td>Cells about 1 wide. <code>.x</code> is the distance to the middle of the nearest, <code>.y</code> to its border, <code>.z</code> a number from 0 to 1 that only this cell has</td>
+</tr>
+<tr>
+<td><code>cells(x, y)</code></td>
+<td>The same, flat</td>
+</tr>
+<tr>
+<td><code>cells(x, y, turns, tall)</code></td>
+<td>Flat, for things that are drawn out: <code>tall</code> says how many times higher than wide a cell really is, so that borders are equally wide all round. After <code>turns</code> cells along <code>x</code> they start again; 0 for never</td>
+</tr>
+<tr>
+<td><code>flakes(x, y)</code></td>
+<td>Ragged flakes that overlap, one to a unit. <code>.x</code> is how high the topmost stands, <code>.y</code> how near its rim is, <code>.z</code> its own number</td>
+</tr>
+<tr>
+<td><code>hull(x, y, z, faces)</code></td>
+<td>A stone with flat faces, 1 across: 0 on its skin, more inside. 12 faces if not said, at least 4</td>
+</tr>
+<tr>
+<td><code>hash(x)</code>, <code>hash(x, y, z)</code></td>
+<td>One random number from 0 to 1 for each whole number. <code>hash(i)</code> is the same wherever it is asked with the same block and input</td>
+</tr>
+<tr>
+<td><code>rows(s, n, width)</code></td>
+<td>For <code>n</code> members in a row of unequal width: how far, from 0 to 1, the place <code>s</code> (0 to <code>n</code>) lies. <code>width</code> is a formula of <code>k</code>, the number of the member</td>
+</tr>
+<tr>
+<td><code>edge(x, z)</code></td>
+<td>Only in a group copied to points of <code>voronoi</code>: metres to the edge of the room that the piece has, more than 0 inside</td>
+</tr>
+</tbody>
+</table></div>
+<p>Patterns leave out detail that is too fine for the picture or grid they are drawn on.</p>
+<p><strong><code>rand</code> and <code>draw</code>.</strong> <code>draw</code> gives one number for each run of the group it stands in: once per plant at the top, once per different piece in a group. <code>rand</code> gives another number to each element: each point, each line of a <code>line</code> block, each corner of a sweep, each row of a sheet. Every call written down draws its own number. A <em>named</em> value keeps it: with <code>s = "rand(0.8, 1.2)"</code> both <code>size = "s"</code> and <code>with = { big = "s" }</code> of a copy see the same number. In a <code>solid</code>, in pictures and in inputs that are asked once (<code>steps</code>, <code>cell</code>, <code>when</code>), <code>rand</code> is one number for all.</p>
+<p><strong>Names that every group knows</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>height</code>, <code>crown_radius</code>, <code>trunk_radius</code></td>
+<td>From <code>[growth]</code>, for this seed</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>1 is grown up</td>
+</tr>
+<tr>
+<td><code>spring</code>, <code>summer</code>, <code>autumn</code>, <code>winter</code>, <code>dead</code></td>
+<td>1 or 0</td>
+</tr>
+<tr>
+<td><code>base</code>, <code>crevice</code>, <code>upper_bark</code></td>
+<td>The colours <code>base_color</code>, <code>crevice_color</code> and <code>upper_color</code> of <code>[bark]</code></td>
+</tr>
+<tr>
+<td><code>leaf</code></td>
+<td>The leaf colour of the season, from <code>[foliage]</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>accent_color</code></td>
+</tr>
+<tr>
+<td><code>sky</code>, <code>north</code></td>
+<td>The way up and a level direction (-Z of the plant), seen from inside the group. See <code>copy</code> for when copies share a piece</td>
+</tr>
+<tr>
+<td><code>under</code></td>
+<td>In a group copied onto a surface: the colour of that surface there. Elsewhere <code>base</code></td>
+</tr>
+<tr>
+<td>every name in <code>[individuals]</code></td>
+<td>A number drawn for this seed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Names you cannot use for your own values</strong>: all variables in the table above, <code>way</code>, and the names that every group knows, except those of <code>[individuals]</code>. The latter are not refused, but at the top of the graph the one in <code>[individuals]</code> wins and your line does nothing. Function names may be used. Things may be called what you like, but a group called <code>leaf</code> hides the colour <code>leaf</code> and is refused as a circle: call it <code>foil</code>. An underscore helps: <code>side_</code>. Names consist of letters, digits and <code>_</code>, and do not begin with a digit.</p>
+<h2 id="lines-and-points">Lines and points</h2>
+<h3 id="line">line</h3>
+<p>Walks from a start in steps and turns on the way. One line, or several, or some from every point.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>1</td>
+<td>Metres. Known: <code>i</code>, <code>n</code>, <code>rand</code>; with <code>from</code> all that the point knows</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>16</td>
+<td>Number of straight pieces, 1 to 4000</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>0</td>
+<td>Degrees above level at each step; 90 is up. A formula of <code>t</code> bends the line</td>
+</tr>
+<tr>
+<td><code>veer</code></td>
+<td>0</td>
+<td>Degrees round the upright axis, from +Z toward +X</td>
+</tr>
+<tr>
+<td><code>way</code></td>
+<td></td>
+<td>A direction for each step, in place of <code>rise</code> and <code>veer</code>. A vector twice as long makes a step twice as long</td>
+</tr>
+<tr>
+<td><code>toward</code></td>
+<td>0</td>
+<td>A direction that pulls the line, such as <code>"-sky"</code>. Only with <code>pull</code></td>
+</tr>
+<tr>
+<td><code>pull</code></td>
+<td></td>
+<td>How strongly it turns that way over the whole length. 1 is a clear bend</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>0</td>
+<td>Where it begins; with <code>from</code> an offset from the point</td>
+</tr>
+<tr>
+<td><code>shift</code></td>
+<td>0</td>
+<td>Moves each place by a vector afterwards, by <code>t</code></td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td>0</td>
+<td>Its radius in metres, by <code>t</code>, <code>x</code>, <code>y</code>, <code>z</code>. <code>sweep</code> uses it</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>1</td>
+<td>How many lines, or how many from every point</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td></td>
+<td><strong>@</strong> Points to start from. The line knows what its point knows: <code>r</code> is the thickness of the bearer there, <code>v</code> how many metres along it, <code>p</code> the same from 0 to 1. <code>i</code> counts the lines, and <code>t</code> is its own</td>
+</tr>
+<tr>
+<td><code>wide</code></td>
+<td></td>
+<td>Makes the whole line larger or smaller, so that its greatest <code>z</code> is this. For outlines</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td></td>
+<td>The same, so that its highest place is so far above its start</td>
+</tr>
+<tr>
+<td><code>until</code></td>
+<td></td>
+<td>Makes it longer or shorter (4 times at most), so that its end comes to this height in the plant. <code>x</code>, <code>y</code>, <code>z</code> are the end's place in the plant, <code>r</code> its distance from the middle</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td></td>
+<td>The least height at each place, by <code>t</code>. From a deeper foot it climbs there gently</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td></td>
+<td>The line ends at the first place where this is above 0. Knows <code>t</code>, <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>twist</code></td>
+<td></td>
+<td>Degrees by which its upper side is turned round it at each place</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>stem = { op = "line", length = "height", rise = "90 - 30 * t * t", steps = 20, thick = "0.01 * (1 - 0.8 * t)" }
+</code></pre>
+<h3 id="curve">curve</h3>
+<p>A line through given places.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>through</code></td>
+<td>needed</td>
+<td>A list of places <code>[[x, y, z], ...]</code>, at least two; each number may be a formula. Straight between them</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td></td>
+<td>If given, a smooth curve in so many even steps (2 to 4000). Sharp corners stay sharp</td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td>0</td>
+<td>Radius in metres, by <code>t</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>cap = { op = "curve", through = [[0, 0.05, 0], [0, 0.04, 0.03], [0, 0, 0.05]], steps = 12 }
+</code></pre>
+<h3 id="project">project</h3>
+<p>Lines drawn on a surface, such as gills under a cap. The surface must be one of <code>sweep</code>, <code>revolve</code> or a <code>sheet</code> with <code>columns</code>; on others nothing is drawn.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td>needed</td>
+<td><strong>@</strong> The surface</td>
+</tr>
+<tr>
+<td><code>along</code></td>
+<td>0</td>
+<td>Where along the surface, 0 to 1, for each place <code>t</code> of the new line</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>0</td>
+<td>Where round it, in turns; across a sheet from the left edge (0) to nearly 1 at the right. 1 is 0 again</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>0</td>
+<td>1 is the inner side of a <code>revolve</code> with <code>thick</code></td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>16</td>
+<td>Pieces of each line</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>1</td>
+<td>How many lines; <code>i</code> and <code>n</code> tell them apart</td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td>0</td>
+<td>Radius in metres</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>ribs = { op = "project", on = "@bell", count = 40, round = "i / n", along = "mix(0.2, 0.98, t)", thick = 0.001 }
+</code></pre>
+<h3 id="reach">reach</h3>
+<p>Wood that runs from feet to goals and forks on the way. Every goal gets a line, from the nearest foot. For shrubs and clusters.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from</code></td>
+<td>needed</td>
+<td><strong>@</strong> Points: the feet. A line sets out the way its foot faces</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>needed</td>
+<td><strong>@</strong> Points: the goals. A line arrives the way its goal faces</td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td>0.005</td>
+<td>Radius. Knows <code>n</code> (goals still to be fed), <code>p</code> (0 at the tips, 1 at the stoutest foot), <code>level</code>, <code>i</code>, <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td>0.35</td>
+<td>How early lines part, 0 to 1. More parts earlier</td>
+</tr>
+<tr>
+<td><code>crook</code></td>
+<td>0.3</td>
+<td>How crooked they are</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>0.035</td>
+<td>The shortest distance between two places of a line, in metres</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td></td>
+<td>The least height, for example <code>"r"</code> to stay above the ground. Knows <code>r</code> and what <code>thick</code> knows</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>wood = { op = "reach", from = "@feet", to = "@tips", thick = "0.002 * 10 ^ p" }
+</code></pre>
+<h3 id="grow">grow</h3>
+<p>Lines that go on from others step by step, toward the nearest goals, until those are reached. For crowns of trees. The result holds the given lines as well.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from</code></td>
+<td>needed</td>
+<td><strong>@</strong> One or more things with lines. All but the first line must start on another one: make them with <code>from</code> points on it</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>needed</td>
+<td><strong>@</strong> Points: the goals</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>0.3</td>
+<td>Metres of one step</td>
+</tr>
+<tr>
+<td><code>see</code></td>
+<td>10 steps</td>
+<td>A goal draws lines that are nearer than this, in metres</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td>1.7 steps</td>
+<td>A goal is reached at this distance</td>
+</tr>
+<tr>
+<td><code>toward</code></td>
+<td>0</td>
+<td>A vector added to each step's direction (which is about 1 long), such as <code>"0.1 * sky"</code></td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>0</td>
+<td>Share of the upward or downward part that is taken out, 0 to 1. For level tiers</td>
+</tr>
+<tr>
+<td><code>crook</code></td>
+<td>0.2</td>
+<td>How much each step strays</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>1</td>
+<td>A step is only made to places where this is above 0</td>
+</tr>
+<tr>
+<td><code>sprout</code></td>
+<td>1</td>
+<td>Where on the given lines new ones may leave: above 0. Knows their <code>t</code>, <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td>0.01</td>
+<td>Radius. Knows <code>n</code> (ends fed through this place), <code>p</code> (0 at the tips, 1 at the foot), <code>level</code>, <code>t</code>, <code>i</code>, <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>shoulder</code></td>
+<td>0</td>
+<td>A limb is at its foot at least this share as thick as its bearer, though no more than twice its own thickness</td>
+</tr>
+<tr>
+<td><code>ease</code></td>
+<td>0</td>
+<td>The most a line may get thinner, in metres per metre. 0 for no limit</td>
+</tr>
+<tr>
+<td><code>keep</code></td>
+<td>0</td>
+<td>Above 0: given lines stay whole and are not taken over by a stouter side branch</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>toward</code>, <code>flat</code>, <code>crook</code> and <code>where</code> know <code>x</code>, <code>y</code>, <code>z</code> and <code>way</code>. There are at most 220 rounds, and three lines go on from one place.</p>
+<pre><code>branches = { op = "grow", from = "@stem", to = "@light", step = 0.25, sprout = "t &gt; 0.3", thick = "0.004 * 25 ^ p" }
+</code></pre>
+<h3 id="points">points</h3>
+<p>Places to put things or start lines. What it does depends on <code>on</code> and on which other inputs there are.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on</code></td>
+<td></td>
+<td><strong>@</strong> The line, surface or bark to stand on. Without it points stand free</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td></td>
+<td>A table that says where. Free: <code>{ x, y, z }</code>. On something: <code>{ t, a }</code>, and on surfaces <code>side</code>. An entry <code>k</code> is worked out first and the others may use it</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>1</td>
+<td>How many; on lines, how many on each. There <code>v</code> is the length of the line</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>0.1</td>
+<td>On lines: metres to the next one, by <code>t</code> and <code>v</code>. On surfaces and bark: no two are closer than this</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>0</td>
+<td>With <code>spacing</code> on a line: where the first one stands, 0 to 1</td>
+</tr>
+<tr>
+<td><code>apart</code></td>
+<td>0</td>
+<td>Free points only: a radius. Two points keep both radii between them; each tries 60 times, and the last try counts. <code>v</code> is the number of the try, so <code>(1 + 0.02 * v)</code> widens the search</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>1</td>
+<td>Points where this is 0 or less are left out</td>
+</tr>
+<tr>
+<td><code>face</code></td>
+<td></td>
+<td>A direction for them to face, in place of the usual one</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where they stand and how they face</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no <code>on</code></td>
+<td>At <code>at</code>, facing up</td>
+</tr>
+<tr>
+<td>on a line, <code>at</code> with <code>t</code> only (default 1, the end)</td>
+<td>In the middle of the line, facing its upper side. A line of <code>grow</code> gives them its <code>n</code>: the ends fed there</td>
+</tr>
+<tr>
+<td>on a line, a plain <code>sheet</code> or a surface of several lines, <code>at</code> with <code>a</code></td>
+<td>Beside it at its thickness <code>thick</code>, facing outward. <code>a = 0</code> is its upper side</td>
+</tr>
+<tr>
+<td>on a <code>sweep</code> or <code>revolve</code> of one line, or a <code>sheet</code> with <code>columns</code>, <code>at</code> with <code>a</code></td>
+<td>On the surface itself, facing outward. Here <code>a</code> is that of the surface: 0 looks to +Z and 0.25 to +X on an upright one</td>
+</tr>
+<tr>
+<td>on a surface or solid, <code>spacing</code></td>
+<td>Evenly all over it</td>
+</tr>
+<tr>
+<td>on a surface or solid, only <code>count</code></td>
+<td>So many anywhere on it. If it was made of several lines they all stand at the ends of these: use <code>spacing</code></td>
+</tr>
+<tr>
+<td>on the bark of a tree, no <code>at</code></td>
+<td>All over trunk and limbs, by <code>spacing</code> or <code>count</code>. They know <code>t</code>, <code>a</code>, <code>v</code>, <code>r</code>, <code>level</code>, <code>way</code>, <code>nx</code>, <code>ny</code>, <code>nz</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>seats = { op = "points", on = "@stem", count = 9, at = { t = "0.2 + 0.8 * i / n", a = "0.382 * i" } }
+free = { op = "points", count = 20, apart = 0.05, at = { x = "rand(-1, 1)", z = "rand(-1, 1)" } }
+</code></pre>
+<h3 id="voronoi">voronoi</h3>
+<p>Points that share a face among them, as stones do in a wall. The face stands upright in X and Y, with its foot at <code>y = 0</code> and its middle at <code>x = 0</code>, and looks to +Z. <code>copy</code> a group to them: in it X and Z lie in the face, Y points out of the wall, and <code>edge(x, z)</code> is the distance to the edge of its room.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td><code>[1, 1]</code></td>
+<td>Two values: width and height of the face</td>
+</tr>
+<tr>
+<td><code>piece</code></td>
+<td><code>[0.3, 0.2]</code></td>
+<td>Two values: about how wide and high a piece is. Each may use <code>rand</code>, <code>x</code> and <code>y</code></td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>0.01</td>
+<td>Metres between pieces</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>0</td>
+<td>How far each stands out, in metres. Knows <code>x</code>, <code>y</code>, <code>i</code>, <code>rand</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A point's <code>r</code> is the root of the area of its room.</p>
+<pre><code>rooms = { op = "voronoi", size = [2, 1], piece = ["rand(0.2, 0.4)", 0.15] }
+wall = { op = "copy", what = "@brick", at = "@rooms" }
+brick = { op = "solid", low = [-0.4, -0.1, -0.4], high = [0.4, 0.1, 0.4], cell = 0.02, inside = "min(edge(x, z), 0.06 - abs(y))" }
+</code></pre>
+<h2 id="shapes-from-lines">Shapes from lines</h2>
+<h3 id="sweep">sweep</h3>
+<p>Carries a round section, or one of your own, along each line: stems, stalks, trunks, thick leaves.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>needed</td>
+<td><strong>@</strong> The lines</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>the line's <code>thick</code></td>
+<td>Metres, by <code>t</code>, <code>a</code>, <code>v</code>, <code>x</code>, <code>y</code>, <code>z</code>. <code>r</code> is the line's thickness, so <code>"r * (1 + 0.1 * wave(5 * a))"</code> works</td>
+</tr>
+<tr>
+<td><code>sides</code></td>
+<td>12</td>
+<td>Corners round it, at least 3. Knows <code>r</code> at the foot</td>
+</tr>
+<tr>
+<td><code>rings</code></td>
+<td></td>
+<td>Number of rows along it. Without <code>rings</code> and <code>step</code> there is one at each place of the line</td>
+</tr>
+<tr>
+<td><code>pace</code></td>
+<td></td>
+<td>With <code>rings</code>: where row <code>t</code> stands, from 0 to 1. <code>"t ^ 2"</code> crowds them at the foot</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td></td>
+<td>Metres between rows, in place of <code>rings</code></td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td><code>a</code></td>
+<td>Where round it each corner stands, in turns. For twisted or bunched corners</td>
+</tr>
+<tr>
+<td><code>panels</code></td>
+<td><code>[1, 0]</code></td>
+<td>Two values: how many panels round it, each with its own <code>panel</code> (also <code>k</code>) and <code>q</code>, and how long a band is in metres, with its own <code>band</code> and <code>p</code>. The bands also set the rows</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td></td>
+<td>Two values <code>[sideways, upward]</code> in metres, in place of <code>radius</code>. With <code>panels = 2</code> it is a leaf with two sides: <code>k</code> 0 and 1, <code>q</code> across each</td>
+</tr>
+<tr>
+<td><code>dome</code></td>
+<td>0</td>
+<td>Metres at the end that are rounded off</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>0</td>
+<td>Above 0: no lids at the ends</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>0</td>
+<td>Trees only. Above 0: all lines get one common bark. The next inputs belong to it</td>
+</tr>
+<tr>
+<td><code>soft</code></td>
+<td>by thickness</td>
+<td>With <code>join</code>: width in metres of the seam where a limb leaves its bearer; 0 for none. Knows <code>r</code> and <code>level</code> of the limb and the height <code>y</code></td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td>chosen by itself</td>
+<td>With <code>join</code>: up to which height, in metres, trunk and limbs are made as one solid. Two values: a second one makes another such stretch round the lowest limb. <code>y</code> is the height of the lowest limb, <code>r</code> the thickness of the trunk</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <code>join</code>, <code>radius</code> shapes the trunk alone, by <code>y</code>, <code>r</code> and <code>a</code>, and limbs are as thick as their lines. <code>sides</code> above 24 gives the trunk more corners. <code>rings</code>, <code>section</code> and so on do nothing there.</p>
+<pre><code>stalk = { op = "sweep", line = "@stem", radius = "0.006 * (1 - 0.6 * t)", sides = 8 }
+thick_leaf = { op = "sweep", line = "@stem", panels = 2, sides = 8, section = ["0.04 * sin(3.14 * t) * (1 - 2 * q) * (1 - 2 * k)", "0.006 * sin(3.14 * q) * (2 * k - 1)"] }
+</code></pre>
+<h3 id="revolve">revolve</h3>
+<p>Turns an outline round the upright axis: caps, cups, fruit, bells. Only <code>z</code> (distance from the axis) and <code>y</code> of the line count, and each place of the line is a row.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>needed</td>
+<td><strong>@</strong> The outline. Draw it from the axis outward</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>1</td>
+<td>A factor on the distance from the axis, by <code>a</code>, <code>t</code>, <code>r</code> (that distance)</td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td><code>a</code></td>
+<td>Where round it each corner stands, in turns</td>
+</tr>
+<tr>
+<td><code>sides</code></td>
+<td>12</td>
+<td>Corners round it</td>
+</tr>
+<tr>
+<td><code>panels</code></td>
+<td>1</td>
+<td>Panels round it, each with its own <code>panel</code> and <code>q</code></td>
+</tr>
+<tr>
+<td><code>thick</code></td>
+<td></td>
+<td>Metres of wall, to the right of the way the outline runs: below one that runs outward. Below 0 to the other side. <code>side</code> is 1 on the inner surface. Knows <code>t</code> and <code>r</code></td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>0</td>
+<td>Above 0: no lids</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>bell = { op = "revolve", line = "@cap", sides = 24, thick = "0.002 + 0.003 * (1 - t)", radius = "1 + 0.05 * wave(6 * a)" }
+</code></pre>
+<p>A cup or a trumpet, whose outline runs up and outward, needs <code>thick</code> below 0. Then the inside of the cup has <code>side = 1</code>, for a throat of another colour.</p>
+<h3 id="sheet">sheet</h3>
+<p>A thin blade along each line: leaves, petals, scales. It has no thickness. There are three kinds: the plain one has only a middle and two edges; <code>columns</code> gives it a surface that can wave; <code>cuts</code> splits it into strips.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>line</code></td>
+<td>needed</td>
+<td><strong>@</strong> The middle line</td>
+</tr>
+<tr>
+<td><code>left</code>, <code>right</code></td>
+<td>0</td>
+<td>Metres from the line to each edge, by <code>t</code>. With <code>right</code> alone it is a strip on one side of the line (plain kind)</td>
+</tr>
+<tr>
+<td><code>fold</code></td>
+<td>0</td>
+<td>Degrees by which both halves are folded up. Knows <code>t</code>, <code>q</code>, <code>u</code></td>
+</tr>
+<tr>
+<td><code>across</code></td>
+<td></td>
+<td>A direction to spread to, in place of the line's own sides. Plain kind only</td>
+</tr>
+<tr>
+<td><code>back</code></td>
+<td>0</td>
+<td>Above 0: a lower side as well, so many metres below. Not with <code>cuts</code></td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td>4 with <code>cuts</code></td>
+<td>Columns on either side of the line, up to 64, or a list of where they stand from 0 (line) to 1 (edge), such as <code>[0, 0.3, 1]</code>. With a list <code>cuts</code> does nothing</td>
+</tr>
+<tr>
+<td><code>rings</code></td>
+<td>one at each step of the line; 40 with <code>cuts</code></td>
+<td>With <code>columns</code> or <code>cuts</code>: rows along it. A toothed edge needs several for each tooth</td>
+</tr>
+<tr>
+<td><code>pace</code></td>
+<td></td>
+<td>With <code>columns</code>: where row <code>t</code> stands, 0 to 1. For rows right at the teeth</td>
+</tr>
+<tr>
+<td><code>ahead</code></td>
+<td>0</td>
+<td>With <code>columns</code> or <code>cuts</code>: metres by which a place is moved along the line, by <code>t</code>, <code>q</code>, <code>u</code>. For heart-shaped feet and slanting teeth</td>
+</tr>
+<tr>
+<td><code>lift</code></td>
+<td>0</td>
+<td>With <code>columns</code> or <code>cuts</code>: metres upward, by <code>t</code>, <code>q</code>, <code>u</code>. For waves</td>
+</tr>
+<tr>
+<td><code>cuts</code></td>
+<td></td>
+<td>Strips on each side, as in a torn banana leaf. With <code>scan = "oak_leaves"</code> the number of lobes</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>0.5</td>
+<td>How deep it is split, 0 to 1 (0.97 at most). Knows <code>t</code>, <code>side</code>, <code>rand</code></td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>0.1</td>
+<td>How far the splits open, 0 to 1</td>
+</tr>
+<tr>
+<td><code>tips</code></td>
+<td>0</td>
+<td>How much the ends of the strips are rounded, 0 to 1</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>0</td>
+<td>Degrees by which strips hang</td>
+</tr>
+<tr>
+<td><code>scan</code></td>
+<td></td>
+<td>A word: the traced outline of a real leaf. <code>"grass_blades"</code> and <code>"fern_leaflets"</code> follow the line; <code>left</code> and <code>right</code> are then their widest half widths. <code>"oak_leaves"</code> is a whole flat leaf, as long as the first line and as wide as <code>left</code> and <code>right</code> together. They belong to the picture of the same name; see <code>image</code></td>
+</tr>
+<tr>
+<td><code>ear</code></td>
+<td>0</td>
+<td>With a scan that has one: metres that the lobe at its foot stands out</td>
+</tr>
+<tr>
+<td><code>mirror</code></td>
+<td>0</td>
+<td>Above 0: the scan the other way round</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>wavy = { op = "sheet", line = "@stem", left = 0.03, right = 0.03, columns = 4, lift = "0.004 * sin(40 * t) * abs(2 * q - 1)" }
+torn = { op = "sheet", line = "@stem", left = 0.1, right = 0.1, cuts = 7, cut = "rand(0.4, 0.9)", gap = 0.2, droop = 40 }
+</code></pre>
+<h2 id="changing-shapes">Changing shapes</h2>
+<h3 id="bend">bend</h3>
+<p>Lays a thing that stands upright along a line. Its height becomes the way along; what is longer than the line goes on straight.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> A thing that stands on the origin along Y</td>
+</tr>
+<tr>
+<td><code>along</code></td>
+<td>needed</td>
+<td><strong>@</strong> The line; only the first counts</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>bowed = { op = "bend", what = "@stalk", along = "@arch" }
+</code></pre>
+<h3 id="fit">fit</h3>
+<p>Makes lines or points as wide and high as asked. For canes and crowns whose final size is hard to foresee.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> Lines or points, without any surface</td>
+</tr>
+<tr>
+<td><code>wide</code></td>
+<td>as it is</td>
+<td>How far the farthest place is to be from the upright axis, in metres</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td>as it is</td>
+<td>How high the highest place is to be</td>
+</tr>
+<tr>
+<td><code>squeeze</code></td>
+<td><code>[0, no limit]</code></td>
+<td>Two values: the least and most factor outward. Where less would be needed, only the far ends come in</td>
+</tr>
+<tr>
+<td><code>low</code></td>
+<td></td>
+<td>The least height of a line once it has left the ground. Knows <code>t</code>, <code>r</code>, <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td></td>
+<td>A line ends at the first place where this is above 0. Knows the same</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>sized = { op = "fit", what = "@canes", wide = "crown_radius", high = "height", low = "r" }
+</code></pre>
+<h3 id="displace">displace</h3>
+<p>Moves the surface: ribs, bumps, ragged rims.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> The surface, solid or bark. A solid becomes a surface</td>
+</tr>
+<tr>
+<td><code>by</code></td>
+<td>0</td>
+<td>Metres outward. Knows all that the surface knows: <code>t</code>, <code>a</code>, <code>u</code>, <code>v</code>, <code>q</code>, <code>side</code>, <code>r</code>, <code>x</code> to <code>nz</code></td>
+</tr>
+<tr>
+<td><code>along</code></td>
+<td>the way it faces</td>
+<td>A vector to move along, not made 1 long</td>
+</tr>
+<tr>
+<td><code>lift</code></td>
+<td>0</td>
+<td>Metres straight up as well</td>
+</tr>
+</tbody>
+</table></div>
+<p>On bark only <code>by</code> is allowed. Its formula also knows <code>level</code>, and <code>v</code> is metres along the limb. Several <code>displace</code> blocks add up.</p>
+<pre><code>ribbed = { op = "displace", what = "@stalk", by = "0.0006 * wave(3 * a)" }
+</code></pre>
+<h3 id="coat">coat</h3>
+<p>A layer on a surface, closed on all sides: snow, moss, icing. Only the layer; <code>merge</code> it with the thing.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> The thing, with the copies it carries</td>
+</tr>
+<tr>
+<td><code>deep</code></td>
+<td>0.05</td>
+<td>Thickness in metres</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>what faces up</td>
+<td>A share of that thickness, 0 to 1; it thins out toward 0</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>snow = { op = "coat", what = "@stalk", deep = 0.004, where = "smooth(0.2, 0.7, ny)" }
+</code></pre>
+<h2 id="solids">Solids</h2>
+<p>A solid is a grid of cells that know how deep inside they are. It may have holes and overhangs. When it is painted, displaced or shown it becomes a surface that knows only <code>x</code>, <code>y</code>, <code>z</code>, <code>nx</code>, <code>ny</code> and <code>nz</code>. Half the <code>cell</code> takes eight times as long.</p>
+<h3 id="solid">solid</h3>
+<p>A shape from a formula.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inside</code></td>
+<td>0</td>
+<td>Above 0 inside, below 0 outside; best about the metres to the skin. Knows <code>x</code>, <code>y</code>, <code>z</code>. <code>min</code> of two keeps what both have, <code>max</code> joins them, <code>min(a, -1 * b)</code> takes <code>b</code> away</td>
+</tr>
+<tr>
+<td><code>low</code>, <code>high</code></td>
+<td><code>[-1, -1, -1]</code>, <code>[1, 1, 1]</code></td>
+<td>Two corners of the box that is looked at. What reaches beyond is cut off flat</td>
+</tr>
+<tr>
+<td><code>cell</code></td>
+<td>0.05</td>
+<td>Metres. At most 60 million cells</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>egg = { op = "solid", low = [-0.2, -0.3, -0.2], high = [0.2, 0.3, 0.2], cell = 0.01, inside = "0.15 - length(x, 0.7 * y, z)" }
+</code></pre>
+<h3 id="wear">wear</h3>
+<p>Rounds a solid off as weather does: what stands out goes first.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> A solid, not a surface</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td>10</td>
+<td>How long. One step reaches one cell, so a finer grid needs more</td>
+</tr>
+<tr>
+<td><code>soft</code></td>
+<td>1</td>
+<td>How soft it is at each place, 0 to 1. Knows <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>hollows</code></td>
+<td>0.2</td>
+<td>How fast hollows fill up, compared with edges</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>pebble = { op = "wear", what = "@egg", steps = 20, soft = "noise(9 * x, 9 * y, 9 * z)" }
+</code></pre>
+<h3 id="blend">blend</h3>
+<p>Joins solids or closed surfaces into one solid, and cuts others out of it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>of</code></td>
+<td>needed</td>
+<td><strong>@</strong> What is joined, one or several</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td></td>
+<td><strong>@</strong> What is taken away</td>
+</tr>
+<tr>
+<td><code>within</code></td>
+<td></td>
+<td><strong>@</strong> Only what lies inside these is kept</td>
+</tr>
+<tr>
+<td><code>soft</code></td>
+<td>0</td>
+<td>Metres over which they melt together, also at cuts</td>
+</tr>
+<tr>
+<td><code>cell</code></td>
+<td>longest side / 80</td>
+<td>Metres</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>holed = { op = "blend", of = ["@egg", "@pebble"], cut = "@stalk", soft = 0.02 }
+</code></pre>
+<h3 id="fracture">fracture</h3>
+<p>Breaks a solid or closed surface into pieces with flat faces between them. Each piece is a copy with a point in its middle.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> What is broken</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>longest side / 4</td>
+<td>About how large pieces are, in metres; three numbers for each direction. At most 4000 pieces</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>0</td>
+<td>Metres between them</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td></td>
+<td><strong>@</strong> Points: one piece round each, in place of <code>size</code></td>
+</tr>
+<tr>
+<td><code>cell</code></td>
+<td>longest side / 80</td>
+<td>Metres</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>shards = { op = "fracture", what = "@egg", size = [0.1, 0.3, 0.1], gap = 0.005 }
+</code></pre>
+<h3 id="settle">settle</h3>
+<p>Lets copies fall one after the other, the lowest first, until they rest on the ground (<code>y = 0</code>), on something, or on each other.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> A thing with copies, from <code>copy</code> or <code>fracture</code></td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td></td>
+<td><strong>@</strong> What they fall on, besides the ground</td>
+</tr>
+<tr>
+<td><code>sink</code></td>
+<td>0</td>
+<td>Metres that each sinks in afterwards. Knows <code>i</code>, <code>x</code>, <code>y</code>, <code>z</code>, <code>rand</code></td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>1</td>
+<td>0: they fall straight down and do not tip or slide</td>
+</tr>
+<tr>
+<td><code>grip</code></td>
+<td>0.6</td>
+<td>How steep a slope must be before they slide on it</td>
+</tr>
+<tr>
+<td><code>cell</code></td>
+<td>mean width / 16</td>
+<td>How finely they feel each other, in metres</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>heap = { op = "settle", what = "@shards", grip = 0.8 }
+</code></pre>
+<h2 id="arranging-and-finishing">Arranging and finishing</h2>
+<h3 id="copy">copy</h3>
+<p>Puts things at points. If <code>what</code> is a group, <code>copy</code> runs it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> The thing or group, or several to <code>pick</code> from</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>needed</td>
+<td><strong>@</strong> Points</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>1</td>
+<td>A factor. Three numbers stretch it along its own X, Y and Z, but only with <code>fuse</code> or on a tree; elsewhere the first counts for all</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td>0</td>
+<td>Degrees round its own Y, the way the point faces. First</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>0</td>
+<td>Degrees that Y then leans toward its own Z. On a point of a line, Z runs along the line</td>
+</tr>
+<tr>
+<td><code>roll</code></td>
+<td>0</td>
+<td>Degrees round its own Z after that</td>
+</tr>
+<tr>
+<td><code>upright</code></td>
+<td>0</td>
+<td>Share by which it is then turned toward the sky, 0 to 1</td>
+</tr>
+<tr>
+<td><code>spin</code></td>
+<td>0</td>
+<td>Degrees round its own Y at last</td>
+</tr>
+<tr>
+<td><code>frame</code></td>
+<td>the way the point faces</td>
+<td>A direction for its Y to start from, such as <code>"way"</code></td>
+</tr>
+<tr>
+<td><code>sink</code></td>
+<td>0</td>
+<td>Metres that it is pushed back against the way the point faces. Below 0 outward</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>1</td>
+<td>No copy at points where this is 0 or less</td>
+</tr>
+<tr>
+<td><code>pick</code></td>
+<td>0</td>
+<td>Which of several in <code>what</code>, from 0: <code>"floor(rand(0, 3))"</code></td>
+</tr>
+<tr>
+<td><code>with</code></td>
+<td></td>
+<td>A table of values handed to the group: <code>{ stage = "rand(0, 1)", k_ = "i" }</code>. They win over values of the same name in the group, which are then only defaults</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>see below</td>
+<td>How many different pieces are made for copies that are handed the same values, 1 to 64</td>
+</tr>
+<tr>
+<td><code>apart</code></td>
+<td></td>
+<td>Two values <code>[reach, share]</code>: <code>reach</code> is how large one is in metres, and at a <code>share</code> of 1 they just touch. Copies without room draw again up to ten times, then stay away. Holds between all copies of that name in the plant</td>
+</tr>
+<tr>
+<td><code>plumb</code></td>
+<td>0</td>
+<td>Above 0: hangs straight however its bearer leans. <code>frame</code> then counts as seen from the whole plant, so down is <code>[0, -1, 0]</code>: <code>frame = [0, -1, 0], plumb = true</code> for a pod or catkin that is drawn along +Y</td>
+</tr>
+<tr>
+<td><code>tint</code></td>
+<td>0</td>
+<td>-1 to 1: from a little darker and cooler to lighter and warmer</td>
+</tr>
+<tr>
+<td><code>fuse</code></td>
+<td>0</td>
+<td>Above 0: becomes part of the surface that carries it. For many tiny things. On bark it sits on the finished bark</td>
+</tr>
+</tbody>
+</table></div>
+<p>All formulas know what the point knows: <code>i</code>, <code>n</code>, <code>t</code>, <code>a</code>, <code>v</code>, <code>r</code>, <code>x</code>, <code>y</code>, <code>z</code>, <code>rand</code>.</p>
+<p><strong>How many different ones?</strong> With neither <code>with</code> nor <code>variants</code> all copies are the same piece, whatever <code>draw</code> stands in the group. With <code>with</code> alone every copy is made on its own. <code>variants = 5</code> makes five to choose from, for each set of handed values. Pieces are stored once and placed often, so use it for all that is many. A group that uses <code>sky</code> is only right for every copy if each has its own piece: give <code>with</code>, not <code>variants</code>.</p>
+<p><strong>Leaves on a stem.</strong> With points round a line, <code>turn = 180, lean = L - 90</code> leans a leaf <code>L</code> degrees from the way the stem runs, with its upper side toward the tip.</p>
+<p>A group may copy itself, for limbs on limbs, if something ends it: hand in <code>deep = "deep + 1"</code> and let a <code>count</code> become 0. Twelve deep is the limit.</p>
+<pre><code>leaves = { op = "copy", what = "@foil", at = "@seats", turn = 180, lean = -40, size = "rand(0.8, 1.1)", variants = 4 }
+</code></pre>
+<h3 id="merge">merge</h3>
+<p>Several things as one.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>of</code></td>
+<td>needed</td>
+<td><strong>@</strong> One or several</td>
+</tr>
+<tr>
+<td><code>fuse</code></td>
+<td>0</td>
+<td>Above 0: copies become part of one surface too. <code>paint</code> and <code>displace</code> need that, for they leave copies alone</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>both = { op = "merge", of = ["@stalk", "@leaves"] }
+</code></pre>
+<h3 id="part">part</h3>
+<p>Says what a thing is called and how it moves.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td>needed</td>
+<td><strong>@</strong> The thing</td>
+</tr>
+<tr>
+<td><code>called</code></td>
+<td>the block's name</td>
+<td>A word: its name in the export. Or a list of words to <code>pick</code> from. On lines for the bark of a tree some have a meaning: <code>"dead"</code> dead wood, <code>"root"</code> a root, <code>"wall"</code> a root that stands as an upright wall, <code>"limb"</code> a limb although it goes into the ground, as a stilt does</td>
+</tr>
+<tr>
+<td><code>pick</code></td>
+<td>0</td>
+<td>Which word of the list, from 0</td>
+</tr>
+<tr>
+<td><code>still</code></td>
+<td>0</td>
+<td>Above 0: it does not bend in the wind, nor does what it carries</td>
+</tr>
+<tr>
+<td><code>limbs</code></td>
+<td>0</td>
+<td>Above 0: each line of the swept surface sways on its own, as the canes of a shrub do</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>canes_ = { op = "part", what = "@stalk", called = "stems", limbs = true }
+</code></pre>
+<h3 id="paint">paint</h3>
+<p>Colour, material and pictures. It has three uses:</p>
+<ol>
+<li><strong>Colour on the corners</strong> of a surface: <code>colour</code> and <code>to</code>. The colour is as fine as the surface has corners.</li>
+<li><strong>A picture that repeats</strong>, painted from formulas over a square: <code>tile</code>, usually in a group of its own without <code>what</code>. Nothing needs to refer to it. A plant has one for each material; the first in the alphabet counts. Without one you get a plain one.</li>
+<li><strong>A picture of its own for the whole wooden surface</strong>, which does not repeat: <code>picture = true</code> with <code>what</code>. For rocks and logs.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td></td>
+<td><strong>@</strong> The surface. Not needed for a picture that repeats</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>as it was; sheets start as leaf, all else as wood</td>
+<td>A word: <code>"wood"</code>, <code>"leaf"</code> (light passes through) or <code>"flesh"</code> (petals, fruit, spines, mushrooms)</td>
+</tr>
+<tr>
+<td><code>colour</code></td>
+<td>corners as they were; in pictures 0.5</td>
+<td>On corners it knows all that the surface knows. In a picture that repeats only <code>u</code> and <code>v</code> have a value, in a <code>picture</code> only <code>x</code>, <code>y</code>, <code>z</code>, <code>nx</code>, <code>ny</code>, <code>nz</code></td>
+</tr>
+<tr>
+<td><code>uv</code></td>
+<td></td>
+<td>Two values: where on the picture each corner lies, 0 to 1 across and up. A sweep starts with <code>a</code> and the same scale along, a sheet with the leaf from edge to edge and foot to tip</td>
+</tr>
+<tr>
+<td><code>tile</code></td>
+<td>0</td>
+<td>Above 0: a picture that repeats, so many metres wide. <code>u</code> and <code>v</code> run from 0 to this number. With a <code>what</code> that has no <code>uv</code>, the picture is also laid on it at this size from the side each face looks to. For bark use the same number as <code>tile</code> in <code>[bark]</code>, for leaves and flesh 1</td>
+</tr>
+<tr>
+<td><code>picture</code></td>
+<td>0</td>
+<td><code>true</code> for use 3. Wood only</td>
+</tr>
+<tr>
+<td><code>relief</code></td>
+<td>0</td>
+<td>In pictures: metres that a spot stands out. It makes light and shade, not shape</td>
+</tr>
+<tr>
+<td><code>rough</code></td>
+<td>from the recipe</td>
+<td>In pictures: 0.05 to 1. Low shines</td>
+</tr>
+<tr>
+<td><code>through</code></td>
+<td>0.75</td>
+<td>In pictures of leaves and flesh: how much light passes, 0 to 1</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>from <code>relief</code></td>
+<td>In pictures: how much of the sky a spot sees, 0 to 1. Low for furrows</td>
+</tr>
+<tr>
+<td><code>slope</code></td>
+<td>from <code>relief</code></td>
+<td>In pictures: which way a spot faces, <code>(across, up, out)</code>, such as an <code>image</code> with <code>give = "slope"</code></td>
+</tr>
+<tr>
+<td><code>tint</code></td>
+<td>1</td>
+<td>With <code>tile</code> or <code>picture</code> together with <code>what</code> and <code>colour</code>: a factor on the corners, for what differs from piece to piece</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>0</td>
+<td>Above 0: plane faces with sharp edges</td>
+</tr>
+</tbody>
+</table></div>
+<p>Good to know:</p>
+<ul>
+<li><strong>Corners and picture are multiplied.</strong> What you see is the picture times the corner's colour, divided by <code>base</code> on wood, by <code>leaf</code> on leaves and by 0.5 on flesh. So a leaf whose corners are <code>leaf</code> shows the picture as painted, and the picture of flesh should be a grey round 0.5.</li>
+<li><strong>Leaves must be copied.</strong> A surface painted <code>"leaf"</code> that lies in the <code>out</code> of the plant itself, and carries nothing, is drawn with the picture of the wood. Put it in a group and <code>copy</code> it to a point.</li>
+<li><strong>On the bark of a tree</strong> only <code>colour</code> counts. It knows <code>a</code>, <code>v</code>, <code>t</code>, <code>r</code>, <code>level</code>, <code>y</code> and <code>q</code>. The picture of the bark lies over it.</li>
+<li>
+<p>Patterns in a picture repeat with it by themselves. A formula that uses <code>u</code> or <code>v</code> in other ways must come out alike at both edges. The picture of the wood may be moved sideways, unless <code>slope</code> is given.</p>
+<p>green = { op = "paint", what = "@stalk", to = "leaf", colour = "leaf * mix(1.4, 1, t)" }</p>
+</li>
+</ul>
+<h2 id="values">Values</h2>
+<p>These six blocks make a value that may differ from place to place. Use them by name in any formula, without <code>@</code>: <code>spots = { op = "pattern", frequency = 9 }</code>, then <code>colour = "base * spots"</code>. They take no <code>when</code>. Inputs marked "a word" take one of the listed words and no formula.</p>
+<h3 id="pattern">pattern</h3>
+<p>The patterns of the formulas, with their own inputs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><code>"noise"</code></td>
+<td>A word: <code>"noise"</code>, <code>"ridged"</code>, <code>"ring"</code>, <code>"cells"</code>, <code>"hull"</code>, <code>"hash"</code>, <code>"flakes"</code>. See the functions of the same names</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td><code>[x, y, z]</code></td>
+<td>The place that is asked: three values or one vector. In a picture <code>["u", "v", 0]</code>; for <code>"ring"</code> <code>["a", along, lumps]</code></td>
+</tr>
+<tr>
+<td><code>frequency</code></td>
+<td>1</td>
+<td>Factor on the place, one or three numbers. More is finer</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>0</td>
+<td>Added after that</td>
+</tr>
+<tr>
+<td><code>faces</code></td>
+<td>12</td>
+<td>For <code>"hull"</code>: how many flat faces</td>
+</tr>
+<tr>
+<td><code>give</code></td>
+<td><code>"middle"</code>; for cells and flakes <code>"all"</code></td>
+<td>A word: <code>"middle"</code> or <code>"height"</code> the first part, <code>"border"</code> or <code>"rim"</code> the second, <code>"number"</code> the third, <code>"all"</code> all three</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td></td>
+<td>Two values that become 0 and 1, softly. The second may be the smaller</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cells are always in space here. For flat ones use <code>cells(x, y)</code>.</p>
+<pre><code>crack = { op = "pattern", kind = "cells", frequency = 4, give = "border", fit = [0.08, 0.02] }
+</code></pre>
+<h3 id="measure">measure</h3>
+<p>Asks the place itself, or how it lies to another thing.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>what</code></td>
+<td><code>"height"</code></td>
+<td>A word, see below</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td></td>
+<td><strong>@</strong> The other thing; needed for the last three words</td>
+</tr>
+<tr>
+<td><code>within</code></td>
+<td>0.1</td>
+<td>For <code>"hollow"</code>: how wide a hollow counts, in metres</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td></td>
+<td>Two values that become 0 and 1, softly</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"height"</code>, <code>"up"</code>, <code>"along"</code>, <code>"length"</code>, <code>"round"</code>, <code>"radius"</code>, <code>"number"</code></td>
+<td><code>y</code>, <code>ny</code>, <code>t</code>, <code>v</code>, <code>a</code>, <code>r</code>, <code>i</code></td>
+</tr>
+<tr>
+<td><code>"distance"</code></td>
+<td>Metres to the thing: below 0 inside a solid. For lines, points and surfaces it is to the nearest place or corner</td>
+</tr>
+<tr>
+<td><code>"hollow"</code></td>
+<td>0 on open ground to 1 in a narrow crack. <code>to</code> must be a solid, best the one that is painted</td>
+</tr>
+<tr>
+<td><code>"inside"</code></td>
+<td>How many closed surfaces of the thing lie round the place</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>dirt = { op = "measure", what = "hollow", to = "@pebble", within = 0.05 }
+</code></pre>
+<h3 id="image">image</h3>
+<p>A scanned picture that comes with the program. It is 1 wide and 1 high and repeats.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>of</code></td>
+<td>needed</td>
+<td>A word: <code>"oak_bark"</code>, <code>"spruce_bark"</code>, <code>"saguaro_skin"</code>, <code>"oak_leaves"</code>, <code>"grass_blades"</code>, <code>"fern_leaflets"</code>, <code>"fly_agaric"</code></td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td><code>[u, v, 0]</code></td>
+<td>Where on it: across and up</td>
+</tr>
+<tr>
+<td><code>give</code></td>
+<td><code>"colour"</code></td>
+<td>A word: <code>"colour"</code>, <code>"slope"</code> (for the <code>slope</code> of <code>paint</code>) or <code>"height"</code> (0 to 1; only the two barks and <code>"saguaro_skin"</code> have it)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>photo = { op = "image", of = "oak_bark", at = ["2 * u", "2 * v", 0] }
+</code></pre>
+<h3 id="ramp">ramp</h3>
+<p>Values at places, and what lies between them. For outlines, colours along a leaf, seasons.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>by</code></td>
+<td><code>t</code></td>
+<td>What it goes by</td>
+</tr>
+<tr>
+<td><code>keys</code></td>
+<td>needed</td>
+<td>A list of pairs <code>[place, value]</code>, places rising and plain numbers. A value may be a formula or a colour. Before the first and after the last it stays level</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td><code>"eased"</code></td>
+<td>A word: <code>"eased"</code> is level at each value, <code>"curve"</code> one smooth curve that never goes beyond a value, <code>"straight"</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>[[0, 1], [1, 3]]</code> in place of a number is a ramp along <code>t</code>, eased.</p>
+<pre><code>outline = { op = "ramp", join = "curve", keys = [[0, 0.1], [0.3, 1], [1, 0]] }
+</code></pre>
+<h3 id="random">random</h3>
+<p>A random number.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>low</code>, <code>high</code></td>
+<td>0, 1</td>
+<td>The two ends</td>
+</tr>
+<tr>
+<td><code>per</code></td>
+<td><code>"copy"</code></td>
+<td>A word: <code>"copy"</code> is <code>rand</code>, another for each element; <code>"group"</code> is <code>draw</code>, one for each run of the group</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>grown = { op = "random", low = 0.7, high = 1.2 }
+</code></pre>
+<h3 id="mix">mix</h3>
+<p>Goes from one value to another.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code>, <code>b</code></td>
+<td>0, 1</td>
+<td>The two values, numbers or colours</td>
+</tr>
+<tr>
+<td><code>by</code></td>
+<td>0.5</td>
+<td>0 gives <code>a</code>, 1 gives <code>b</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>ripe = { op = "mix", a = "leaf", b = "accent", by = "smooth(0.4, 0.9, t)" }
+</code></pre>
+<h2 id="complete-examples">Complete examples</h2>
+<p>Each is a whole <code>[nodes]</code>, to put in place of that of a recipe made with <code>sylva new</code>. The first line says which <code>solver</code> it was drawn with. Take out names in <code>[individuals]</code> that the graph does not use.</p>
+<p><strong>Leaf with a toothed outline</strong> (<code>herbaceous</code>). The teeth are a saw, <code>fract(teeth * t)</code>, that takes off up to a quarter of the width. <code>rings</code> has eight rows for each tooth.</p>
+<pre><code class="language-toml">[nodes]
+one = { op = &quot;points&quot; }
+out = { op = &quot;copy&quot;, what = &quot;@foil&quot;, at = &quot;@one&quot;, turn = 180 }
+
+[nodes.foil]
+long = 0.12
+wide = 0.035          # half the width
+teeth = 9             # on each side
+mid = { op = &quot;line&quot;, length = &quot;long&quot;, rise = &quot;85 - 45 * t&quot; }
+shape = { op = &quot;ramp&quot;, keys = [[0, 0], [0.35, 1], [0.7, 0.6], [1, 0]], join = &quot;curve&quot; }
+half_ = &quot;wide * shape * (1 - 0.25 * fract(teeth * t))&quot;
+blade = { op = &quot;sheet&quot;, line = &quot;@mid&quot;, left = &quot;half_&quot;, right = &quot;half_&quot;, columns = 3, rings = 72, fold = 15 }
+out = { op = &quot;paint&quot;, what = &quot;@blade&quot;, to = &quot;leaf&quot;, colour = &quot;leaf * mix(1.5, 1, smooth(0, 0.15, abs(2 * q - 1)))&quot; }
+</code></pre>
+<p><strong>Twig with leaves</strong> (<code>herbaceous</code>, <code>height = 0.3</code>). 0.382 of a turn from leaf to leaf is how most plants do it.</p>
+<pre><code class="language-toml">[nodes]
+line_ = { op = &quot;line&quot;, length = &quot;height&quot;, rise = &quot;80 - 30 * t&quot;, thick = &quot;0.003 * (1 - 0.7 * t)&quot; }
+rod = { op = &quot;sweep&quot;, line = &quot;@line_&quot;, sides = 6 }
+wood = { op = &quot;paint&quot;, what = &quot;@rod&quot;, to = &quot;wood&quot;, colour = &quot;base&quot; }
+places = { op = &quot;points&quot;, on = &quot;@line_&quot;, count = 12, at = { t = &quot;0.15 + 0.85 * i / (n - 1)&quot;, a = &quot;0.382 * i&quot; } }
+leaves = { op = &quot;copy&quot;, what = &quot;@foil&quot;, at = &quot;@places&quot;, turn = 180, lean = -40, upright = 0.2, size = &quot;rand(0.8, 1.1) * (1 - 0.4 * t)&quot;, variants = 4 }
+out = { op = &quot;merge&quot;, of = [&quot;@wood&quot;, &quot;@leaves&quot;] }
+
+[nodes.foil]
+long = &quot;draw(0.06, 0.075)&quot;
+mid = { op = &quot;line&quot;, length = &quot;long&quot;, rise = &quot;90 - 45 * t&quot;, steps = 12 }
+half_ = &quot;0.28 * long * sin(3.1416 * t) ^ 0.8&quot;
+blade = { op = &quot;sheet&quot;, line = &quot;@mid&quot;, left = &quot;half_&quot;, right = &quot;half_&quot;, fold = 12 }
+out = { op = &quot;paint&quot;, what = &quot;@blade&quot;, to = &quot;leaf&quot;, colour = &quot;leaf * draw(0.85, 1.15)&quot; }
+</code></pre>
+<p><strong>Bark with relief and painted colour</strong> (<code>decurrent</code>, <code>height = 6</code>, <code>trunk_radius = 0.18</code>). One value, <code>ridge</code>, moves the bark and colours it, so that furrows are dark.</p>
+<pre><code class="language-toml">[nodes]
+stem = { op = &quot;line&quot;, length = &quot;height&quot;, rise = 90, steps = 24, thick = &quot;trunk_radius * (1 - 0.9 * t)&quot;, shift = &quot;rgb(0.02 * sin(5 * t), 0, 0) * height&quot; }
+limbs_at = { op = &quot;points&quot;, on = &quot;@stem&quot;, count = 9, at = { t = &quot;0.35 + 0.6 * i / n&quot;, a = &quot;0.382 * i&quot; } }
+limbs = { op = &quot;line&quot;, from = &quot;@limbs_at&quot;, way = &quot;rgb(nx, 0.5 + t, nz)&quot;, length = &quot;0.4 * height * (1.2 - p)&quot;, thick = &quot;0.45 * r * (1 - 0.85 * t)&quot; }
+wood = { op = &quot;merge&quot;, of = [&quot;@stem&quot;, &quot;@limbs&quot;] }
+skin = { op = &quot;sweep&quot;, line = &quot;@wood&quot;, join = true, radius = &quot;r * (1 + 0.5 * exp(-y / 0.3))&quot;, soft = &quot;0.5 * r&quot; }
+ridge = &quot;ridged(14 * a, 1.2 * v) * smooth(0.02, 0.08, r)&quot;
+raised = { op = &quot;displace&quot;, what = &quot;@skin&quot;, by = &quot;0.12 * r * (ridge - 0.5)&quot; }
+out = { op = &quot;paint&quot;, what = &quot;@raised&quot;, colour = &quot;mix(crevice, base, smooth(0.2, 0.6, ridge)) * (0.8 + 0.4 * noise(3 * x, 3 * y, 3 * z))&quot; }
+</code></pre>
+<p><strong>A picture of bark that repeats.</strong> Put it below the graph above, or below any other whose wood should wear it.</p>
+<pre><code class="language-toml">[nodes.bark_picture]
+bent = &quot;u + 0.06 * (noise(3 * u, 3 * v) - 0.5)&quot;
+plates = &quot;cells(9 * bent, 3 * v, 0, 3)&quot;
+high = &quot;smooth(0.02, 0.25, plates.y) * (0.75 + 0.25 * noise(30 * u, 20 * v))&quot;
+
+[nodes.bark_picture.out]
+op = &quot;paint&quot;
+tile = 1
+colour = &quot;mix(crevice, base * (0.8 + 0.4 * plates.z), high)&quot;
+relief = &quot;0.015 * (high - 0.5)&quot;
+rough = &quot;0.95 - 0.1 * high&quot;
+</code></pre>
+<p><strong>A picture of a leaf that repeats.</strong> <code>u</code> runs across the leaf, with the middle at 0.5, and <code>v</code> from foot to tip. Put it below the graph of the leaf or the twig.</p>
+<pre><code class="language-toml">[nodes.leaf_picture]
+side_ = &quot;abs(2 * u - 1)&quot;
+veins = &quot;smooth(0.75, 0.95, abs(2 * fract(8 * (v - 0.35 * side_)) - 1))&quot;
+middle = &quot;1 - smooth(0.02, 0.06, side_)&quot;
+vein = &quot;max(middle, 0.6 * veins)&quot;
+
+[nodes.leaf_picture.out]
+op = &quot;paint&quot;
+to = &quot;leaf&quot;
+tile = 1
+colour = &quot;leaf * mix(0.9 + 0.2 * noise(6 * u, 6 * v), rgb(1.7, 1.6, 1.5), vein)&quot;
+relief = &quot;-0.004 * vein&quot;
+rough = 0.5
+through = &quot;0.8 - 0.4 * vein&quot;
+open = 1
+</code></pre>
+<p><strong>Flower of petals</strong> (<code>herbaceous</code>, <code>height = 0.3</code>). Points without <code>at</code> all stand at the origin; <code>turn</code> spreads the petals and <code>lean</code> opens them.</p>
+<pre><code class="language-toml">[nodes]
+stalk = { op = &quot;line&quot;, length = &quot;height&quot;, rise = 90, thick = 0.002 }
+green = { op = &quot;sweep&quot;, line = &quot;@stalk&quot;, sides = 6 }
+stem = { op = &quot;paint&quot;, what = &quot;@green&quot;, to = &quot;leaf&quot;, colour = &quot;1.3 * leaf&quot; }
+top = { op = &quot;points&quot;, on = &quot;@stalk&quot;, at = { t = 1 }, face = &quot;sky - 0.6 * north&quot; }
+head = { op = &quot;copy&quot;, what = &quot;@bloom&quot;, at = &quot;@top&quot; }
+out = { op = &quot;merge&quot;, of = [&quot;@stem&quot;, &quot;@head&quot;] }
+
+[nodes.bloom]
+many = 8
+ring_ = { op = &quot;points&quot;, count = &quot;many&quot; }
+petals = { op = &quot;copy&quot;, what = &quot;@petal&quot;, at = &quot;@ring_&quot;, turn = &quot;360 * i / n + rand(-4, 4)&quot;, lean = &quot;60 + rand(-6, 6)&quot;, variants = 3 }
+dome = { op = &quot;curve&quot;, through = [[0, 0, 0], [0, 0.002, 0.007], [0, 0.007, 0.005], [0, 0.009, 0]], steps = 10 }
+ball = { op = &quot;revolve&quot;, line = &quot;@dome&quot;, sides = 16 }
+eye = { op = &quot;paint&quot;, what = &quot;@ball&quot;, to = &quot;flesh&quot;, colour = &quot;rgb(0.6, 0.35, 0.03) * (0.7 + 0.6 * hash(40 * a, 40 * t))&quot; }
+out = { op = &quot;merge&quot;, of = [&quot;@petals&quot;, &quot;@eye&quot;] }
+
+[nodes.petal]
+long = &quot;draw(0.032, 0.036)&quot;
+mid = { op = &quot;line&quot;, length = &quot;long&quot;, rise = &quot;100 - 40 * t&quot;, steps = 10 }
+half_ = &quot;0.011 * sin(3.1416 * t ^ 1.4) ^ 0.7 + 0.001&quot;
+blade = { op = &quot;sheet&quot;, line = &quot;@mid&quot;, left = &quot;half_&quot;, right = &quot;half_&quot;, columns = 2, fold = 10 }
+out = { op = &quot;paint&quot;, what = &quot;@blade&quot;, to = &quot;flesh&quot;, colour = &quot;mix(rgb(0.75, 0.6, 0.2), accent, smooth(0.05, 0.4, t))&quot; }
+</code></pre>
+<p><strong>Rock from a solid</strong> (<code>prop</code>). A stone with 14 flat faces, a little lumpy, worn, with moss on what faces up.</p>
+<pre><code class="language-toml">[nodes]
+block = { op = &quot;solid&quot;, low = [-0.6, -0.1, -0.5], high = [0.6, 0.8, 0.5], cell = 0.02, inside = &quot;hull(x, y - 0.3, z / 0.8, 14) + 0.05 * (noise(4 * x, 4 * y, 4 * z) - 0.5)&quot; }
+stone = { op = &quot;wear&quot;, what = &quot;@block&quot;, steps = 6 }
+moss = &quot;smooth(0.5, 0.8, ny + 0.6 * (noise(5 * x, 5 * y, 5 * z) - 0.5))&quot;
+grain = &quot;noise(60 * x, 60 * y, 60 * z)&quot;
+out = { op = &quot;paint&quot;, what = &quot;@stone&quot;, picture = true, colour = &quot;mix(rgb(0.2, 0.19, 0.17) * (0.7 + 0.6 * grain), rgb(0.04, 0.07, 0.015), moss)&quot;, relief = &quot;0.004 * (grain - 0.5) + 0.01 * moss&quot;, rough = 0.9 }
+</code></pre></article></div><footer><div class="in"><span>Sylva 1.4.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

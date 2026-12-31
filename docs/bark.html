@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make a bark | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css?974a128a"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="photo.html">Match a photo</a><a href="leaf.html">Make a leaf</a><a href="bark.html" aria-current=page>Make a bark</a><div class="toc"><a href="#the-picture">The picture</a><a href="#one-of-your-own">One of your own</a><a href="#the-big-relief">The big relief</a><a href="#typical-mistakes">Typical mistakes</a></div><a href="looks.html">Art styles</a><a href="blocks.html">Every block</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="making-a-bark">Making a bark</h1>
+<p>Bark has three parts. Set them in this order.</p>
+<ol>
+<li><strong>Its picture</strong>, <code>[nodes.bark_picture]</code>: a tile that repeats over trunk and limbs, with cracks, plates and flakes. It decides what kind of bark it is.</li>
+<li><strong>Its colours</strong>, <code>[bark] base_color</code>, <code>crevice_color</code>, <code>upper_color</code>: the ridges, the cracks, and the young wood higher up.</li>
+<li><strong>Its big relief</strong>, <code>[nodes.bark]</code>: buttresses, bulges, furrows that are deep enough to show in the outline.</li>
+</ol>
+<p>Look at it with <code>sylva watch my_tree.toml --once --view bark_0.5m</code> and <code>--view bark_3m</code>, and beside a photo with <code>sylva compare my_tree.toml bark.jpg --view bark_0.5m</code>.</p>
+<h2 id="the-picture">The picture</h2>
+<p>Start from the ready-made one that is most like the photo:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>furrowed_bark</code></td>
+<td>thick ridges between furrows that wander and join: old oak, ash, black locust</td>
+</tr>
+<tr>
+<td><code>plated_bark</code></td>
+<td>upright plates with chipped edges, reddish where flakes dropped: pine</td>
+</tr>
+<tr>
+<td><code>scaly_bark</code></td>
+<td>thin papery scales that lap over one another: spruce</td>
+</tr>
+<tr>
+<td><code>braided_bark</code></td>
+<td>upright ridges braided with each other: willow, tulip tree</td>
+</tr>
+<tr>
+<td><code>shredded_bark</code>, <code>stringy_bark</code></td>
+<td>long strips and threads: cedar, juniper, some eucalypts</td>
+</tr>
+<tr>
+<td><code>papery_bark</code></td>
+<td>a smooth white sheet with short dark marks: birch</td>
+</tr>
+<tr>
+<td><code>patchy_bark</code></td>
+<td>plates that drop off and leave pale spots: plane, lacebark</td>
+</tr>
+<tr>
+<td><code>smooth_bark</code></td>
+<td>smooth with soft blotches and pores: beech, young trees, shrubs</td>
+</tr>
+<tr>
+<td><code>fibrous_bark</code></td>
+<td>bare palm wood</td>
+</tr>
+<tr>
+<td><code>green_stem</code></td>
+<td>herbs and green shoots</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-toml">[nodes.bark_picture]
+shared = &quot;plated_bark&quot;
+</code></pre>
+<p><code>sylva shared plated_bark</code> prints it. Any of its named values, and any input of its <code>out</code>, can be written again below <code>shared</code> and then counts instead:</p>
+<pre><code class="language-toml">[nodes.bark_picture]
+shared = &quot;plated_bark&quot;
+plates = &quot;cells(9 * bent_u, 3 * bent_v, 0, 2.33)&quot;     # larger, taller plates
+fresh = 0                                             # no red where flakes dropped
+
+[nodes.bark_picture.out]
+relief = &quot;0.03 * (high - 0.5)&quot;                        # metres: half as deep again
+</code></pre>
+<p><code>[bark] tile</code> is how many metres one picture covers. If the pattern has the right form but the wrong size, change only that one: at half the number everything in it is half as large. Leave <code>tile = 1</code> in the picture's <code>out</code> as it is; that one only says over which square its formulas run.</p>
+<h2 id="one-of-your-own">One of your own</h2>
+<p>A picture is a <code>paint</code> without <code>what</code>, with formulas over a square <code>u v</code> from 0 to 1. It repeats without a seam by itself.</p>
+<pre><code class="language-toml">[nodes.bark_picture]
+bent_u = &quot;u + 0.06 * (noise(6 * u, 5 * v) - 0.5) + 0.03 * (noise(24 * u, 16 * v) - 0.5)&quot;
+bent_v = &quot;v + 0.06 * (noise(7 * u, 6 * v) - 0.5)&quot;
+crack = &quot;cells(16 * bent_u, 6 * bent_v).y&quot;            # how far the edge of a plate is: 0 on it
+ridge = &quot;smooth(0.02, 0.25, crack)&quot;                   # 0 in the crack, 1 on the plate
+grain = &quot;noise(80 * u, 20 * v)&quot;
+
+[nodes.bark_picture.out]
+op = &quot;paint&quot;
+tile = 1
+colour = &quot;mix(crevice, base * (0.8 + 0.4 * grain), ridge)&quot;
+relief = &quot;0.012 * ridge + 0.002 * grain&quot;              # metres
+rough = &quot;0.9 - 0.1 * ridge&quot;
+open = &quot;0.3 + 0.7 * ridge&quot;                            # cracks see less sky, so they are darker
+</code></pre>
+<ul>
+<li>More cells across than up (<code>16 * bent_u, 6 * bent_v</code>) makes tall plates; the other way round makes plates that lie.</li>
+<li><code>bent_u</code> and <code>bent_v</code> are the square, bent a little by <code>noise</code>. Without that every crack is a straight line.</li>
+<li>Use the names <code>base</code>, <code>crevice</code> and <code>upper_bark</code> for colours, so that <code>[bark]</code> still sets them.</li>
+<li>Let colour, <code>rough</code>, <code>open</code> and <code>relief</code> read the same value. That is what makes it look like one material.</li>
+</ul>
+<h2 id="the-big-relief">The big relief</h2>
+<p>In most trees <code>[nodes.bark]</code> starts with <code>swell</code>, a relief round the trunk, and <code>crag</code>, that of its foot. In <code>radius</code> stands how the trunk widens towards the ground. Formulas there may use <code>a</code> (round the limb, 0 to 1), <code>v</code> (along it),
+<code>y</code> (height in metres), <code>r</code> (its thickness) and <code>level</code> (0 is the trunk). <code>wave(5 * a)</code> makes five ribs. <code>sylva recipe giant_sequoia</code> has deep furrows and <code>sylva recipe twisted_hollow_tree</code> hollows.</p>
+<h2 id="typical-mistakes">Typical mistakes</h2>
+<ul>
+<li><strong>A new colour does nothing</strong>: the picture is a scan (<code>op = "image"</code>). Replace the group.</li>
+<li><strong>It looks stretched or tiny</strong>: <code>[bark] tile</code>. <strong>It lies in black shadow</strong>: walk to the sunny side with <code>--turn 270</code>, or use <code>--light overcast</code>. Check from three metres as well as from half a metre.</li>
+<li><strong>It looks painted on</strong>: too little <code>relief</code>, or <code>open</code> is missing.</li>
+<li><strong>It looks like plastic</strong>: <code>rough</code> below 0.6. Dry bark is 0.8 to 0.95.</li>
+</ul></article></div><footer><div class="in"><span>Sylva 1.4.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make a leaf | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css?974a128a"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="photo.html">Match a photo</a><a href="leaf.html" aria-current=page>Make a leaf</a><div class="toc"><a href="#the-quick-way">The quick way</a><a href="#the-free-way">The free way</a><a href="#the-picture">The picture</a></div><a href="bark.html">Make a bark</a><a href="looks.html">Art styles</a><a href="blocks.html">Every block</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="making-a-leaf">Making a leaf</h1>
+<p>A leaf has two halves in a recipe. <strong>The shape</strong> is real geometry: a <code>sheet</code> along a line, in the group that the plant copies (most trees call it <code>foil</code>). <strong>The picture</strong> on it, with veins and blotches, is the group
+<code>leaf_picture</code>. Nothing is cut out of a picture: the outline is the shape's.</p>
+<p>Look at it with <code>sylva watch my_plant.toml --once --view leaf_0.5m</code>.</p>
+<h2 id="the-quick-way">The quick way</h2>
+<p>Two ready-made leaves cover most plants: <code>stalked_leaf</code> (a smooth edge) and <code>toothed_leaf</code>. <code>sylva shared toothed_leaf</code> prints everything that can be set. For a leaf wider than a hand give its <code>blade</code> more <code>columns</code>, such as <code>columns = 3</code> in a table <code>[….blade]</code>: with one, side veins become zigzags. This is a birch-like leaf:</p>
+<pre><code class="language-toml">[nodes.foil]
+shared = &quot;toothed_leaf&quot;
+teeth = 8                       # on each side
+cut = 0.22                      # how deep they are
+droop = 16                      # degrees that it bends down over its length
+shape = { op = &quot;ramp&quot;, join = &quot;curve&quot;, keys = [[0, 0], [0.12, 0.86], [0.24, 1], [0.58, 0.42], [1, 0]] }
+</code></pre>
+<p><code>shape</code> is half the outline: at each share of the length from foot (0) to tip (1), how wide the leaf is beside its widest place. Lay a photo of a leaf flat, take six to eight places along the midrib and write the
+half width at each, divided by the largest. That is the whole trick, and it works for every simple leaf. Length and width stand in <code>[foliage] leaf_length</code> and <code>leaf_width</code>, and in <code>[individuals]</code> if they are there.</p>
+<h2 id="the-free-way">The free way</h2>
+<p>A leaf is any group with a <code>sheet</code>:</p>
+<pre><code class="language-toml">[nodes.foil]
+long = &quot;leaf_length * draw(0.85, 1.1)&quot;
+half = &quot;0.5 * leaf_width&quot;
+rib = { op = &quot;line&quot;, length = &quot;long&quot;, rise = &quot;20 - 40 * t&quot;, steps = 12 }
+shape = { op = &quot;ramp&quot;, by = &quot;t&quot;, join = &quot;curve&quot;, keys = [[0, 0.1], [0.3, 1], [0.7, 0.6], [1, 0]] }
+tooth = &quot;1 - 0.25 * fract(9 * t)&quot;
+blade = { op = &quot;sheet&quot;, line = &quot;@rib&quot;, left = &quot;half * shape * tooth&quot;, right = &quot;half * shape * tooth&quot;, fold = 15, rings = 40 }
+out = { op = &quot;paint&quot;, what = &quot;@blade&quot;, colour = &quot;leaf * draw(0.85, 1.15)&quot;, to = &quot;leaf&quot; }
+</code></pre>
+<ul>
+<li><strong>Teeth and lobes</strong> are part of the width: multiply by something that rises and falls with <code>t</code>. Fine teeth need enough <code>rings</code>: at least four for each tooth.</li>
+<li><strong>Lobes</strong> as of a maple or an oak: print <code>sylva recipe sugar_maple</code> or <code>sylva recipe english_oak</code> and look at <code>[nodes.foil]</code>.</li>
+<li><strong>Leaflets</strong> are copies of a small leaf along a stalk: see <code>[nodes.foil]</code> in <code>common_ash</code>, <code>[nodes.frond]</code> in <code>lady_fern</code>, <code>coconut_palm</code> for a feather and <code>fan_palm</code> for a fan.</li>
+<li><strong>Bend and curl</strong>: <code>rise</code> of the line bends it along its length, <code>fold</code> lifts both halves like an open book, and the <code>droop</code> and <code>lift</code> inputs of <code>sheet</code> bend it across. A leaf that is quite flat looks cut from paper.</li>
+<li><strong>Needles</strong> are the shared groups <code>flat_needle</code> and <code>pale_needle</code>.</li>
+</ul>
+<h2 id="the-picture">The picture</h2>
+<pre><code class="language-toml">[nodes.leaf_picture]
+shared = &quot;netted_leaf&quot;          # a midrib, side veins and a net between
+veins = 7                       # side veins on each side
+strong = 0.8                    # how strong they show, 0 for none
+matt = 0.3                      # 0.2 glossy, 0.5 dull
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Picture</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>netted_leaf</code></td>
+<td>most broad leaves</td>
+</tr>
+<tr>
+<td><code>fanned_leaf</code></td>
+<td>veins that fan out into lobes: maple, plane, ivy</td>
+</tr>
+<tr>
+<td><code>feathered_leaf</code></td>
+<td>fine veins side by side from a stout midrib: banana, ginger</td>
+</tr>
+<tr>
+<td><code>ribbed_leaf</code></td>
+<td>veins from foot to tip: grass, lily, bamboo</td>
+</tr>
+<tr>
+<td><code>needle_leaf</code></td>
+<td>needles</td>
+</tr>
+<tr>
+<td><code>plain_leaf</code></td>
+<td>thick or waxy leaves without veins</td>
+</tr>
+</tbody>
+</table></div>
+<p>The picture is drawn with the colour <code>leaf</code>, which is <code>[foliage] summer_color</code>; the other seasons change that. What differs from one leaf to the next does not belong in the picture but in <code>colour</code> of the shape's <code>paint</code>, or in <code>tint</code> of
+the copy that places it.</p>
+<p>A recipe that has <code>op = "image"</code> in its <code>leaf_picture</code> wears a scan. Replace the whole group when you want a leaf of your own.</p></article></div><footer><div class="in"><span>Sylva 1.4.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
