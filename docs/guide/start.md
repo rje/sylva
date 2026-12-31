@@ -10,6 +10,7 @@ Lengths are in metres, angles in degrees, and colours are linear RGB from 0 to 1
 1. **Look for what you need.** There are over 500 plants, some under another name.
 
        sylva list-species                       # name, group, full name; --json for programs
+       sylva find heart leaves                  # plants whose recipes say so; also `pod`, `spire`, `prickl`, or a block or input
        sylva render english_oak                 # draws renders/out/english_oak_sheet.png
 
 2. **Start from the plant that is built most like yours.** How it grows matters more than how it looks: leaves, bark, colours and sizes are easy to change.
@@ -21,7 +22,7 @@ Lengths are in metres, angles in degrees, and colours are linear RGB from 0 to 1
        sylva watch downy_oak.toml --once                      # draws downy_oak.png and stops
        sylva watch downy_oak.toml --once --view leaf_0.5m     # one view, larger
 
-   Views: `sheet`, `plant`, `above`, `below`, `leaf_0.5m`, `leaf_3m`, `bark_0.5m`, `bark_3m`, `fork_3m`. Small plants have no bark views.
+   Views: `sheet` (the default: several in one picture), `plant`, `above`, `below`, `leaf_0.5m`, `leaf_3m`, `bark_0.5m`, `bark_3m`, `fork_3m`. Small plants have no bark views.
 
 4. **Hold it beside a photo**, from afar and from close by.
 

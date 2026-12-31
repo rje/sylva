@@ -14,6 +14,30 @@ pub fn text_of(recipe: &str) -> Result<String> {
     Ok(found.with_context(|| format!("no built-in species and no file is called '{recipe}'; `sylva list-species` shows them"))?.1.to_string())
 }
 
+/// What the opening lines of a recipe say about its plant.
+fn about(text: &str) -> String {
+    let said: Vec<&str> = text.lines().take_while(|l| l.starts_with('#')).map(|l| l.trim_start_matches('#').trim()).collect();
+    let said = said.join(" ");
+    let ends = [" Lengths in metres", " Units:", " Sizes come from", " The parts and what grows"].iter().filter_map(|e| said.find(e)).min();
+    said[..ends.unwrap_or(said.len())].trim_start_matches("Sylva Species Recipe — ").to_string()
+}
+
+/// The built-in plants whose recipes have all `words`: those first that say so in their opening lines. Each with the first line of the graph that does.
+pub fn find(words: &[String]) -> Vec<(&'static str, String, Option<&'static str>)> {
+    let words: Vec<String> = words.iter().flat_map(|w| w.split_whitespace()).map(|w| w.to_lowercase()).collect();
+    let mut found = Vec::new();
+    for (id, text) in BUILTIN_RECIPES {
+        let (low, head) = (text.to_lowercase(), format!("{id} {}", about(text)).to_lowercase());
+        if words.iter().all(|w| low.contains(w.as_str())) {
+            let missing = words.iter().filter(|w| !head.contains(w.as_str())).count();
+            let line = text.lines().skip_while(|l| l.starts_with('#')).map(str::trim).filter(|l| l.len() < 200).find(|l| words.iter().any(|w| !head.contains(w.as_str()) && l.to_lowercase().contains(w.as_str())));
+            found.push((missing, *id, about(text), line));
+        }
+    }
+    found.sort_by_key(|f| (f.0, f.1));
+    found.into_iter().map(|(_, id, about, line)| (id, about, line)).collect()
+}
+
 /// File names and USD names are made from it.
 pub fn is_good_id(id: &str) -> bool {
     id.starts_with(|c: char| c.is_ascii_lowercase()) && id.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
@@ -28,13 +52,10 @@ pub fn derive(text: &str, id: &str, display_name: Option<&str>) -> Result<String
     let name = display_name.map_or_else(|| words.join(" "), str::to_string);
     let seed = id.bytes().fold(from.default_seed, |h, b| sylva_core::splitmix64(h ^ u64::from(b))) % 99_999;
     let mut own = vec![("id", format!("{id:?}")), ("display_name", toml::Value::from(name.as_str()).to_string()), ("default_seed", seed.to_string())];
-    let mut out = vec![format!("# {name}, started from {}.", from.id)];
+    let mut out = vec![format!("# {name}, started from {}. Lengths in metres, angles in degrees, colours linear RGB from 0 to 1.", from.id)];
     let mut top = true;
-    for line in text.lines() {
-        // The old title would name the wrong plant.
-        if line.starts_with("# Sylva Species Recipe") {
-            continue;
-        }
+    // The opening lines tell about the old plant.
+    for line in text.lines().skip_while(|l| l.starts_with('#')) {
         if top && line.trim_start().starts_with('[') {
             top = false;
             // What the source left to its default goes in front of the first table.
@@ -51,7 +72,11 @@ pub fn derive(text: &str, id: &str, display_name: Option<&str>) -> Result<String
                 let comment = comment_of(line).map_or(String::new(), |c| format!("  {c}"));
                 out.push(format!("{key} = {value}{comment}"));
             }
-            None => out.push(line.to_string()),
+            // Nor does its reader have the folders of the repository.
+            None => out.push(match line.find("quality/").filter(|_| line.starts_with('#')) {
+                Some(at) => line[..at].rfind(',').map_or(String::new(), |c| format!("{}.", &line[..c])),
+                None => line.to_string(),
+            }),
         }
     }
     let made = out.join("\n") + "\n";
@@ -84,7 +109,7 @@ mod tests {
             (a.id, a.display_name) = (b.id.clone(), b.display_name.clone());
             (a.default_seed, a.authored_seed) = (b.default_seed, b.authored_seed);
             assert_eq!(a.to_toml().unwrap(), b.to_toml().unwrap(), "{from}");
-            let comments = |t: &str| t.lines().filter(|l| l.contains('#') && !l.starts_with("# Sylva Species Recipe")).count();
+            let comments = |t: &str| t.lines().skip_while(|l| l.starts_with('#')).filter(|l| l.contains('#')).count();
             assert!(comments(&made) >= comments(text), "{from} lost comments");
         }
         let oak = BUILTIN_RECIPES[0].1;

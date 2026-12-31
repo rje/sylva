@@ -187,6 +187,7 @@ enum Cmd {
         pictures: Option<PathBuf>,
     },
     /// Remember what every species comes out as (quality/frozen.json), or compare with it. For changes that must not change a plant.
+    #[command(hide = true)]
     Freeze {
         /// Species (default: all).
         species: Vec<String>,
@@ -196,7 +197,7 @@ enum Cmd {
         #[arg(long, default_value = "quality/frozen.json")]
         file: PathBuf,
     },
-    /// Run the quality gates of docs/GOAL.md and print the scorecard. Exits with an error unless all of them pass.
+    /// Check plants and print a scorecard: `sylva verify my_plant.toml --gates 4` looks for holes and loose pieces. Exits with an error unless all checks pass.
     Verify {
         /// Species to check (default: all).
         species: Vec<String>,
@@ -408,6 +409,15 @@ enum Cmd {
     Shared {
         /// The one to print, such as `netted_leaf`.
         name: Option<String>,
+    },
+    /// Find built-in plants to start from by what their recipes say: `sylva find heart leaves`, `sylva find pods`, `sylva find plumb`.
+    Find {
+        /// All of them have to be in the recipe, in its description, a comment or its graph.
+        #[arg(required = true)]
+        words: Vec<String>,
+        /// How many to show.
+        #[arg(long, default_value_t = 20)]
+        most: usize,
     },
     /// List built-in species recipe IDs.
     ListSpecies {
@@ -642,6 +652,15 @@ fn main() -> Result<()> {
         Cmd::Views { species, only, light, seed, age, look, season, state, patch, turn, size, tex_res, out } => {
             use sylva_verify::views::fixed;
             let light = parse_light(&light)?;
+            let known = sylva_verify::views::NAMES;
+            if species.is_empty() {
+                println!("sylva views <plant>... draws these; `--only` picks some, and so does `--view` of `watch` and `compare`:\n");
+                known.iter().for_each(|(name, about)| println!("  {name:10} {about}"));
+                return Ok(());
+            }
+            if let Some(wrong) = only.iter().find(|o| known.iter().all(|k| k.0 != o.as_str())) {
+                anyhow::bail!("there is no view `{wrong}`; there are {}", known.map(|k| k.0).join(", "));
+            }
             std::fs::create_dir_all(&out)?;
             let renderer = SylvaRenderer::new_headless()?;
             for id in &species {
@@ -721,6 +740,19 @@ fn main() -> Result<()> {
         Cmd::Shared { name: Some(name) } => {
             let found = sylva_core::shared::SHARED.iter().find(|s| s.0 == name);
             print!("{}", found.with_context(|| format!("there is no shared group `{name}`; `sylva shared` lists them"))?.1);
+        }
+        Cmd::Find { words, most } => {
+            let found = new::find(&words);
+            anyhow::ensure!(!found.is_empty(), "no recipe says all of that; try fewer words, or one part of a word, such as `pod`");
+            for (id, about, line) in found.iter().take(most) {
+                println!("{id}\n    {about}");
+                if let Some(line) = line {
+                    println!("    > {line}");
+                }
+            }
+            if found.len() > most {
+                println!("\nand {} more; `--most {}` shows them all", found.len() - most, found.len());
+            }
         }
         Cmd::ListSpecies { family, json } => {
             let mut recipes = load_all_builtin()?;

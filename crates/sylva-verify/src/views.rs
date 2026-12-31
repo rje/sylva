@@ -65,6 +65,20 @@ fn settings(light: Light, sight: Vec3) -> RenderSceneSettings {
     }
 }
 
+/// The views and what they show.
+pub const NAMES: [(&str, &str); 10] = [
+    ("plant", "all of it, from the side"),
+    ("leaf_0.5m", "leaves or flowers, from half a metre"),
+    ("leaf_3m", "the same place from three metres"),
+    ("bark_0.5m", "the trunk at eye level; not for plants without a trunk"),
+    ("bark_3m", "the same from three metres"),
+    ("fork_3m", "where a large limb leaves the trunk"),
+    ("above", "from above"),
+    ("below", "up into it from beside the trunk"),
+    ("far_50m", "from 50 m, cut out"),
+    ("far_300m", "from 300 m, cut out"),
+];
+
 /// All views of a plant. `turn` walks the camera around it, in radians.
 pub fn fixed(a: &GeneratedAsset, turn: f32, light: Light) -> Vec<Shot> {
     let (lo, hi) = (a.graph.bounds_min, a.graph.bounds_max);

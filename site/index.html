@@ -81,6 +81,23 @@ whorl = <b>2</b>          <s># leaves at each place</s></pre></div>
   <a class="btn" href="docs/guide.html#herbs-flowers-reeds-and-everything-else-as-a-graph-nodes">How graphs work</a>
 </div></section>
 
+<section class="band" id="looks" style="padding-top:0"><div class="in">
+  <div class="recipe">
+  <div><h2>One file for your art style</h2>
+  <p class="lead">A look is a small text file that restyles any plant: its colours, the size and clumping of its leaves, flat faces, and how light falls on it. Four come along. Write your own, or let your agent make one from a picture you like.</p></div>
+  <div><p class="lead" style="margin-top:0">Detail levels and exports follow the look. The light is up to your engine's shader, and there is one to copy.</p>
+<pre class="slab"><b>sylva render english_oak --look</b> <span id="lookname">painted_anime</span></pre></div>
+  </div>
+  <div class="pick" id="style" style="margin-top:30px"><button data-l="real" aria-pressed="false">As it is</button><button data-l="painted_anime" aria-pressed="true">Painted anime</button><button data-l="low_poly" aria-pressed="false">Low poly</button><button data-l="inked_cartoon" aria-pressed="false">Inked cartoon</button><button data-l="watercolour" aria-pressed="false">Watercolour</button></div>
+  <ul class="looks" id="styled">
+    <li><img src="img/looks/painted_anime-english_oak.webp" data-p="english_oak" width="560" height="560" alt="English oak" loading="lazy"></li>
+    <li><img src="img/looks/painted_anime-yoshino_cherry.webp" data-p="yoshino_cherry" width="560" height="560" alt="Yoshino cherry" loading="lazy"></li>
+    <li><img src="img/looks/painted_anime-common_hazel.webp" data-p="common_hazel" width="560" height="560" alt="Common hazel" loading="lazy"></li>
+    <li><img src="img/looks/painted_anime-amanita_mushroom.webp" data-p="amanita_mushroom" width="560" height="560" alt="Fly agaric" loading="lazy"></li>
+  </ul>
+  <a class="btn" href="docs/looks.html">How looks work</a>
+</div></section>
+
 <section class="band dark"><div class="in">
   <h2>From recipe to engine</h2>
   <div class="engines">
@@ -109,12 +126,12 @@ sylva new downy_oak --from english_oak
 sylva watch downy_oak.toml
 sylva build downy_oak.toml --gltf</pre>
     <a class="btn" href="docs/guide.html">Read the guide</a></div>
-    <div><h3>With an AI agent</h3><p>Recipes are text and pictures are files, so an agent with a shell uses the same commands as you: it writes recipes, looks at the pictures, checks and exports.</p>
+    <div><h3>With an AI agent</h3><p>The instructions are in the program, so an agent needs nothing else. It writes the recipe, puts its picture beside your photo, and exports.</p>
 <pre style="color:#d6e6d4"><s># ask your agent, for example:</s>
-Make a downy oak, about 15 m tall and
-more open than the English oak. Show it
-to me in autumn, then export it
-for Unreal.</pre>
+Run "sylva guide start". Then make the
+tree in tree.jpg with leaves like
+leaf.jpg, show it to me beside the
+photo, and export it for Unreal.</pre>
     <a class="btn" href="docs/agents.html">Set up an agent</a></div>
   </div>
 </div></section>

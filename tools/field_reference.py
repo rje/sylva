@@ -99,7 +99,7 @@ while todo:
     if n in structs: todo += [t for _, kind, _, _ in structs[n][1] for t in re.findall(r'\b([A-Z]\w+)\b', kind) if t in structs or t in enums]
     else: todo += [t for _, line, _, _ in enums[n][1] for t in re.findall(r'\b([A-Z]\w+)\b', line)[1:] if t in structs or t in enums]
 lines = ['# Every field of a recipe', '',
-    'Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`; do not edit it by hand. [guide.md](guide.md) explains how to use them.', '',
+    '<!-- Made from the comments in crates/sylva-core/src by tools/field_reference.py; do not edit it by hand. -->', '[The guide](guide.md) explains how to use them.', '',
     '- Lengths are in metres and angles in degrees, unless a field says otherwise.',
     '- A field without a default may be left out if it is a table or a list; the recipe\'s own top fields without one are needed.',
     '- "After `x`" means that the field has no comment of its own; the comment of `x` above it often covers both.', '']

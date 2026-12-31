@@ -12,7 +12,8 @@ An agent, or you, can match a photo or an art style with nothing but the install
 - **Looks**: one small file restyles any plant, `--look NAME_OR_FILE`. It repaints the plant's own colours, makes leaves larger or gathers them into clumps, gives everything flat faces, and says how light falls. Four come along: `painted_anime`, `low_poly`, `inked_cartoon`, `watercolour`. Detail levels, the far stand-in, packs and exports follow; the light is a wish to the engine's shader, `look_light` in the manifest (schema 2.5), with a shader to copy in [docs/looks.md](docs/looks.md). `sylva looks` lists and prints them. `--style` still works but is hidden: it hardly showed.
 - **`sylva compare FILE photo.jpg`**: the photo and the plant beside each other, in the same shape and size.
 - **`sylva colour photo.jpg 0.4,0.6`**: the colour at a place as a recipe wants it, or the main colours of a picture. `--white` takes the light out of a photo.
-- **`sylva recipe NAME`** prints a built-in recipe. `sylva verify` works in any folder.
+- **`sylva find WORD...`** finds plants to start from by what their recipes say, such as `sylva find heart leaves` or `sylva find pod`. **`sylva recipe NAME`** prints one. `sylva views` without a plant lists the views, `sylva verify` works in any folder, and `sylva new` no longer copies the description of the old plant.
+- A tree whose graph has no `sweep` with `join = true`, or another plant that has one, is refused with the reason. Before, the first stopped with a crash and the second came out empty. A value in `[nodes]` that a range of the same name in `[individuals]` hides gets a warning.
 - Fixed: `sylva shared | head` ended with a crash.
 
 ## 1.3.4 (30 December 2026)

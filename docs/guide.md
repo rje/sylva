@@ -101,14 +101,15 @@ as it reads them, so yours go on working. A recipe from a newer Sylva than yours
 ### Which plant to start from
 
 **First look whether it is there already**, perhaps under another name: `sylva list-species` prints name, group and full name with the Latin one.
+`sylva find heart leaves` or `sylva find pod` shows plants whose recipes speak of that.
 A near relative of your plant is the best start, better than the general advice below.
 
 Look at a candidate with `sylva render <name>`, and read its recipe with `sylva recipe <name>`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
-lists every field with its type, its default and what it does; Sylva Studio shows them all too, and draws the graph. Every plant is built by its graph, in `[nodes]`.
+lists every field with its type, its default and what it does. Sylva Studio, the window that has to be built from source, shows them all too. Every plant is built by its graph, in `[nodes]`.
 
 | Your plant | Start from |
 |---|---|
-| Broadleaf tree with a round crown | `european_beech`, `common_ash` (leaves of leaflets) |
+| Broadleaf tree with a round crown | `european_beech`, `common_ash` (leaves of leaflets), `empress_tree` (huge leaves, stout limbs, flower heads) |
 | ... with hanging twigs | `silver_birch`, `weeping_willow` |
 | ... on stilt roots or legs, or with pillar roots | `red_mangrove`, `twisted_hollow_tree`, `banyan_fig` |
 | Conifer with rings of boughs | `silver_fir`, `norway_spruce` (scanned bark), `european_larch` (tufts of needles) |
@@ -246,7 +247,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - `[nodes.stem]` is a stem with its `leaves`, `branches` and `head`; `[nodes.<flower>]` is a flower, bud or fruit, from `petals`, `body` (cups, pods, spikes) and `florets` (stamens, hairs, the disc of a daisy).
 - Petals are in metres, not in shares: a daisy's is 0.0175 long.
 
-[The reference](blocks.md) has every block, every input and everything a formula may say (`sylva guide blocks`). An unknown operation, input or name is refused, with the closest known one. Good ones to read: `amanita_mushroom` (written by hand,
+[The reference](blocks.md) has every block, every input and everything a formula may say. An unknown operation, input or name is refused, with the closest known one. Good ones to read: `amanita_mushroom` (written by hand,
 with comments), `papaya`, `golden_barrel_cactus`, `joshua_tree` (limbs that copy themselves).
 
 Mistakes: a group called `leaf` hides the colour `leaf` and is refused as a circle: choose another name. Many small things without `variants` make the plant slow and large; `fuse = true` puts tiny ones (stamens, spines) into the model that carries them. `growth.height` only counts where a formula says `height`.
@@ -262,7 +263,7 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 
 ### Leaf outlines
 
-`sylva guide leaf` and `sylva guide bark` ([leaf](guide/leaf.md), [bark](guide/bark.md)) go through both from the outline to the picture, and `sylva guide photo` ([photo](guide/photo.md)) shows how to match a photograph.
+[Make a leaf](guide/leaf.md) and [make a bark](guide/bark.md) go through both from the outline to the picture, and [match a photo](guide/photo.md) shows how to work from a photograph.
 
 A leaf is a `sheet` along a line, and its half width at each place from foot to tip is a ramp. This is much like a birch:
 

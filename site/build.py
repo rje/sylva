@@ -1,6 +1,6 @@
 """Builds the project page into a folder: python3 site/build.py <pictures> <out>
 
-<pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), big/ (trees for the opening
+<pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), looks/ (STYLE-PLANT.png from `sylva views PLANT --only plant --look STYLE`), big/ (trees for the opening
 scene), var/ (seeds, ages, seasons) and engine/ (the birch in Sylva and in Unreal). Needs the Python packages markdown and pillow."""
 import hashlib, html, json, pathlib, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -23,7 +23,8 @@ GROVE = {"amanita_mushroom": 0, "chanterelle_cluster": .33, "forest_moss_cushion
          "giant_sequoia": 78, "coast_redwood@seed=3": 95, "coast_redwood": 121, "giant_sequoia@seed=3": -82, "coast_redwood@seed=4": -100, "coast_redwood@seed=5": -128, "giant_sequoia@seed=2": 143}
 # Trees behind the others. They would stand in the way of the small plants, so they appear as the view gets larger.
 BEHIND = {"european_beech": -8, "scots_pine": 5, "black_alder": 14.5, "bald_cypress": -25, "date_palm": 24.5, "giant_bamboo": 52, "italian_cypress": 41.5, "fan_palm": 33.5, "douglas_fir": -114, "coast_redwood@seed=6": 108}
-DOCS = [("guide", "docs/guide.md", "Guide"), ("agents", "docs/agents.md", "For AI agents"), ("fields", "docs/fields.md", "Recipe fields"), ("05-delivery-contract", "docs/05-delivery-contract.md", "Exported files"),
+DOCS = [("guide", "docs/guide.md", "Guide"), ("agents", "docs/agents.md", "For AI agents"), ("photo", "docs/guide/photo.md", "Match a photo"), ("leaf", "docs/guide/leaf.md", "Make a leaf"),
+        ("bark", "docs/guide/bark.md", "Make a bark"), ("looks", "docs/looks.md", "Art styles"), ("blocks", "docs/blocks.md", "Every block"), ("fields", "docs/fields.md", "Recipe fields"), ("05-delivery-contract", "docs/05-delivery-contract.md", "Exported files"),
         ("06-interactive-studio-ui", "docs/06-interactive-studio-ui.md", "Studio"), ("08-performance", "docs/08-performance.md", "Performance"), ("changelog", "CHANGELOG.md", "Changelog")]
 
 
@@ -94,6 +95,8 @@ for name in ("birch-sylva", "birch-unreal"):
     shrink(PICS / "engine" / f"{name}.png", OUT / "img" / f"{name}.webp", 1100, 900, 86)
 for picture in sorted((PICS / "parts").glob("*.png")):
     shrink(picture, OUT / "img/parts" / f"{picture.stem}.webp", 640, 520, 84)
+for picture in sorted((PICS / "looks").glob("*.png")):
+    shrink(picture, OUT / "img/looks" / f"{picture.stem}.webp", 560, 560, 82)
 icon = Image.open(PICS / "raw/amanita_mushroom.png")
 icon.crop((int(icon.width * .24), 0, int(icon.width * .73), icon.height)).resize((96, 98), Image.LANCZOS).save(OUT / "img/icon.png")
 if (PICS / "share.jpg").exists():

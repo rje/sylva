@@ -51,8 +51,39 @@ pub fn print(topic: Option<&str>) -> Result<()> {
         return Ok(());
     };
     let found = TOPICS.iter().find(|t| t.0 == topic).with_context(|| format!("there is no topic `{topic}`; there are {}", TOPICS.iter().map(|t| t.0).collect::<Vec<_>>().join(", ")))?;
-    println!("{}", found.2.get().trim_end());
+    println!("{}", spoken(found.2.get()).trim_end());
     Ok(())
+}
+
+/// A text as it is printed. Its links lead to files that only the repository has: they become the command that prints them, or a web address.
+fn spoken(text: &str) -> String {
+    // Remarks for those who write the texts stand in comments.
+    let text: String = text.split_inclusive('\n').filter(|l| !l.starts_with("<!--")).collect();
+    let (mut out, mut rest) = (String::new(), text.as_str());
+    while let Some(i) = rest.find("](") {
+        let (Some(open), Some(end)) = (rest[..i].rfind('['), rest[i..].find(')').map(|n| i + n)) else {
+            out += &rest[..i + 2];
+            rest = &rest[i + 2..];
+            continue;
+        };
+        let (name, target) = (&rest[open + 1..i], &rest[i + 2..end]);
+        out += &rest[..open];
+        let file = target.split('#').next().unwrap_or("").trim_start_matches("../").trim_start_matches("docs/");
+        let topic = [("guide.md", ""), ("agents.md", "start"), ("05-delivery-contract.md", "delivery"), ("looks.md", "look"), ("blocks.md", "blocks"), ("fields.md", "fields")];
+        let topic = topic.iter().find(|t| t.0 == file).map(|t| t.1).or_else(|| file.strip_prefix("guide/").and_then(|f| f.strip_suffix(".md")));
+        out += &match topic {
+            _ if file.is_empty() || target.starts_with("http") => format!("{name}{}", if file.is_empty() { String::new() } else { format!(" ({target})") }),
+            Some("") => format!("{name} (`sylva guide`)"),
+            Some(t) if name.contains(".md") || name.contains('/') => format!("`sylva guide {t}`"),
+            Some(t) => format!("{name} (`sylva guide {t}`)"),
+            None => {
+                let up = if target.starts_with("../") { "" } else { "docs/" };
+                format!("{name} (https://github.com/rje/sylva/tree/main/{up}{})", target.trim_start_matches("../"))
+            }
+        };
+        rest = &rest[end + 1..];
+    }
+    out + rest
 }
 
 #[cfg(test)]
@@ -66,6 +97,15 @@ mod tests {
             if let Text::Part(from, to) = text {
                 assert!(text.get().starts_with(from) && !(text.get().contains(&format!("\n{to}")) && !to.is_empty()), "{name}");
             }
+        }
+    }
+
+    #[test]
+    fn links_become_commands() {
+        assert_eq!(spoken("see [fields.md](fields.md) and [the leaf](guide/leaf.md)."), "see `sylva guide fields` and the leaf (`sylva guide leaf`).");
+        assert_eq!(spoken("[a](#b), [c](plans/nodes), `[1, 2]`"), "a, c (https://github.com/rje/sylva/tree/main/docs/plans/nodes), `[1, 2]`");
+        for (name, _, text) in TOPICS {
+            assert!(!spoken(text.get()).contains("]("), "{name}"); assert!(!spoken(text.get()).contains("`docs/"), "{name} sends to a file that its reader does not have");
         }
     }
 

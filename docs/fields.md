@@ -1,6 +1,7 @@
 # Every field of a recipe
 
-Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`; do not edit it by hand. [guide.md](guide.md) explains how to use them.
+<!-- Made from the comments in crates/sylva-core/src by tools/field_reference.py; do not edit it by hand. -->
+[The guide](guide.md) explains how to use them.
 
 - Lengths are in metres and angles in degrees, unless a field says otherwise.
 - A field without a default may be left out if it is a table or a list; the recipe's own top fields without one are needed.
