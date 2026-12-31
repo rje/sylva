@@ -45,7 +45,7 @@ To build it yourself: `cargo build --release`.
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
 | Names (gate 12) | Six plants exported under another name: the same but for the name |
 | Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fly agaric and saguaro hold; fern, spruce, grass and the oak's last levels are up to 25% too dark in some with the sun behind them |
-| Wind (gate 15) | At a glance, 7 of the 60 main plants keep every limit (1.3.2, 30 December 2026). In the six exemplars roots, stretch and joints hold, but leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Palms are weakest |
+| Wind (gate 15) | At a glance, 7 of the 60 main plants keep every limit (1.3.2, 30 December 2026), as many as with 1.1; over all 60 the limits are broken 92 times, with 1.1 100 times. In the six exemplars roots, stretch and joints hold, but leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Palms are weakest |
 | Close-ups (gate 20) | Fails. Fresh reviewer agents named a fault that a second one confirmed in 2 of 18 pictures (commit c7f6702): spruce needles right at the camera, and an edge on the saguaro. An earlier batch passed (5e00e7a); the two between them failed as well |
 
 What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).
