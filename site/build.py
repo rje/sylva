@@ -6,6 +6,7 @@ import html, json, pathlib, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 import markdown
 from PIL import Image
+import graph
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE, PICS, OUT = ROOT / "site", pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
@@ -120,7 +121,14 @@ def data(x):
     return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-words = {"nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(len(plants)), "rest": str(sum(1 for p in plants if not p[6])), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
+OAK = ROOT / "recipes/english_oak.toml", ROOT / "recipes/shared"
+tree, lines, treenodes, _ = graph.draw(*OAK, "The oak's graph", groups=("twig",))
+twig, more, twignodes, _ = graph.draw(*OAK, "The graph of the oak's twig", inside="twig")
+lines |= more
+grown = re.search(r"^\[growth\]\n(?:.+\n)+", OAK[0].read_text(), re.M)[0]
+wide = re.search(r'^wide = .+$', OAK[0].read_text(), re.M)[0]
+sizes = graph.lit(re.sub(r"  +#.*", "", f"# how big it gets, in metres\n{grown}\n# what the nodes make of it\n[nodes]\n{wide}"))
+words = {"sizes": sizes, "tree": tree, "twig": twig, "lines": data(lines), "first": lines["branches"], "treenodes": str(treenodes), "twignodes": str(twignodes), "nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(len(plants)), "rest": str(sum(1 for p in plants if not p[6])), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
          "grove": data(grove), "rows": data(rows), "plants": data(plants), "plants60": data([p for p in plants if p[6] == 1])}
 for page in ("index.html", "plants.html"):
     (OUT / page).write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], (SITE / page).read_text()))

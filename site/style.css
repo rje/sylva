@@ -66,11 +66,30 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bor
 .pick [aria-pressed=true],.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .dark .pick [aria-pressed=true]{background:var(--chalk);color:var(--ground)}
 /* All plants of a row have the same scale: each is as wide as its share of the row. */
-.row{display:flex;align-items:flex-end;justify-content:center;margin-top:22px;padding:clamp(28px,5vw,64px) 14px 0;border-radius:16px;background:linear-gradient(var(--sky),var(--haze));min-height:clamp(200px,30vw,400px)}
+.row{display:flex;align-items:flex-end;justify-content:center;margin-top:22px;padding:clamp(28px,5vw,64px) 14px 0;border-radius:16px;background:linear-gradient(var(--sky),var(--haze));min-height:clamp(200px,24vw,320px)}
 .row figure{margin:0 -1%;flex:none}
 .row img{width:100%}
 .under{display:flex;justify-content:center;margin-top:12px;padding:0 14px}.under span{flex:none;text-align:center;font-size:15px;color:var(--soft)}
 .cmd{margin-top:22px;color:var(--leaf)}
+
+/* The file and its graph */
+.at{color:#8fd0ff}
+.both{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);margin-top:44px;align-items:start}
+.text{background:#0c1c14;border-radius:16px;overflow:hidden;position:sticky;top:20px}
+.file{padding:12px 22px;background:#1b3528;font-weight:600;font-size:15px}
+.text pre{padding:18px 22px 4px;color:#d6e6d4}
+#lines{padding:14px 22px 22px;margin:14px 0 0;background:#12291d;box-shadow:inset 4px 0 #ffb48a;max-height:470px;overflow:auto}
+.text b{color:#ffb48a;font-weight:500}.text s{color:#8aa695;text-decoration:none}.text i{color:#8fd0ff;font-style:normal}
+.graph{margin-top:22px;overflow-x:auto}.graph svg{display:block;width:100%;max-width:calc(var(--w)*1.12);min-width:calc(var(--w)*.86);margin-inline:auto}
+.wire{fill:none;stroke:#5d8570;stroke-width:2}.wire.on{stroke:#8fd0ff;stroke-width:3}
+.node{cursor:pointer;--k:#a9d18e}.node rect{fill:#1f3d2e;stroke:#3f6751;stroke-width:1.5}.node .mark{fill:var(--k);stroke:none}
+.node text{fill:#f3f7ee;font:600 15px "Schibsted Grotesk",sans-serif}.node .op{fill:#a9bfb0;font:400 12px "JetBrains Mono",monospace}
+.node:hover rect:first-child{stroke:#f3f7ee}.node.on rect:first-child{fill:#2f5a44;stroke:#ffb48a;stroke-width:2.5}
+.node:focus-visible{outline:none}.node:focus-visible rect:first-child{stroke:#ff7a63;stroke-width:3.5}
+.places{--k:#ffd27a}.lines{--k:#a9d18e}.skin{--k:#ff9d7a}.join,.group{--k:#c9b6f2}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin:16px auto 0;font-size:15px;color:var(--soft)}
+.key span::before{content:"";display:inline-block;width:6px;height:15px;border-radius:3px;background:var(--k);margin-right:8px;vertical-align:-2px}
+.grown{margin-top:clamp(40px,6vw,80px);align-items:center}.grown .more{margin-top:0}
 
 /* Plants */
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:26px 14px;margin-top:44px;padding:0;list-style:none}
@@ -141,7 +160,7 @@ article pre{background:var(--ground);color:#d6e6d4;border-radius:12px;padding:18
 article :not(pre)>code{background:var(--tile);padding:.12em .38em;border-radius:5px;overflow-wrap:anywhere}
 .scroll{overflow-x:auto;margin:0 0 22px}
 table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1.5px solid var(--line)}td:first-child code{white-space:nowrap}
-@media(max-width:900px){.say,.recipe,.engines,.ways{grid-template-columns:minmax(0,1fr)}.say{gap:14px}.grove{height:auto;max-height:none}.stage{flex:none;height:46svh}
+@media(max-width:900px){.text{position:static;order:2}.say,.recipe,.both,.engines,.ways{grid-template-columns:minmax(0,1fr)}.say{gap:14px}.grove{height:auto;max-height:none}.stage{flex:none;height:46svh}
 .zoom{grid-template-columns:1fr}.zoom input{order:-1}.zoom output{order:-2;text-align:center}.zoom .stops{justify-content:center}
 .paper{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .toc{display:none}.side nav{display:flex;flex-wrap:wrap;gap:0 18px}}
 @media(max-width:640px){body{font-size:16px}nav.top{gap:0 16px;font-size:15px}.say{padding-top:78px}.card,.flaws{display:block;columns:1}.card .pic{height:46svh}.list li{grid-template-columns:1fr}

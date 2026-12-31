@@ -60,6 +60,27 @@ if (window.GROVE !== undefined || typeof GROVE !== 'undefined') {
   document.querySelectorAll('#pick button').forEach(b => b.onclick = () => show(b.dataset.k)); show('seed');
 }
 
+// The oak's graph: a node shows its lines of the file.
+if (typeof LINES !== 'undefined') {
+  const last = { tree: 'branches', twig: 'twig.leaves' };
+  const choose = node => {
+    const box = node.closest('.graph'); last[box.dataset.g] = node.dataset.n;
+    document.querySelectorAll('.node').forEach(n => { n.classList.toggle('on', n === node); n.setAttribute('aria-pressed', n === node) });
+    box.querySelectorAll('.wire').forEach(w => w.classList.toggle('on', w.dataset.a === node.dataset.s || w.dataset.b === node.dataset.s));
+    $('#lines').innerHTML = LINES[node.dataset.n]; $('#lines').scrollTop = 0;
+  };
+  const turn = g => {
+    document.querySelectorAll('.graph').forEach(b => b.hidden = b.dataset.g !== g);
+    document.querySelectorAll('#which button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
+    choose($(`.node[data-n="${last[g]}"]`));
+  };
+  document.querySelectorAll('.node').forEach(n => {
+    const act = () => n.classList.contains('group') ? turn(n.dataset.s) : choose(n);
+    n.onclick = act; n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act() } };
+  });
+  document.querySelectorAll('#which button').forEach(b => b.onclick = () => turn(b.dataset.g)); turn('tree');
+}
+
 // Plants: [id, name, Latin name, family, height, width, main]
 const card = $('#card'), open = p => {
   const [id, name, latin, family, h, w, main] = p, cmd = `sylva build ${id} --gltf`;

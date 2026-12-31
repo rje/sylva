@@ -27,28 +27,24 @@
 </header>
 
 <main>
-<section class="band dark"><div class="in recipe">
-  <div>
-    <h2>One file, endless oaks</h2>
-    <p class="lead">A species is a recipe: sizes in metres, colours, and a graph of simple steps such as “grow toward the light”. Change a line, or a wire in Studio, and the picture is drawn again. Every seed grows a different plant, and the same seed grows the same one again.</p>
-<pre><s># english_oak.toml, shortened</s>
-id = <b>"english_oak"</b>
-season = <b>"summer"</b>
-
-[growth]
-height = <b>21.8</b>          <s># metres</s>
-crown_radius = <b>10.8</b>
-trunk_radius = <b>0.50</b>
-
-[nodes.branches]
-op = <b>"grow"</b>            <s># toward the light</s>
-from = [<b>"@stem"</b>, <b>"@limbs"</b>]
-crook = <b>0.372</b></pre>
+<section class="band dark" id="graph"><div class="in">
+  <h2>One text file is one graph</h2>
+  <p class="lead">Every plant is a text file. Each block in it is a node, and <code class="at">"@"</code> is a wire from another node. Here is the oak: its crown is filled with points of light, and the branches grow toward them. Pick a node to see its lines.</p>
+  <div class="both">
+    <div class="text"><div class="file"><span>english_oak.toml</span></div>
+<pre>{{sizes}}</pre>
+<pre id="lines" aria-live="polite">{{first}}</pre></div>
+    <div><div class="pick" id="which"><button data-g="tree" aria-pressed="true">Tree, {{treenodes}} nodes</button><button data-g="twig" aria-pressed="false">Its twig, {{twignodes}} nodes</button></div>
+      <div class="graph" data-g="tree">{{tree}}</div><div class="graph" data-g="twig" hidden>{{twig}}</div>
+      <p class="key"><span class="places">Places</span><span class="lines">Lines</span><span class="skin">Surfaces</span><span class="join">Put together</span></p></div>
   </div>
-  <div>
+  <div class="recipe grown">
+    <div><h3 class="more">Endless oaks come out of it</h3>
+    <p class="lead">Every seed grows a different plant, and the same seed grows the same one again. Change a line of the file, or a wire in Sylva Studio, and the picture is drawn again.</p>
+    <pre class="cmd" id="cmd"></pre></div>
+    <div>
     <div class="pick" id="pick"><button data-k="seed" aria-pressed="true">Seeds</button><button data-k="age" aria-pressed="false">Ages</button><button data-k="season" aria-pressed="false">Seasons</button></div>
-    <div class="row" id="row"></div><div class="under" id="under"></div>
-    <pre class="cmd" id="cmd"></pre>
+    <div class="row" id="row"></div><div class="under" id="under"></div></div>
   </div>
 </div></section>
 
@@ -59,8 +55,8 @@ crook = <b>0.372</b></pre>
 
 <section class="band" id="nodes" style="padding-top:0"><div class="in">
   <div class="recipe">
-  <div><h2>Every plant is a graph of nodes</h2>
-  <p class="lead">29 general nodes build all of them: lines, points, sweep, copy, grow, displace, paint and so on. Most are named as in Houdini. Bark, leaves and flowers are painted by nodes too. Edit the graph as text, or draw the wires in Sylva Studio.</p></div>
+  <div><h2>29 nodes build every plant</h2>
+  <p class="lead">They are general ones, such as line, points, sweep, copy, grow, displace and paint, and most are named as in Houdini. Bark, leaves and flowers are painted by nodes too. Edit the graph as text, or draw the wires in Sylva Studio.</p></div>
   <div><p class="lead" style="margin-top:0">Plants also share parts. A recipe takes a twig, a cone or a kind of bark by name and changes only what differs. There are 44 to pick from, and you can add your own.</p>
 <pre class="slab"><s># peach_tree.toml, shortened</s>
 [nodes.twig]
@@ -137,6 +133,6 @@ for Unreal.</pre>
 </main>
 {{foot}}
 {{dialog}}
-<script>const GROVE={{grove}},ROWS={{rows}},PLANTS={{plants60}}</script>
+<script>const GROVE={{grove}},LINES={{lines}},ROWS={{rows}},PLANTS={{plants60}}</script>
 <script src="site.js"></script>
 </body></html>
