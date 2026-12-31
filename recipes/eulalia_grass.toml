@@ -45,8 +45,6 @@ roughness = 0.55
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "max(dead, winter)"
-fruiting = "max(gone, (autumn) * (age > 0.65))"
-budding = "(1 - gone) * (0)"
 bare = "(1 - gone) * (spring + summer + (autumn) * (age < 0.45))"
 dried = "max(gone, 0.12 * ((autumn)) * ((age > 0.65)))"
 faded = "0.6 * gone"
@@ -133,7 +131,6 @@ droop_ = "105 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.75], [0.12, 0.98], [0.35, 1], [0.7, 0.62], [0.9, 0.24], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.blade_leaf.mid]
 op = "line"

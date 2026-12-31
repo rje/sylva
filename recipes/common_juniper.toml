@@ -239,7 +239,6 @@ above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
 bend_ = "0.11 * rgb(rand(-1, 1) * t + rand(-1, 1) * sin(6 * t), rand(-1, 1) * sin(4 * t), rand(-1, 1) * t + rand(-1, 1) * sin(5 * t))"
 ring_way = "1.7 * k + 0.5"
 node_turn = "floor(i / 3) * 1.047 + 2.094 * i"
-cone_way = "draw(0, 6.2832) + 6.2832 * i / n"
 
 [nodes.cone_twig.axis]
 op = "line"

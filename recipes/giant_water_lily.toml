@@ -549,7 +549,6 @@ long = "0.05 * draw(0.952, 1.048)"
 half = "0.0425 * draw(0.97, 1.03)"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 tipped = { op = "mix", a = "rgb(0.3, 0.1, 0.08)", b = "rgb(0.62, 0.2, 0.26)", by = "smooth((y / long - 0.7) * 4.667)" }
-sepal_old = 1
 sepal_first = { op = "random", low = 0, high = 1, per = "group" }
 sepal_size = "rand(0.964, 1.036)"
 petal_row = "floor(i / 13)"

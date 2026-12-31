@@ -172,10 +172,8 @@ uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "t"]
 colour = "mix(mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(0.35, 0.42, 0.22), straw, 0.8 * sere), mix(0.4, 0.1, t) * (off < 0.1)), straw, 0.5 * (draw(0, 1) < 0.3) * smooth((t - 0.8) / 0.2))"
 
 [nodes.stem]
-pick = 0.5
 long = "(height * 0.016 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare)"
 girth = "trunk_radius * 3 * (0.3 + 0.7 * min(age, 1)) * 0.85"
-sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 phase = "mix(mix(1, 2, budding), 0, fruiting)"
 
 [nodes.stem.axis]

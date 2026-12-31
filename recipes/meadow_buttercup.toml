@@ -203,7 +203,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.383, 0.62], [0.766, 0.125], [0.883, 0.62], [1, 1]] }
 cut_ = "min(0.7 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.cut_leaf.blade.leaflet.mid]
 op = "line"
@@ -237,7 +236,6 @@ long = "(height * mix(1, 0.76, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.028 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 leaf2_up = "i / 3"
 leaf2_size = { op = "ramp", by = "leaf2_up", join = "straight", keys = [[0, 1.1], [0.5, 0.9], [1, 0.45]] }
 along_ = "(i + rand(0.25, 0.75)) / n"
@@ -362,7 +360,6 @@ droop_ = "18.2 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.25], [0.35, 0.8], [0.65, 1], [0.9, 0.45], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.strips_leaf.leaflet.mid]
 op = "line"

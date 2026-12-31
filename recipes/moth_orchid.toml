@@ -128,7 +128,6 @@ of = ["@stub", "@shoots", "@shoot2s", "@stems"]
 [nodes.shoot]
 shared = "rosette"
 many = "leaves_per_shoot"
-steep = 48
 round_ = "180 * i + rand(-6.3, 6.3) + draw(0, 360)"
 
 [nodes.shoot.out]
@@ -178,8 +177,6 @@ colour = "green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * off)"
 shared = "rosette"
 crown = 0.004
 many = 11
-flat = 20
-steep = 30
 
 [nodes.shoot2.out]
 what = "@root_leaf"

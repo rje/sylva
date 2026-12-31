@@ -51,7 +51,6 @@ pod_length = [0.10, 0.15]
 spread = "min(1, 0.22 + 0.78 * age)"
 stem_thick = "trunk_radius * (0.25 + 0.75 * age)"
 strands = "max(1, round(3 * min(1, 1.2 * age)))"
-twig = "base"
 hue = "rand(-1, 1)"
 turn_ = "rand(0, 1)"
 turned = "mix(mix(leaf, rgb(0.119, 0.245, 0.056), (turn_ < 0.18) * rand(0.35, 0.75)), rgb(0.24, 0.13, 0.05), (turn_ > 0.18) * (turn_ < 0.34) * rand(0.3, 0.7))"

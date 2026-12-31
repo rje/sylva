@@ -42,7 +42,7 @@ fresh = 0                                             # no red where flakes drop
 relief = "0.03 * (high - 0.5)"                        # metres: half as deep again
 ```
 
-`[bark] tile` is how many metres one picture covers. If the pattern has the right form but the wrong size, change only that; `tile` in the picture's `out`, if it has one, must be the same number.
+`[bark] tile` is how many metres one picture covers. If the pattern has the right form but the wrong size, change only that one: at half the number everything in it is half as large. Leave `tile = 1` in the picture's `out` as it is; that one only says over which square its formulas run.
 
 ## One of your own
 
@@ -78,6 +78,6 @@ In most trees `[nodes.bark]` starts with `swell`, a relief round the trunk, and 
 ## Typical mistakes
 
 - **A new colour does nothing**: the picture is a scan (`op = "image"`). Replace the group.
-- **It looks stretched or tiny**: `tile`. Check from three metres as well as from half a metre.
+- **It looks stretched or tiny**: `[bark] tile`. **It lies in black shadow**: walk to the sunny side with `--turn 270`, or use `--light overcast`. Check from three metres as well as from half a metre.
 - **It looks painted on**: too little `relief`, or `open` is missing.
 - **It looks like plastic**: `rough` below 0.6. Dry bark is 0.8 to 0.95.

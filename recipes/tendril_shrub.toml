@@ -239,7 +239,6 @@ of = ["@painted", "@beads", "@stars"]
 [nodes.bead]
 long = "0.018 * draw(0.904, 1.096)"
 half = "0.008 * draw(0.94, 1.06)"
-grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 
 [nodes.bead.outline]
 op = "curve"

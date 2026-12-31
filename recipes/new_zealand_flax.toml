@@ -129,7 +129,6 @@ droop_ = "46 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.62], [0.22, 0.86], [0.52, 1], [0.78, 0.76], [0.93, 0.34], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 strand = "(0.5 + 0.5 * cos(6.2832 * off * 5.5)) ^ 3"
 
 [nodes.sword_leaf.mid]

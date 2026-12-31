@@ -133,8 +133,6 @@ of = ["@stub", "@shoots", "@shoot2s", "@stems"]
 shared = "rosette"
 crown = 0.016
 many = 5
-flat = 60
-steep = 86
 
 [nodes.shoot.out]
 what = "@arrow_leaf"
@@ -224,8 +222,6 @@ colour = "mix(mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * o
 shared = "rosette"
 crown = 0.01
 many = 2
-flat = 72
-steep = 86
 
 [nodes.shoot2.out]
 what = "@narrow_leaf"
@@ -281,7 +277,6 @@ mid_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.07692, 0.01], [0.1538
 edge_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.07692, -0.2], [0.1538, -0.55], [0.2308, -0.98], [0.3077, -0.74], [0.3846, -0.42], [0.4615, -0.16], [0.5385, 0.02], [0.6154, 0.22], [0.6923, 0.44], [0.7692, 0.65], [0.8462, 0.83], [0.9231, 0.93], [1, 1]] }
 far = "mix(mid_at, edge_at, off)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.narrow_leaf.blade.mid]
 op = "line"

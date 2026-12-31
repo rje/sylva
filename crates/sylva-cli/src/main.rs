@@ -358,6 +358,9 @@ enum Cmd {
         /// The part of the plant's picture to use, in the same way.
         #[arg(long, value_name = "L,T,R,B")]
         part: Option<pictures::Part>,
+        /// Where the plant stands in the photo, from its left edge to its foot. Yours is then drawn as high, on the same ground, from eye level.
+        #[arg(long, value_name = "L,T,R,B")]
+        fit: Option<pictures::Part>,
         /// Height of the picture in pixels.
         #[arg(long, default_value_t = 900)]
         size: u32,
@@ -508,6 +511,9 @@ fn warn_unread(r: &SpeciesRecipe) {
     for name in r.hidden_values() {
         eprintln!("warning: {}: `{name}` in [nodes] does nothing, because [individuals] has a range of that name, which wins. Remove one of them.", r.id);
     }
+    for (name, like) in r.unread_values() {
+        eprintln!("warning: {}: `{name}` does nothing, because no formula there reads it{like}", r.id);
+    }
     for name in r.unused_ranges() {
         eprintln!("warning: {}: `{name}` in [individuals] does nothing. No formula of the graph uses it; is it misspelt?", r.id);
     }
@@ -606,12 +612,15 @@ fn main() -> Result<()> {
                 recipes.iter().for_each(warn_unread);
             }
             println!("\nScorecard, {} species", recipes.len());
-            for g in &card {
+            // Who asks for some checks wants to hear of those.
+            for g in card.iter().filter(|g| gates.is_empty() || gates.contains(&g.number)) {
                 println!("{:>3}  {:<24}{:<10}{}", g.number, g.name, g.status.label(), g.measured);
             }
             let passed = card.iter().filter(|g| g.status == sylva_verify::Status::Pass).count();
             let due = card.iter().filter(|g| g.status != sylva_verify::Status::NotDue).count();
-            println!("{passed} of {due} gates due now pass");
+            if gates.is_empty() {
+                println!("{passed} of {due} gates due now pass");
+            }
             let species = recipes.iter().map(|r| r.id.as_str()).collect();
             if !quick && gates.is_empty() {
                 let saved = sylva_verify::Scorecard { species, gates: &card };
@@ -713,12 +722,12 @@ fn main() -> Result<()> {
             None => print!("{}", schema_text()?),
         },
         Cmd::Guide { topic } => guide::print(topic.as_deref())?,
-        Cmd::Compare { recipe, photo, view, crop, part, size, turn, light, tex_res, seed, age, look, season, state, out } => {
+        Cmd::Compare { recipe, photo, view, crop, part, fit, size, turn, light, tex_res, seed, age, look, season, state, out } => {
             anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
             anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");
             let shot = watch::Shot { view, size, tex_res, seed, age, state, patch: None, look, season: season.as_deref().map(parse_season).transpose()? };
             let whole = pictures::Part::WHOLE;
-            let how = pictures::Beside { shot: &shot, crop: crop.unwrap_or(whole), part: part.unwrap_or(whole), turn, light: parse_light(&light)? };
+            let how = pictures::Beside { shot: &shot, crop: crop.unwrap_or(whole), part: part.unwrap_or(whole), fit, turn, light: parse_light(&light)? };
             pictures::compare(&load_from_path_or_id(&recipe)?, &photo, &out, &how)?;
         }
         Cmd::Colour { picture, spots, white } => pictures::colours(&picture, &spots, white)?,

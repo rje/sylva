@@ -163,7 +163,6 @@ edged = { op = "mix", a = "aged", b = "rgb(0.2, 0.1, 0.07)", by = "smooth((abs(a
 footed = { op = "mix", a = "edged", b = "rgb(0.3, 0.32, 0.18)", by = "1 - smooth(t / 0.1)" }
 tipped = { op = "mix", a = "footed", b = "rgb(0.2, 0.11, 0.07)", by = "smooth((t - 0.94) * 23.33)" }
 tooth_n = "(round(2 * floor(long * 0.85 / 0.014)))"
-tooth_old = "1 - t"
 tooth_size = "rand(0.964, 1.036)"
 
 [nodes.sword.axis]
@@ -351,7 +350,6 @@ long = "fruit_length * draw(0.952, 1.048)"
 half = "0.0625 * draw(0.97, 1.03)"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 eye_n = "(round(min(12819.8950463 * long * half, 30000)))"
-eye_old = "rand(0, 1)"
 eye_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.04], [0.08333, 0.1643], [0.1667, 0.2393], [0.25, 0.3041], [0.3333, 0.3682], [0.4167, 0.4308], [0.5, 0.4936], [0.5833, 0.5568], [0.6667, 0.6212], [0.75, 0.6871], [0.8333, 0.7544], [0.9167, 0.8331], [1, 0.96]] }
 eye_size = "rand(0.9946, 1.005)"
 crown_old = "old"

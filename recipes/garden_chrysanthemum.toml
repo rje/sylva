@@ -245,7 +245,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.652, 0.125], [1, 1]] }
 cut_ = "min(0.09 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.lobed_leaf.blade.mid]
 op = "line"
@@ -322,7 +321,6 @@ mid_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.125, 0.2], [0.25, 0.3
 edge_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.125, 0.2], [0.25, 0.36], [0.375, 0.48], [0.5, 0.53], [0.625, 0.66], [0.75, 0.77], [0.875, 0.89], [1, 1]] }
 far = "mix(mid_at, edge_at, off)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.upper_leaf.blade.mid]
 op = "line"

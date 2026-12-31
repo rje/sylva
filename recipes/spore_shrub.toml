@@ -170,9 +170,7 @@ lump = "2 * noise(cos(6.2832 * a) * 2.292 * min(r / half, 1), sin(6.2832 * a) * 
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 below = { op = "mix", a = "rgb(0.5, 0.56, 0.46)", b = "rgb(0.31, 0.4, 0.33)", by = "t < 0.5268" }
 footed = { op = "mix", a = "below", b = "rgb(0.26, 0.115, 0.045)", by = "1 - smooth(y / long / 0.75)" }
-tooth_old = 1
 tooth_first = { op = "random", low = 0, high = 1, per = "group" }
-dust_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 dust_first = { op = "random", low = 0, high = 1, per = "group" }
 stalk_n = "(round(draw(1.51, 3.49))) * ((draw(0, 1) < 0.16)) * ((cup_deep > 0.5)) * ((cup_deep < max(1, round(3 * (0.25 + 0.75 * age))) - 0.5))"
 stalk_old = 1
@@ -181,7 +179,6 @@ stalk2_n = "(round(mix(mix(mix(1, 1, cup_deep > 0.5), draw(-0.49, 1.49), cup_dee
 stalk2_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 stalk2_first = { op = "random", low = 0, high = 1, per = "group" }
 bead_n = "18 * ((stalk_n + stalk2_n < 0.5))"
-bead_old = 1
 bead_first = { op = "random", low = 0, high = 1, per = "group" }
 
 [nodes.cup.outline]

@@ -4,17 +4,23 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
-## 1.4.0
+## 1.4.0 (31 December 2026)
 
 An agent, or you, can match a photo or an art style with nothing but the installed program.
 
 - **`sylva guide`**: the instructions are in the program. Topics for matching a photo, making a leaf, a bark and an art style, and a reference of every block of a graph, every input and everything a formula may say. `sylva guide skill` prints a skill file for AI agents.
 - **Looks**: one small file restyles any plant, `--look NAME_OR_FILE`. It repaints the plant's own colours, makes leaves larger or gathers them into clumps, gives everything flat faces, and says how light falls. Four come along: `painted_anime`, `low_poly`, `inked_cartoon`, `watercolour`. Detail levels, the far stand-in, packs and exports follow; the light is a wish to the engine's shader, `look_light` in the manifest (schema 2.5), with a shader to copy in [docs/looks.md](docs/looks.md). `sylva looks` lists and prints them. `--style` still works but is hidden: it hardly showed.
-- **`sylva compare FILE photo.jpg`**: the photo and the plant beside each other, in the same shape and size.
+- **`sylva compare FILE photo.jpg`**: the photo and the plant beside each other. `--fit` says where the plant stands in the photo: yours is then drawn as high, from eye level, and the command says how wide each is. `--light overcast` is a real dull day now, without shadows.
 - **`sylva colour photo.jpg 0.4,0.6`**: the colour at a place as a recipe wants it, or the main colours of a picture. `--white` takes the light out of a photo.
 - **`sylva find WORD...`** finds plants to start from by what their recipes say, such as `sylva find heart leaves` or `sylva find pod`. **`sylva recipe NAME`** prints one. `sylva views` without a plant lists the views, `sylva verify` works in any folder, and `sylva new` no longer copies the description of the old plant.
 - A tree whose graph has no `sweep` with `join = true`, or another plant that has one, is refused with the reason. Before, the first stopped with a crash and the second came out empty. A value in `[nodes]` that a range of the same name in `[individuals]` hides gets a warning.
+- A value that no formula reads gets a warning, with the name that was probably meant: `drop` in a leaf that knows `droop` did nothing, without a word. 679 such lines are gone from the built-in recipes. `sylva watch` also prints how wide the plant came out.
+- `sylva verify` no longer calls pods and catkins loose that hang from a tree's leafy twigs, and with `--gates` it prints only the checks you asked for.
 - Fixed: `sylva shared | head` ended with a crash.
+
+Tested by an AI agent that had only the program, five photos and two prints: it made a southern catalpa and a woodblock style, and kept a diary of what went wrong, which is where much of this list comes from.
+
+Built-in plants are the same as in 1.3.4, compared on 28 of them.
 
 ## 1.3.4 (30 December 2026)
 

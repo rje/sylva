@@ -175,8 +175,6 @@ of = ["@stub", "@shoots", "@shoot2s", "@shoot3s", "@shoot4s", "@stems"]
 shared = "rosette"
 crown = 0.022
 many = 7
-flat = 34
-steep = 78
 
 [nodes.shoot.out]
 what = "@big_leaf"
@@ -266,8 +264,6 @@ colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * off),
 shared = "rosette"
 crown = 0.016
 many = 3
-flat = 58
-steep = 84
 
 [nodes.shoot2.out]
 what = "@unrolling_leaf"
@@ -353,8 +349,6 @@ colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(
 shared = "rosette"
 crown = 0.012
 many = 2
-flat = 72
-steep = 86
 
 [nodes.shoot3.out]
 what = "@spear_leaf"
@@ -399,8 +393,6 @@ colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(
 shared = "rosette"
 crown = 0.008
 many = 2
-flat = 72
-steep = 88
 
 [nodes.shoot4.out]
 what = "@spear_leaf"

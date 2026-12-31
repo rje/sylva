@@ -91,7 +91,6 @@ op = "merge"
 of = ["@stub", "@stems"]
 
 [nodes.stem]
-pick = 0.5
 long = "(height * 0.94 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare)"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }

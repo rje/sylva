@@ -112,8 +112,6 @@ of = ["@stub", "@shoots", "@stems"]
 shared = "rosette"
 crown = 0.007
 many = "leaves_per_shoot"
-flat = 6
-steep = 40
 
 [nodes.shoot.out]
 what = "@jagged_leaf"

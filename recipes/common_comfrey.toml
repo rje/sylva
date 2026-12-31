@@ -116,7 +116,6 @@ of = ["@stub", "@shoots", "@stems"]
 [nodes.shoot]
 shared = "rosette"
 crown = 0.01
-flat = 18
 
 [nodes.shoot.out]
 what = "@root_leaf"
@@ -206,7 +205,6 @@ sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.012 * draw(0.6, 1.2) * long"
 leaf1_up = "i / max(1, n - 1)"
 leaf1_size = { op = "ramp", by = "leaf1_up", join = "straight", keys = [[0, 1], [0.5, 0.88], [1, 0.42]] }
-leaf2_up = 0
 along_ = "(i + rand(0.25, 0.75)) / n"
 head_u = "mix(i / max(1, n - 1), 0.5, n < 1.5)"
 head_long = "0.04 * grown"
@@ -333,7 +331,6 @@ colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(
 
 [nodes.stem_branch]
 long = "reach_"
-leaf2_up = 0
 head_u = "mix(i / max(1, n - 1), 0.5, n < 1.5)"
 head_long = "0.04 * grown"
 

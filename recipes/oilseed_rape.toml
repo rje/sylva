@@ -158,7 +158,6 @@ uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "clamp(far)"]
 colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * off), mix(rgb(0.36, 0.43, 0.27), straw, 0.8 * dried), max(0.22 * (1 - pad) ^ 3, (mix(0.8, 0.3, clamp(far))) * (off < 0.1)))"
 
 [nodes.stem]
-pick = 0.5
 long = "(height * 0.96 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding) / 0.998"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
@@ -264,7 +263,6 @@ mid_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.1667, 0.06], [0.3333,
 edge_at = { op = "ramp", join = "curve", keys = [[0, -0.06], [0.1667, 0], [0.3333, 0.18], [0.5, 0.42], [0.6667, 0.7], [0.8333, 0.9], [1, 1]] }
 far = "mix(mid_at, edge_at, off)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.upper_leaf.mid]
 op = "line"

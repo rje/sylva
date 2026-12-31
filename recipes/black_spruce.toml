@@ -309,7 +309,6 @@ spin_ = "6.2832 * fract(0.618034 * i)"
 turn_ = "spin_ + 0.55 * cos(spin_)"
 ring = "beside * cos(turn_) + above * sin(turn_) * mix(1, 0.45, sin(turn_) < 0)"
 end_ = "max(0, 10 * t - 9)"
-cone_way = "draw(0, 6.2832) + 6.2832 * i / n"
 
 [nodes.cone_twig.axis]
 op = "line"

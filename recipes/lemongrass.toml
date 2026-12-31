@@ -44,11 +44,8 @@ roughness = 0.5
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "dead"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
 bare = "(1 - gone) * (spring + summer + autumn + winter)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.42, 0.33, 0.16)"
 foot = "0.17 * grown"
 stem_far = "sqrt((i + 0.5) / n) * 1 * (n > 1.5)"
@@ -251,7 +248,6 @@ droop_ = "104 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.42], [0.12, 0.7], [0.35, 1], [0.6, 0.92], [0.82, 0.5], [0.94, 0.18], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.blade_leaf.mid]
 op = "line"
@@ -285,7 +281,6 @@ droop_ = "120 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.6], [0.3, 1], [0.8, 0.5], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.old_leaf.mid]
 op = "line"

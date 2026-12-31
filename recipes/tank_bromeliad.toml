@@ -239,7 +239,6 @@ aged = { op = "mix", a = "rgb(0.115, 0.165, 0.095)", b = "rgb(0.095, 0.15, 0.075
 stripe = "fract(t * 13 + 0.75 * (noise(x / half * 1.15, y / half * 0.45, z / half * 1.15) - 0.5) * 1.6)"
 banded = { op = "mix", a = "aged", b = "rgb(0.35, 0.41, 0.375)", by = "(smooth((0.26 - abs(stripe - 0.5)) / 0.1 + 0.5)) * (clamp(1 - 0.75 * (0.35 + grain)))" }
 tooth_n = "(round(2 * floor(long * 0.8 / 0.009)))"
-tooth_old = "1 - t"
 tip_spine_old = "old"
 
 [nodes.leaf_.axis]

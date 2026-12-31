@@ -44,11 +44,7 @@ roughness = 0.55
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "max(dead, winter)"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
-bare = "(1 - gone) * (spring + summer + autumn)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.17, 0.105, 0.055)"
 leaf_width = 0.243
 foot = "0.01 * grown"
@@ -127,8 +123,6 @@ of = ["@stub", "@shoots", "@shoot2s", "@shoot3s"]
 shared = "rosette"
 crown = 0.045
 many = "leaves_per_shoot"
-flat = 75
-steep = 78
 round_ = "360 * i / n + rand(-6.3, 6.3) + draw(0, 360)"
 
 [nodes.shoot.out]
@@ -229,7 +223,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.5456, 0.125], [1, 1]] }
 cut_ = "min(0.38 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.plume_leaf.blade.leaflet.mid]
 op = "line"
@@ -261,8 +254,6 @@ colour = "mix(mix(green * draw(0.93, 1.07) * (0.9 + 0.2 * noise(3 * q, 4.5 * t) 
 shared = "rosette"
 crown = 0.016
 many = 4
-flat = 78
-steep = 86
 
 [nodes.shoot2.out]
 what = "@fertile_leaf"
@@ -388,8 +379,6 @@ colour = "mix(mix(green * draw(0.93, 1.07) * (0.9 + 0.2 * noise(3 * q, 4.5 * t) 
 shared = "rosette"
 crown = 0.04
 many = 26
-flat = 40
-steep = 82
 
 [nodes.shoot3.out]
 what = "@stub_leaf"

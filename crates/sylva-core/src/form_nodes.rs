@@ -250,7 +250,7 @@ pub fn like<'a>(name: &str, known: impl Iterator<Item = &'a str>) -> String {
         }
         row[b.len()]
     };
-    known.map(|k| (far(k), k)).min().filter(|n| n.0 <= 2).map_or(String::new(), |n| format!("; did you mean `{}`?", n.1))
+    known.map(|k| (far(k), k)).min().filter(|n| n.0 < 2 || n.0 == 2 && n.1.chars().next() == name.chars().next()).map_or(String::new(), |n| format!("; did you mean `{}`?", n.1))
 }
 
 /// Looks for mistakes in the text of a graph: unknown operations, inputs and names, formulas that make no sense, and circles.
@@ -267,7 +267,8 @@ pub fn check<'a>(graph: &'a NodeGraph, own: impl Iterator<Item = &'a str>) -> Re
     graph.iter().try_for_each(|(name, node)| loops(graph, &[], &mut Vec::new(), &mut fine, node).map_err(|e| format!("nodes.{name}: {e}")))
 }
 
-fn handed<'a>(group: &'a NodeGraph, out: &mut Vec<&'a str>) {
+/// Every name that a `with` in the graph hands in.
+pub fn handed<'a>(group: &'a NodeGraph, out: &mut Vec<&'a str>) {
     for node in group.values() {
         if let NodeInput::Table(t) = node {
             match (op_of(node), t.get("with")) {

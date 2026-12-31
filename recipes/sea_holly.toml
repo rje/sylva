@@ -115,8 +115,6 @@ of = ["@stub", "@shoots", "@stems"]
 [nodes.shoot]
 shared = "rosette"
 many = 5
-flat = 16
-steep = 56
 
 [nodes.shoot.out]
 what = "@round_leaf"

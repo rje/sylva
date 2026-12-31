@@ -7,7 +7,7 @@ Look at it with `sylva watch my_plant.toml --once --view leaf_0.5m`.
 
 ## The quick way
 
-Two ready-made leaves cover most plants: `stalked_leaf` (a smooth edge) and `toothed_leaf`. `sylva shared toothed_leaf` prints everything that can be set. This is a birch-like leaf:
+Two ready-made leaves cover most plants: `stalked_leaf` (a smooth edge) and `toothed_leaf`. `sylva shared toothed_leaf` prints everything that can be set. For a leaf wider than a hand give its `blade` more `columns`, such as `columns = 3` in a table `[….blade]`: with one, side veins become zigzags. This is a birch-like leaf:
 
 ```toml
 [nodes.foil]

@@ -379,7 +379,6 @@ shape = { op = "ramp", join = "curve", keys = [[0, 0.45], [0.1, 0.85], [0.45, 1]
 girth = "half * shape"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 old_spines_n = "(round(min(26191.4136335 * long * half, 30000)))"
-old_spines_old = "rand(0, 1)"
 old_spines_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.03], [0.08333, 0.1126], [0.1667, 0.1943], [0.25, 0.2718], [0.3333, 0.3468], [0.4167, 0.4203], [0.5, 0.4934], [0.5833, 0.5668], [0.6667, 0.6414], [0.75, 0.7178], [0.8333, 0.7968], [0.9167, 0.8786], [1, 0.998]] }
 old_spines_size = "rand(0.874, 1.126)"
 

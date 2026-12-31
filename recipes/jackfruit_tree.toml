@@ -38,7 +38,6 @@ roughness = 0.26
 
 [nodes]
 grown = "mix(0.35 + 0.65 * age, 2.05 * age, age < 0.25)"
-young = "1 - min(grown, 1)"
 tall = "height * grown"
 wide = "crown_radius * grown"
 foot = "trunk_radius * grown ^ 1.3"
@@ -253,7 +252,6 @@ length = "0.1 * (i + 1) / n"
 size = "(fruit_length / 0.44) * rand(0.9, 1.1)"
 
 [nodes.fruit]
-up_ = "1 - 2 * (i + 0.5) / n"
 
 [nodes.fruit.body_line]
 op = "curve"
@@ -310,7 +308,6 @@ length = "0.07 * (i + 1) / n"
 what = "@fruit_"
 
 [nodes.fruit_]
-up_ = "1 - 2 * (i + 0.5) / n"
 
 [nodes.fruit_.body_line]
 op = "curve"
@@ -361,7 +358,6 @@ above = "(rgb(0, 0, 1) - way * way.z) / max(0.05, length(way.x, way.y))"
 side_ = "1 - 2 * (i - 2 * floor(i / 2))"
 fork_way = "way * rand(0.65, 0.95) + side_ * rand(0.6, 0.85) * beside + rand(-0.35, 0.5) * above"
 nodes_ = "max(1, floor(1 + v * 30 * (0.28 + 0.78 * light)))"
-node_ = "floor(i / 1)"
 leaf_turn = "2.4 * i"
 ring = "beside * cos(leaf_turn) + above * sin(leaf_turn)"
 leaf_open = "1.012 * rand(0.82, 1.18) * mix(1, 0.3, i > n - 1.5)"

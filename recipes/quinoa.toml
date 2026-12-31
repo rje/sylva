@@ -92,7 +92,6 @@ op = "merge"
 of = ["@stub", "@stems"]
 
 [nodes.stem]
-pick = 0.5
 long = "(height * 0.97 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare)"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
@@ -335,7 +334,6 @@ droop_ = "26 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.05], [0.16, 0.7], [0.36, 1], [0.7, 0.6], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.narrow_leaf.blade.mid]
 op = "line"

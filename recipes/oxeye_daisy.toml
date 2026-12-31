@@ -113,8 +113,6 @@ of = ["@stub", "@shoots", "@stems"]
 shared = "rosette"
 crown = 0.004
 many = 9
-flat = 16
-steep = 66
 
 [nodes.shoot.out]
 what = "@spoon_leaf"
@@ -171,7 +169,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.614, 0.125], [1, 1]] }
 cut_ = "min(0.38 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.spoon_leaf.blade.mid]
 op = "line"
@@ -275,7 +272,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.614, 0.125], [1, 1]] }
 cut_ = "min(0.36 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.stem_leaf.mid]
 op = "line"

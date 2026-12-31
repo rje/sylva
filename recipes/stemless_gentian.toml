@@ -164,7 +164,6 @@ long = "(height * mix(1, 0.45, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.02 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 phase = "mix(mix(1 + (pick > 0.86), 2, budding), 0, fruiting)"
 
 [nodes.stem.axis]

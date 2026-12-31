@@ -133,14 +133,21 @@ pub struct SpeciesRecipe {
     /// The form of the recipe itself. An older one is upgraded when it is read; without this it counts as version 1.
     #[serde(default = "first_version", skip_serializing_if = "is_first")]
     pub recipe_version: u32,
+    /// Name of the files, in small letters, digits and `_`.
     pub id: String,
+    /// Name for people, usually with the Latin one.
     pub display_name: String,
+    /// Group in `sylva list-species`, such as `broadleaf`, `fern` or `herbaceous`. It builds nothing.
     pub family: String,
+    /// `decurrent` or `excurrent` for trees, whose graph has a `sweep` with `join = true`; `prop` for things that do not grow; any other for the rest.
     pub solver: GrowthSolver,
+    /// The individual that is drawn when no `--seed` is given.
     #[serde(default = "default_seed")]
     pub default_seed: u64,
+    /// 1 is grown up, 0.3 a young plant, above 1 an old one.
     #[serde(default = "default_age")]
     pub age: f32,
+    /// `spring`, `summer`, `autumn` or `winter`: the season it is drawn in when no `--season` is given.
     #[serde(default)]
     pub season: Season,
     /// `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk.
@@ -157,11 +164,14 @@ pub struct SpeciesRecipe {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub look: Option<Look>,
 
+    /// How large it gets. The graph reads these as `height`, `crown_radius` and `trunk_radius`.
     pub growth: GrowthParams,
+    /// Colours and size of the bark picture. The graph reads the colours as `base`, `crevice` and `upper_bark`.
     pub bark: BarkParams,
     /// A plant or thing built by a graph of general operations.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nodes: Option<crate::NodeGraph>,
+    /// Colours and sizes of leaves. The graph reads the colour of the season as `leaf`.
     #[serde(default)]
     pub foliage: FoliageParams,
     #[serde(default)]
@@ -171,6 +181,7 @@ pub struct SpeciesRecipe {
     pub is_static: bool,
     #[serde(default, skip_serializing_if = "is_default")]
     pub wind: WindParams,
+    /// How detail levels and the far stand-in are made. Seldom needed.
     #[serde(default, skip_serializing_if = "is_default")]
     pub lod: LodParams,
     /// Colour of what stands out, as the builder understands it: in a graph `accent`, on a climber the open flowers. Builders whose tables name their own colours do not read it.
@@ -190,8 +201,12 @@ pub struct SpeciesRecipe {
     /// `default_seed`, and kept when tools later change `default_seed`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub authored_seed: Option<u64>,
+    /// Changes made by hand in Studio, such as a limb cut off.
     #[serde(default)]
     pub edits: Vec<EditOp>,
+    /// The values that the file itself gives its graph, by path: the others come from shared groups.
+    #[serde(skip)]
+    pub written: Vec<String>,
 }
 
 /// A look by its name, or read. Once a recipe is loaded it is always read.
@@ -272,6 +287,7 @@ impl SpeciesRecipe {
         }
         let tree = r.is_tree();
         if let Some(graph) = &mut r.nodes {
+            written(graph, "nodes", &mut r.written);
             crate::shared::fill(graph, home).map_err(serde::de::Error::custom)?;
             crate::form_nodes::check(graph, r.individuals.keys().map(String::as_str)).map_err(serde::de::Error::custom)?;
             // The wood of a tree is one skin, and only trees have one.
@@ -436,20 +452,68 @@ impl SpeciesRecipe {
         self.individuals.keys().map(String::as_str).filter(own).collect()
     }
 
-    /// Names in `individuals` that no formula of the graph uses: misspelt, or left over.
-    pub fn unused_ranges(&self) -> Vec<&str> {
-        fn all(graph: &crate::NodeGraph, out: &mut std::collections::BTreeSet<String>) {
-            for node in graph.values() {
+    /// Values written in the recipe itself that no formula of their group reads, with the group before the name, and the most similar name there.
+    pub fn unread_values(&self) -> Vec<(String, String)> {
+        fn look(graph: &crate::NodeGraph, path: &str, out: &mut Vec<(String, String)>) {
+            let mut used = std::collections::BTreeSet::new();
+            read_in(graph, &mut used);
+            for (name, node) in graph {
                 match node {
-                    crate::NodeInput::Table(t) if crate::form_nodes::op_of(node).is_none() => all(t, out),
-                    _ => out.extend(crate::form_nodes::uses(node)),
+                    crate::NodeInput::Table(t) if crate::form_nodes::op_of(node).is_none() => look(t, &format!("{path}.{name}"), out),
+                    _ if crate::form_nodes::is_value(node) && !used.contains(name) => out.push((format!("{path}.{name}"), crate::form_nodes::like(name, used.iter().map(String::as_str)))),
+                    _ => {}
                 }
             }
         }
+        let mut out = Vec::new();
+        self.nodes.iter().for_each(|g| look(g, "nodes", &mut out));
+        // A shared group may offer more than one plant needs.
+        out.retain(|v| self.written.contains(&v.0));
+        // What reads a value that `with` hands in has a say in how many different pieces there are.
+        let mut handed = Vec::new();
+        self.nodes.iter().for_each(|g| crate::form_nodes::handed(g, &mut handed));
+        out.retain(|v| {
+            let mut at = self.nodes.as_ref();
+            let mut steps = v.0.split('.').skip(1).peekable();
+            while let (Some(group), Some(step)) = (at, steps.next()) {
+                match group.get(step) {
+                    Some(crate::NodeInput::Table(t)) if steps.peek().is_some() => at = Some(t),
+                    Some(node) => return !crate::form_nodes::uses(node).iter().any(|n| handed.contains(&n.as_str())),
+                    None => break,
+                }
+            }
+            true
+        });
+        out
+    }
+
+    /// Names in `individuals` that no formula of the graph uses: misspelt, or left over.
+    pub fn unused_ranges(&self) -> Vec<&str> {
         let mut used = std::collections::BTreeSet::new();
-        self.nodes.iter().for_each(|n| all(n, &mut used));
+        self.nodes.iter().for_each(|n| read_in(n, &mut used));
         let known = |name: &str| ["height", "crown_radius", "trunk_radius", "leaf_length", "leaf_width"].contains(&name);
         self.individuals.keys().map(String::as_str).filter(|n| !used.contains(*n) && !known(n)).collect()
+    }
+}
+
+/// Where the values stand that a graph gives itself, before shared groups fill it.
+fn written(graph: &crate::NodeGraph, path: &str, out: &mut Vec<String>) {
+    for (name, node) in graph.iter().filter(|n| n.0 != "shared") {
+        match node {
+            _ if crate::form_nodes::is_value(node) => out.push(format!("{path}.{name}")),
+            crate::NodeInput::Table(t) if crate::form_nodes::op_of(node).is_none() => written(t, &format!("{path}.{name}"), out),
+            _ => {}
+        }
+    }
+}
+
+/// Every name that a formula of the graph or of its groups reads.
+fn read_in(graph: &crate::NodeGraph, out: &mut std::collections::BTreeSet<String>) {
+    for node in graph.values() {
+        match node {
+            crate::NodeInput::Table(t) if crate::form_nodes::op_of(node).is_none() => read_in(t, out),
+            _ => out.extend(crate::form_nodes::uses(node)),
+        }
     }
 }
 
@@ -715,6 +779,15 @@ mod tests {
         op = "line"
         length = "height"
     "#;
+
+    #[test]
+    fn a_value_that_nothing_reads_is_named() {
+        let graph = "[nodes]\nbent = 2\nlenght = \"3 * bent\"\n[nodes.leaf_picture]\nshared = \"netted_leaf\"\nvens = 9\n[nodes.out]";
+        let r = SpeciesRecipe::from_toml(&TOML.replacen("[nodes.out]", graph, 1)).unwrap();
+        let idle = r.unread_values();
+        assert_eq!(idle.iter().map(|v| v.0.as_str()).collect::<Vec<_>>(), ["nodes.leaf_picture.vens", "nodes.lenght"]);
+        assert!(idle[0].1.contains("veins"), "{idle:?}");
+    }
 
     #[test]
     fn individuals_depend_only_on_the_seed() {

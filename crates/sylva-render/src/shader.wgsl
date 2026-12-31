@@ -5,7 +5,7 @@ struct Globals {
     light_view_proj: mat4x4<f32>,
     sun_dir: vec4<f32>,        // xyz normalized direction TO sun, w = sun intensity
     cam_pos: vec4<f32>,        // xyz camera pos, w = wind_time
-    sss_color: vec4<f32>,      // xyz foliage SSS linear tint, w unused
+    sss_color: vec4<f32>,      // xyz foliage SSS linear tint, w = how much brighter a clouded sky is, 0 for a clear one
     flags: vec4<f32>,          // x = is_foliage, y = is_ground, z = bark_rough, w = leaf_rough
     diag: vec4<f32>,           // x = diag_mode (0=PBR,1=Wire/Density,2=ProtoID,3=Order/Skel,4=Light/Occ), y = is_accent
     bark_base: vec4<f32>,      // xyz species base bark linear tint (for normalized relative tinting)
@@ -228,10 +228,11 @@ fn shown(srgb: vec3<f32>) -> vec3<f32> {
 
 /// Lit surface to target, fading into the distance haze.
 fn expose(lit: vec3<f32>, haze: f32) -> vec3<f32> {
+    let far = select(vec3<f32>(0.50, 0.60, 0.72), vec3<f32>(0.80, 0.82, 0.85), g.sss_color.w > 0.0);
     if HDR {
-        return mix(lit * 0.92, from_display(vec3<f32>(0.50, 0.60, 0.72)), haze);
+        return mix(lit * 0.92, from_display(far), haze);
     }
-    return mix(pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2)), vec3<f32>(0.50, 0.60, 0.72), haze);
+    return mix(pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2)), far, haze);
 }
 
 fn heatmap_color(t_in: f32) -> vec3<f32> {
@@ -411,7 +412,11 @@ fn open_to_sky(sky: vec4<f32>, n: vec3<f32>) -> f32 {
 
 /// The sky as a matte surface facing `y` sees it.
 fn sky_light(y: f32) -> vec3<f32> {
-    return mix(SKY_DOWN, SKY_UP, y * 0.5 + 0.5);
+    let clear = mix(SKY_DOWN, SKY_UP, y * 0.5 + 0.5);
+    if g.sss_color.w > 0.0 {
+        return mix(clear, vec3<f32>(dot(clear, vec3<f32>(0.33))), 0.85) * (1.0 + g.sss_color.w);
+    }
+    return clear;
 }
 
 /// Light as a look wants it: from the colour of shade to the colour of sun, smoothly or in steps. `docs/looks.md` explains it for engines.
@@ -694,8 +699,9 @@ fn fs_sky(in: SkyOut) -> @location(0) vec4<f32> {
     if g.look.x > 0.5 {
         return vec4<f32>(flat_shown(mix(g.look_sky[0].rgb, g.look_sky[1].rgb, smoothstep(0.35, 1.0, t))), 1.0);
     }
-    let horizon = vec3<f32>(0.50, 0.60, 0.72);
-    let zenith = vec3<f32>(0.18, 0.32, 0.52);
+    let dull = step(0.001, g.sss_color.w);
+    let horizon = mix(vec3<f32>(0.50, 0.60, 0.72), vec3<f32>(1.05, 1.08, 1.12), dull);
+    let zenith = mix(vec3<f32>(0.18, 0.32, 0.52), vec3<f32>(0.80, 0.84, 0.90), dull);
     let ground = vec3<f32>(0.36, 0.42, 0.48);
     let sky = select(mix(ground, horizon, t * 2.6), mix(horizon, zenith, pow((t - 0.38) / 0.62, 0.78)), t >= 0.38);
     return vec4<f32>(shown(sky), 1.0);

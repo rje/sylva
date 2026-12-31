@@ -3354,6 +3354,7 @@ mod tests {
     fn phase0_usd_spike_roundtrips_and_passes_usdchecker() {
         let asset = dummy_asset();
         let recipe = SpeciesRecipe {
+            written: Vec::new(),
             recipe_version: 1,
             patch: None,
             id: "spike_oak".into(),
@@ -3502,6 +3503,7 @@ mod tests {
             uses_alpha_cards: false,
         });
         let recipe = SpeciesRecipe {
+            written: Vec::new(),
             recipe_version: 1,
             patch: None,
             id: "spike_lod".into(),

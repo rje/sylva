@@ -40,7 +40,6 @@ roughness = 0.62
 
 [nodes]
 grown = "0.35 + 0.65 * age"
-tall = "height * grown"
 wide = "crown_radius * grown"
 stem_thick = "max(trunk_radius * grown ^ 1.3, 0.0069)"
 twig = "rgb(0.15, 0.25, 0.08)"
@@ -53,7 +52,6 @@ flush = "0.3 * spring + 0.2 * summer"
 leafy = "spring + summer + 0.6 * autumn"
 grown_up = "clamp((age - 0.3) / 0.5, 0, 1)"
 flowering = "grown_up * ((0.22 * summer))"
-cane_r = "stem_thick"
 cane_way = "57.3 * (6.2832 * (i + rand(-0.3, 0.3)) / n + wander_)"
 wander_ = "0.45 * sin(t * rand(6, 12) + rand(0, 6.2832)) + 0.25 * sin(t * rand(14, 24) + rand(0, 6.2832))"
 lift_ = "max(0, sin(9 * t + rand(0, 6.2832))) * min(1, 6 * t)"
@@ -62,9 +60,7 @@ ring_ = "rgb(nx, ny, nz) + 2.4 * (sky - way * way.y)"
 side_open = "1.222 * rand(0.75, 1.25)"
 off_way = "way * cos(side_open) + ring_ / length(ring_) * sin(side_open)"
 shoot_way = "mix(off_way, rgb(off_way.x, max(abs(off_way.y), 0.25), off_way.z), y < 0.12)"
-fruit_side = "1 - 2 * (rand(0, 1) < 0.5)"
 fruit_size = "rand(0.85, 1.12)"
-fruit_2_side = "1 - 2 * (rand(0, 1) < 0.5)"
 fruit_2_size = "rand(0.85, 1.12)"
 
 [nodes.canes]

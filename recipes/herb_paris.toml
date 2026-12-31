@@ -140,7 +140,6 @@ long = "(height * mix(1, 0.78, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.014 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 phase = "mix(mix(1, 2, budding), 0, fruiting)"
 
 [nodes.stem.axis]
@@ -521,12 +520,10 @@ uv = ["0.5 + 0.48 * x_ * shape", "t"]
 colour = "mix(mix(rgb(0.66, 0.5, 0.05), straw, faded) * (0.95 + 0.05 * cos(9.4248 * x_)), mix(rgb(0.4, 0.44, 0.1), straw, faded), 1 - smooth((t - 0.14) / 0.28)) * draw(0.93, 1.06)"
 
 [nodes.stem2]
-pick = 0.5
 long = "(height * 0.86 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare) / 0.998"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.014 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 phase = "mix(mix(1, 2, budding), 0, fruiting)"
 
 [nodes.stem2.axis]
@@ -588,7 +585,6 @@ long = "(height * mix(0.62, 0.45, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 -
 girth = "trunk_radius * 0.8 * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.014 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 
 [nodes.stem3.axis]
 op = "line"

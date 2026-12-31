@@ -169,7 +169,6 @@ half = "0.095 * draw(0.94, 1.06)"
 lump = "2 * noise(cos(6.2832 * a) * 5.093 * min(r / half, 1), sin(6.2832 * a) * 5.093 * min(r / half, 1), y / half * 5.093) - 1"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 footed = { op = "mix", a = "rgb(0.018, 0.015, 0.045)", b = "rgb(0.42, 0.12, 0.015)", by = "1 - smooth(y / long / 0.8)" }
-pore_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 pore_first = { op = "random", low = 0, high = 1, per = "group" }
 
 [nodes.cushion.outline]

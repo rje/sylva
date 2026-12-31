@@ -1,7 +1,7 @@
 # Working with Sylva
 
 Sylva grows plants, and things such as rocks and walls, from text files called recipes. You write the text; Sylva makes the model, the pictures, the detail levels, the wind and the export.
-Everything here works with the `sylva` program alone. Nothing else has to be installed or downloaded, and no window opens.
+Making, drawing, checking and exporting work with the `sylva` program alone, and no window opens. Only the import scripts for engines are a download of their own (`sylva guide export`).
 
 Lengths are in metres, angles in degrees, and colours are linear RGB from 0 to 1, which is **not** what a colour picker shows. `sylva colour` reads the right numbers off a picture.
 

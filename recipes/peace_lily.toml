@@ -51,7 +51,6 @@ stem_count = [4, 6]
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "dead"
-fruiting = "gone"
 budding = "(1 - gone) * ((spring + summer) * (age < 0.65))"
 bare = "(1 - gone) * (autumn + winter + (spring + summer) * (age < 0.45))"
 dried = "gone"
@@ -122,8 +121,6 @@ of = ["@stub", "@shoots", "@stems"]
 [nodes.shoot]
 shared = "rosette"
 many = 7
-flat = 57
-steep = 88
 
 [nodes.shoot.out]
 with = { rise_ = "mix(57, 88, inner) + rand(-7, 7)", big = "mix(1, 0.72, inner) * rand(0.85, 1.08)" }

@@ -212,7 +212,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.44, 0.62], [0.88, 0.125], [0.94, 0.62], [1, 1]] }
 cut_ = "min(0.96 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.thread_leaf.blade.leaflet.mid]
 op = "line"
@@ -241,7 +240,6 @@ uv = ["0.5 + 0.48 * (2 * q - 1) * share_", "t"]
 colour = "mix(mix(green * draw(0.93, 1.07) * (0.9 + 0.2 * noise(3 * q, 4.5 * t) + 0.06 * off), mix(rgb(0.17, 0.26, 0.08), straw, 0.8 * dried), mix(0.6, 0.2, t) * (off < 0.1)), straw, 0.5 * (draw(0, 1) < 0.3) * smooth((t - 0.8) / 0.2))"
 
 [nodes.stem]
-pick = 0.5
 long = "(height * 0.94 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding)"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }

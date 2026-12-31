@@ -39,7 +39,6 @@ roughness = 0.45
 
 [nodes]
 grown = "mix(0.35 + 0.65 * age, 2.05 * age, age < 0.25)"
-young = "1 - min(grown, 1)"
 tall = "height * grown"
 wide = "crown_radius * grown"
 foot = "trunk_radius * grown ^ 1.3"
@@ -227,7 +226,6 @@ bend_ = "0.11 * rgb(rand(-1, 1) * t + rand(-1, 1) * sin(6 * t), rand(-1, 1) * si
 ring_way = "1.7 * k + 0.5"
 node_turn = "2.4 * i"
 node_out = "beside * cos(node_turn) + above * sin(node_turn)"
-cone_way = "draw(0, 6.2832) + 6.2832 * i / n"
 
 [nodes.cone_twig.axis]
 op = "line"

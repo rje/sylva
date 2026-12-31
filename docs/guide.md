@@ -148,7 +148,9 @@ Branches grow toward points, so you shape the crown and the branches follow. In 
 
 - **Values at the top** say how big a tree of this age is: `tall`, `wide`, `foot` (thickness at the ground), `share` (how large its twigs are). `base_` is the height of the lowest leaves, `belt` that of the widest place, `fork` where limbs may leave the trunk.
 - **The crown** is a heap of balls. `billow` counts them, `billow_size` and `bulge` make them uneven, `missing` leaves some out. `billows` are the points in them, `light` keeps those that branches should reach.
-- **The wood**: `stem` is the trunk and `limbs` the first boughs, drawn as lines. `branches` is a `grow`: from those lines toward the `light`, a `step` at a time, crooked by `crook`, thicker the more ends hang on it. `roots` run from the foot into the ground.
+  `billow_up` is where a ball stands between the lowest (about -0.7) and the highest (1), and `billow_out` how far out it may stand there: this is the outline. Its last exponent makes the shape: near 0.4 a full dome, near 1 a cone, and larger below than above
+  a tree that is widest at the foot. The crown comes out up to a tenth narrower than `crown_radius`; `sylva watch` prints how wide it really is.
+- **The wood**: `stem` is the trunk and `limbs` the first boughs, drawn as lines. `branches` is a `grow`: from those lines toward the `light`, a `step` at a time, crooked by `crook`, thicker the more ends hang on it. **Its `where` and `sprout` say where branches may grow at all, and what lies outside gets none, without a word.** Limbs of your own, lower or further out than the old ones, stay bare until you widen both. `roots` run from the foot into the ground.
 - **The twigs**: `ends` and `sides` are the places, `twigs` puts the group `twig` there. In it stand `leaves_at` (how many leaves, how bunched), `buds` and what the tree bears. `foil` is one leaf, or the groups of a leaf of leaflets.
 - **More wood**: stilts (`red_mangrove`), hanging roots (`banyan_fig`), trunks split into legs (`twisted_hollow_tree`) and hanging shoots (`weeping_willow`) are lines of their own that join the same `bark`.
 
@@ -235,7 +237,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
 - **The bark of a tree.** A `sweep` with `join = true` makes one skin of trunk, limbs and roots. `displace` it with `by` (metres outward) and `paint` it with `colour`: the formulas may use `a` and `v` (round and along the limb), `r`, `level` (0 is the trunk), `y` and `q` (how near the foot of another limb is). `radius` shapes the trunk alone, such as its swollen foot or hollows (`wave(5 * a)` makes five); limbs are as thick as their lines. `soft` is how wide the seam is where a limb leaves another (0 for none), `high` how many metres up trunk and limbs are one solid. `part` with `called = "wall"` makes roots upright walls. `[nodes.bark]` of any tree is an example.
 - **Things on bark.** `points` with `on = "@bark"` and a `spacing` stand all over it; `where = "(r > 0.05) * (y > 1)"` chooses stout wood above the ground. A copy there with `fuse = true` becomes part of the bark. Its `way` points along the limb, `nx ny nz` outward, and inside the group `under` is the colour of the bark there. `paper_birch` makes its curls so.
 - **Pictures.** `paint` with `tile = 1` and no `what` draws the picture of the bark, with `to = "leaf"` that of the leaf, or with `to = "flesh"` that of flowers and fruits, from formulas over a square `u v`: `colour`, `rough`, `relief` in metres, `open` (how much sky a spot sees, 0 to 1), and `through` for the light a leaf lets pass.
-  Patterns repeat with the picture by themselves. The shared groups `plated_bark` and `netted_leaf` show how; `english_oak` uses two scans. Give `tile` the same number as `[bark] tile`.
+  Patterns repeat with the picture by themselves. The shared groups `plated_bark` and `netted_leaf` show how; `english_oak` uses two scans. `[bark] tile` then says how many metres the picture covers.
   What differs from leaf to leaf then goes into `tint`. One picture for each of the three; `agave` paints the marks that its leaves leave on each other in the bud.
 - **Wind** needs nothing: what is swept along a line bends along it, and what sits on it goes along. `part` with `still = true` keeps a thing from bending, and with `limbs = true` every line of a skin sways on its own, as the canes of a shrub do.
 
@@ -293,18 +295,18 @@ If `watch` says `these values cannot be grown`, the file is well formed, but a b
     sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants
     sylva lodcheck downy_oak.toml                    # each detail level against the full plant
 
-The line that counts is `4  Geometry  PASS` or `FAIL`; the other lines say NOT RUN, because they are checks of Sylva itself. The 36 plants are the grown plant
+The line that counts is `4  Geometry  PASS` or `FAIL`. The 36 plants are the grown plant
 from many seeds and a few young ones. A small plant takes seconds, a palm two minutes. The table shows, for the worst of them:
 
 | Column | What it means | Usual cause |
 |---|---|---|
 | inverted | triangles that face the wrong way | stems that fork at a narrow angle, or a bend tighter than the stem is thick |
 | degenerate, non-manifold, open edges | triangles without area, edges shared by more than two triangles, holes | parts that run through each other at the same points |
-| floating | pieces that touch nothing; "twigs off the bark" are placed parts further than a centimetre from the wood they grow on (a millimetre on plants under a metre) | a leaf stalk that is too short, `hang` on berries, spines that stand on their pad instead of in it |
+| floating | pieces that touch nothing; "twigs off the bark" are placed parts further than a centimetre from the wood or the part they grow on (a millimetre on plants under a metre) | a leaf stalk that is too short, spines that stand on their pad instead of in it: a `sink` of a millimetre or two helps |
 | feet | limbs whose foot shows beside the trunk | a limb thicker than the trunk there |
-| kinks | limbs that bend tighter than they are thick | much `gnarl` on thick limbs |
+| kinks | limbs that bend tighter than they are thick | much `crook`, or a lot of noise in the `way` of thick limbs |
 
-Under the table stands which part it is, how far off and where. To find the cause, take one part at a time out of `grows` and run `verify` again.
+Under the table stands which part it is, how far off and where. To find the cause, take one part at a time out of the last `merge` of the graph, or give it `when = 0`, and run `verify` again.
 
 A few are forgiven, because nobody sees them in a game: up to 0.1% inverted triangles and five loose pieces. Hundreds, or pieces that are centimetres away, do show: look there in a close view. Many built-in species have a few
 faults too, and some many: `golden_barrel_cactus`, `dog_rose` and most shrubs. `lodcheck` is strict as well. The numbers only find what
@@ -334,6 +336,9 @@ writes `out/downy_oak/`:
 | `--check` | Runs `usdchecker`, if it is installed |
 
 [The delivery contract](05-delivery-contract.md) describes every file, field and formula for people who write an importer.
+
+**The importers are not in the program.** Blender opens the glTF and Unreal the USD by themselves, but wind, detail levels and some material settings need the scripts in the folder `engines` of the source, which is a download of its own:
+<https://github.com/rje/sylva/archive/refs/heads/main.zip>. The paths below mean that folder.
 
 ## 6. Blender
 
@@ -540,8 +545,7 @@ Every command works without a window and reports mistakes as text. [Sylva for AI
 ## 15. Known limits
 
 - A recipe combines the forms in [the map](#which-plant-to-start-from). They are all graphs, so most plants can be made without Rust. Rust is needed for a new operation,
-  such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the `ridged` one can be shaped, with
-  `ridges`, and all of them made larger or smaller with `tile`.
+  such as a climber on your own geometry.
 - A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: `oak_leaves`, `grass_blades`, `fern_leaflets`, `oak_bark`, `spruce_bark`,
   `saguaro_skin` and `fly_agaric`, each as `of` in an `image`. All other leaves and bark are drawn by formula and look simpler from close by.
 - Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.

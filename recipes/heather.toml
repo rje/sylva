@@ -233,7 +233,6 @@ side_open = "0.5236 * rand(0.8, 1.2)"
 step_ = "floor(v / (0.275 * scale_l) + 0.5)"
 scale_l = "leaf_length"
 out_ = "fract(step_ / 2) > 0.2"
-cord_t = "t"
 
 [nodes.shoot.axis]
 op = "line"

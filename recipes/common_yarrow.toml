@@ -215,7 +215,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.3925, 0.62], [0.785, 0.125], [0.8925, 0.62], [1, 1]] }
 cut_ = "min(0.78 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.feather_leaf.blade.leaflet.mid]
 op = "line"

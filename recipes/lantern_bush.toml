@@ -61,10 +61,6 @@ cane_a = "cane_lean + cane_bend * t ^ 2.6 + 0.0336 * sin(t * rand(3, 7) + rand(0
 cane_h = "cane_way + 0.054 * sin(t * rand(4, 9) + rand(0, 6.2832))"
 top_ = "tall"
 cane_foot = "0.085 * cane_out * rand(0.6, 1.1)"
-ring_ = "rgb(nx, ny, nz) + 0.72 * (sky - way * way.y)"
-side_open = "0.8727 * rand(0.75, 1.25)"
-off_way = "way * cos(side_open) + ring_ / length(ring_) * sin(side_open)"
-shoot_way = "mix(off_way, rgb(off_way.x, max(abs(off_way.y), 0.25), off_way.z), y < 0.12)"
 skirt_way = "i * 2.4 + rand(-0.2, 0.2)"
 skirt_out = "(i + 0.5) / n"
 skirt_lean = "0.1 + 0.85 * skirt_out"
@@ -724,7 +720,6 @@ op = "merge"
 of = ["@stalks_", "@all"]
 
 [nodes.lantern_4.one]
-hue_ = "rgb(0.8, 0.78, 0.7) * draw(0.9, 1.08)"
 
 [nodes.lantern_4.one.rib_line]
 op = "curve"

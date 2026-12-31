@@ -39,7 +39,6 @@ roughness = 0.45
 
 [nodes]
 grown = "mix(0.35 + 0.65 * age, 2.05 * age, age < 0.25)"
-young = "1 - min(grown, 1)"
 tall = "height * grown"
 wide = "crown_radius * grown"
 foot = "trunk_radius * grown ^ 1.3"
@@ -249,7 +248,6 @@ node_ = "floor(i / 2)"
 turn_ = "2.4 * node_"
 ring = "beside * cos(turn_) + above * sin(turn_)"
 end_ = "max(0, (t - 0.86) / 0.14)"
-tuft_ = "(i - 2 * node_ + 0.5) * 3.142"
 first_ = "(p < 0.001) * 1"
 level_ = 0.5
 cone_way = "draw(0, 6.2832) + 2.2 * i"
@@ -369,7 +367,6 @@ node_ = "floor(i / 2)"
 turn_ = "2.4 * node_"
 ring = "beside * cos(turn_) + above * sin(turn_)"
 end_ = "max(0, (t - 0.86) / 0.14)"
-tuft_ = "(i - 2 * node_ + 0.5) * 3.142"
 first_ = "(p < 0.001) * 1"
 level_ = 0.5
 

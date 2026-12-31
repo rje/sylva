@@ -86,8 +86,8 @@ pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
             match drawn {
                 Ok((r, a)) => {
                     println!(
-                        "{}: {:.2} m tall, {} triangles stored, {} parts placed, drawn in {:.1} s",
-                        r.id, a.drawn_height(), a.nanite_cost().stored_triangles, a.organs().len(), start.elapsed().as_secs_f32()
+                        "{}: {}, {} triangles stored, {} parts placed, drawn in {:.1} s",
+                        r.id, extent(&a), a.nanite_cost().stored_triangles, a.organs().len(), start.elapsed().as_secs_f32()
                     );
                     crate::warn_unread(&r);
                 }
@@ -101,6 +101,13 @@ pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
         }
         std::thread::sleep(Duration::from_millis(300));
     }
+}
+
+/// How large a plant came out, for people.
+pub fn extent(a: &GeneratedAsset) -> String {
+    let (lo, hi) = a.drawn_bounds();
+    let d = hi - lo;
+    format!("{:.2} m tall, {:.2} by {:.2} m wide", d.y, d.x, d.z)
 }
 
 /// Under another name first, so that a viewer never reads half a picture.

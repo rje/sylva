@@ -215,9 +215,7 @@ own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 below = { op = "mix", a = "rgb(0.085, 0.028, 0.035)", b = "rgb(0.3, 0.17, 0.22)", by = "t < 0.5004" }
 edged = { op = "mix", a = "below", b = "rgb(0.16, 0.08, 0.05)", by = "smooth((r / half - 0.88) / 0.12)" }
-rib_old = 1
 rib_first = { op = "random", low = 0, high = 1, per = "group" }
-collar_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 collar_first = { op = "random", low = 0, high = 1, per = "group" }
 
 [nodes.torn.outline]
@@ -292,9 +290,7 @@ own = "0.75 + 0.5 * hash(round(lobe) - lobes * floor(round(lobe) / lobes))"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 below = { op = "mix", a = "rgb(0.075, 0.017, 0.032)", b = "rgb(0.4, 0.2, 0.31)", by = "t < 0.5004" }
 edged = { op = "mix", a = "below", b = "rgb(0.11, 0.03, 0.05)", by = "smooth((r / half - 0.98) / 0.02)" }
-rib_old = 1
 rib_first = { op = "random", low = 0, high = 1, per = "group" }
-collar_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 collar_first = { op = "random", low = 0, high = 1, per = "group" }
 
 [nodes.canopy.outline]

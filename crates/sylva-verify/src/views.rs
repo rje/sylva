@@ -18,7 +18,7 @@ pub enum Light {
     Overcast,
 }
 
-const FOV_DEG: f32 = 40.0;
+pub const FOV_DEG: f32 = 40.0;
 
 /// The leafy point nearest to where a visitor would look: outside the crown, low enough to reach if possible.
 fn leaf_spot(a: &GeneratedAsset, toward: Vec3) -> Vec3 {
@@ -48,18 +48,20 @@ fn fork_spot(a: &GeneratedAsset) -> Option<(Vec3, f32)> {
     (1..b.len()).filter(bough).filter_map(spot).min_by(|p, q| p.0.y.total_cmp(&q.0.y))
 }
 
-fn settings(light: Light, sight: Vec3) -> RenderSceneSettings {
+pub fn settings(light: Light, sight: Vec3) -> RenderSceneSettings {
     // The renderer measures azimuth from +z towards +x.
     let azimuth = sight.x.atan2(sight.z).to_degrees();
     let (turn, elevation, intensity) = match light {
         Light::Front => (35.0, 42.0, 2.8),
         Light::Back => (160.0, 28.0, 2.8),
-        Light::Overcast => (35.0, 75.0, 0.35),
+        // Next to nothing, as looks need a sun to say where light comes from.
+        Light::Overcast => (35.0, 75.0, 0.02),
     };
     RenderSceneSettings {
         sun_azimuth_deg: azimuth + turn,
         sun_elevation_deg: elevation,
         sun_intensity: intensity,
+        cloud: if light == Light::Overcast { 2.2 } else { 0.0 },
         show_mannequin: false,
         ..Default::default()
     }

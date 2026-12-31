@@ -115,8 +115,6 @@ of = ["@stub", "@shoots", "@stems"]
 shared = "rosette"
 crown = 0.014
 many = 9
-flat = 48
-steep = 86
 round_ = "180 * i + rand(-6.3, 6.3) + draw(0, 360)"
 
 [nodes.shoot.out]

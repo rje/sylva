@@ -631,6 +631,13 @@ pub fn load_from_path_or_id(spec: &str) -> Result<SpeciesRecipe> {
 mod tests {
     use super::*;
 
+    /// Whoever starts from a built-in recipe should not be greeted by warnings.
+    #[test]
+    fn built_in_recipes_have_no_values_that_nothing_reads() {
+        let idle: Vec<String> = load_all_builtin().unwrap().iter().flat_map(|r| r.unread_values().into_iter().map(|v| format!("{} {}{}", r.id, v.0, v.1)).collect::<Vec<_>>()).collect();
+        assert!(idle.is_empty(), "{} of them:\n{}", idle.len(), idle.join("\n"));
+    }
+
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");

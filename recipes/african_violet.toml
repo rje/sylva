@@ -138,8 +138,6 @@ of = ["@stub", "@shoots", "@shoot2s", "@stems"]
 shared = "rosette"
 crown = 0.0025
 many = "leaves_per_shoot"
-flat = 10
-steep = 66
 
 [nodes.shoot.out]
 what = "@round_leaf"
@@ -234,8 +232,6 @@ colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * off),
 shared = "rosette"
 crown = 0.0015
 many = 9
-flat = 34
-steep = 78
 
 [nodes.shoot2.out]
 what = "@round_leaf"

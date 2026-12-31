@@ -21,13 +21,19 @@ These numbers go into the recipe: `[growth]`, `[foliage]`, `[individuals]` and t
 
     sylva compare my_plant.toml photo.jpg
 
-writes `compare.png`: the photo on the left, your plant on the right, in the same shape and size. Cut the photo so that both show the same thing at the same scale:
+writes `compare.png`: the photo on the left, your plant on the right, in the same shape and size. For the whole plant, say with `--fit` where it stands in the photo:
 
-    sylva compare my_plant.toml photo.jpg --crop 0.1,0.05,0.9,0.95                      # left, top, right, bottom of the photo, 0 to 1
+    sylva compare my_plant.toml photo.jpg --fit 0.03,0.04,0.98,0.87                     # left, top, right, bottom of the plant, 0 to 1
+
+Yours is then drawn as high, on the same ground and from eye level, and the command says how wide each is beside its height. From close by, cut both so that they show the same thing at the same scale:
+
     sylva compare my_plant.toml leaf.jpg --view leaf_0.5m --crop 0.3,0.2,0.7,0.6
     sylva compare my_plant.toml bark.jpg --view bark_0.5m --part 0.3,0.3,0.7,0.7        # the middle of the plant's picture
 
 `--turn 120` walks round the plant, `--light overcast` is a dull day and `--light back` has the sun behind the plant. `--season`, `--age` and `--seed` work as in `render`. `--out` names the file.
+
+**Flowers and fruit** of a tree have no view of their own: `--view leaf_3m` with a `--part` round them, and `--turn` until they are in sight. A photo from another season needs `--season` too; which season has what
+stands in the graph, in values such as `flower_when`, `fruit_when` and `leafy`.
 
 Then name the largest difference, only one, change what causes it, and compare again. Typical causes:
 
@@ -53,7 +59,7 @@ prints for each place the colour as a recipe wants it, such as `rgb(0.071, 0.152
 **A photo shows the colour times the light.** So:
 
 - Read where the light is even: in open shade or on a dull day, never on a shiny spot and never in deep shadow. Read a few leaves and take the middle.
-- If something in the photo is white in truth (paper, a label, a white flower), name it: `--white 0.8,0.9`. That takes out the brightness and the tint of the light.
+- If something in the photo is pure white in truth (paper, a white flower, not a cream label) and stands in the same light, name it: `--white 0.8,0.9`. That takes out the brightness and the tint of the light.
 - Without that, trust the hue and correct the brightness. Usual values for green, the largest of the three numbers: leaves of most trees 0.10 to 0.20, pale or young leaves up to 0.35, dark evergreen leaves 0.05 to 0.10.
   Bark lies between 0.05 and 0.30 and a white petal near 0.8. Hardly anything in nature is above 0.85, and green leaves always have some red in them, about half as much as green.
 - Read the photo and your own `compare.png` with the same command to see which way you are off. Do not expect equal numbers: your picture has a sun of its own.

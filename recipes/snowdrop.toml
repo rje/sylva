@@ -117,8 +117,6 @@ of = ["@stub", "@shoots", "@stems"]
 shared = "rosette"
 crown = 0.0016
 many = 2
-flat = 66
-steep = 82
 round_ = "180 * i + rand(-6.3, 6.3) + draw(0, 360)"
 
 [nodes.shoot.out]
@@ -133,7 +131,6 @@ droop_ = "34 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.72], [0.3, 0.95], [0.7, 1], [0.92, 0.74], [0.985, 0.34], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.strap_leaf.mid]
 op = "line"
@@ -166,7 +163,6 @@ long = "(height * mix(1, 0.74, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.012 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 phase = "mix(mix(1 + (pick > 0.82), 2, budding), 0, fruiting)"
 
 [nodes.stem.axis]

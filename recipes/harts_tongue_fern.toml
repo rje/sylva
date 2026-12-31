@@ -43,11 +43,7 @@ roughness = 0.28
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "dead"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
-bare = "(1 - gone) * (spring + summer + autumn + winter)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.13, 0.17, 0.035)"
 foot = "0.02 * grown"
 shoot_far = 0
@@ -109,8 +105,6 @@ of = ["@stub", "@shoots", "@shoot2s"]
 shared = "rosette"
 crown = 0.016
 many = "leaves_per_shoot"
-flat = 46
-steep = 84
 
 [nodes.shoot.out]
 what = "@strap_leaf"
@@ -199,8 +193,6 @@ colour = "mix(mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * o
 shared = "rosette"
 crown = 0.008
 many = 3
-flat = 74
-steep = 86
 
 [nodes.shoot2.out]
 what = "@young_leaf"
@@ -253,7 +245,6 @@ droop_ = "250 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.3], [0.3, 0.7], [0.7, 1], [0.9, 0.7], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.young_leaf.blade.mid]
 op = "line"

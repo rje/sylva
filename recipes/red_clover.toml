@@ -115,8 +115,6 @@ of = ["@stub", "@shoots", "@stems"]
 shared = "rosette"
 crown = 0.004
 many = 6
-flat = 40
-steep = 80
 
 [nodes.shoot.out]
 what = "@three_leaf"
@@ -232,7 +230,6 @@ sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.03 * draw(0.6, 1.2) * long"
 leaf1_up = "i / 5"
 leaf1_size = { op = "ramp", by = "leaf1_up", join = "straight", keys = [[0, 0.95], [0.5, 0.92], [1, 0.72]] }
-leaf2_up = "floor(i / 2) / 1"
 leaf3_up = "i / 5"
 leaf3_size = { op = "ramp", by = "leaf3_up", join = "straight", keys = [[0, 1], [0.5, 1], [1, 0.8]] }
 along_ = "(i + rand(0.25, 0.75)) / n"

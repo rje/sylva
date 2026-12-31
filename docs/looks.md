@@ -64,7 +64,7 @@ In `colour` you may say:
 | `light` | how bright that is, 0 to 1 |
 | `high` | 0 at the foot of the plant, 1 at its top |
 | `out` | 0 in the middle of the plant, 1 at its rim |
-| `rand(a, b)` | another number for every leaf, twig or clump |
+| `rand(a, b)` | another number for every part that is placed: a leaf, a clump, or a whole twig with all its flowers. So it cannot give each flower of a cherry a colour of its own; dots and flecks come from `picture` |
 
 and all functions of formulas: `mix`, `rgb`, `smooth`, `max`, `min` and so on (`sylva guide blocks`).
 

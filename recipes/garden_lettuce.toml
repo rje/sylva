@@ -43,11 +43,7 @@ roughness = 0.42
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "dead"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
-bare = "(1 - gone) * (spring + summer + autumn + winter)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.2, 0.3, 0.06)"
 foot = "0.006 * grown"
 shoot_far = 0
@@ -109,8 +105,6 @@ of = ["@stub", "@shoots", "@shoot2s"]
 shared = "rosette"
 crown = 0.012
 many = "leaves_per_shoot"
-flat = 20
-steep = 80
 
 [nodes.shoot.out]
 what = "@outer_leaf"
@@ -161,8 +155,6 @@ colour = "mix(green * (0.9 + 0.2 * noise(3 * q, 4.5 * clamp(far)) + 0.06 * off),
 shared = "rosette"
 crown = 0.008
 many = 14
-flat = 74
-steep = 86
 
 [nodes.shoot2.out]
 what = "@inner_leaf"

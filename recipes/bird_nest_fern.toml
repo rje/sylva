@@ -46,11 +46,8 @@ leaf_width = [0.12, 0.18]
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "dead"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
 bare = "(1 - gone) * (spring + summer + autumn + winter)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.36, 0.26, 0.12)"
 foot = "0.02 * grown"
 stem_far = 0
@@ -96,7 +93,6 @@ of = ["@stub", "@stems"]
 [nodes.stem]
 long = "(height * 0.13 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.3 * bare)"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
-sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 leaf1_up = "i / 31"
 leaf1_size = { op = "ramp", by = "leaf1_up", join = "straight", keys = [[0, 1], [0.5, 1], [1, 0.75]] }
 leaf2_up = "i / 4"
@@ -212,7 +208,6 @@ droop_ = "70 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.3], [0.4, 0.8], [0.7, 1], [0.9, 0.6], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.young_leaf.mid]
 op = "line"

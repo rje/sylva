@@ -72,7 +72,6 @@ chimney_old = "sqrt((i + 0.5) / n)"
 chimney_way = "draw(0, 360) + i * 137.508 + rand(-17, 17)"
 chimney_far = "mix(0.66, 0.72, clamp(chimney_old + rand(-0.125, 0.125) / sqrt(n)))"
 vent_n = "(round(draw(5.51, 9.49) * (0.35 + 0.65 * min(age, 1.3))))"
-vent_old = "rand(0, 1)"
 vent_even = { op = "ramp", by = "(i + 0.5) / n", join = "curve", keys = [[0, 0.42], [0.08333, 0.4312], [0.1667, 0.4423], [0.25, 0.4533], [0.3333, 0.4642], [0.4167, 0.475], [0.5, 0.4858], [0.5833, 0.4966], [0.6667, 0.5073], [0.75, 0.5181], [0.8333, 0.5288], [0.9167, 0.5394], [1, 0.55]] }
 
 [nodes.plant.outline]
@@ -157,7 +156,6 @@ high = { op = "ramp", join = "curve", keys = [[0, 0], [0.05548, 0], [0.2198, 0.2
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 tipped = { op = "mix", a = "rgb(0.02, 0.018, 0.017)", b = "rgb(0.055, 0.05, 0.047)", by = "smooth((high - 0.92) * 17.5)" }
 hollows = { op = "mix", a = "tipped", b = "rgb(0.13, 0.125, 0.118)", by = "smooth(1.3 * deep)" }
-coals_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 coals_first = { op = "random", low = 0, high = 1, per = "group" }
 plume_n = "(round(draw(10.51, 12.49)))"
 plume_old = 1
@@ -267,7 +265,6 @@ deep = "clamp(max(0 - 0.8 * lump, 0 - 0.6 * bark_))"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 tipped = { op = "mix", a = "rgb(0.02, 0.018, 0.017)", b = "rgb(0.055, 0.05, 0.047)", by = "smooth((y / long - 0.92) * 17.5)" }
 hollows = { op = "mix", a = "tipped", b = "rgb(0.13, 0.125, 0.118)", by = "smooth(1.3 * deep)" }
-coals_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 coals_first = { op = "random", low = 0, high = 1, per = "group" }
 plume_n = "(round(draw(7.51, 10.49)))"
 plume_old = 1
@@ -375,7 +372,6 @@ of = ["@painted", "@coalss", "@plumes", "@plume2s"]
 long = "0.055 * draw(0.872, 1.128)"
 half = "0.0575 * draw(0.92, 1.08)"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
-slit_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 
 [nodes.vent.outline]
 op = "curve"

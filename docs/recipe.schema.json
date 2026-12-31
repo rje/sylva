@@ -24,6 +24,7 @@
       "default": 0.7200000286102295
     },
     "age": {
+      "description": "1 is grown up, 0.3 a young plant, above 1 an old one.",
       "type": "number",
       "format": "float",
       "default": 1.0
@@ -38,18 +39,26 @@
       "minimum": 0
     },
     "bark": {
-      "$ref": "#/definitions/BarkParams"
+      "description": "Colours and size of the bark picture. The graph reads the colours as `base`, `crevice` and `upper_bark`.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/BarkParams"
+        }
+      ]
     },
     "default_seed": {
+      "description": "The individual that is drawn when no `--seed` is given.",
       "type": "integer",
       "format": "uint64",
       "default": 42,
       "minimum": 0
     },
     "display_name": {
+      "description": "Name for people, usually with the Latin one.",
       "type": "string"
     },
     "edits": {
+      "description": "Changes made by hand in Studio, such as a limb cut off.",
       "type": "array",
       "default": [],
       "items": {
@@ -57,9 +66,11 @@
       }
     },
     "family": {
+      "description": "Group in `sylva list-species`, such as `broadleaf`, `fern` or `herbaceous`. It builds nothing.",
       "type": "string"
     },
     "foliage": {
+      "description": "Colours and sizes of leaves. The graph reads the colour of the season as `leaf`.",
       "allOf": [
         {
           "$ref": "#/definitions/FoliageParams"
@@ -94,9 +105,15 @@
       }
     },
     "growth": {
-      "$ref": "#/definitions/GrowthParams"
+      "description": "How large it gets. The graph reads these as `height`, `crown_radius` and `trunk_radius`.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/GrowthParams"
+        }
+      ]
     },
     "id": {
+      "description": "Name of the files, in small letters, digits and `_`.",
       "type": "string"
     },
     "individuals": {
@@ -113,7 +130,12 @@
       }
     },
     "lod": {
-      "$ref": "#/definitions/LodParams"
+      "description": "How detail levels and the far stand-in are made. Seldom needed.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/LodParams"
+        }
+      ]
     },
     "look": {
       "description": "An art style: the name of a look that comes with Sylva, a look file as seen from this one, or the look itself.",
@@ -154,6 +176,7 @@
       "minimum": 0
     },
     "season": {
+      "description": "`spring`, `summer`, `autumn` or `winter`: the season it is drawn in when no `--season` is given.",
       "allOf": [
         {
           "$ref": "#/definitions/Season"
@@ -162,7 +185,12 @@
       "default": "summer"
     },
     "solver": {
-      "$ref": "#/definitions/GrowthSolver"
+      "description": "`decurrent` or `excurrent` for trees, whose graph has a `sweep` with `join = true`; `prop` for things that do not grow; any other for the rest.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/GrowthSolver"
+        }
+      ]
     },
     "state": {
       "description": "`living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk.",

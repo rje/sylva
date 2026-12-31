@@ -44,11 +44,7 @@ roughness = 0.55
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "max(dead, winter)"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
-bare = "(1 - gone) * (spring + summer + autumn)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.24, 0.17, 0.07)"
 foot = "0.09 * grown"
 shoot_far = "sqrt((i + 0.5) / n) * 1 * (n > 1.5)"
@@ -95,8 +91,6 @@ of = ["@stub", "@shoots"]
 [nodes.shoot]
 shared = "rosette"
 crown = 0.03
-flat = 56
-steep = 88
 
 [nodes.shoot.out]
 what = "@heart_leaf"

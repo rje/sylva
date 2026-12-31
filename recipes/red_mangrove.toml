@@ -38,7 +38,6 @@ roughness = 0.28
 
 [nodes]
 grown = "mix(0.35 + 0.65 * age, 2.05 * age, age < 0.25)"
-young = "1 - min(grown, 1)"
 tall = "height * grown"
 wide = "crown_radius * grown"
 foot = "trunk_radius * grown ^ 1.3"
@@ -81,7 +80,6 @@ stilt_far = "bole + rand(0.8, 2.5) * grown * (0.55 + 0.45 * y / 3)"
 arch_ = "rand(0.25, 0.8)"
 second_way = "atan2(way.z, way.x) + rand(0.4, 0.9) * (1 - 2 * (rand(0, 1) < 0.5))"
 second_far = "length(way.x, way.z) * rand(0.6, 0.95) * max(0.8, y)"
-roots_ = 9
 down_ = "rand(0, 1) < 0.6"
 fall = "mix(y * (1 - rand(0.25, 0.75)), y + 0.3, down_)"
 loose_ = "0.01 * fall"

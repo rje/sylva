@@ -156,8 +156,6 @@ of = ["@stub", "@runners", "@shoots", "@stems", "@stem2s"]
 shared = "rosette"
 crown = 0.008
 many = 6
-flat = 22
-steep = 80
 
 [nodes.shoot.out]
 what = "@three_leaf"
@@ -278,7 +276,6 @@ long = "(height * mix(0.94, 0.76, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 -
 girth = "trunk_radius * 0.8 * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.03 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 head_u = "mix(i / max(1, n - 1), 0.5, n < 1.5)"
 head_long = "0.06 * grown"
 
@@ -342,7 +339,6 @@ droop_ = "20 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.2], [0.4, 0.9], [0.65, 1], [0.9, 0.5], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.bract_leaf.mid]
 op = "line"

@@ -114,8 +114,6 @@ of = ["@stub", "@shoots", "@stems"]
 shared = "rosette"
 crown = 0.001
 many = 1
-flat = 70
-steep = 84
 
 [nodes.shoot.out]
 what = "@ground_leaf"
@@ -204,7 +202,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.383, 0.25], [0.5209, 0.55], [0.766, 0.125], [0.883, 0.62], [1, 1]] }
 cut_ = "min(0.62 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.ground_leaf.blade.leaflet.mid]
 op = "line"
@@ -239,7 +236,6 @@ long = "(height * mix(1, 0.8, share) * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.1
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * mix(1, 0.85, share)"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }
 stray = "0.02 * draw(0.6, 1.2) * long"
-leaf1_up = 0
 phase = "mix(mix(1 + (pick > 0.85), 2, budding), 0, fruiting)"
 
 [nodes.stem.axis]
@@ -376,7 +372,6 @@ stop = { op = "ramp", by = "fract(tooth + 0.001) - 0.001", join = "straight", ke
 notch = { op = "ramp", by = "fract(tooth)", join = "straight", keys = [[0, 1], [0.383, 0.25], [0.5209, 0.55], [0.766, 0.125], [0.883, 0.62], [1, 1]] }
 cut_ = "min(0.62 * notch * min(6 * t, 1) * (0.75 + 0.45 * hash(floor(tooth + 0.001), q > 0.5)), 0.93)"
 share_ = "shape * (1 - cut_)"
-x_ = "off * share_"
 
 [nodes.cut_leaf.blade.leaflet.mid]
 op = "line"

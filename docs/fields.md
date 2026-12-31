@@ -12,32 +12,32 @@
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
 | `recipe_version` | whole number | `1` | The form of the recipe itself. An older one is upgraded when it is read; without this it counts as version 1. |
-| `id` | text |  |  |
-| `display_name` | text |  |  |
-| `family` | text |  |  |
-| `solver` | [GrowthSolver](#growthsolver) |  |  |
-| `default_seed` | whole number | `42` |  |
-| `age` | number | `1.0` |  |
-| `season` | [Season](#season) |  |  |
+| `id` | text |  | Name of the files, in small letters, digits and `_`. |
+| `display_name` | text |  | Name for people, usually with the Latin one. |
+| `family` | text |  | Group in `sylva list-species`, such as `broadleaf`, `fern` or `herbaceous`. It builds nothing. |
+| `solver` | [GrowthSolver](#growthsolver) |  | `decurrent` or `excurrent` for trees, whose graph has a `sweep` with `join = true`; `prop` for things that do not grow; any other for the rest. |
+| `default_seed` | whole number | `42` | The individual that is drawn when no `--seed` is given. |
+| `age` | number | `1.0` | 1 is grown up, 0.3 a young plant, above 1 an old one. |
+| `season` | [Season](#season) |  | `spring`, `summer`, `autumn` or `winter`: the season it is drawn in when no `--season` is given. |
 | `state` | [PlantState](#plantstate) |  | `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk. |
 | `patch` | [PatchParams](#patchparams) |  | Ground cover: a square full of these plants that fits beside itself. |
 | `style` | [StyleProfile](#styleprofile) |  |  |
 | `target` | [TargetProfile](#targetprofile) |  |  |
 | `look` | [Look](#look) |  | An art style: the name of a look that comes with Sylva, a look file as seen from this one, or the look itself. |
-| `growth` | [GrowthParams](#growthparams) |  |  |
-| `bark` | [BarkParams](#barkparams) |  |  |
+| `growth` | [GrowthParams](#growthparams) |  | How large it gets. The graph reads these as `height`, `crown_radius` and `trunk_radius`. |
+| `bark` | [BarkParams](#barkparams) |  | Colours and size of the bark picture. The graph reads the colours as `base`, `crevice` and `upper_bark`. |
 | `nodes` | NodeGraph |  | A plant or thing built by a graph of general operations. |
-| `foliage` | [FoliageParams](#foliageparams) |  |  |
+| `foliage` | [FoliageParams](#foliageparams) |  | Colours and sizes of leaves. The graph reads the colour of the season as `leaf`. |
 | `variant` | text |  |  |
 | `static` | true or false |  | Never moves: exported without bones, wind and seasonal tint. |
 | `wind` | [WindParams](#windparams) |  | Suggested motion for engines with a simple wind shader, passed on in the manifest. |
-| `lod` | [LodParams](#lodparams) |  |  |
+| `lod` | [LodParams](#lodparams) |  | How detail levels and the far stand-in are made. Seldom needed. |
 | `accent_color` | 3 numbers |  | Colour of what stands out, as the builder understands it: in a graph `accent`, on a climber the open flowers. Builders whose tables name their own colours do not read it. |
 | `accent_roughness` | number | `0.72` | Roughness of flowers, fruit, spines and mushroom flesh. |
 | `variation` | number | `1.0` | How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand. |
 | `individuals` | named tables of 2 numbers |  | Ranges that individuals are drawn from, by trait: growth and leaf sizes, or counts and sizes the plant's builder knows (`arm_count`, `cone_length`…). Lengths are in metres. These replace `variation` for the traits they name. |
 | `authored_seed` | whole number |  | The seed whose plant is exactly this recipe, with no individual variation. Filled in on load with `default_seed`, and kept when tools later change `default_seed`. |
-| `edits` | list of [EditOp](#editop) |  |  |
+| `edits` | list of [EditOp](#editop) |  | Changes made by hand in Studio, such as a limb cut off. |
 
 ### GrowthSolver
 

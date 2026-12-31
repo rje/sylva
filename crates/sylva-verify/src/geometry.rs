@@ -438,6 +438,12 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
             let cells = (0..27).map(move |n| k + glam::IVec3::new(n % 3 - 1, n / 3 % 3 - 1, n / 9 - 1));
             cells.filter_map(|c| near.get(&c)).flatten().chain(&wide).copied()
         };
+        // Pods may hang on the twig that a branch carries. They are a kind of part of which most are off the bark; a twig that came off is not.
+        let name = |i: usize| asset.prototypes.get(organs.proto_id[i].0 as usize).map_or("", |p| p.name.trim_end_matches(|c: char| c.is_ascii_digit() || c == '_'));
+        let mut kinds: HashMap<&str, [usize; 2]> = HashMap::new();
+        (0..organs.len()).for_each(|i| kinds.entry(name(i)).or_default()[0] += 1);
+        loose.iter().for_each(|l| kinds.entry(name(l.0)).or_default()[1] += 1);
+        let hangs = |i: usize, j: usize| name(i) != name(j) && kinds.get(name(i)).is_some_and(|k| 2 * k[1] > k[0]);
         let mut held = vec![true; organs.len()];
         // What lies on the ground touches it somewhere, seldom with its foot.
         let lies = |i: usize| models.get(organs.proto_id[i].0 as usize).is_some_and(|m| m.0.iter().flatten().any(|v| organs.matrix(i).transform_point3(*v).y <= tol));
@@ -447,7 +453,7 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
             let found: Vec<bool> = loose
                 .par_iter()
                 .map(|&(i, p, _)| {
-                    !on_branch(i) && around(p).filter(|&j| j != i && held[j]).any(|j| {
+                    around(p).filter(|&j| j != i && held[j] && (!on_branch(i) || hangs(i, j))).any(|j| {
                         let Some(((t, reach), Some(tree))) = models.get(organs.proto_id[j].0 as usize).zip(trees.get(organs.proto_id[j].0 as usize)).map(|(m, t)| (m, t.as_ref())) else { return false };
                         let size = organs.scale[j].abs().max_element();
                         if size <= 0.0 || p.distance(organs.position[j]) > reach * size + tol {

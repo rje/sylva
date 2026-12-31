@@ -381,7 +381,6 @@ half = "0.001 * draw(0.97, 1.03)"
 shape = { op = "ramp", join = "curve", keys = [[0, 1.2], [1, 0.5]] }
 girth = "half * shape"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
-pinnule_old = 1
 pinnule_first = { op = "random", low = 0, high = 1, per = "group" }
 pinnule_size = "rand(0.955, 1.045)"
 leaflet_old = 1

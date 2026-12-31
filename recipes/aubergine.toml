@@ -45,7 +45,6 @@ roughness = 0.8
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "max(dead, winter)"
-fruiting = "gone"
 budding = "(1 - gone) * ((summer + autumn) * (age < 0.65))"
 bare = "(1 - gone) * (spring + (summer + autumn) * (age < 0.45))"
 dried = "gone"
@@ -93,7 +92,6 @@ op = "merge"
 of = ["@stub", "@stems"]
 
 [nodes.stem]
-pick = 0.5
 long = "(height * 0.94 * (0.15 + 0.85 * min(age, 1.1))) * (1 - 0.12 * budding - 0.3 * bare) / 0.9964"
 girth = "trunk_radius * (0.3 + 0.7 * min(age, 1)) * 0.85"
 sway = { op = "random", low = 0, high = 6.2832, per = "group" }

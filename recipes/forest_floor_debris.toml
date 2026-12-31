@@ -519,7 +519,6 @@ long = "0.026 * draw(0.84, 1.16)"
 half = "0.00775 * draw(0.9, 1.1)"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
 cap_n = "((draw(0, 1) < 0.6))"
-cap_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 cap_first = { op = "random", low = 0, high = 1, per = "group" }
 
 [nodes.acorn.outline]

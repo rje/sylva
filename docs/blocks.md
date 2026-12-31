@@ -299,6 +299,8 @@ Turns an outline round the upright axis: caps, cups, fruit, bells. Only `z` (dis
 
     bell = { op = "revolve", line = "@cap", sides = 24, thick = "0.002 + 0.003 * (1 - t)", radius = "1 + 0.05 * wave(6 * a)" }
 
+A cup or a trumpet, whose outline runs up and outward, needs `thick` below 0. Then the inside of the cup has `side = 1`, for a throat of another colour.
+
 ### sheet
 A thin blade along each line: leaves, petals, scales. It has no thickness. There are three kinds: the plain one has only a middle and two edges; `columns` gives it a surface that can wave; `cuts` splits it into strips.
 
@@ -466,7 +468,7 @@ Puts things at points. If `what` is a group, `copy` runs it.
 | `with` | | A table of values handed to the group: `{ stage = "rand(0, 1)", k_ = "i" }`. They win over values of the same name in the group, which are then only defaults |
 | `variants` | see below | How many different pieces are made for copies that are handed the same values, 1 to 64 |
 | `apart` | | Two values `[reach, share]`: `reach` is how large one is in metres, and at a `share` of 1 they just touch. Copies without room draw again up to ten times, then stay away. Holds between all copies of that name in the plant |
-| `plumb` | 0 | Above 0: hangs straight however its bearer leans |
+| `plumb` | 0 | Above 0: hangs straight however its bearer leans. `frame` then counts as seen from the whole plant, so down is `[0, -1, 0]`: `frame = [0, -1, 0], plumb = true` for a pod or catkin that is drawn along +Y |
 | `tint` | 0 | -1 to 1: from a little darker and cooler to lighter and warmer |
 | `fuse` | 0 | Above 0: becomes part of the surface that carries it. For many tiny things. On bark it sits on the finished bark |
 

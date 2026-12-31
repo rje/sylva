@@ -125,7 +125,6 @@ droop_ = "42 * draw(0.75, 1.2) + 20 * dried"
 shape = { op = "ramp", join = "curve", keys = [[0, 0.6], [0.2, 0.9], [0.5, 1], [0.8, 0.55], [1, 0]] }
 off = "abs(2 * q - 1)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.narrow_leaf.mid]
 op = "line"

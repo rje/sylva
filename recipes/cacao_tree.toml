@@ -509,7 +509,6 @@ leaf_old = "mix(0.5, 1 - i / max(1, n - 1), n > 1)"
 leaf_size = "mix(0.75, 1, leaf_old) * rand(0.91, 1.09)"
 flush_n = "3 * ((draw(0, 1) < 0.22))"
 flush_old = "rand(0, 1)"
-flush_first = { op = "random", low = 0, high = 1, per = "group" }
 flush_size = "rand(0.91, 1.09)"
 
 [nodes.twig.axis]

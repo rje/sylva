@@ -383,7 +383,6 @@ uv = ["a", "t"]
 long = "0.012 * draw(0.92, 1.08)"
 half = "0.015 * draw(0.95, 1.05)"
 grain = "noise(x / half * 1.5, y / half * 1.5, z / half * 1.5) - 0.5"
-sepal_old = 1
 sepal_first = { op = "random", low = 0, high = 1, per = "group" }
 sepal_size = "rand(0.946, 1.054)"
 petal_row = "floor(i / 6)"

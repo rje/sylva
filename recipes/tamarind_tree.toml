@@ -39,7 +39,6 @@ roughness = 0.5
 
 [nodes]
 grown = "mix(0.35 + 0.65 * age, 2.05 * age, age < 0.25)"
-young = "1 - min(grown, 1)"
 tall = "height * grown"
 wide = "crown_radius * grown"
 foot = "trunk_radius * grown ^ 1.3"
@@ -400,8 +399,6 @@ colour = "hue_ * rand(0.9, 1.1)"
 
 # A bunch that is drawn along Y and leaves its shoot along Z.
 [nodes.flowers_of]
-turn_ = "draw(0, 6.2832) + 2.4 * i"
-round_ = "rgb(cos(turn_), 0, sin(turn_))"
 
 [nodes.flowers_of.axis]
 op = "line"

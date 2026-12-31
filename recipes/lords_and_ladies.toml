@@ -139,8 +139,6 @@ of = ["@stub", "@shoots", "@stems", "@stem2s"]
 shared = "rosette"
 crown = 0.005
 many = "leaves_per_shoot"
-flat = 48
-steep = 80
 
 [nodes.shoot.out]
 what = "@arrow_leaf"

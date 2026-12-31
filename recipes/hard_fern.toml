@@ -44,11 +44,7 @@ roughness = 0.34
 [nodes]
 grown = "0.35 + 0.65 * min(age, 1)"
 gone = "dead"
-fruiting = "gone"
-budding = "(1 - gone) * (0)"
-bare = "(1 - gone) * (spring + summer + autumn + winter)"
 dried = "gone"
-faded = "0.6 * gone"
 straw = "rgb(0.06, 0.115, 0.028)"
 leaf_width = 0.058
 foot = "0.02 * grown"
@@ -111,8 +107,6 @@ of = ["@stub", "@shoots", "@shoot2s"]
 shared = "rosette"
 crown = 0.016
 many = "leaves_per_shoot"
-flat = 6
-steep = 56
 
 [nodes.shoot.out]
 what = "@comb_leaf"
@@ -211,7 +205,6 @@ mid_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.2, 0.12], [0.4, 0.5],
 edge_at = { op = "ramp", join = "curve", keys = [[0, 0], [0.2, 0.13], [0.4, 0.52], [0.6, 0.82], [0.8, 0.95], [1, 1]] }
 far = "mix(mid_at, edge_at, off)"
 share_ = "shape"
-x_ = "off * share_"
 
 [nodes.comb_leaf.blade.leaflet.mid]
 op = "line"
@@ -242,8 +235,6 @@ colour = "mix(mix(green * draw(0.93, 1.07) * (0.9 + 0.2 * noise(3 * q, 4.5 * cla
 shared = "rosette"
 crown = 0.008
 many = 7
-flat = 70
-steep = 87
 
 [nodes.shoot2.out]
 what = "@spore_leaf"

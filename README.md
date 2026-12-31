@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Version 1.3.4** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Version 1.4.0** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
 **[Project page and gallery of all plants](https://rje.github.io/sylva/)** · **[Downloads for Windows, Mac and Linux](https://github.com/rje/sylva/releases)**
 
@@ -23,6 +23,8 @@ To build it yourself: `cargo build --release`.
 - **Full plants without cut-outs.** Leaves are geometry, stored once and placed many times. Made for Nanite, close pictures and offline rendering.
 - **Detail levels for other engines.** LOD0 to LOD3, partly with cut-out cards, and an impostor for tall plants.
 - **Exports.** USD, glTF, PNG and block-compressed KTX2 textures, and a manifest with everything a program needs. [The delivery contract](docs/05-delivery-contract.md) describes them.
+- **Art styles.** One small file restyles any plant: `--look painted_anime`, `low_poly`, `inked_cartoon`, `watercolour`, or [one of your own](docs/looks.md).
+- **Photos.** `sylva compare` puts a photo beside your plant, `sylva colour` reads true colours off it.
 - **Packs.** `sylva pack temperate` builds the plants of a biome in several ages and seeds, with hints for scattering them. Later runs build only what changed.
 - **Tools.** The `sylva` command, which people, scripts and [AI agents](docs/agents.md) drive alike, and a window (`sylva-studio`).
 
@@ -37,11 +39,12 @@ To build it yourself: `cargo build --release`.
 | Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
 | Unity 6000.7.1 (URP) | 24 plants, with all their detail levels. Detail level 0 looks as in Sylva; the far ones keep shape and colour but are up to 1.5 times too bright in direct sun, and those of bamboo, birch and grass get thin. Plants sway at every detail level, seven species compared with Sylva in motion |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
-| Clean copy | A fresh clone of 1.0.0 builds in 4 minutes; drawing, making a new species and exporting by the steps above work. The test suite passes in the working copy of 1.3.4: 195 tests |
+| Clean copy | A fresh clone of 1.0.0 builds in 4 minutes; drawing, making a new species and exporting by the steps above work. The test suite passes in the working copy of 1.4.0: 207 tests |
 | USD | `usdchecker` is run by hand, not for every version |
 | Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants. Measured for 1.1.0. With 1.2.0, ten species are clean on 36 plants each, and [the known flaws](quality/KNOWN_FLAWS.md) say which of them were checked again |
 | Repeatable (gate 3) | The six main species: two runs, 260 files, identical. With 1.2.0: oak, spruce and fuchsia, 146 files, identical |
 | Speed | The 60 main plants export in 6.4 minutes on a laptop, with every detail level and compressed 2K textures. Measured with 1.1; with smaller textures and next to 1.1, 1.3.2 needs 5.5% less computing for all 60 and the same time. The agave needs 40% more |
+| The program alone (31 December 2026) | An AI agent that had only the `sylva` program and five photos made a southern catalpa that is easily recognised, and a style after two Japanese woodblock prints for five plants. What it stumbled over is fixed in 1.4.0; no second agent has tried since |
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
 | Names (gate 12) | Six plants exported under another name: the same but for the name |
 | Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fly agaric and saguaro hold; fern, spruce, grass and the oak's last levels are up to 25% too dark in some with the sun behind them |

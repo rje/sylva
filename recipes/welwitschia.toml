@@ -254,7 +254,6 @@ footed = { op = "mix", a = "edged", b = "rgb(0.24, 0.27, 0.14)", by = "1 - smoot
 tipped = { op = "mix", a = "footed", b = "rgb(0.17, 0.1, 0.055)", by = "smooth((t - 0.7) * 4.667)" }
 fray_n = "(round(draw(2.51, 5.49)))"
 fray_old = "rand(0, 1)"
-fray_first = { op = "random", low = 0, high = 1, per = "group" }
 
 [nodes.ribbon.axis]
 op = "line"
