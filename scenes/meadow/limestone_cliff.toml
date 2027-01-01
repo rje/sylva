@@ -1,0 +1,64 @@
+recipe_version = 6
+id = "limestone_cliff"
+display_name = "Limestone Cliff"
+family = "rock"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 34
+crown_radius = 34
+trunk_radius = 34
+
+[bark]
+base_color = [0.50, 0.47, 0.42]
+crevice_color = [0.17, 0.15, 0.125]
+upper_color = [0.50, 0.47, 0.42]
+roughness = 0.9
+
+[nodes]
+# Sheer pale walls split by upright cracks, standing back from each other in steps, with grass on every step.
+step_ = "draw(2, 3.4)"
+sway = "noise(0.05 * x, 0.05 * y, 0.05 * z) - 0.5"
+# How high each step is, and how far it stands back.
+first = "0.34 * height + 0.10 * x + 2.5 * (noise(0.07 * x, 1) - 0.5)"
+second = "0.66 * height + 0.13 * x + 3 * (noise(0.06 * x, 2) - 0.5)"
+back = "4.2 * smooth(-0.2, 2.6, y - first) + 5 * smooth(-0.2, 3.0, y - second)"
+buttress = "7 * (noise(0.055 * x + 3, 0.02 * y) - 0.5) + 3.2 * (noise(0.16 * x, 0.04 * y, 4) - 0.5)"
+rib = "1.5 * (cells(0.30 * x + 0.5 * sway, 0.05 * y + 2, 0)).z + 0.7 * (cells(0.75 * x, 0.11 * y, 3)).z"
+crack = "0.9 * smooth(0.10, 0, (cells(0.30 * x + 0.5 * sway, 0.05 * y + 2, 0)).y) + 0.35 * smooth(0.12, 0, (cells(0.75 * x, 0.11 * y, 3)).y)"
+bed = "0.4 * (noise(0.55 * y + 0.6 * sway, 11) - 0.5)"
+foot = "5 * smooth(7, -1, y) ^ 2 * (0.5 + noise(0.25 * x, 0.25 * z))"
+face = "6 + buttress + rib - crack + bed + foot - back - 0.07 * y"
+ends_ = "34 - abs(x) - 0.25 * y + 5 * (noise(0.12 * y, 0.12 * z, 8) - 0.5) + 3 * rib"
+top_ = "height * 0.97 + 2.4 * (noise(0.09 * x, 0.09 * z, 5) - 0.5) + 0.13 * x - 0.003 * x * x - y"
+
+[nodes.mass]
+op = "solid"
+low = [-37, -1.5, -12]
+high = [37, 40, 17]
+cell = 0.27
+inside = "min(min(face - z, top_), ends_) + 0.45 * (noise(0.8 * x, 0.8 * y, 0.8 * z) - 0.5)"
+
+[nodes.rock]
+op = "wear"
+what = "@mass"
+steps = 1
+
+[nodes.skin]
+shared = "stone_skin"
+coarse = 9
+bumpy = 0.8
+mossy = 0
+lichens = 0
+stains = 0.7
+layers = 0.25
+bed_high = 0.7
+hollow = { to = "@rock", within = 1.4 }
+turf = "smooth(0.38, 0.5, facing + 0.25 * (noise(0.6 * x, 0.6 * z) - 0.5))"
+out = { what = "@rock", colour = "mix(stained * (1 - 0.5 * hollow), rgb(0.085, 0.17, 0.02) * (0.6 + 0.8 * noise(1.5 * x, 1.5 * y, 1.5 * z)), turf)" }
+
+[nodes.out]
+op = "merge"
+of = "@skin"

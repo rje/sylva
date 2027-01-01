@@ -1,0 +1,41 @@
+recipe_version = 6
+id = "meadow_ground"
+display_name = "Meadow Ground"
+family = "ground"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 60
+crown_radius = 900
+trunk_radius = 900
+
+[bark]
+base_color = [0.1, 0.16, 0.03]
+crevice_color = [0.05, 0.07, 0.02]
+upper_color = [0.1, 0.16, 0.03]
+roughness = 0.9
+
+[nodes]
+# Open land from the viewer's feet to hills on the horizon. Finer near by.
+mid = { op = "line", length = 1616, rise = 0, steps = 200, shift = [0, 0, -1600], twist = 0 }
+flat = { op = "sheet", line = "@mid", left = 1100, right = 1100, columns = [0.0, 2.4e-05, 0.000144, 0.000414, 0.000875, 0.001564, 0.002512, 0.00375, 0.005307, 0.007208, 0.00948, 0.012146, 0.015229, 0.018753, 0.022737, 0.027205, 0.032175, 0.037668, 0.043703, 0.0503, 0.057476, 0.065249, 0.073639, 0.082661, 0.092333, 0.102672, 0.113694, 0.125416, 0.137853, 0.151022, 0.164938, 0.179617, 0.195073, 0.211321, 0.228377, 0.246254, 0.264968, 0.284532, 0.304961, 0.326268, 0.348468, 0.371574, 0.395599, 0.420557, 0.446461, 0.473325, 0.501161, 0.529982, 0.559801, 0.590631, 0.622485, 0.655374, 0.689311, 0.724309, 0.76038, 0.797535, 0.835787, 0.875148, 0.915629, 0.957243, 1.0], rings = 340, pace = "1 - (1 - t) ^ 3.2" }
+away = "length(x, z)"
+knoll = "1.5 * exp(-1 * (((x + 9) / 7) ^ 2 + ((z + 17) / 8) ^ 2))"
+roll = "1.6 * (noise(0.02 * x, 0.02 * z, 3) - 0.5) * smooth(10, 60, away) + 0.16 * (noise(0.35 * x, 0.35 * z) - 0.5)"
+slope_ = "0.06 * max(0, x - 12) * smooth(-10, -60, z) * smooth(260, 120, away)"
+valley = "-16 * smooth(70, 330, away)"
+hills = "(95 * ridged(0.0021 * x + 4.2, 0.0021 * z + 0.6) ^ 1.5 + 30 * noise(0.006 * x, 0.006 * z)) * smooth(330, 1150, away)"
+high_ = "knoll + roll + slope_ + valley + hills"
+land = { op = "displace", what = "@flat", by = 0, lift = "high_" }
+fields = "noise(0.016 * x + 9, 0.022 * z)"
+woods = "smooth(0.53, 0.56, noise(0.013 * x, 0.02 * z, 7)) * smooth(160, 300, away)"
+green = "mix(rgb(0.11, 0.24, 0.025), rgb(0.21, 0.31, 0.035), smooth(0.42, 0.6, fields))"
+out = { op = "paint", what = "@land", to = "wood", uv = ["x / 3", "z / 3"], colour = "mix(green, rgb(0.03, 0.065, 0.022), woods) * (0.85 + 0.3 * noise(0.6 * x, 0.6 * z))" }
+[nodes.turf]
+[nodes.turf.out]
+op = "paint"
+tile = 3
+colour = "base * (0.75 + 0.5 * noise(24 * u, 24 * v))"
+relief = "0.01 * noise(60 * u, 60 * v)"

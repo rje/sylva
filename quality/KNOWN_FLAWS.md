@@ -51,6 +51,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Clumped looks** (`painted_anime`, `low_poly`, `inked_cartoon`) take away what is special about hanging crowns (willow), climbers on a wall (ivy: gaps between the clumps) and tree yuccas (Joshua tree).
 - **Detail levels with a look:** on leafy clumps LOD2 and LOD3 show their round cores. The far stand-in is softer than the near levels, and pink blossom comes out greyer in it.
 - **Small plants:** the horizon behind them is a hard line in Sylva's own pictures. Exports are not concerned.
+- **In a scene:** clouds stay soft and round in `low_poly`. In `inked_cartoon` ferns and flowers near by get more ink than leaf.
 - **Speed and wind with a look** were not measured. The look's light was tried in Sylva's own renderer only, not in an engine.
 
 ## Places (found with 1.4.0)

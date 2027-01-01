@@ -534,7 +534,7 @@ Sylva makes the single things; placing them, and putting them into one file, is 
 - **Slopes:** nothing follows the ground by itself. Keep it flat under a long log, and use no wide squares of ground cover there.
 - **Old trees in a wood:** each grows as if it stood alone. Turn neighbours until their crowns share the least room.
 - **Saplings:** the youngest age, 0.25, is a young tree and not a sapling: an oak is 10 m tall then. Scaled down it looks like a small old tree.
-- **Look at the whole** in your engine or viewer, from eye level too. `sylva render` draws one thing at a time.
+- **Look at the whole** from eye level too: [`sylva scene`](guide/scene.md) draws plants, stones and a ground together (`sylva guide scene`), and your engine shows the rest.
 
 ### Art styles
 

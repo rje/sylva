@@ -8,7 +8,7 @@ relief = 0.0
 rough = 1.0
 
 [bark]
-colour = "max(mix(light, own, 1.4), 0.001) / max(light, 0.02) * 0.8 * light ^ 0.6"
+colour = "max(mix(light, own, 1.5), 0.001) / max(light, 0.02) * 0.95 * light ^ 0.6 * rgb(1.08, 1.0, 0.9)"
 detail = 0.1
 relief = 0.0
 rough = 1.0
@@ -21,7 +21,7 @@ rough = 1.0
 
 [shape]
 lump = "0.13 * tall * (long < 0.04 * tall)"
-lump_leaves = 220
+lump_leaves = 320
 leaf_size = "max(1, 0.05 * tall / long)"
 fruit_size = "max(1, 0.02 * tall / long)"
 fruit_share = "0.5 / (size * size)"
@@ -39,5 +39,6 @@ cast = 0.0
 line = 0.0045
 line_gap = 0.035
 line_colour = [0.012, 0.010, 0.020]
-sky = [[0.85, 0.93, 0.95], [0.30, 0.68, 0.90]]
+sky = [[0.48, 0.78, 0.95], [0.03, 0.30, 0.82]]
+haze = 0.08
 ground = [0.50, 0.68, 0.28]

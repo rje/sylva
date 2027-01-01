@@ -115,7 +115,7 @@ impl LookUniform {
     fn of(light: Option<&sylva_core::LookLight>) -> Self {
         let Some(l) = light else { return Self::default() };
         let four = |c: [f32; 3]| [c[0], c[1], c[2], 0.0];
-        Self { how: [1.0, l.steps as f32, l.edge, l.hollow], shade: [l.shade[0], l.shade[1], l.shade[2], l.cast], sun: four(l.sun), low_sky: four(l.sky[0]), high_sky: four(l.sky[1]), ground: four(l.ground) }
+        Self { how: [1.0, l.steps as f32, l.edge, l.hollow], shade: [l.shade[0], l.shade[1], l.shade[2], l.cast], sun: four(l.sun), low_sky: [l.sky[0][0], l.sky[0][1], l.sky[0][2], l.haze * 0.01], high_sky: four(l.sky[1]), ground: four(l.ground) }
     }
 }
 
@@ -131,6 +131,48 @@ pub enum DiagMode {
     Albedo = 5,
     /// Direction of the surface and distance from the eye, to find edges in.
     Edges = 6,
+}
+
+/// In a scene, gaps that get an ink line are shares of this much of the distance: what is twice as far is drawn half as finely.
+const INK_GROWS: f32 = 1.1;
+
+/// How a plant is looked at and lit, as seen from the plant.
+#[derive(Clone, Copy)]
+struct Stage {
+    view_proj: Mat4,
+    light_vp: Mat4,
+    sun_dir: Vec3,
+    eye: Vec3,
+    fov_y_deg: f32,
+    /// In a scene, metres to one of the plant's own.
+    size: f32,
+    /// Half a picture to the right and up, and straight on, for the sky of a scene.
+    sides: Option<[Vec3; 3]>,
+    /// How far away in the shadow map its own parts are at most.
+    own: f32,
+    inked: bool,
+    clouds: f32,
+}
+
+/// What to draw of a plant, and whether over what is there.
+#[derive(Clone, Copy, PartialEq)]
+enum Pass {
+    Alone,
+    Shadow { first: bool },
+    Colour { first: bool },
+}
+
+/// One thing in a scene: which of them, where it stands, and how it is drawn.
+#[derive(Clone, Copy, Debug)]
+pub struct Placed {
+    pub what: usize,
+    /// Turned, moved and sized the same in all directions.
+    pub at: Mat4,
+    pub drawn: Representation,
+    /// Shadows from farther away than this, in metres, are another thing's.
+    pub own: f32,
+    /// Whether ink lines go round it, in a look that has them. Thousands of tufts would turn black.
+    pub inked: bool,
 }
 
 /// Which representation of the plant to draw.
@@ -171,6 +213,8 @@ pub struct RenderSceneSettings {
     pub representation: Representation,
     /// Render only the plant over transparent black, without fog (for masks and measurements).
     pub isolate: bool,
+    /// In a scene: how far from the middle of the picture shadows are drawn, in metres.
+    pub shadow_reach: Option<f32>,
 }
 
 impl Default for RenderSceneSettings {
@@ -189,6 +233,7 @@ impl Default for RenderSceneSettings {
             dark_backdrop: false,
             representation: Representation::Instanced,
             isolate: false,
+            shadow_reach: None,
         }
     }
 }
@@ -1120,7 +1165,68 @@ impl SylvaRenderer {
         }
         let lproj = orthographic_rh(-w, w, -h, h, 0.0, deep * 2.0);
         let light_vp = lproj * lview;
+        let stage = Stage { view_proj, light_vp, sun_dir, eye: cam.eye, fov_y_deg: cam.fov_y_deg, size: 1.0, sides: None, own: 0.0, inked: true, clouds: 0.0 };
+        self.draw(gpu, &stage, target, settings, Pass::Alone);
+    }
 
+    /// Draws things that stand together into one picture, under one sun. `settings` may not ask for the figure or the ground.
+    pub fn render_scene(&self, things: &[GpuAsset], placed: &[Placed], cam: &Camera, width: u32, height: u32, clouds: f32, settings: &RenderSceneSettings) -> Result<RgbaImage> {
+        anyhow::ensure!(self.target_format == HDR_FORMAT && !placed.is_empty(), "a scene needs a renderer made with new_headless, and something in it");
+        let (w, h) = (width * 2, height * 2);
+        let target = self.create_target(w, h);
+        let aspect = width as f32 / height as f32;
+        let view = look_at_rh(cam.eye, cam.target, Vec3::Y);
+        let view_proj = perspective_rh(cam.fov_y_deg.to_radians(), aspect, 4000.0, 0.03) * view;
+        let (az, el) = (settings.sun_azimuth_deg.to_radians(), settings.sun_elevation_deg.to_radians());
+        let sun_dir = Vec3::new(el.cos() * az.sin(), el.sin(), el.cos() * az.cos()).normalize();
+        // The shadow map takes in what lies round the middle of the picture. The farther, the coarser; what is beyond it lies in the sun.
+        let near = (cam.target - cam.eye).length();
+        let forward = (cam.target - cam.eye) / near.max(1e-3);
+        let reach = settings.shadow_reach.unwrap_or(near * 1.2);
+        let mid = cam.eye + forward * reach * 0.8;
+        let deep = reach * 6.0 + 200.0;
+        let light_vp = orthographic_rh(-reach, reach, -reach, reach, 0.0, 2.0 * deep) * look_at_rh(mid + sun_dir * deep, mid, Vec3::Y);
+        let tan = (cam.fov_y_deg.to_radians() * 0.5).tan();
+        let right = forward.cross(Vec3::Y).normalize_or(Vec3::X);
+        let sides = [right * tan * aspect, right.cross(forward) * tan, forward];
+        let quiet = RenderSceneSettings { show_mannequin: false, show_ground: false, isolate: false, ..settings.clone() };
+        let shot = |p: &Placed, settings: &RenderSceneSettings, pass: Pass| {
+            let back = p.at.inverse();
+            let stage = Stage {
+                view_proj: view_proj * p.at,
+                light_vp: light_vp * p.at,
+                sun_dir: back.transform_vector3(sun_dir).normalize(),
+                eye: back.transform_point3(cam.eye),
+                fov_y_deg: cam.fov_y_deg,
+                size: p.at.x_axis.truncate().length(),
+                sides: Some(sides),
+                own: (p.own / (2.0 * deep)).max(1e-6),
+                inked: p.inked,
+                clouds,
+            };
+            self.draw(&things[p.what], &stage, &target, &RenderSceneSettings { representation: p.drawn, ..settings.clone() }, pass);
+        };
+        let all = |settings: &RenderSceneSettings| {
+            for (i, p) in placed.iter().enumerate() {
+                shot(p, settings, Pass::Colour { first: i == 0 });
+            }
+        };
+        for (i, p) in placed.iter().enumerate() {
+            shot(p, &quiet, Pass::Shadow { first: i == 0 });
+        }
+        all(&quiet);
+        let mut raw = self.read_texture(&target.color_tex, w, h, 8)?;
+        if let Some(light) = things[placed[0].what].light.filter(|l| l.line > 0.0) {
+            all(&RenderSceneSettings { diag_mode: DiagMode::Edges, isolate: true, ..quiet.clone() });
+            let edges = self.read_texture(&target.color_tex, w, h, 8)?;
+            crate::ink::draw(&mut raw, &edges, w as usize, h as usize, &light, (0.0, INK_GROWS));
+        }
+        Ok(Samples { width: w, height: h, raw }.image(width, height))
+    }
+
+    fn draw(&self, gpu: &GpuAsset, stage: &Stage, target: &ViewportTarget, settings: &RenderSceneSettings, pass: Pass) {
+        let Stage { view_proj, light_vp, sun_dir, eye, .. } = *stage;
+        let mid = (gpu.bounds_min + gpu.bounds_max) * 0.5;
         let diag_f = settings.diag_mode as u32 as f32;
         let (crown_c, crown_h) = gpu.crown.map_or(([0.0; 4], [0.0; 4]), |c| {
             (
@@ -1130,21 +1236,25 @@ impl SylvaRenderer {
         });
         let imp = gpu.impostor.as_ref().map_or([0.0, 0.0, 0.0, 1.0], |i| i.1);
         let iso = if settings.isolate { 1.0 } else { 0.0 };
-        let look = LookUniform::of(gpu.light.as_ref());
+        let mut look = LookUniform::of(gpu.light.as_ref());
+        // Distances are in the plant's own metres.
+        look.low_sky[3] *= if stage.sides.is_some() { stage.size } else { 0.0 };
+        look.high_sky[3] = stage.own;
+        let sky = stage.sides.map(|[x, y, z]| ([x.x, x.y, x.z, stage.clouds], [y.x, y.y, y.z, 0.0], [z.x, z.y, z.z, -1.0]));
         let write_g = |buf: &wgpu::Buffer, is_fol: f32, is_gnd: f32, is_acc: f32| {
             let ref_col = if is_acc > 0.5 { Vec3::splat(sylva_core::ACCENT_REF) } else if is_fol > 0.5 { gpu.leaf_tint } else { gpu.bark_tint };
             let g = GlobalsUniform {
                 view_proj: view_proj.to_cols_array_2d(),
                 light_view_proj: light_vp.to_cols_array_2d(),
                 sun_dir: [sun_dir.x, sun_dir.y, sun_dir.z, settings.sun_intensity],
-                cam_pos: [cam.eye.x, cam.eye.y, cam.eye.z, settings.wind_time],
+                cam_pos: [eye.x, eye.y, eye.z, settings.wind_time],
                 sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, settings.cloud],
                 flags: [is_fol, is_gnd, gpu.bark_rough, gpu.leaf_rough],
-                diag: [diag_f, is_acc, gpu.impostor.as_ref().map_or(0.0, |i| i.2), iso],
+                diag: [diag_f, is_acc, gpu.impostor.as_ref().map_or(0.0, |i| i.2), if stage.inked { iso } else { 2.0 * iso }],
                 bark_base: [ref_col.x, ref_col.y, ref_col.z, 1.0],
-                crown_c,
-                crown_h,
-                imp,
+                crown_c: if is_gnd > 0.5 { sky.map_or(crown_c, |s| s.0) } else { crown_c },
+                crown_h: if is_gnd > 0.5 { sky.map_or(crown_h, |s| s.1) } else { crown_h },
+                imp: if is_gnd > 0.5 { sky.map_or(imp, |s| s.2) } else { imp },
                 look,
             };
             self.queue.write_buffer(buf, 0, bytemuck::bytes_of(&g));
@@ -1158,7 +1268,7 @@ impl SylvaRenderer {
             view_proj: view_proj.to_cols_array_2d(),
             light_view_proj: light_vp.to_cols_array_2d(),
             sun_dir: [sun_dir.x, sun_dir.y, sun_dir.z, settings.sun_intensity],
-            cam_pos: [cam.eye.x, cam.eye.y, cam.eye.z, settings.wind_time],
+            cam_pos: [eye.x, eye.y, eye.z, settings.wind_time],
             sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, settings.cloud],
             flags: [0.0, 0.0, 0.72, 0.72],
             diag: [0.0, 1.0, 0.0, 0.0],
@@ -1176,7 +1286,7 @@ impl SylvaRenderer {
             speed: settings.wind_speed,
             delay: 0.0,
             time: settings.wind_time.rem_euclid(1024.0),
-            size: height / (2.0 * (cam.eye - mid).length().max(1e-3) * (cam.fov_y_deg.to_radians() * 0.5).tan()),
+            size: height / (2.0 * (eye - mid).length().max(1e-3) * (stage.fov_y_deg.to_radians() * 0.5).tan()),
             gain: sylva_core::wind::GAIN,
             seed: 1,
             base: 0,
@@ -1188,16 +1298,16 @@ impl SylvaRenderer {
         let mut enc = self.device.create_command_encoder(&Default::default());
 
         // 1. Directional Shadow Map Pass. For a large tree it is as much work as the picture, so the last one is used again where it fits.
-        let shadow = (settings.wind_speed == 0.0).then_some((gpu.id, light_vp, repr, settings.hide_foliage, settings.show_mannequin));
+        let shadow = (settings.wind_speed == 0.0 && pass == Pass::Alone).then_some((gpu.id, light_vp, repr, settings.hide_foliage, settings.show_mannequin));
         let kept = std::mem::replace(&mut *self.shadow_of.lock().unwrap(), shadow);
-        if shadow.is_none() || kept != shadow {
+        if !matches!(pass, Pass::Colour { .. }) && (shadow.is_none() || kept != shadow) {
             let mut rp = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("shadow_pass"),
                 color_attachments: &[],
                 depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
                     view: &self.shadow_view,
                     depth_ops: Some(wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(1.0),
+                        load: if pass == (Pass::Shadow { first: false }) { wgpu::LoadOp::Load } else { wgpu::LoadOp::Clear(1.0) },
                         store: wgpu::StoreOp::Store,
                     }),
                     stencil_ops: None,
@@ -1250,7 +1360,8 @@ impl SylvaRenderer {
         }
 
         // 2. Main PBR + SSS Pass
-        {
+        let over = pass == (Pass::Colour { first: false });
+        if !matches!(pass, Pass::Shadow { .. }) {
             let mut rp = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("main_pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
@@ -1258,20 +1369,20 @@ impl SylvaRenderer {
                     resolve_target: None,
                     depth_slice: None,
                     ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(if settings.isolate {
+                        load: if over { wgpu::LoadOp::Load } else { wgpu::LoadOp::Clear(if settings.isolate {
                             wgpu::Color::TRANSPARENT
                         } else if settings.dark_backdrop {
                             wgpu::Color { r: 0.11, g: 0.13, b: 0.16, a: 1.0 }
                         } else {
                             wgpu::Color { r: 0.45, g: 0.56, b: 0.68, a: 1.0 }
-                        }),
+                        }) },
                         store: wgpu::StoreOp::Store,
                     },
                 })],
                 depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
                     view: &target.depth_view,
                     depth_ops: Some(wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(0.0),
+                        load: if over { wgpu::LoadOp::Load } else { wgpu::LoadOp::Clear(0.0) },
                         store: wgpu::StoreOp::Store,
                     }),
                     stencil_ops: None,
@@ -1281,7 +1392,7 @@ impl SylvaRenderer {
 
             rp.set_bind_group(2, &gpu.wind_bind, &[]);
             // Sky backdrop (suppressed for high-contrast dark slate Leaf/Prototype Lab!)
-            if !settings.dark_backdrop && !settings.isolate {
+            if !settings.dark_backdrop && !settings.isolate && !over {
                 rp.set_pipeline(&self.sky_pipe);
                 rp.set_bind_group(0, &self.globals_bg_ground, &[]);
                 rp.draw(0..3, 0..1);
@@ -1417,7 +1528,7 @@ impl SylvaRenderer {
             let bare = RenderSceneSettings { diag_mode: DiagMode::Edges, isolate: true, show_mannequin: false, ..settings.clone() };
             self.render_to_target(gpu, cam, &target, &bare);
             let edges = self.read_texture(&target.color_tex, width, height, 8)?;
-            crate::ink::draw(&mut raw, &edges, width as usize, height as usize, &light, gpu.bounds_max.y - gpu.bounds_min.y);
+            crate::ink::draw(&mut raw, &edges, width as usize, height as usize, &light, (gpu.bounds_max.y - gpu.bounds_min.y, 0.0));
         }
         Ok(Samples { width, height, raw })
     }

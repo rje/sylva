@@ -7,6 +7,7 @@ mod pack;
 mod pictures;
 mod reference;
 mod review;
+mod scene;
 mod speed;
 mod watch;
 mod yardstick;
@@ -345,6 +346,18 @@ enum Cmd {
     Guide {
         /// Such as `start`, `photo` or `look`.
         topic: Option<String>,
+    },
+    /// Draw many plants and other things together on a ground, as a scene file says.
+    Scene {
+        /// The scene file (`.toml`).
+        file: PathBuf,
+        /// Another art style than the file names.
+        #[arg(long, value_name = "NAME_OR_FILE")]
+        look: Option<String>,
+        #[arg(long)]
+        tex_res: Option<u32>,
+        #[arg(long, default_value = "scene.png")]
+        out: PathBuf,
     },
     /// Put a photo and the plant beside each other, in the same shape and size.
     Compare {
@@ -725,6 +738,7 @@ fn main() -> Result<()> {
             None => print!("{}", schema_text()?),
         },
         Cmd::Guide { topic } => guide::print(topic.as_deref())?,
+        Cmd::Scene { file, look, tex_res, out } => scene::run(&file, &out, look.as_deref(), tex_res)?,
         Cmd::Compare { recipe, photo, view, crop, part, fit, size, turn, light, tex_res, seed, age, look, season, state, out } => {
             anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
             anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");

@@ -12,6 +12,7 @@ const TOPICS: &[(&str, &str, Text)] = &[
     ("leaf", "Make a leaf: outline, teeth, bend, veins", Text::File(include_str!("../../../docs/guide/leaf.md"))),
     ("bark", "Make a bark: its picture, relief and colours", Text::File(include_str!("../../../docs/guide/bark.md"))),
     ("look", "Art styles: write a file that restyles any plant, and use it in an engine", Text::File(include_str!("../../../docs/looks.md"))),
+    ("scene", "Draw a place: plants, stones and a ground in one picture", Text::File(include_str!("../../../docs/guide/scene.md"))),
     ("blocks", "Reference: every block of a graph, every input, everything a formula may say", Text::File(include_str!("../../../docs/blocks.md"))),
     ("fields", "Reference: every field of a recipe outside its graph", Text::File(include_str!("../../../docs/fields.md"))),
     ("check", "Look for mistakes, and what the numbers mean", Text::Part("## 4. ", "## 5. ")),

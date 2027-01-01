@@ -194,7 +194,15 @@ fn pcf_shadow(n: vec3<f32>, world_pos: vec3<f32>) -> f32 {
         let off = vec2<f32>(dx * cr - dy * sr, dx * sr + dy * cr);
         sum += textureSampleCompare(shadow_tex, shadow_smp, uv + off, proj.z - bias);
     }
-    return sum / 16.0;
+    let lit = sum / 16.0;
+    // In a scene, what other things cast is as dark as it is; a look softens only a thing's shadows on itself.
+    if g.look_sky[1].w > 0.0 && g.look.x > 0.5 && g.look_shade.w > 0.01 {
+        let blocked = textureLoad(shadow_tex, vec2<i32>(uv * (SHADOW_PX - 1.0)), 0);
+        if proj.z - blocked > g.look_sky[1].w {
+            return 1.0 - (1.0 - lit) / g.look_shade.w;
+        }
+    }
+    return lit;
 }
 
 fn aces_tonemap(x: vec3<f32>) -> vec3<f32> {
@@ -363,7 +371,7 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
 
     if diag_mode == 6 {
         // The ground hides what is below it, but nothing stands before it for the ink to go round: it is told by its sign.
-        return vec4<f32>(n * 0.5 + 0.5, length(in.world_pos - g.cam_pos.xyz) * select(1.0, -1.0, is_ground));
+        return vec4<f32>(n * 0.5 + 0.5, length(in.world_pos - g.cam_pos.xyz) * select(1.0, -1.0, is_ground || g.diag.w > 1.5));
     }
     if diag_mode == 5 {
         return vec4<f32>(expose(albedo, 0.0), 1.0);
@@ -382,7 +390,8 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
             let lit = g.look_ground.rgb * mix(g.look_shade.rgb, g.look_sun.rgb, mix(0.25, 1.0, shadow));
             return vec4<f32>(flat_shown(mix(lit, g.look_sky[0].rgb, far)), 1.0);
         }
-        return vec4<f32>(flat_shown(lit), 1.0);
+        let away = 1.0 - exp(-length(in.world_pos - g.cam_pos.xyz) * g.look_sky[0].w);
+        return vec4<f32>(flat_shown(mix(lit, g.look_sky[0].rgb, away)), 1.0);
     }
     if is_ground {
         let g_fade = smoothstep(26.0, 62.0, length(in.world_pos.xz));
@@ -695,6 +704,9 @@ fn vs_sky(@builtin(vertex_index) idx: u32) -> SkyOut {
 
 @fragment
 fn fs_sky(in: SkyOut) -> @location(0) vec4<f32> {
+    if g.imp.w < 0.0 {
+        return scene_sky(in.uv * 2.0 - 1.0);
+    }
     let t = clamp(in.uv.y, 0.0, 1.0);
     if g.look.x > 0.5 {
         return vec4<f32>(flat_shown(mix(g.look_sky[0].rgb, g.look_sky[1].rgb, smoothstep(0.35, 1.0, t))), 1.0);
@@ -705,4 +717,85 @@ fn fs_sky(in: SkyOut) -> @location(0) vec4<f32> {
     let ground = vec3<f32>(0.36, 0.42, 0.48);
     let sky = select(mix(ground, horizon, t * 2.6), mix(horizon, zenith, pow((t - 0.38) / 0.62, 0.78)), t >= 0.38);
     return vec4<f32>(shown(sky), 1.0);
+}
+
+fn lattice(p: vec2<f32>) -> f32 {
+    return fract(sin(dot(p, vec2<f32>(127.1, 311.7))) * 43758.5453);
+}
+
+fn lumps(p: vec2<f32>) -> f32 {
+    let i = floor(p);
+    let f = p - i;
+    let u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(lattice(i), lattice(i + vec2<f32>(1.0, 0.0)), u.x), mix(lattice(i + vec2<f32>(0.0, 1.0)), lattice(i + vec2<f32>(1.0, 1.0)), u.x), u.y);
+}
+
+fn ragged(p: vec2<f32>) -> f32 {
+    return 0.53 * lumps(p) + 0.27 * lumps(p * 2.07 + 1.3) + 0.13 * lumps(p * 4.28 + 4.0) + 0.07 * lumps(p * 8.87 + 9.6) - 0.5;
+}
+
+/// Heaped clouds: each a pile of round puffs on a level foot. `p` is the direction round and up, in radians; `sun` the side it is lit from.
+/// Gives how brightly lit the cloud is there, and how much of it there is.
+fn clouds(p: vec2<f32>, sun: vec2<f32>, many: f32) -> vec2<f32> {
+    let at = p + 0.05 * vec2<f32>(ragged(p * 14.0), ragged(p * 14.0 + vec2<f32>(9.0, 0.0))) + 0.02 * vec2<f32>(ragged(p * 45.0 + vec2<f32>(5.0, 0.0)), ragged(p * 45.0 + vec2<f32>(0.0, 7.0)));
+    var best = -9.0;
+    var out = vec2<f32>(0.0);
+    for (var row = 0; row < 2; row++) {
+        let far = row == 1;
+        let apart = select(0.62, 0.36, far);
+        for (var o = -1; o <= 1; o++) {
+            let c = floor(p.x / apart) + f32(o);
+            let k = vec2<f32>(c + 37.0 * f32(row), 0.5);
+            if lattice(k) >= many * 1.3 {
+                continue;
+            }
+            let size = select(0.22, 0.07, far) * (0.5 + 0.9 * pow(lattice(k + vec2<f32>(0.0, 1.0)), 1.5));
+            let mid = (c + 0.3 + 0.4 * lattice(k + vec2<f32>(0.0, 2.0))) * apart;
+            let foot = select(0.10, 0.05, far) * (0.7 + 0.9 * lattice(k + vec2<f32>(0.0, 3.0)));
+            let lean = lattice(k + vec2<f32>(0.0, 4.0)) - 0.5;
+            if at.y <= foot || abs(at.x - mid) > 2.0 * size {
+                continue;
+            }
+            for (var j = 0; j < 16; j++) {
+                let up = pow(f32(j) / 15.0, 1.3);
+                let r = size * (0.34 - 0.10 * up) * (0.75 + 0.5 * lattice(k + vec2<f32>(0.0, 30.0 + f32(j))));
+                let puff = vec2<f32>(mid + (lattice(k + vec2<f32>(0.0, 10.0 + f32(j))) - 0.5) * size * 2.6 * (1.0 - 0.75 * up) + size * 0.35 * up * lean, foot + up * size * 1.15 + r * 0.35);
+                let d = (at - puff) / r;
+                let in2 = 1.0 - dot(d, d);
+                if in2 <= 0.0 {
+                    continue;
+                }
+                let z = sqrt(in2);
+                let top = z * r + r * 0.3 - up * size * 0.15;
+                if top > best {
+                    best = top;
+                    out.x = (0.5 + 0.9 * dot(d, sun) + 0.1 * z) * (0.45 + 0.55 * clamp((at.y - foot) / (size * 0.6), 0.0, 1.0));
+                }
+                out.y = max(out.y, clamp(in2 * 6.0, 0.0, 1.0) * clamp((at.y - foot) / (0.02 + 0.12 * size), 0.0, 1.0));
+            }
+        }
+    }
+    return out;
+}
+
+/// The sky behind a scene: it knows where the picture looks. With a look its clouds are painted in the look's tones.
+fn scene_sky(at: vec2<f32>) -> vec4<f32> {
+    let d = normalize(g.imp.xyz + g.crown_c.xyz * at.x + g.crown_h.xyz * at.y);
+    let p = vec2<f32>(atan2(d.x, -d.z), asin(d.y));
+    let high = smoothstep(0.0, 0.75, p.y);
+    let painted = g.look.x > 0.5;
+    var c = select(mix(vec3<f32>(0.24, 0.34, 0.47), vec3<f32>(0.05, 0.12, 0.27), high), mix(g.look_sky[0].rgb, g.look_sky[1].rgb, high), painted);
+    if g.crown_c.w > 0.0 {
+        let side = clamp(4.0 * sin(atan2(g.sun_dir.x, -g.sun_dir.z) - p.x), -1.0, 1.0);
+        let cloud = clouds(p, normalize(vec2<f32>(0.7 * side, 0.85)), g.crown_c.w);
+        let bright = select(vec3<f32>(0.80, 0.82, 0.85), vec3<f32>(1.0, 0.985, 0.94), painted);
+        let dull = mix(bright * vec3<f32>(0.58, 0.68, 0.82), c, 0.2);
+        let tone = select(smoothstep(0.2, 0.9, cloud.x), 0.55 * smoothstep(0.25, 0.42, cloud.x) + 0.45 * smoothstep(0.58, 0.78, cloud.x), painted);
+        // Low ones are far away.
+        c = mix(c, mix(dull, bright, tone), cloud.y * smoothstep(-0.02, 0.10, p.y));
+    }
+    if painted {
+        return vec4<f32>(flat_shown(c), 1.0);
+    }
+    return vec4<f32>(shown(pow(c, vec3<f32>(1.0 / 2.2))), 1.0);
 }

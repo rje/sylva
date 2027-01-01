@@ -58,6 +58,17 @@ fn usual_leaf(all: &[Vec<Piece>], graph: &PlantGraph) -> f32 {
     lengths.iter().find(|l| { sum += l.1; sum >= half }).map_or(0.0, |l| l.0)
 }
 
+/// How tall the usual leafy part is, as a share of the plant. The fronds of a fern are the plant.
+fn usual_part(prototypes: &[PrototypeMesh], graph: &PlantGraph) -> f32 {
+    let parts: Vec<(f32, f32)> = prototypes.iter().map(|p| if p.foliage.is_empty() { (0.0, 0.0) } else { let (lo, hi) = p.foliage.bounds(); ((hi - lo).length(), p.foliage.triangle_count() as f32) }).collect();
+    let org = &graph.organs;
+    let (sum, weight) = org.proto_id.iter().zip(&org.scale).fold((0.0, 0.0), |(s, w), (k, size)| {
+        let (long, n) = parts[k.0 as usize];
+        (s + long * size.element_product().abs().cbrt() * n, w + n)
+    });
+    sum / weight.max(1.0) / graph.height().max(0.01)
+}
+
 /// Makes leaves larger and fewer, gathers them into lumps, gives everything flat faces.
 pub(crate) fn shape(graph: &mut PlantGraph, prototypes: &mut Vec<PrototypeMesh>, recipe: &SpeciesRecipe) {
     let Some(look) = recipe.look() else { return };
@@ -73,6 +84,9 @@ pub(crate) fn shape(graph: &mut PlantGraph, prototypes: &mut Vec<PrototypeMesh>,
     if sizes.leaf_size > most {
         sizes.leaf_share = (sizes.leaf_share * (sizes.leaf_size / most).powi(2)).min(1.0);
         sizes.leaf_size = most;
+    }
+    if sizes.lump > 0.0 && usual_part(prototypes, graph) > 0.5 {
+        sizes.lump = 0.0;
     }
     if long > 0.0 && sizes.lump > 0.0 {
         lumps(graph, prototypes, &leaves, look, sizes, long);
@@ -315,16 +329,6 @@ fn lumps(graph: &mut PlantGraph, prototypes: &mut Vec<PrototypeMesh>, leaves: &[
     if !bloom {
         marks.retain(|m| m.mat == LEAF);
     }
-    let r = sizes.lump;
-    let few: Vec<(Vec3, f32)> = marks.iter().step_by(marks.len() / 5000 + 1).map(|m| (m.at, m.area)).collect();
-    let mut cells: Vec<[i32; 3]> = few.iter().map(|m| (m.0 / (1.5 * r)).floor().as_ivec3().to_array()).collect();
-    cells.sort_unstable();
-    cells.dedup();
-    let (mids, _) = cluster(&few, cells.len().clamp(1, 500));
-    let nearest: Vec<usize> = marks.par_iter().map(|m| (0..mids.len()).min_by(|a, b| mids[*a].distance_squared(m.at).total_cmp(&mids[*b].distance_squared(m.at))).unwrap_or(0)).collect();
-    let mut groups: Vec<Vec<usize>> = vec![Vec::new(); mids.len()];
-    nearest.iter().enumerate().for_each(|(i, g)| groups[*g].push(i));
-
     // How the crown narrows from its lower third to its upper one. Its lumps do the same, so that a spruce stays a spruce.
     let (low, high) = marks.iter().fold((f32::MAX, f32::MIN), |(l, h), m| (l.min(m.at.y), h.max(m.at.y)));
     let spread = |from: f32, to: f32| {
@@ -336,6 +340,18 @@ fn lumps(graph: &mut PlantGraph, prototypes: &mut Vec<PrototypeMesh>, leaves: &[
     let taper = ((0.8 - spread(0.67, 1.0) / spread(0.0, 0.33).max(1e-6)) / 0.4).clamp(0.0, 1.0) * f32::from(high - low > 1.5 * spread(0.0, 1.0));
     // Half the width of a slim crown: no lump is thicker.
     let slim = 1.4 * spread(0.0, 1.0);
+
+    // A crown that narrows is made of tiers: flatter and smaller lumps, a few round the stem at each height.
+    let r = sizes.lump.min(sizes.lump + (0.45 * slim - sizes.lump) * taper);
+    let flat = Vec3::new(1.0, 1.0 + 1.2 * taper, 1.0);
+    let few: Vec<(Vec3, f32)> = marks.iter().step_by(marks.len() / 5000 + 1).map(|m| (m.at * flat, m.area)).collect();
+    let mut cells: Vec<[i32; 3]> = few.iter().map(|m| (m.0 / (1.5 * r)).floor().as_ivec3().to_array()).collect();
+    cells.sort_unstable();
+    cells.dedup();
+    let (mids, _) = cluster(&few, cells.len().clamp(1, 500));
+    let nearest: Vec<usize> = marks.par_iter().map(|m| (0..mids.len()).min_by(|a, b| mids[*a].distance_squared(m.at * flat).total_cmp(&mids[*b].distance_squared(m.at * flat))).unwrap_or(0)).collect();
+    let mut groups: Vec<Vec<usize>> = vec![Vec::new(); mids.len()];
+    nearest.iter().enumerate().for_each(|(i, g)| groups[*g].push(i));
 
     const KINDS: usize = 3;
     let mats: &[u8] = if bloom { &[LEAF, ACCENT] } else { &[LEAF] };
@@ -377,7 +393,7 @@ fn lumps(graph: &mut PlantGraph, prototypes: &mut Vec<PrototypeMesh>, leaves: &[
         let area: f32 = own.iter().map(|i| marks[*i].area).sum();
         let mid = own.iter().map(|i| marks[*i].at * marks[*i].area).sum::<Vec3>() / area.max(1e-12);
         let wide = (own.iter().map(|i| (marks[*i].at - mid).powf(2.0) * marks[*i].area).sum::<Vec3>() / area.max(1e-12)).powf(0.5);
-        let size = (wide * 1.9 + long * 0.5).clamp(Vec3::new((0.6 * r).min(1.4 * slim), 0.75 * r, (0.6 * r).min(1.4 * slim)), Vec3::splat(1.35 * r)) * (0.85 + 0.35 * chance(g as u64, 5));
+        let size = (wide * 1.9 + long * 0.5).clamp(Vec3::new((0.6 * r).min(1.4 * slim), (0.75 - 0.35 * taper) * r, (0.6 * r).min(1.4 * slim)), Vec3::splat(1.35 * r)) * (0.85 + 0.35 * chance(g as u64, 5));
         let shows = |mat: u8| own.iter().filter(|i| marks[**i].mat == mat).map(|i| marks[*i].area).sum::<f32>();
         let mat = if shows(ACCENT) > shows(LEAF) { ACCENT } else { LEAF };
         let of = own.iter().map(|i| &marks[*i]).filter(|m| m.mat == mat);
@@ -623,6 +639,11 @@ fn ball(size: f32, rough: f32, k: u64, mat: u8, colour: Vec3) -> MeshData {
     out
 }
 
+/// A leaf's length for surfaces without leaves of their own: a stone has none at all.
+fn leafy(recipe: &SpeciesRecipe) -> f32 {
+    if recipe.solver == sylva_core::GrowthSolver::Prop { 0.0 } else { 0.05 }
+}
+
 /// The same surface out of flat faces of about this size.
 fn faceted(m: &MeshData, size: f32) -> MeshData {
     if m.is_empty() {
@@ -699,7 +720,7 @@ pub(crate) fn bark(mut m: MeshData, graph: &PlantGraph, recipe: &SpeciesRecipe) 
     let Some(look) = recipe.look() else { return m };
     let room = Room(graph.bounds_min, graph.bounds_max);
     repaint(&mut m, &[BARK, LEAF, ACCENT].map(|k| look.painter(k)), |c, p| room.spot(c, p, 0));
-    let facet = look.sizes(graph.height().max(0.01), 0.05).facet;
+    let facet = look.sizes(graph.height().max(0.01), leafy(recipe)).facet;
     if facet > 0.0 { faceted(&m, facet) } else { m }
 }
 
@@ -738,7 +759,7 @@ pub(crate) fn paint(asset: &mut GeneratedAsset, recipe: &SpeciesRecipe) {
     for m in [&mut asset.skeleton_mesh, &mut asset.debris_mesh, &mut asset.proxy_mesh] {
         repaint(m, &paint, |c, p| room.spot(c, p, 0));
     }
-    let facet = look.sizes(asset.graph.height().max(0.01), 0.05).facet;
+    let facet = look.sizes(asset.graph.height().max(0.01), leafy(recipe)).facet;
     if facet > 0.0 {
         asset.skeleton_mesh = faceted(&asset.skeleton_mesh, facet);
     }

@@ -4,6 +4,11 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## Unreleased
+
+- **`sylva scene FILE`** draws a whole place: plants, stones and a ground from one short file, placed by hand or strewn by a formula, under one sun, with shadows on each other, haze and clouds. `sylva guide scene` explains it, and `scenes/meadow` is a full example.
+- **Looks, tried on a whole landscape:** crowns that narrow, such as a spruce, are made of tiers and no longer of a few fat clumps. Ferns keep their fronds. Flat faces are larger on stones. Ink lines no longer fill ground that runs away from the eye. `low_poly`, `inked_cartoon` and `watercolour` have clearer colours and a bluer sky, and watercolour gathers leaves into soft clumps. `haze` in `[light]` is new; only scenes use it.
+
 ## 1.4.1 (31 December 2026)
 
 An AI agent built 20 m of oak wood with 1.4.0 alone. These are the faults it found.

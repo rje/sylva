@@ -80,7 +80,7 @@ Always build on `own`. A look that sets one green makes a birch, a pine and an a
 
 ### Shape: `[shape]`
 
-Formulas may use `tall`, the height of the plant, and `long`, the length of its usual leaf or needle, both in metres.
+Formulas may use `tall`, the height of the plant, and `long`, the length of its usual leaf or needle, both in metres. For a stone or another prop `long` is 0 in `facet`.
 
 | Field | Without it | What it does |
 |---|---|---|

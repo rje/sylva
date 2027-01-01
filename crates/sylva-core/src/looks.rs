@@ -116,6 +116,8 @@ pub struct LookLight {
     pub line_colour: [f32; 3],
     /// The sky at the horizon and above, and the ground, behind the plant in Sylva's pictures.
     pub sky: [[f32; 3]; 2],
+    /// How fast things fade into the colour of the horizon: at 1, things 100 m away have lost two thirds of their own.
+    pub haze: f32,
     pub ground: [f32; 3],
 }
 
@@ -132,6 +134,7 @@ impl Default for LookLight {
             line_gap: 0.03,
             line_colour: [0.01, 0.01, 0.015],
             sky: [[0.60, 0.75, 0.85], [0.18, 0.42, 0.75]],
+            haze: 0.0,
             ground: [0.35, 0.40, 0.25],
         }
     }

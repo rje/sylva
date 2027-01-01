@@ -9,7 +9,7 @@ mod ink;
 mod look;
 pub mod pipeline;
 
-pub use pipeline::{
+pub use pipeline::{Placed, 
     Camera, DiagMode, GpuAsset, RenderSceneSettings, Representation, SylvaRenderer, ViewportTarget,
 };
 

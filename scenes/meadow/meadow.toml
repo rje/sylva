@@ -1,0 +1,88 @@
+look = "painted_anime"
+season = "summer"
+size = [1672, 941]
+clouds = 0.75
+shadows = 46
+ground = "meadow_ground.toml"
+
+[camera]
+eye = [0, 1.15, 0]
+to = [0, 2.15, -12]
+fov = 48
+
+[sun]
+from = 300
+high = 42
+
+[[things]]
+what = "old_field_oak.toml"
+at = [[-8.2, -17, 40, 0.66]]
+sink = 0.1
+
+[[things]]
+what = "mossy_boulder.toml"
+seeds = [5, 6, 8]
+at = [[-1.15, -5.3, 10, 0.72], [0.55, -4.9, 200, 0.55], [-2.75, -4.2, 90, 0.26], [-1.15, -3.95, 300, 0.19], [19, -36, 30, 1.3], [16, -38, 130, 0.8], [1.9, -3.5, 40, 0.16]]
+sink = 0.14
+
+[[things]]
+what = "limestone_cliff.toml"
+at = [[52, -92, -38, 1.25]]
+sink = 1.5
+
+[[things]]
+what = "norway_spruce"
+seeds = [3, 4, 5]
+at = [[19.5, -44, 0, 0.42], [23.5, -42, 50, 0.66], [22, -49, 90, 0.55], [27, -46, 140, 0.55], [17, -48, 200, 0.36], [30, -42, 10, 0.5]]
+sink = 0.2
+
+[[things]]
+what = "common_hazel"
+seeds = [1, 2, 3]
+count = 130
+within = [6, -100, 70, -42]
+where = "smooth(0.5, 0.56, noise(0.07 * x, 0.07 * z, 3)) * (z > -95 + 0.5 * (70 - x))"
+apart = 2.5
+size = [0.5, 1.1]
+
+[[things]]
+what = "english_oak"
+seeds = [7]
+count = 260
+within = [-260, -420, 160, -120]
+where = "smooth(0.52, 0.58, noise(0.013 * x, 0.02 * z, 7)) + 0.03"
+apart = 7
+size = [0.4, 0.75]
+
+[[things]]
+what = "lady_fern"
+seeds = [1, 2, 3]
+at = [[-0.2, -3.75, 0, 0.9], [-1.95, -4.0, 60, 0.6], [-2.3, -4.5, 130, 0.6]]
+
+[[things]]
+what = "broad_meadow_grass.toml"
+seeds = [1, 2, 3, 4]
+count = 11000
+within = [-9, -19, 11, -1.6]
+where = "(1 - 0.55 * smooth(-7, -18, z)) * smooth(0.5, 1, length((x + 0.3) / 2.1, (z + 4.4) / 1.1))"
+apart = 0.085
+size = [0.16, 0.40]
+
+[[things]]
+what = "broad_meadow_grass.toml"
+seeds = [5, 6, 7]
+count = 260
+within = [0.9, -4.2, 3.6, -1.7]
+where = "smooth(0.2, 1, x + 0.55 * (z + 2.2))"
+apart = 0.1
+size = [0.7, 1.05]
+
+[[things]]
+what = "common_poppy"
+seeds = [1, 2, 3]
+at = [[0.95, -2.5, 0, 0.9], [1.55, -2.7, 200, 1.35], [2.0, -2.8, 30, 1.6]]
+
+[[things]]
+what = "oxeye_daisy"
+seeds = [1, 2, 3]
+at = [[0.5, -2.3, 0, 0.9], [1.0, -2.25, 90, 0.9], [1.25, -2.3, 200, 1.1], [1.55, -2.35, 300, 1.25], [1.8, -2.3, 30, 1.2], [1.45, -2.9, 140, 1.5]]
