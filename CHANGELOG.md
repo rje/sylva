@@ -8,7 +8,7 @@ The same version, recipe and seed give the same files (since 0.9.2 detail levels
 
 **Grow a plant in the browser:** [rje.github.io/sylva/grow.html](https://rje.github.io/sylva/grow.html). Pick any of the 563 plants and stones, turn it
 around, try other seeds, ages and seasons, or change the text of its recipe and grow that. Nothing to install: it is Sylva itself, compiled to
-WebAssembly, and nothing leaves your computer. The page fetches 5 MB once. Half of the plants take less than half a second there, large trees 2 to 8.
+WebAssembly, and nothing leaves your computer. The page fetches 5 MB once. Half of the plants take about half a second there, large trees 2 to 8, and the heaviest stones longer: the basalt columns took 32 seconds.
 Large trees are drawn with fewer and simpler leaves than an export has. The page also shows the command that makes the same plant for an engine.
 
 - **Stone is made two to four times faster.** The limestone cliff was made in 5.1 seconds and now takes 1.5, the slate outcrop went from 10.1

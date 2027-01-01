@@ -5,6 +5,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 ## In the browser
 - Tried in Firefox on a Mac only, not in Chrome, Safari or on a phone. 141 of the 563 recipes were grown in WebAssembly, all without a fault; five were looked at.
 - `umbrella_thorn` needs 1.2 GB of memory there, more than a phone gives a page. Very large trees have up to 29 million triangles, which is too many for a phone to turn smoothly.
+- `basalt_columns` took 32 seconds in Firefox, and 9 in Node on the same Mac; `slate_outcrop` 11 and `limestone_cliff` 5 in Node. A browser gives it one thread.
 - Close up, leaves of large trees are visibly simplified, and needles are wider and fewer than in an export. Nothing moves in the wind.
 
 ## Main plants
