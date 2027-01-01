@@ -175,8 +175,8 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}th,t
 .try{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:calc(100svh - 80px)}
 .look{position:sticky;top:0;height:calc(100svh - 80px);min-height:420px;background:linear-gradient(var(--sky),var(--haze) 78%)}
 .look canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;transition:opacity .2s}.look canvas:active{cursor:grabbing}.look.busy canvas{opacity:.55}
-.look p{position:absolute;left:max(5vw,18px);margin:0;font-size:15px;max-width:calc(100% - 2*max(5vw,18px))}.look #hint{top:14px;color:var(--soft)}
-.look #state{bottom:16px;background:var(--bg);padding:7px 16px;border-radius:18px;font-variant-numeric:tabular-nums;max-height:40%;overflow:auto;overflow-wrap:anywhere}.look #state:empty{display:none}.look .wrong{color:var(--red)}
+.look p{position:absolute;left:max(5vw,18px);margin:0;font-size:15px;max-width:calc(100% - 2*max(5vw,18px))}.look #hint{top:14px}.look #hint,.look #state{background:var(--bg);padding:7px 16px;border-radius:18px}
+.look #state{bottom:16px;font-variant-numeric:tabular-nums;max-height:40%;overflow:auto;overflow-wrap:anywhere}.look #state:empty{display:none}.look .wrong{color:var(--red)}
 .set{padding:30px 28px 40px;display:flex;flex-direction:column;gap:20px;align-content:start}
 .set h1{font-size:34px;font-weight:800;letter-spacing:-.03em}.set em{color:var(--soft)}
 .set label{display:block;font-weight:600}.set label span{font-weight:400;color:var(--soft)}
@@ -184,6 +184,11 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}th,t
 .set input[type=range]{margin-top:-20px}.set .pick{gap:6px}.set .pick button{font-size:15px;padding:0 14px}
 .seed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.seed .btn{border:0;font:600 16px "Schibsted Grotesk",sans-serif;cursor:pointer}
 .set details{border-block:1.5px solid var(--line);padding:12px 0}.set summary{font-weight:600;cursor:pointer;min-height:32px}.set details p{color:var(--soft);font-size:16px}
+.find{position:relative}.set .find input{padding-right:52px}.find #all{position:absolute;right:2px;bottom:2px;width:46px;height:44px;border:0;background:none;color:inherit;cursor:pointer}.find #all::before{content:"";display:block;width:9px;height:9px;margin:-4px auto 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;background:var(--tile);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgb(0 0 0/.22)}
+#list h2{position:sticky;top:0;margin:0;padding:10px 16px 8px;font-size:15px;font-weight:700;letter-spacing:0;background:var(--tile)}#list h2 span{font-weight:400;color:var(--soft)}#list>p{padding:14px 16px;margin:0}
+#list .one{display:flex;gap:12px;align-items:center;min-height:56px;padding:4px 16px;cursor:pointer}#list .one[hidden]{display:none}#list .one img{width:48px;height:48px;object-fit:contain;flex:none}#list .one span{line-height:1.25}#list .one em{display:block;font-size:14px}
+#list .one:hover,#list .one.on{background:color-mix(in srgb,currentColor 10%,transparent)}#list .one[aria-selected=true]{font-weight:700}
 .set textarea{height:340px;padding:12px 14px;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre;overflow:auto;resize:vertical}.set .x{margin-top:12px}
 .same>div{display:flex;gap:8px;align-items:center;background:var(--tile);border-radius:12px;padding:8px 8px 8px 16px;margin:10px 0}.same code{flex:1;overflow-wrap:anywhere}.same button{font:600 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);cursor:pointer}
 @media(max-width:900px){.try{grid-template-columns:minmax(0,1fr)}.look{position:relative;height:62svh}}

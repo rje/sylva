@@ -394,7 +394,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-core"
-version = "1.6.0"
+version = "1.6.1"
 dependencies = [
  "glam",
  "image",
@@ -406,7 +406,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-growth"
-version = "1.6.0"
+version = "1.6.1"
 dependencies = [
  "glam",
  "sylva-core",
@@ -414,7 +414,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-mesh"
-version = "1.6.0"
+version = "1.6.1"
 dependencies = [
  "glam",
  "image",
@@ -426,7 +426,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-species"
-version = "1.6.0"
+version = "1.6.1"
 dependencies = [
  "anyhow",
  "rayon",
@@ -436,7 +436,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-web"
-version = "1.6.0"
+version = "1.6.1"
 dependencies = [
  "glam",
  "serde_json",

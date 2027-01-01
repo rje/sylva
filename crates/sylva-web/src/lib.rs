@@ -6,7 +6,7 @@
 use glam::{Vec3, Vec4};
 use serde_json::json;
 use std::sync::Mutex;
-use sylva_core::{CrownField, GeneratedAsset, ImageBuf, MeshData, Season, SpeciesRecipe};
+use sylva_core::{CrownField, GeneratedAsset, ImageBuf, MeshData, PrototypeMesh, Season, SpeciesRecipe};
 use sylva_mesh::MeshOptions;
 
 static OUT: Mutex<Vec<u8>> = Mutex::new(Vec::new());
@@ -15,10 +15,8 @@ static OUT: Mutex<Vec<u8>> = Mutex::new(Vec::new());
 const CORNER: usize = 36;
 /// Bytes of a placed part: its matrix by rows of 4, its colour, and how open to the sky it stands.
 const PLACED: usize = 64;
-/// Triangles that a laptop turns smoothly; of large trees it can become some times as many. With small pictures, as for a phone, a third of it.
-const DRAWN: usize = 3_000_000;
-/// Pixels from the plant's foot to its top, at the closest that is meant to look right.
-const SHOWN: f32 = 1000.0;
+/// The coarsest version of all parts together is about this many triangles.
+const FEWEST: usize = 3_000_000;
 /// Colours are stored as a share of this.
 const MOST: f32 = 4.5;
 
@@ -91,7 +89,7 @@ pub fn grown(text: &str, seed: Option<u64>, age: f32, season: u32, pixels: u32) 
     if own && let Some(why) = sylva_mesh::graph_problem(&recipe, seed, age, season) {
         return Err(why);
     }
-    Ok(sylva_mesh::plant(&recipe, seed, age, season, MeshOptions { texture_res: pixels.clamp(64, 1024), ..MeshOptions::HERO }.without_lods()))
+    Ok(sylva_mesh::plant(&recipe, seed, age, season, MeshOptions { texture_res: pixels.clamp(64, 2048), ..MeshOptions::HERO }.without_lods()))
 }
 
 /// One kind of corner data after the other, and where each begins.
@@ -107,9 +105,9 @@ impl Packed {
         all.iter().for_each(|v| self.bytes.extend(v.to_le_bytes()));
     }
 
-    /// `of` is the colour that stands for the picture as it is; `placed` says where parts stand and how many there are.
-    fn mesh(&mut self, m: &MeshData, kind: u8, of: Vec3, crown: Option<CrownField>, placed: (usize, usize)) {
-        if m.indices.is_empty() || placed.1 == 0 {
+    /// `of` is the colour that stands for the picture as it is; `part` says which part this is and which of its levels. The body is none.
+    fn mesh(&mut self, m: &MeshData, kind: u8, of: Vec3, crown: Option<CrownField>, part: Option<(usize, usize)>) {
+        if m.indices.is_empty() {
             return;
         }
         let corners = self.bytes.len();
@@ -124,7 +122,7 @@ impl Packed {
         }
         let indices = self.bytes.len();
         m.indices.iter().for_each(|i| self.bytes.extend(i.to_le_bytes()));
-        self.draws.push(json!({ "kind": kind, "corners": corners, "cornerCount": m.positions.len(), "indices": indices, "indexCount": m.indices.len(), "placed": placed.0, "placedCount": placed.1 }));
+        self.draws.push(json!({ "kind": kind, "corners": corners, "cornerCount": m.positions.len(), "indices": indices, "indexCount": m.indices.len(), "part": part.map(|p| p.0), "level": part.map(|p| p.1) }));
     }
 
     fn picture(&mut self, name: &str, b: &ImageBuf) {
@@ -137,20 +135,21 @@ pub fn packed(a: &GeneratedAsset) -> Vec<u8> {
     let mut p = Packed::default();
     let crown = CrownField::measure(a);
     let of = [a.bark_tint.max(Vec3::splat(0.04)), a.leaf_tint.max(Vec3::splat(0.025)), Vec3::splat(sylva_core::ACCENT_REF)];
-    // The body stands once, where it is.
-    p.floats(&[1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0]);
     for kind in 0..3u8 {
-        p.mesh(&a.skeleton_mesh.split_by_material(kind), kind, of[kind as usize], crown, (0, 1));
+        p.mesh(&a.skeleton_mesh.split_by_material(kind), kind, of[kind as usize], crown, None);
     }
     let parts = a.organs();
     let (mut low, mut high) = a.skeleton_mesh.positions.iter().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
-    let long = (a.drawn_bounds().1 - a.drawn_bounds().0).max_element();
-    let small = a.textures.bark_albedo.width <= 256;
-    let few = sylva_mesh::lod::light_parts(a, if small { DRAWN / 3 } else { DRAWN }, if small { 4.0 } else { 2.0 } * long / SHOWN);
-    for (k, proto) in few.iter().enumerate() {
+    // Every part in full, and then coarser and coarser. The page draws each as fine as its size in the picture calls for.
+    let levels = sylva_mesh::lod::part_levels(a, FEWEST);
+    let triangles = |m: &PrototypeMesh| m.wood.triangle_count() + m.foliage.triangle_count() + m.accent.triangle_count();
+    let mut kinds = Vec::new();
+    for k in 0..a.prototypes.len() {
         let (at, mut n) = (p.bytes.len(), 0);
-        let meshes = [&proto.wood, &proto.foliage, &proto.accent];
-        let (l, h) = meshes.iter().flat_map(|m| &m.positions).fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
+        let (l, h) = [&a.prototypes[k].wood, &a.prototypes[k].foliage, &a.prototypes[k].accent].iter().flat_map(|m| &m.positions).fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
+        if l.x > h.x {
+            continue;
+        }
         for i in (0..parts.len()).filter(|i| parts.proto_id[*i].0 as usize == k) {
             let m = parts.matrix(i);
             let open = parts.sky.get(i).map_or(crown.map_or(1.0, |c| c.ambient(parts.position[i])), |s| s.w);
@@ -158,25 +157,28 @@ pub fn packed(a: &GeneratedAsset) -> Vec<u8> {
             rows.iter().for_each(|r| p.floats(&r.to_array()));
             p.floats(&parts.colour(i).extend(open).to_array());
             n += 1;
-            if l.x <= h.x {
-                for c in 0..8 {
-                    let q = m.transform_point3(Vec3::new(if c & 1 == 0 { l.x } else { h.x }, if c & 2 == 0 { l.y } else { h.y }, if c & 4 == 0 { l.z } else { h.z }));
-                    (low, high) = (low.min(q), high.max(q));
-                }
+            for c in 0..8 {
+                let q = m.transform_point3(Vec3::new(if c & 1 == 0 { l.x } else { h.x }, if c & 2 == 0 { l.y } else { h.y }, if c & 4 == 0 { l.z } else { h.z }));
+                (low, high) = (low.min(q), high.max(q));
             }
         }
         debug_assert_eq!(p.bytes.len(), at + n * PLACED);
-        for (kind, m) in meshes.into_iter().enumerate() {
-            p.mesh(m, kind as u8, of[kind], None, (at, n));
+        if n == 0 {
+            continue;
         }
+        for (level, all) in levels.iter().enumerate() {
+            for (kind, m) in [&all[k].wood, &all[k].foliage, &all[k].accent].into_iter().enumerate() {
+                p.mesh(m, kind as u8, of[kind], None, Some((kinds.len(), level)));
+            }
+        }
+        kinds.push(json!({ "placed": at, "count": n, "middle": ((l + h) * 0.5).to_array(), "round": (h - l).length() * 0.5, "triangles": levels.iter().map(|all| triangles(&all[k])).collect::<Vec<_>>() }));
     }
     let t = &a.textures;
     for (name, b) in [("bark", &t.bark_albedo), ("bark_slope", &t.bark_normal), ("bark_orm", &t.bark_orm), ("leaf", &t.leaf_albedo), ("leaf_slope", &t.leaf_normal), ("leaf_orm", &t.leaf_orm), ("leaf_through", &t.leaf_sss), ("accent", &t.accent_albedo), ("accent_slope", &t.accent_normal), ("accent_orm", &t.accent_orm)] {
         p.picture(name, b);
     }
-    let drawn: u64 = p.draws.iter().map(|d| d["indexCount"].as_u64().unwrap_or(0) / 3 * d["placedCount"].as_u64().unwrap_or(0)).sum();
     let head = json!({
-        "name": a.display_name, "seed": a.seed, "season": format!("{:?}", a.season).to_lowercase(), "low": low.to_array(), "high": high.to_array(), "draws": p.draws, "pictures": p.pictures, "parts": parts.len(), "triangles": drawn,
+        "name": a.display_name, "seed": a.seed, "season": format!("{:?}", a.season).to_lowercase(), "low": low.to_array(), "high": high.to_array(), "draws": p.draws, "pictures": p.pictures, "kinds": kinds, "parts": parts.len(), "triangles": a.effective_triangles(),
         "corner": CORNER, "placed": PLACED, "most": MOST, "through": a.accent_through(),
     });
     let mut head = head.to_string().into_bytes();
@@ -205,10 +207,18 @@ mod tests {
             assert!(!draws.is_empty() && head["triangles"].as_u64().unwrap() > 1000, "{id}");
             for d in draws {
                 assert!(of(d, "corners") + of(d, "cornerCount") * CORNER <= of(d, "indices"));
-                assert!(of(d, "placed") + of(d, "placedCount") * PLACED <= body.len());
                 let at = of(d, "indices");
                 let all = body[at..at + of(d, "indexCount") * 4].as_chunks::<4>().0;
                 assert!(all.iter().all(|i| (u32::from_le_bytes(*i) as usize) < of(d, "cornerCount")), "{id}");
+            }
+            for (k, kind) in head["kinds"].as_array().unwrap().iter().enumerate() {
+                assert!(of(kind, "placed") + of(kind, "count") * PLACED <= body.len());
+                let counts: Vec<u64> = kind["triangles"].as_array().unwrap().iter().map(|n| n.as_u64().unwrap()).collect();
+                assert!(counts.is_sorted_by(|a, b| a >= b), "{id}: {counts:?}");
+                for (level, count) in counts.iter().enumerate() {
+                    let drawn: usize = draws.iter().filter(|d| d["part"] == k && d["level"] == level).map(|d| of(d, "indexCount") / 3).sum();
+                    assert_eq!(drawn as u64, *count, "{id}");
+                }
             }
             for (name, t) in head["pictures"].as_object().unwrap() {
                 assert!(of(t, "at") + of(t, "width") * of(t, "height") * 4 <= body.len(), "{id}: {name}");

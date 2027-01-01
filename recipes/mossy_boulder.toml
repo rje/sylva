@@ -19,23 +19,46 @@ crevice_color = [0.08, 0.075, 0.07]
 upper_color = [0.135, 0.13, 0.125]
 roughness = 0.9
 
+[foliage]
+deciduous = false
+leaf_length = 0.012
+leaf_width = 0.003
+summer_color = [0.040, 0.060, 0.011]
+spring_color = [0.045, 0.072, 0.012]
+autumn_color = [0.044, 0.055, 0.012]
+sss_color = [0.07, 0.11, 0.02]
+roughness = 0.9
+
 [nodes]
 long = "draw(0.95, 1.25)"
 up = "y - 0.35 * height"
 broad = "noise(1.1 * x + 5, 1.1 * y, 1.1 * z) - 0.5"
 fine = "noise(3.2 * x, 3.2 * y, 3.2 * z) - 0.5"
+# Two joints run through the block, as granite splits: a narrow step where one side has dropped away.
+joint_a = "up - 0.28 * x + 0.16 + 0.25 * broad"
+joint_b = "x + 0.35 * z - 0.42 * long + 0.3 * broad"
+steps_ = "0.07 * smooth(-0.015, 0.015, joint_a) + 0.05 * smooth(0.015, -0.015, joint_b)"
+mossy_ = "smooth(0.42, 0.62, 0.55 * ny + 1.5 * (noise(1.25 * x + 9, 1.25 * y, 1.25 * z) - 0.5) + 0.5 * (noise(9 * x, 9 * y, 9 * z) - 0.5) + 0.12)"
+dome = "1 - smooth(0.1, 0.75, (cells(10 * x, 10 * y, 10 * z)).x)"
+gaps = "0.05 * smooth(0.03, 0, abs(joint_a)) + 0.04 * smooth(0.025, 0, abs(joint_b))"
 
 [nodes.block]
 op = "solid"
 low = [-1.9, -0.25, -1.6]
 high = [1.9, 1.7, 1.6]
-cell = 0.03
-inside = "1.25 * hull(x / (2.3 * long), up / 2.1, z / 2.1, 18) + 0.55 * (1 - length(x / (1.45 * long), up / 0.98, z / 1.3)) + 0.3 * broad + 0.09 * fine"
+cell = 0.022
+inside = "1.25 * hull(x / (2.3 * long), up / 2.1, z / 2.1, 16) + 0.5 * (1 - length(x / (1.45 * long), up / 0.98, z / 1.3)) + 0.26 * broad + 0.10 * fine - steps_ - gaps"
 
 [nodes.rock]
 op = "wear"
 what = "@block"
-steps = 7
+steps = 4
+
+# Moss lies on what faces the sky and keeps off the bare crown of the block. It is thick: cushions of a hand's width, and smaller ones between.
+[nodes.furred]
+op = "displace"
+what = "@rock"
+by = "0.035 * smooth(0, 1, mossy_) * (0.3 + 0.7 * dome)"
 
 [nodes.skin]
 shared = "stone_skin"
@@ -43,9 +66,52 @@ coarse = 1.5
 mossy = 0.75
 lichens = 0.5
 hollow = { to = "@rock" }
-moss_edge = "smooth(0.35, 0.5, moss)"
-out = { what = "@rock", colour = "mix(grown * (1 - 0.4 * pits) * (1 - 0.45 * hollow), rgb(0.040, 0.062, 0.010) * (0.6 + 0.8 * tufts), moss_edge)" }
+# Granite: pale feldspar, grey quartz and dark mica, each its own grain.
+mineral = "(cells(75 * x, 75 * y, 75 * z)).z"
+speck = "0.78 + 0.34 * mineral - 0.45 * smooth(0.86, 0.9, mineral)"
+warm = "mix(rgb(0.94, 1, 1.05), rgb(1.16, 1, 0.84), smooth(0.35, 0.65, slow))"
+# Water brings soil and algae down from the moss and keeps the foot of the block dark.
+wet = "smooth(0.46, 0.7, noise(4.5 * x, 0.7 * y, 4.5 * z)) * smooth(0.5, 0.1, facing)"
+foot = "smooth(0.45, -0.05, y + 0.3 * (slow - 0.5))"
+bare = "tone * speck * warm * (0.66 + 0.68 * flake) * (1 - 0.45 * wet) * (1 - 0.5 * foot) * (1 - 0.6 * hollow)"
+# Crusts of lichen: round spots with a ragged rim, in groups.
+spot = "cells(7 * x + 0.5 * tufts, 7 * y + 0.5 * cushion, 7 * z)"
+crust = "smooth(0.12, 0.06, spot.x - 0.22 * spot.z) * smooth(0.45, 0.6, noise(1.6 * x, 1.6 * y + 4, 1.6 * z)) * (0.55 + 0.45 * smooth(0.3, 0.6, grain))"
+crusted = "mix(bare, mix(rgb(0.30, 0.32, 0.26), rgb(0.20, 0.215, 0.15), spot.z), 0.8 * crust)"
+fur = { op = "pattern", frequency = 170 }
+thick = "smooth(0.15, 0.5, mossy_ + 0.5 * (fur - 0.5) + 0.3 * (cushion - 0.5))"
+green = "mix(rgb(0.012, 0.020, 0.005), mix(rgb(0.045, 0.066, 0.012), rgb(0.075, 0.072, 0.018), smooth(0.45, 0.7, slow)), 0.15 + 0.85 * smooth(0.2, 0.9, 0.55 * dome + 0.6 * fur))"
+
+[nodes.skin.out]
+what = "@furred"
+colour = "mix(crusted * (1 - 0.15 * pits), green, thick)"
+relief = "mix(0.012 * (flake - 0.5) + 0.006 * (chips - 0.5) - 0.0015 * pits + 0.002 * mineral + 0.002 * crust, 0.006 * cushion, thick)"
+rough = "mix(0.82, 1, thick)"
+
+# Shoots of moss, a tuft of them at a time.
+[nodes.tuft]
+bright = "draw(0.75, 1.2)"
+feet = { op = "points", count = 50, at = { k = "sqrt((i + rand(0, 1)) / n)", x = "0.024 * k * cos(2.4 * i)", y = "0.001 - 0.005 * k * k", z = "0.024 * k * sin(2.4 * i)" } }
+shoot = { op = "line", from = "@feet", length = "rand(0.007, 0.0125)", steps = 1, rise = "90 - rand(0, 40)", veer = "rand(0, 360)", thick = "0.0026 * (1 - 0.8 * t)" }
+body = { op = "sweep", line = "@shoot", sides = 3, open = true }
+out = { op = "paint", what = "@body", to = "leaf", colour = "leaf * bright * mix(0.45, 1.35, t)" }
+
+[nodes.seats]
+op = "points"
+on = "@furred"
+spacing = 0.027
+where = "mossy_ + 0.35 * (noise(60 * x, 60 * y, 60 * z) - 0.5) - 0.45"
+
+[nodes.moss]
+op = "copy"
+what = "@tuft"
+at = "@seats"
+variants = 5
+turn = "rand(0, 360)"
+upright = 0.25
+size = "(0.75 + 0.5 * rand(0, 1)) * (0.6 + 0.4 * smooth(0.45, 0.9, mossy_))"
+tint = "2.5 * (noise(1.7 * x, 1.7 * y + 3, 1.7 * z) - 0.5) + rand(-0.3, 0.3)"
 
 [nodes.out]
 op = "merge"
-of = "@skin"
+of = ["@skin", "@moss"]

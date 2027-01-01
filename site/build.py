@@ -136,7 +136,7 @@ lines |= more
 grown = re.search(r"^\[growth\]\n(?:.+\n)+", OAK[0].read_text(), re.M)[0]
 wide = re.search(r'^wide = .+$', OAK[0].read_text(), re.M)[0]
 sizes = graph.lit(re.sub(r"  +#.*", "", f"# how big it gets, in metres\n{grown}\n# what the nodes make of it\n[nodes]\n{wide}"))
-words = {"sizes": sizes, "tree": tree, "twig": twig, "lines": data(lines), "first": lines["branches"], "treenodes": str(treenodes), "twignodes": str(twignodes), "nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(sum(1 for p in plants if not thing(p))), "things": str(sum(1 for p in plants if thing(p))), "rest": str(sum(1 for p in plants if not p[6] and not thing(p))), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
+words = {"sizes": sizes, "tree": tree, "twig": twig, "lines": data(lines), "first": lines["branches"], "treenodes": str(treenodes), "twignodes": str(twignodes), "nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(sum(1 for p in plants if not thing(p))), "things": str(sum(1 for p in plants if thing(p))), "rest": str(sum(1 for p in plants if not p[6] and not thing(p))), "best": str(sum(1 for p in plants if p[6] == 1)), "every": str(len(plants)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
          "grove": data(grove), "rows": data(rows), "plants": data(plants), "plants60": data([p for p in plants if p[6] == 1])}
 for page in ("index.html", "plants.html", "grow.html"):
     (OUT / page).write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], (SITE / page).read_text()))

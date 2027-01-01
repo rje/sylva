@@ -47,7 +47,7 @@ in vec3 world; in vec2 off; out vec4 pixel; void main(){ float away=1.-smoothste
 
 const program = (v, f) => { const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o) }
   gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n) } return { p, u } };
-let paint, cast, ground, sheet, shade, far, things = null, turn = { yaw: .5, pitch: .1, zoom: 1, lift: 0 }, due = 0;
+let paint, cast, ground, sheet, shade, far, things = null, rate = matchMedia('(max-width:640px)').matches ? 6e4 : 3e5, calm = 0, ease = 1, last = 0, late = 0, turn = { yaw: .5, pitch: .1, zoom: 1, lift: 0 }, due = 0;
 
 function ready() {
   paint = program(CORNER, PAINT); cast = program(CORNER, '#version 300 es\nprecision lowp float; void main(){}'); ground = program(GROUND, FLOOR);
@@ -60,32 +60,60 @@ function ready() {
 function unpack(buffer) {
   const n = new DataView(buffer).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, n))), from = 4 + n;
   if (things) { things.made.forEach(([k, o]) => gl[k](o)) }
-  const made = [], keep = (k, o) => (made.push([k, o]), o), body = Object.values(head.pictures).reduce((m, p) => Math.min(m, p.at), buffer.byteLength - from);
-  const data = keep('deleteBuffer', gl.createBuffer()); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, data); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buffer, from, body), gl.STATIC_DRAW);
+  const made = [], keep = (k, o) => (made.push([k, o]), o), end = Object.values(head.pictures).reduce((m, p) => Math.min(m, p.at), buffer.byteLength - from);
+  const data = keep('deleteBuffer', gl.createBuffer()); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, data); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buffer, from, end), gl.STATIC_DRAW);
   const draws = head.draws.map(d => {
     const a = keep('deleteVertexArray', gl.createVertexArray()), i = keep('deleteBuffer', gl.createBuffer()); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, data);
     [[3, gl.FLOAT, false, 0], [2, gl.FLOAT, false, 12], [4, gl.SHORT, true, 20], [4, gl.UNSIGNED_SHORT, true, 28]].forEach(([n, t, unit, at], k) => { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, n, t, unit, head.corner, d.corners + at) });
-    for (let k = 0; k < 4; k++) { gl.enableVertexAttribArray(4 + k); gl.vertexAttribPointer(4 + k, 4, gl.FLOAT, false, head.placed, d.placed + 16 * k); gl.vertexAttribDivisor(4 + k, 1) }
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buffer, from + d.indices, d.indexCount * 4), gl.STATIC_DRAW); return { ...d, a };
   });
+  // Where every part stands, its middle and how far it reaches.
+  const count = head.kinds.reduce((n, k) => n + k.count, 0), places = new Float32Array(count * 16), balls = new Float32Array(count * 4), body = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1]); let n0 = 0;
+  for (const k of head.kinds) { k.first = n0; const p = new Float32Array(buffer, from + k.placed, k.count * 16); places.set(p, n0 * 16); const [x, y, z] = k.middle;
+    for (let i = 0; i < k.count; i++, n0++) { const o = i * 16; for (let r = 0; r < 3; r++) balls[n0 * 4 + r] = p[o + 4 * r] * x + p[o + 4 * r + 1] * y + p[o + 4 * r + 2] * z + p[o + 4 * r + 3]; balls[n0 * 4 + 3] = k.round * Math.hypot(p[o], p[o + 4], p[o + 8]) } }
+  const set = () => ({ all: new Float32Array(16 + count * 16), at: keep('deleteBuffer', gl.createBuffer()), spans: [] }), near = set(), sunny = set(); near.all.set(body); sunny.all.set(body);
   const sharp = gl.getExtension('EXT_texture_filter_anisotropic'), pictures = {};
   for (const [name, p] of Object.entries(head.pictures)) {
     const t = pictures[name] = keep('deleteTexture', gl.createTexture()); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, KINDS.includes(name) ? gl.SRGB8_ALPHA8 : gl.RGBA8, p.width, p.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(buffer, from + p.at, p.width * p.height * 4)); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, 8);
   }
-  things = { head, draws, pictures, made, dark: false }; return head;
+  things = { head, draws, pictures, made, places, balls, near, sunny, size: new Float32Array(count), dark: false }; return head;
 }
 
 const SUN = unit([Math.cos(.77) * Math.sin(.73), Math.sin(.77), Math.cos(.77) * Math.cos(.73)]);
-const each = () => things.draws.forEach(d => { gl.bindVertexArray(d.a); gl.drawElementsInstanced(gl.TRIANGLES, d.indexCount, gl.UNSIGNED_INT, 0, d.placedCount) });
+// Chooses for each part how fine it has to be: `area(x, y, z, r)` is how many pixels it covers, or 0 when nobody sees it. A part needs
+// about one triangle for each pixel. When all together are more than `most`, everything gets coarser by the same factor.
+function choose(into, area, most) {
+  const { head, places, balls, size } = things; let want = 1, sum = 0;
+  for (let i = 0; i < size.length; i++) size[i] = area(balls[4 * i], balls[4 * i + 1], balls[4 * i + 2], balls[4 * i + 3]);
+  const level = (k, a) => { let l = 0; while (l < k.triangles.length - 1 && k.triangles[l] > a * want) l++; return l };
+  for (let round = 0; round < 6; round++, want *= Math.max(.15, .9 * most / sum)) { sum = 0; for (const k of head.kinds) for (let i = k.first; i < k.first + k.count; i++) if (size[i]) sum += k.triangles[level(k, size[i])]; if (sum <= most) break }
+  let at = 1; into.spans = head.kinds.map(k => {
+    const n = k.triangles.map(() => 0); for (let i = k.first; i < k.first + k.count; i++) if (size[i]) n[level(k, size[i])]++;
+    const spans = n.map(c => { const from = at; at += c; return [from, c] }), next = spans.map(x => x[0]);
+    for (let i = k.first; i < k.first + k.count; i++) if (size[i]) { const o = 16 * next[level(k, size[i])]++; for (let c = 0; c < 16; c++) into.all[o + c] = places[16 * i + c] }
+    return spans;
+  });
+  gl.bindBuffer(gl.ARRAY_BUFFER, into.at); gl.bufferData(gl.ARRAY_BUFFER, into.all.subarray(0, at * 16), gl.DYNAMIC_DRAW); return sum;
+}
+function each(from, before = () => {}) {
+  for (const d of things.draws) {
+    const [first, n] = d.part === null ? [0, 1] : from.spans[d.part][d.level]; if (!n) continue;
+    before(d); gl.bindVertexArray(d.a); gl.bindBuffer(gl.ARRAY_BUFFER, from.at);
+    for (let k = 0; k < 4; k++) { gl.enableVertexAttribArray(4 + k); gl.vertexAttribPointer(4 + k, 4, gl.FLOAT, false, things.head.placed, first * things.head.placed + 16 * k); gl.vertexAttribDivisor(4 + k, 1) }
+    gl.drawElementsInstanced(gl.TRIANGLES, d.indexCount, gl.UNSIGNED_INT, 0, n);
+  }
+}
 const bind = (k, t) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, t) };
-function draw() {
-  due = 0; if (!things) return; const { head, pictures } = things, low = head.low, high = head.high, mid = low.map((v, i) => (v + high[i]) / 2), size = sub(high, low), round = Math.hypot(...size) / 2;
+function draw(still) {
+  due = 0; still = still === true; if (!things) return; const { head, pictures } = things, low = head.low, high = head.high, mid = low.map((v, i) => (v + high[i]) / 2), size = sub(high, low), round = Math.hypot(...size) / 2;
   const sun = things.sun ||= times(box(round * 1.02, 0, 4 * round), look(mid.map((v, i) => v + SUN[i] * 2 * round), mid));
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
-  if (!things.dark) { gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.viewport(0, 0, SHADOW, SHADOW); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(cast.p); gl.uniformMatrix4fv(cast.u.view, false, sun); each(); things.dark = true }
-  const ratio = Math.min(devicePixelRatio, 2), W = Math.round(canvas.clientWidth * ratio), H = Math.round(canvas.clientHeight * ratio); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
+  if (!things.dark) { gl.bindFramebuffer(gl.FRAMEBUFFER, shade); gl.viewport(0, 0, SHADOW, SHADOW); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(cast.p); gl.uniformMatrix4fv(cast.u.view, false, sun); const texel = 2.04 * round / SHADOW; choose(things.sunny, (x, y, z, r) => 3.14 * (r / texel) ** 2, 1.2e7); each(things.sunny); things.dark = true }
+  // When frames come late while it turns, the next ones have fewer pixels and triangles, until they come in time.
+  if (!still) { const t = performance.now(), gap = t - last; last = t; if (gap < 250) { late = gap > 24 ? late + 1 : Math.max(0, late - .25); if (late >= 3 && ease > .5) { ease -= .25; late = 0 } } }
+  const ratio = Math.min(devicePixelRatio, 2) * (still ? 1 : ease), W = Math.round(canvas.clientWidth * ratio), H = Math.round(canvas.clientHeight * ratio); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
   // Far enough that the whole plant fits between the two lines of text, whichever way it is turned.
   const foot = ($('#state').offsetHeight + 26) / canvas.clientHeight, top = 44 / canvas.clientHeight;
   const fov = .5, across = Math.hypot(size[0], size[2]) / 2, t = Math.tan(fov / 2), fit = Math.max(size[1] / 2 / t / (1 - foot - top), across / t / (W / H) * 1.08) + across * .6, reach = fit / turn.zoom;
@@ -93,8 +121,18 @@ function draw() {
   const view = times(lens(fov, W / H, Math.max(reach - 1.5 * round, reach * .02), reach + 6 * round), look(eye, at)), light = u => { gl.uniformMatrix4fv(u.view, false, view); gl.uniformMatrix4fv(u.sunView, false, sun); gl.uniform3fv(u.sunWay, SUN); gl.uniform1f(u.texel, 2.04 * round / SHADOW); gl.uniform1i(u.dark, 4); bind(4, far) };
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.useProgram(paint.p); light(paint.u); gl.uniform3fv(paint.u.eye, eye); gl.uniform1f(paint.u.through, head.through); ['albedo', 'slope', 'orm', 'thin'].forEach((n, k) => gl.uniform1i(paint.u[n], k));
-  things.draws.forEach(d => { const k = KINDS[d.kind]; gl.uniform1i(paint.u.kind, d.kind); bind(0, pictures[k]); bind(1, pictures[k + '_slope']); bind(2, pictures[k + '_orm']); bind(3, pictures.leaf_through); gl.bindVertexArray(d.a); gl.drawElementsInstanced(gl.TRIANGLES, d.indexCount, gl.UNSIGNED_INT, 0, d.placedCount) });
+  // What the picture leaves out is not drawn: the four sides of the view, each as the way into it.
+  const ahead = unit(sub(at, eye)), right = unit(cross(ahead, [0, 1, 0])), up = cross(right, ahead), sides = [[right, W / H], [up, 1]].flatMap(([d, k]) => [1, -1].map(s => unit(ahead.map((a, i) => a * t * k + s * d[i])))), focal = H / 2 / t;
+  const began = performance.now(), body = head.draws.reduce((n, d) => n + (d.part === null ? d.indexCount / 3 : 0), 0);
+  const drawn = body + choose(things.near, (x, y, z, r) => {
+    const a = x - eye[0], b = y - eye[1], c = z - eye[2]; for (const s of sides) if (a * s[0] + b * s[1] + c * s[2] < -r) return 0;
+    return 3.14 * (r * focal / Math.max(Math.hypot(a, b, c) - r, r * .2)) ** 2;
+  }, Math.max(2e6, Math.min(still ? 8e7 : 1.5e7, rate * (still ? 150 : 10 * ease)) - body));
+  each(things.near, d => { const k = KINDS[d.kind]; gl.uniform1i(paint.u.kind, d.kind); bind(0, pictures[k]); bind(1, pictures[k + '_slope']); bind(2, pictures[k + '_orm']); bind(3, pictures.leaf_through) });
   gl.useProgram(ground.p); light(ground.u); gl.uniform3f(ground.u.mid, mid[0], Math.max(0, Math.min(0, high[1])), mid[2]); gl.uniform1f(ground.u.wide, 2.4 * round); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.bindVertexArray(sheet); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
+  // While it turns the picture has to keep up. Once it stands still there is time for a finer one, and for seeing how fast this computer is.
+  if (still) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); const ms = performance.now() - began; if (drawn > 1e6) rate = rate * .4 + .6 * drawn / ms; window.drew = { drawn, ms, rate } }
+  else { clearTimeout(calm); calm = setTimeout(() => requestAnimationFrame(() => draw(true)), 160) }
 }
 const again = () => { due ||= requestAnimationFrame(draw) };
 
@@ -115,15 +153,21 @@ new ResizeObserver(again).observe(canvas);
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); things = null; say('The graphics card gave up on this plant. Reload the page and try a smaller one.') });
 
 // The form.
-const SEASONS = ['spring', 'summer', 'autumn', 'winter'], asked = new URLSearchParams(location.hash.slice(1)), worker = new Worker(document.currentScript.dataset.worker);
+const SEASONS = ['spring', 'summer', 'autumn', 'winter'], asked = new URLSearchParams(location.hash.slice(1)), WORKER = document.currentScript.dataset.worker, worker = new Worker(WORKER);
 const now = { id: PLANTS.some(p => p[0] === asked.get('plant')) ? asked.get('plant') : 'english_oak', seed: asked.has('seed') ? +asked.get('seed') || 0 : -1, age: asked.has('age') ? +asked.get('age') : -1, season: SEASONS.indexOf(asked.get('season')) };
-let run = 0, busy = false, next = false, own = '', given = '', loaded = false;
+let sharper = null, later = 0, module = null, run = 0, busy = false, next = false, own = '', given = '', loaded = false;
 const say = (t, wrong) => { const s = $('#state'); s.textContent = t; s.classList.toggle('wrong', !!wrong) }, metres = m => m < 1 ? Math.round(m * 100) + ' cm' : m.toFixed(m < 10 ? 1 : 0) + ' m', many = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' million' : n.toLocaleString('en');
 const small = () => matchMedia('(max-width:640px)').matches;
 const edited = () => own && own !== given;
 function grow() {
-  if (!loaded) return; if (busy) { next = true; return } busy = true; say('Growing…'); $('#stage').classList.add('busy');
-  worker.postMessage({ grow: edited() ? own : now.id, seed: now.seed, age: now.age, season: now.season < 0 ? 9 : now.season, pixels: small() ? 256 : 512, run: ++run });
+  clearTimeout(later); sharper?.terminate(); sharper = null; if (!loaded) return; if (busy) { next = true; return } busy = true; say('Growing…'); $('#stage').classList.add('busy');
+  worker.postMessage(order(small() ? 256 : 512, ++run));
+}
+const order = (pixels, run) => ({ grow: edited() ? own : now.id, seed: now.seed, age: now.age, season: now.season < 0 ? 9 : now.season, pixels, run });
+// The first picture is quick. Then the same plant grows once more, aside, with finer surfaces; stones show theirs from close by and need more.
+function sharpen() {
+  const stone = PLANTS.find(p => p[0] === now.id)[3].startsWith('Stones'); sharper = new Worker(WORKER); sharper.postMessage({ module });
+  sharper.onmessage = ({ data: m }) => { if (m.plant) { unpack(m.plant); again(); window.sharp = m.run } sharper?.terminate(); sharper = null }; sharper.postMessage(order(stone ? (small() ? 1024 : 2048) : small() ? 512 : 1024, run));
 }
 function show() {
   const p = PLANTS.find(p => p[0] === now.id); $('#name').textContent = p[1]; $('#latin').textContent = p[2]; $('#q').value = p[1];
@@ -133,16 +177,16 @@ function show() {
   const h = new URLSearchParams({ plant: now.id }); if (now.seed >= 0) h.set('seed', now.seed); if (now.age >= 0) h.set('age', now.age); if (now.season >= 0) h.set('season', SEASONS[now.season]); history.replaceState(null, '', '#' + h);
 }
 const change = o => { Object.assign(now, o); show(); grow() };
-const pick = id => { own = given = ''; $('#text').value = ''; turn = { yaw: .5, pitch: .1, zoom: 1, lift: 0 }; worker.postMessage({ recipe: id }); change({ id, seed: -1, age: -1, season: -1 }) };
+const pick = id => { own = given = ''; $('#text').value = ''; turn = { yaw: .5, pitch: .1, zoom: 1, lift: 0 }; ease = 1; worker.postMessage({ recipe: id }); change({ id, seed: -1, age: -1, season: -1 }) };
 worker.onmessage = ({ data: m }) => {
   if (m.got) return say(`Fetching Sylva, ${(m.got / 1e6).toFixed(1)} of ${(m.all / 1e6).toFixed(1)} MB`);
-  if (m.ready) { loaded = true; worker.postMessage({ recipe: now.id }); return grow() }
+  if (m.ready) { loaded = true; module = m.module; worker.postMessage({ recipe: now.id }); return grow() }
   if (m.recipe) { if (m.id === now.id) { given = m.recipe; if (!own) { own = given; $('#text').value = given } } return }
   busy = false; $('#stage').classList.remove('busy');
   if (m.wrong) say(m.fatal ? `Sylva could not be fetched: ${m.wrong}. Reload the page to try again.` : m.wrong, true);
   else {
-    const h = unpack(m.plant), s = sub(h.high, h.low); $('#back').hidden = !edited(); say(`${metres(Math.max(.001, h.high[1]))} tall, ${metres(Math.max(s[0], s[2]))} wide. Grown in ${(m.ms / 1000).toFixed(1)} s${small() ? '' : `, ${many(h.triangles)} triangles here`}.`);
-    $('#seed').placeholder = h.seed; canvas.setAttribute('aria-label', `${h.name}, drawn in three dimensions. Arrow keys turn it, plus and minus zoom.`); again(); window.shownRun = m.run;
+    const h = unpack(m.plant), s = sub(h.high, h.low); $('#back').hidden = !edited(); say(`${metres(Math.max(.001, h.high[1]))} tall, ${metres(Math.max(s[0], s[2]))} wide. Grown in ${(m.ms / 1000).toFixed(1)} s${small() ? '' : `, ${many(h.triangles)} triangles${h.kinds.length ? ' in full' : ''}`}.`);
+    $('#seed').placeholder = h.seed; canvas.setAttribute('aria-label', `${h.name}, drawn in three dimensions. Arrow keys turn it, plus and minus zoom.`); again(); window.shownRun = m.run; if (!next) later = setTimeout(sharpen, 500);
   }
   if (next) { next = false; grow() }
 };
@@ -152,8 +196,28 @@ $('#age').oninput = e => change({ age: +e.target.value });
 document.querySelectorAll('#season button').forEach(b => b.onclick = () => change({ season: +b.dataset.s }));
 $('#text').oninput = e => { own = e.target.value; $('#try').disabled = false }; $('#try').onclick = () => { show(); grow() }; $('#back').onclick = () => { own = given; $('#text').value = given; $('#back').hidden = true; show(); grow() };
 $('#copy').onclick = () => navigator.clipboard.writeText($('#cmd').textContent).then(() => { $('#copy').textContent = 'Copied'; setTimeout(() => $('#copy').textContent = 'Copy', 1500) });
-const names = $('#names'), q = $('#q'); names.append(...PLANTS.map(p => Object.assign(document.createElement('option'), { value: p[1], label: p[2] })));
-q.onfocus = () => q.select(); q.onchange = () => { const s = q.value.trim().toLowerCase(), hit = PLANTS.find(p => p[1].toLowerCase() === s) || PLANTS.find(p => (p[0].replaceAll('_', ' ') + ' ' + p[1] + ' ' + p[2]).toLowerCase().includes(s)); if (s && hit) pick(hit[0]); else { show(); say('No plant has that name.', true) } };
+// All there is, by group, with a picture each. Typing leaves what fits.
+const q = $('#q'), list = $('#list'), GROUPS = ['Broadleaf trees', 'Conifers', 'Palms', 'Shrubs', 'Flowers and herbs', 'Grasses', 'Ferns', 'Vines', 'Succulents', 'Fungi, moss and lichen', 'Corals', 'Deadwood', 'Stones and cliffs', 'Invented'];
+const make = (tag, o, ...inside) => { const e = Object.assign(document.createElement(tag), o); e.append(...inside); return e };
+const groups = [...new Set([...GROUPS, ...PLANTS.map(p => p[3])])].map(g => {
+  const rows = PLANTS.filter(p => p[3] === g).map(p => { const e = make('div', { id: 'o-' + p[0], className: 'one' }, make('img', { loading: 'lazy', alt: '', src: `img/plants/${p[0]}.webp` }), make('span', {}, p[1], make('em', {}, p[2]))); e.setAttribute('role', 'option'); e.dataset.p = p[0]; e.words = p.slice(0, 4).join(' ').replaceAll('_', ' ').toLowerCase(); return e });
+  const count = make('span', {}), box = make('div', {}, make('h2', {}, g + ' ', count), ...rows); box.setAttribute('role', 'group'); box.setAttribute('aria-label', g); return { box, rows, count };
+}).filter(g => g.rows.length);
+const none = make('p', { hidden: true }, 'No plant has that name.'); list.append(...groups.map(g => g.box), none); let marked = null;
+const mark = e => { marked?.classList.remove('on'); marked = e || null; marked?.classList.add('on'); marked ? q.setAttribute('aria-activedescendant', marked.id) : q.removeAttribute('aria-activedescendant'); marked?.scrollIntoView({ block: 'nearest' }) };
+const shown = () => groups.flatMap(g => g.rows).filter(e => !e.hidden);
+function fits(s) { const words = s.toLowerCase().split(/\s+/).filter(Boolean); for (const g of groups) { let n = 0; for (const e of g.rows) n += !(e.hidden = !words.every(w => e.words.includes(w))); g.count.textContent = n; g.box.hidden = !n } none.hidden = shown().length > 0 }
+function open(yes) {
+  if (yes === !list.hidden) return; list.hidden = !yes; q.setAttribute('aria-expanded', yes); document.querySelectorAll('.one[aria-selected]').forEach(e => e.removeAttribute('aria-selected'));
+  if (yes) { fits(''); q.select(); const e = $('#o-' + now.id); e.setAttribute('aria-selected', true); mark(e); list.scrollTop = e.offsetTop - list.clientHeight / 2 } else { mark(null); q.value = PLANTS.find(p => p[0] === now.id)[1] }
+}
+q.onclick = () => open(true); q.oninput = () => { const s = q.value; open(true); q.value = s; fits(s); mark(s && shown()[0]); list.scrollTop = 0 }; $('#all').onclick = () => { const yes = list.hidden; open(yes); if (yes) q.focus() };
+q.onkeydown = e => {
+  if (e.key === 'Escape') open(false); else if (e.key === 'Enter' && marked) { const id = marked.dataset.p; open(false); pick(id) }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (list.hidden) open(true); else { const l = shown(); mark(l[Math.max(0, Math.min(l.length - 1, l.indexOf(marked) + (e.key === 'ArrowDown' ? 1 : -1)))]) } } else return; e.preventDefault();
+};
+list.onmousedown = e => e.preventDefault(); list.onclick = e => { const r = e.target.closest('.one'); if (r) { open(false); pick(r.dataset.p) } };
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) open(false) }); q.onblur = e => { if (!e.relatedTarget?.closest?.('.find')) open(false) };
 document.querySelectorAll('#some button').forEach(b => b.onclick = () => pick(b.dataset.p));
 show();
 if (!gl) say('This needs WebGL 2, which this browser does not have or has turned off.', true);

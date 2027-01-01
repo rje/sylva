@@ -4,9 +4,9 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 
 ## In the browser
 - Tried in Firefox on a Mac only, not in Chrome, Safari or on a phone. 141 of the 563 recipes were grown in WebAssembly, all without a fault; five were looked at.
-- `umbrella_thorn` needs 1.2 GB of memory there, more than a phone gives a page. Very large trees have up to 29 million triangles, which is too many for a phone to turn smoothly.
+- `umbrella_thorn` needs 1.2 GB of memory there, more than a phone gives a page. Large trees turn at about 30 pictures a second on a MacBook Air, with half the sharpness until they stand still.
 - `basalt_columns` took 32 seconds in Firefox, and 9 in Node on the same Mac; `slate_outcrop` 11 and `limestone_cliff` 5 in Node. A browser gives it one thread.
-- Close up, leaves of large trees are visibly simplified, and needles are wider and fewer than in an export. Nothing moves in the wind.
+- Nothing moves in the wind. On thin stems seen from close by, shadows are coarse and look like dark bands.
 
 ## Main plants
 - **English oak, Norway spruce, wind:** when the detail level changes, some leaves move by up to 1.5 pixels (oak) and 1.1 (spruce) in the most extreme pose (limit 1). Skipped test: `wind_faults_planted_in_real_plants_are_caught`.

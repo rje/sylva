@@ -116,13 +116,27 @@ fn placed_triangles(asset: &GeneratedAsset, parts: &[PrototypeMesh]) -> usize {
     asset.graph.organs.proto_id.iter().filter_map(|k| parts.get(k.0 as usize)).map(PrototypeMesh::triangle_count).sum()
 }
 
-/// The parts with so few triangles that about `most` are drawn in all: for a quick look at the whole plant on a screen that cannot draw
-/// every one. Leaves keep their place and their area; of needles thinner than `pixel` (in metres) only some are left, and those are wider.
-pub fn light_parts(asset: &GeneratedAsset, most: usize, pixel: f32) -> Vec<PrototypeMesh> {
-    let parts = coarse_to(asset, most);
-    let placed = placed_triangles(asset, &parts);
-    let thinned = |p: &PrototypeMesh| PrototypeMesh { foliage: thin(&p.foliage, placed.div_ceil(most.max(1)), pixel), ..p.clone() };
-    if placed <= most { parts.into_owned() } else { parts.par_iter().map(thinned).collect() }
+/// All parts in full, and then ever coarser, each time a quarter of the triangles, until all that stand on the plant have about `fewest`.
+/// A part of a quarter as many looks the same at twice the distance.
+pub fn part_levels(asset: &GeneratedAsset, fewest: usize) -> Vec<Vec<PrototypeMesh>> {
+    let mut levels = vec![asset.prototypes.clone()];
+    let placed = placed_triangles(asset, &asset.prototypes);
+    // In full, a part is meant for a picture that has about as many pixels on it as it has triangles.
+    let pixel = |p: &PrototypeMesh| {
+        let all = || [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| &m.positions);
+        let (l, h) = all().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
+        (h - l).length() / ((p.wood.triangle_count() + p.foliage.triangle_count() + p.accent.triangle_count()).max(1) as f32).sqrt()
+    };
+    let shares: Vec<usize> = (1..5).map(|level| 4usize.pow(level)).take_while(|share| placed / share * 4 > fewest).collect();
+    for (parts, share) in coarse(asset, &shares.iter().map(|s| (1, *s)).collect::<Vec<_>>()).into_iter().zip(shares) {
+        // In numbers of 64 bits: a web page has only 32, and there are hundreds of millions of triangles.
+        let most = (placed_triangles(asset, &parts) as u64 * share as u64).div_ceil(placed as u64) as usize;
+        levels.push(parts.par_iter().zip(&asset.prototypes).map(|(p, full)| {
+            let few = |m: &MeshData| thin_each(m, most, pixel(full) * (share as f32).sqrt());
+            PrototypeMesh { wood: few(&p.wood), foliage: few(&p.foliage), accent: few(&p.accent), ..p.clone() }
+        }).collect());
+    }
+    levels
 }
 
 fn coarse_to(asset: &GeneratedAsset, most: usize) -> std::borrow::Cow<'_, [PrototypeMesh]> {
@@ -130,26 +144,38 @@ fn coarse_to(asset: &GeneratedAsset, most: usize) -> std::borrow::Cow<'_, [Proto
     if placed < most {
         return std::borrow::Cow::Borrowed(&asset.prototypes);
     }
-    // A needle has two sides, often of different colours, so at least two triangles.
-    let coarse = |m: &MeshData| {
+    std::borrow::Cow::Owned(coarse(asset, &[(most, placed)]).remove(0))
+}
+
+/// All parts with these shares of their triangles, the largest share first. Leaves keep their place and their area.
+fn coarse(asset: &GeneratedAsset, shares: &[(usize, usize)]) -> Vec<Vec<PrototypeMesh>> {
+    let each = |m: &MeshData| -> Vec<MeshData> {
         if m.triangle_count() < 200 {
-            return m.clone();
+            return vec![m.clone(); shares.len()];
         }
-        let mut few = crate::simplify::simplify_chain(m, &[(m.triangle_count() * most / placed).max(2 * crate::cards::leaf_components(m).len())]).remove(0);
+        // A needle has two sides, often of different colours, so at least two triangles.
+        let least = 2 * crate::cards::leaf_components(m).len();
+        let mut all = crate::simplify::simplify_chain(m, &shares.iter().map(|(a, b)| ((m.triangle_count() as u64 * *a as u64 / *b as u64) as usize).max(least)).collect::<Vec<_>>());
         // With their round edges leaves lose area. Each grows about its middle until all together have as much as before.
-        let pieces = crate::cards::leaf_components(&few);
-        let (before, after) = (area(m), pieces.iter().map(|p| p.2).sum::<f32>());
-        let k = (before / after.max(1e-12)).sqrt().clamp(1.0, 1.3);
-        for (tris, mid, _) in &pieces {
-            let mut own: Vec<u32> = tris.iter().flat_map(|t| few.indices[*t as usize * 3..][..3].iter().copied()).collect();
-            own.sort_unstable();
-            own.dedup();
-            let mid = *mid;
-            own.iter().for_each(|i| few.positions[*i as usize] = mid + (few.positions[*i as usize] - mid) * k);
+        let before = area(m);
+        for few in &mut all {
+            let pieces = crate::cards::leaf_components(few);
+            let after = pieces.iter().map(|p| p.2).sum::<f32>();
+            let k = (before / after.max(1e-12)).sqrt().clamp(1.0, 1.3);
+            for (tris, mid, _) in &pieces {
+                let mut own: Vec<u32> = tris.iter().flat_map(|t| few.indices[*t as usize * 3..][..3].iter().copied()).collect();
+                own.sort_unstable();
+                own.dedup();
+                own.iter().for_each(|i| few.positions[*i as usize] = *mid + (few.positions[*i as usize] - *mid) * k);
+            }
         }
-        few
+        all
     };
-    std::borrow::Cow::Owned(asset.prototypes.par_iter().map(|p| PrototypeMesh { wood: coarse(&p.wood), foliage: coarse(&p.foliage), accent: coarse(&p.accent), ..p.clone() }).collect())
+    let parts: Vec<Vec<PrototypeMesh>> = asset.prototypes.par_iter().map(|p| {
+        let (wood, foliage, accent) = (each(&p.wood), each(&p.foliage), each(&p.accent));
+        wood.into_iter().zip(foliage).zip(accent).map(|((wood, foliage), accent)| PrototypeMesh { wood, foliage, accent, ..p.clone() }).collect()
+    }).collect();
+    (0..shares.len()).map(|k| parts.iter().map(|p| p[k].clone()).collect()).collect()
 }
 
 fn area(m: &MeshData) -> f32 {
@@ -173,23 +199,38 @@ fn far_parts<'a>(asset: &GeneratedAsset, parts: &'a [PrototypeMesh]) -> std::bor
 /// of each pixel is covered on average.
 fn thin(m: &MeshData, most: usize, pixel: f32) -> MeshData {
     let needles = crate::cards::leaf_components(m);
-    // Along its longest edge a needle keeps its length.
-    let shape = |tris: &[u32]| {
-        let corners: Vec<usize> = tris.iter().flat_map(|t| m.indices[*t as usize * 3..][..3].iter().map(|i| *i as usize)).collect();
-        let edges = corners.chunks(3).flat_map(|t| [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])]);
-        let long = edges.map(|(a, b)| m.positions[b] - m.positions[a]).max_by(|a, b| a.length_squared().total_cmp(&b.length_squared())).unwrap_or(Vec3::Y).normalize_or(Vec3::Y);
-        let mid = corners.iter().map(|i| m.positions[*i]).sum::<Vec3>() / corners.len().max(1) as f32;
-        let wide = 2.0 * corners.iter().map(|i| (m.positions[*i] - mid).reject_from_normalized(long).length()).fold(0.0, f32::max);
-        (corners, long, mid, wide)
-    };
-    let widest: f32 = needles.iter().step_by(needles.len() / 50 + 1).map(|n| shape(&n.0).3).fold(0.0, f32::max);
+    let widest: f32 = needles.iter().step_by(needles.len() / 50 + 1).map(|n| piece_shape(m, &n.0).3).fold(0.0, f32::max);
     let k = most.min((pixel / widest.max(1e-9)) as usize);
-    if k < 2 {
-        return m.clone();
-    }
+    if k < 2 { m.clone() } else { thinned(m, &needles, |_| k) }
+}
+
+/// The same where wide pieces lie among the needles, such as the stem they stand on: each counts by its own width.
+fn thin_each(m: &MeshData, most: usize, pixel: f32) -> MeshData {
+    let pieces = crate::cards::leaf_components(m);
+    // By powers of two, so that pieces of nearly the same width are thinned alike.
+    let fits = |n: &[u32]| most.min((pixel / piece_shape(m, n).3.max(1e-9)) as usize).min(pieces.len()).max(1).next_power_of_two();
+    if most < 2 { m.clone() } else { thinned(m, &pieces, fits) }
+}
+
+/// The corners of a piece, which way it is longest, its middle, and how wide it is across that.
+fn piece_shape(m: &MeshData, tris: &[u32]) -> (Vec<usize>, Vec3, Vec3, f32) {
+    let corners: Vec<usize> = tris.iter().flat_map(|t| m.indices[*t as usize * 3..][..3].iter().map(|i| *i as usize)).collect();
+    let edges = corners.chunks(3).flat_map(|t| [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])]);
+    let long = edges.map(|(a, b)| m.positions[b] - m.positions[a]).max_by(|a, b| a.length_squared().total_cmp(&b.length_squared())).unwrap_or(Vec3::Y).normalize_or(Vec3::Y);
+    let mid = corners.iter().map(|i| m.positions[*i]).sum::<Vec3>() / corners.len().max(1) as f32;
+    let wide = 2.0 * corners.iter().map(|i| (m.positions[*i] - mid).reject_from_normalized(long).length()).fold(0.0, f32::max);
+    (corners, long, mid, wide)
+}
+
+/// Of every `k(piece)` pieces one is left. Along its longest edge it keeps its length.
+fn thinned(m: &MeshData, pieces: &[(Vec<u32>, Vec3, f32)], k: impl Fn(&[u32]) -> usize) -> MeshData {
     let mut out = MeshData::default();
-    for n in needles.iter().step_by(k) {
-        let (corners, long, mid, _) = shape(&n.0);
+    for (i, n) in pieces.iter().enumerate() {
+        let k = k(&n.0);
+        if i % k != 0 {
+            continue;
+        }
+        let (corners, long, mid, _) = piece_shape(m, &n.0);
         for i in corners {
             let off = m.positions[i] - mid;
             let along = off.project_onto_normalized(long);

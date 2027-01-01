@@ -4,6 +4,17 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.6.1 (1 January 2027)
+
+**Leaves and needles keep their shape in the browser.** Up to now [the page](https://rje.github.io/sylva/grow.html) drew one simplified version of a tree, and close up its
+leaves were shards and its needles flakes. Now it has every twig in full and in up to four coarser versions, and draws each as fine as its size on your
+screen calls for. While you turn a plant it draws fewer triangles, and when you stop it takes the time for a finer picture.
+
+- **All 563 plants and stones are in one list** on that page, by group and with pictures. Typing searches it, also by Latin name.
+- **Finer surfaces there:** a plant appears with small pictures first and then gets larger ones, stones up to 2048 pixels instead of 512.
+- **The mossy boulder is made anew:** speckled granite split by two joints, crusts of lichen, and moss of real shoots on thick cushions. Before, it was
+  smooth with green paint. It has 690,000 triangles where all shoots are drawn, and 37,000 in its first detail level. **The same seed gives another stone than before.**
+
 ## 1.6.0 (31 December 2026)
 
 **Grow a plant in the browser:** [rje.github.io/sylva/grow.html](https://rje.github.io/sylva/grow.html). Pick any of the 563 plants and stones, turn it
