@@ -186,7 +186,7 @@ pub fn run(file: &Path, out: &Path, look: Option<&str>, tex_res: Option<u32>) ->
     let scene: Scene = toml::from_str(&text).with_context(|| format!("{}", file.display()))?;
     let home = file.parent().unwrap_or(Path::new(""));
     let tex_res = tex_res.unwrap_or(scene.tex_res);
-    let style = look.or(scene.look.as_deref()).map(|l| LookFile::find(l, Some(home)).map_err(anyhow::Error::msg)).transpose()?;
+    let style = look.or(scene.look.as_deref()).filter(|l| *l != "none").map(|l| LookFile::find(l, Some(home)).map_err(anyhow::Error::msg)).transpose()?;
     let season = scene.season.as_deref().map(parse_season).transpose()?;
     let load = |what: &str| -> Result<SpeciesRecipe> {
         let near = home.join(what);

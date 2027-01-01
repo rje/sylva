@@ -54,6 +54,10 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **In a scene:** clouds stay soft and round in `low_poly`. In `inked_cartoon` ferns and flowers near by get more ink than leaf.
 - **Speed and wind with a look** were not measured. The look's light was tried in Sylva's own renderer only, not in an engine.
 
+## Stones and other props (1.5)
+- **First versions**, each looked at from one side with two seeds. Their sizes are typical, not measured. None was opened in an engine.
+- `driftwood`: root stubs look like horns. `limestone_cliff` and `sandstone_arch` have a flat cut side. `river_stones` and `scree`: some stones stand balanced on others.
+
 ## Places (found with 1.4.0)
 - **Small plants are heavy near by:** `LOD0` of a wood anemone, a porcini or a moss cushion has about 32,000 triangles, and the levels of a lady fern hardly differ.
 - **No saplings:** the youngest oak is 10 m tall. **Seasons disagree:** in `summer` the rowan has ripe fruit while foxglove and bramble flower.

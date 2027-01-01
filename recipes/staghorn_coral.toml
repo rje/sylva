@@ -1,0 +1,77 @@
+# Forking antlers with pale tips, grown into an open thicket.
+# Lengths in metres, colours linear RGB [0..1]. Typical sizes, not measured ones.
+recipe_version = 6
+id = "staghorn_coral"
+display_name = "Staghorn Coral (Acropora cervicornis)"
+family = "coral"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 0.55
+crown_radius = 0.5
+trunk_radius = 0.5
+
+[bark]
+base_color = [0.34, 0.2, 0.075]
+crevice_color = [0.12, 0.08, 0.04]
+upper_color = [0.34, 0.2, 0.075]
+roughness = 0.8
+
+[nodes]
+[nodes.light]
+op = "points"
+count = 70
+apart = 0.03
+at = { k = "rand(0.15, 1) ^ 0.5", x = "0.6 * crown_radius * k * sin(360 * (i * 0.382) / 57.3)", z = "0.6 * crown_radius * k * cos(360 * (i * 0.382) / 57.3)", y = "height * (1 - 0.55 * k ^ 2) * rand(0.45, 1)" }
+
+[nodes.stems]
+op = "line"
+length = 0.07
+steps = 3
+rise = 90
+start = [0, -0.03, 0]
+thick = 0.016
+
+[nodes.arms]
+op = "grow"
+from = "@stems"
+to = "@light"
+step = 0.028
+see = 0.5
+near = 0.045
+crook = 0.10
+toward = "0.25 * sky"
+thick = "0.0075 + 0.008 * p"
+
+[nodes.body]
+op = "sweep"
+line = "@arms"
+sides = 9
+dome = 0.008
+radius = "r * (1 + 0.10 * (noise(70 * x, 70 * y, 70 * z) - 0.5))"
+
+[nodes.skin]
+op = "paint"
+what = "@body"
+tile = 0.06
+colour = "base * (0.7 + 0.5 * smooth(0.3, 0.1, (cells(130 * u, 130 * v)).x))"
+relief = "0.0016 * smooth(0.45, 0.1, (cells(130 * u, 130 * v)).x)"
+tint = "mix(1, rgb(2.1, 3.0, 5.6), smooth(0.9, 1, t) * (level > 0)) * mix(0.6, 1, smooth(0, 0.15, y))"
+rough = 0.8
+
+[nodes.feet]
+op = "points"
+count = 7
+at = { x = "0.13 * sin(2.4 * i) * (i > 0)", z = "0.13 * cos(2.4 * i) * (i > 0)" }
+
+[nodes.out]
+op = "copy"
+what = "@skin"
+at = "@feet"
+turn = "137.5 * i"
+lean = "(i > 0) * rand(22, 48)"
+size = "rand(0.75, 1)"
+variants = 7
+fuse = true

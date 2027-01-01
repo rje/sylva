@@ -1,0 +1,85 @@
+# A trunk that the sea brought back: bleached, split along its grain, with the stumps of roots and limbs.
+# Lengths in metres, colours linear RGB [0..1]. Typical sizes, not measured ones.
+recipe_version = 6
+id = "driftwood"
+display_name = "Driftwood"
+family = "deadwood"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 0.7
+crown_radius = 1.6
+trunk_radius = 1.6
+
+[bark]
+base_color = [0.21, 0.19, 0.165]
+crevice_color = [0.1, 0.085, 0.07]
+upper_color = [0.21, 0.19, 0.165]
+roughness = 0.9
+
+[nodes]
+[nodes.lie]
+op = "points"
+at = { x = -1.5, y = 0.13, z = 0 }
+
+[nodes.trunk]
+op = "line"
+from = "@lie"
+length = 3
+steps = 70
+rise = "3 + 34 * (noise(3.2 * t, 5) - 0.5)"
+veer = "90 + 60 * (noise(3.2 * t, 1) - 0.5)"
+thick = "0.17 * (1 - 0.72 * t) * (1 + 0.45 * exp(-12 * t))"
+
+# What is left of the roots at one end, and of limbs along the rest.
+[nodes.seats]
+op = "points"
+on = "@trunk"
+count = 11
+at = { k = "i < 6.5", t = "k * (0.01 + 0.008 * i) + (1 - k) * (0.35 + 0.15 * (i - 7))", a = "0.27 * i + rand(-0.06, 0.06)" }
+
+[nodes.limbs]
+op = "line"
+from = "@seats"
+length = "mix(rand(0.12, 0.5), rand(0.22, 0.48), i < 6.5)"
+steps = 18
+way = "way * (i < 6.5) * -0.5 + mix(rgb(nx, ny, nz), rgb(nx, ny, nz) + 0.9 * way, i > 6.5) + 0.9 * (rgb(noise(4 * t, i), noise(4 * t, i, 3), noise(4 * t, i, 7)) - 0.5)"
+thick = "min(0.075, 0.55 * r) * (1 - 0.72 * t) * mix(0.75, 1, i < 6.5)"
+
+[nodes.body]
+op = "sweep"
+line = "@trunk"
+sides = 56
+radius = "r * (1 + 0.20 * (noise(1.6 * sin(6.283 * a), 1.6 * cos(6.283 * a), 0.7 * v) - 0.5) - 0.24 * smooth(0.74, 0.92, ridged(1.5 * sin(6.283 * a), 1.5 * cos(6.283 * a), 0.35 * v)))"
+
+[nodes.arms]
+op = "sweep"
+line = "@limbs"
+sides = 16
+dome = 0.012
+radius = "r * (1 + 0.3 * (noise(1.5 * sin(6.283 * a), 1.5 * cos(6.283 * a), 4 * v) - 0.5))"
+
+[nodes.trunk_skin]
+op = "paint"
+what = "@body"
+uv = ["u / 0.6", "v / 0.6"]
+colour = "base * (0.8 + 0.4 * noise(2 * x, 2 * y, 2 * z))"
+
+[nodes.arm_skin]
+op = "paint"
+what = "@arms"
+uv = ["u / 0.6", "v / 0.6"]
+colour = "base * (0.8 + 0.4 * noise(2 * x, 2 * y, 2 * z))"
+
+[nodes.grain]
+op = "paint"
+tile = 0.6
+colour = "base * (0.62 + 0.55 * noise(70 * u, 2.5 * v)) * (0.8 + 0.4 * noise(9 * u, 1.5 * v)) * (1 - 0.65 * smooth(0.80, 0.92, ridged(16 * u, 0.9 * v)))"
+relief = "0.004 * (noise(70 * u, 2.5 * v) - 0.5) - 0.008 * smooth(0.80, 0.92, ridged(16 * u, 0.9 * v))"
+rough = 0.95
+
+[nodes.out]
+op = "merge"
+of = ["@trunk_skin", "@arm_skin"]

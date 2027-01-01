@@ -1,0 +1,76 @@
+# Cones of lime that dripping water left on a cave floor.
+# Lengths in metres, colours linear RGB [0..1]. Typical sizes, not measured ones.
+recipe_version = 6
+id = "stalagmites"
+display_name = "Stalagmites"
+family = "rock"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 1.9
+crown_radius = 1.1
+trunk_radius = 1.1
+
+[bark]
+base_color = [0.42, 0.33, 0.22]
+crevice_color = [0.20, 0.13, 0.07]
+upper_color = [0.42, 0.33, 0.22]
+roughness = 0.88
+
+[nodes]
+# Lime that dripping water left: tall cones with rounded tips, ringed by every wet year, grown together at the foot.
+[nodes.drips]
+op = "points"
+count = 13
+at = { x = "crown_radius * 0.85 * sqrt(i / n) * sin(2.4 * i + 1 + rand(-0.7, 0.7))", z = "crown_radius * 0.85 * sqrt(i / n) * cos(2.4 * i + 1 + rand(-0.7, 0.7))" }
+
+[nodes.cone]
+op = "copy"
+what = "@spike"
+at = "@drips"
+size = 1
+with = { tall = "height * mix(1, 0.14, (i / n) ^ 0.6) * rand(0.55, 1)", k_ = "i" }
+
+[nodes.spike]
+tall = 1
+k_ = 0
+wide = "0.07 + 0.085 * tall"
+axis_ = { op = "line", length = "tall", rise = 90, steps = "max(12, round(tall / 0.018))", start = [0, -0.05, 0] }
+body_ = { op = "sweep", line = "@axis_", sides = 28, radius = "wide * (1.5 * exp(-9 * t) + (1 - t ^ 3.5) ^ 0.5 * (0.95 - 0.5 * t)) * (1 + 0.10 * (noise(16 * v, 3 * k_) - 0.5) + 0.16 * (ring(a, 3 * v, 5) - 0.5))" }
+out = { op = "merge", of = "@body_" }
+
+[nodes.floor_]
+op = "solid"
+low = [-1.5, -0.15, -1.5]
+high = [1.5, 0.4, 1.5]
+cell = 0.03
+inside = "0.16 * (1 - (length(x, z) / (crown_radius * 1.15)) ^ 2) + 0.10 * (noise(2 * x, 2 * z) - 0.5) - y"
+
+[nodes.one]
+op = "merge"
+of = "@cone"
+fuse = true
+
+[nodes.rock]
+op = "blend"
+of = ["@one", "@floor_"]
+soft = 0.07
+cell = 0.016
+
+[nodes.skin]
+shared = "stone_skin"
+coarse = 0.8
+bumpy = 0.3
+mossy = 0
+lichens = 0
+stains = 0.6
+layers = 0.35
+bed_high = 0.05
+hollow = { to = "@rock" }
+out = { what = "@rock", rough = 0.38 }
+
+[nodes.out]
+op = "merge"
+of = "@skin"

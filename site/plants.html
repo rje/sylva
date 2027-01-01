@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>All plants in Sylva</title><meta name="description" content="Every species built into Sylva, with its size and the command that exports it.">
+<title>All plants and stones in Sylva</title><meta name="description" content="Every species built into Sylva, with its size and the command that exports it.">
 <link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="pagehead">{{nav}}</div>
 <main class="band" style="padding-top:48px"><div class="in">
-  <h1 style="font-size:clamp(38px,5.6vw,68px);font-weight:800;letter-spacing:-.04em">All {{count}} plants</h1>
-  <p class="lead">Every picture was drawn by Sylva from the recipe that comes with it. Pick a plant for its size and the command that exports it.</p>
+  <h1 style="font-size:clamp(38px,5.6vw,68px);font-weight:800;letter-spacing:-.04em">All {{count}} plants, {{things}} stones and corals</h1>
+  <p class="lead">Every picture was drawn by Sylva from the recipe that comes with it. Pick one for its size and the command that exports it.</p>
   <div class="find"><input id="q" type="search" placeholder="Search by name, such as maple or Quercus" aria-label="Search plants"><div class="chips" id="chips"></div><p class="count" id="count" role="status"></p></div>
   <div id="g1"><div class="sub"><h2>The {{best}} main plants</h2><p class="count">These have had the most work.</p></div><ul class="wall big" id="main"></ul></div>
   <div id="g2"><div class="sub"><h2>First versions</h2><p class="count">Usable, with flaws you may notice up close.</p></div><ul class="wall" id="other"></ul></div>

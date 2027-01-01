@@ -98,7 +98,7 @@ const fill = () => {
   main.replaceChildren(...a.map(tile)); if (!other) return;
   other.replaceChildren(...b.map(tile)); $('#g1').hidden = !a.length; $('#g2').hidden = !b.length;
   odd.replaceChildren(...c.map(tile)); $('#g3').hidden = !c.length;
-  $('#count').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'plant' : 'plants'}` : 'No plant has that name. Try the Latin name, or a relative.';
+  $('#count').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'result' : 'results'}` : 'No plant has that name. Try the Latin name, or a relative.';
 };
 if (other) {
   const n = {}; for (const p of PLANTS) n[p[3]] = (n[p[3]] || 0) + 1;
@@ -112,5 +112,6 @@ fill();
 document.querySelectorAll('#style button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#style button').forEach(o => o.setAttribute('aria-pressed', o === b));
   document.querySelectorAll('#styled img').forEach(i => i.src = `img/looks/${b.dataset.l}-${i.dataset.p}.webp`);
+  $('#place').src = `img/scene/${b.dataset.l}.webp`;
   $('#lookname').parentElement.innerHTML = b.dataset.l === 'real' ? '<b>sylva render english_oak</b> <span id="lookname"></span>' : `<b>sylva render english_oak --look</b> <span id="lookname">${b.dataset.l}</span>`;
 });

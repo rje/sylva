@@ -19,7 +19,6 @@ roughness = 0.9
 
 [nodes]
 # Sheer pale walls split by upright cracks, standing back from each other in steps, with grass on every step.
-step_ = "draw(2, 3.4)"
 sway = "noise(0.05 * x, 0.05 * y, 0.05 * z) - 0.5"
 # How high each step is, and how far it stands back.
 first = "0.34 * height + 0.10 * x + 2.5 * (noise(0.07 * x, 1) - 0.5)"

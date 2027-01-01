@@ -351,7 +351,7 @@ enum Cmd {
     Scene {
         /// The scene file (`.toml`).
         file: PathBuf,
-        /// Another art style than the file names.
+        /// Another art style than the file names, or `none`.
         #[arg(long, value_name = "NAME_OR_FILE")]
         look: Option<String>,
         #[arg(long)]

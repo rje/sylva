@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 533 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 548 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -560,6 +560,22 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("lenten_rose", include_str!("../../../recipes/lenten_rose.toml")),
     ("live_oak", include_str!("../../../recipes/live_oak.toml")),
     ("red_maple", include_str!("../../../recipes/red_maple.toml")),
+    // Stones, corals and other things that lie about in nature
+    ("basalt_columns", include_str!("../../../recipes/basalt_columns.toml")),
+    ("brain_coral", include_str!("../../../recipes/brain_coral.toml")),
+    ("driftwood", include_str!("../../../recipes/driftwood.toml")),
+    ("drystone_wall", include_str!("../../../recipes/drystone_wall.toml")),
+    ("hoodoo", include_str!("../../../recipes/hoodoo.toml")),
+    ("limestone_cliff", include_str!("../../../recipes/limestone_cliff.toml")),
+    ("mossy_boulder", include_str!("../../../recipes/mossy_boulder.toml")),
+    ("river_stones", include_str!("../../../recipes/river_stones.toml")),
+    ("sandstone_arch", include_str!("../../../recipes/sandstone_arch.toml")),
+    ("scree", include_str!("../../../recipes/scree.toml")),
+    ("sea_stack", include_str!("../../../recipes/sea_stack.toml")),
+    ("slate_outcrop", include_str!("../../../recipes/slate_outcrop.toml")),
+    ("staghorn_coral", include_str!("../../../recipes/staghorn_coral.toml")),
+    ("stalagmites", include_str!("../../../recipes/stalagmites.toml")),
+    ("termite_mound", include_str!("../../../recipes/termite_mound.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -639,14 +655,14 @@ mod tests {
     }
 
     #[test]
-    fn all_recipes_parse_and_cover_11_families() {
+    fn all_recipes_parse_and_cover_13_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 533, "Expected 533 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 548, "Expected 548 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
         }
-        assert_eq!(fams.len(), 11, "Expected 11 families, got {:?}", fams);
+        assert_eq!(fams.len(), 13, "Expected 13 families, got {:?}", fams);
         // Fields after a table's header would silently belong to that table.
         let cap = load_builtin("amanita_mushroom").expect("the fly agaric parses").accent_color;
         assert_eq!(cap, Some([0.48, 0.02, 0.015]), "accent_color must stand above the first table");

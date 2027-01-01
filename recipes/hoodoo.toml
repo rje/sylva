@@ -1,0 +1,64 @@
+# A pillar of soft beds that rain has narrowed under a hard cap.
+# Lengths in metres, colours linear RGB [0..1]. Typical sizes, not measured ones.
+recipe_version = 6
+id = "hoodoo"
+display_name = "Hoodoo"
+family = "rock"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 5.5
+crown_radius = 1.3
+trunk_radius = 1.3
+
+[bark]
+base_color = [0.44, 0.27, 0.165]
+crevice_color = [0.18, 0.085, 0.05]
+upper_color = [0.44, 0.27, 0.165]
+roughness = 0.88
+
+[nodes]
+# A pillar of soft beds that rain has narrowed under a hard cap.
+bed = "y + 0.05 * x + 0.35 * noise(0.5 * x, 0.5 * y, 0.5 * z)"
+hard = "noise(1.7 * bed, 0, draw(0, 50))"
+cap_at = "0.84 * height"
+cap = "smooth(-0.05, 0.05, bed - cap_at)"
+neck = "0.42 + 0.42 * smooth(0.45, 0, y / height) ^ 1.5 + 0.36 * (hard - 0.5)"
+half_ = "crown_radius * neck"
+lean_ = "0.35 * noise(0.35 * y, 4) * y / height"
+facets = "0.42 * (noise(0.9 * x, 0.45 * y, 0.9 * z) - 0.5) - 0.16 * ridged(1.5 * x, 0.2 * y, 1.5 * z) * (1 - cap)"
+# A block of harder stone that lies askew on top.
+block = "1.5 * hull((x - lean_ - 0.12) / 2.3, (y - 0.90 * height) / 1.15, (z + 0.08) / 1.9, 9) + 0.12 * (noise(2 * x, 2 * y, 2 * z) - 0.5)"
+
+[nodes.mass]
+op = "solid"
+low = [-1.9, -0.3, -1.9]
+high = [1.9, "height + 0.2", 1.9]
+cell = 0.034
+inside = "max(block, min(half_ + facets + 0.5 * smooth(0.5, -0.2, y) - length(x - lean_, 1.15 * z), 0.9 * height - y))"
+
+[nodes.rock]
+op = "wear"
+what = "@mass"
+steps = 5
+soft = "1 - 0.6 * hard"
+
+[nodes.skin]
+shared = "stone_skin"
+coarse = 1.8
+bumpy = 0.7
+mossy = 0
+lichens = 0
+stains = 0.35
+layers = 0.7
+bed_high = 0.09
+across = "bed"
+tone = "mix(base * mix(rgb(0.9, 0.75, 0.65), rgb(1.15, 1.2, 1.25), smooth(0.4, 0.62, hard)), rgb(0.30, 0.20, 0.14), cap)"
+hollow = { to = "@rock", within = 0.2 }
+out = { what = "@rock" }
+
+[nodes.out]
+op = "merge"
+of = "@skin"

@@ -1,0 +1,35 @@
+# The surface of weathered stone: grain, flakes and pits, stains that run down, lichen in the open, moss where it is level or hollow.
+# Give `out` and `hollow` the solid: `out = { what = "@rock" }, hollow = { to = "@rock" }`.
+coarse = 1  # size of flakes and lumps: 1 for a boulder, 4 for a cliff
+bumpy = 1  # how much relief
+mossy = 0.5  # 0 none, 1 thick
+lichens = 0.5
+stains = 0
+layers = 0  # fine beds in the stone, 0 to 1
+bed_high = 0.05  # and how thick one is, in metres
+across = "y"  # the way the beds lie on each other
+tone = "base"
+hollow = { op = "measure", what = "hollow", within = 0.1 }
+facing = { op = "measure", what = "up" }
+grain = { op = "pattern", frequency = 90 }
+flake = { op = "pattern", frequency = "6 / coarse" }
+chips = { op = "pattern", kind = "ridged", frequency = "9 / coarse" }
+pits = { op = "pattern", frequency = "26 / coarse", fit = [0.36, 0.26] }
+slow = { op = "pattern", frequency = "1.7 / coarse" }
+tufts = { op = "pattern", frequency = 14 }
+cushion = { op = "pattern", frequency = 45 }
+bands = "noise(across / bed_high, 0.3 * x / coarse, 0.3 * z / coarse)"
+streaks = "smooth(0.5, 0.68, noise(2 * x / coarse, 0.15 * y / coarse, 2 * z / coarse)) * (1 - smooth(0.2, 0.5, facing))"
+patches = "noise(3.1 * x / coarse, 3.1 * y / coarse, 3.1 * z / coarse) + 0.1 * noise(40 * x, 40 * y, 40 * z)"
+lichen = "lichens * smooth(0.66, 0.69, patches + 0.06 * lichens) * smooth(-0.35, 0.05, facing)"
+moss = "smooth(0, 0.3, mossy) * smooth((facing - 0.45) * 1.1 + 2.6 * (slow - 0.56) + 0.7 * (tufts - 0.5) + 0.9 * hollow + 0.9 * (mossy - 0.5))"
+stone_ = "tone * (0.72 + 0.55 * flake) * (0.8 + 0.4 * grain) * mix(1, 0.6 + 0.8 * bands, layers)"
+stained = "mix(stone_, crevice * 0.4, 0.7 * stains * streaks)"
+grown = "mix(stained, rgb(0.25, 0.265, 0.20) * (0.7 + 0.6 * grain), 0.75 * lichen)"
+
+[out]
+op = "paint"
+picture = true
+colour = "mix(grown, rgb(0.028, 0.044, 0.010) * (0.5 + 1.2 * grain) * (0.6 + 0.8 * tufts), moss) * (1 - 0.4 * pits) * (1 - 0.45 * hollow)"
+relief = "bumpy * coarse * (0.020 * (flake - 0.5) + 0.006 * (chips - 0.5) - 0.0025 * pits) + 0.003 * (grain - 0.5) + 0.2 * layers * bed_high * (bands - 0.5) + 0.014 * moss * cushion"
+rough = 0.88

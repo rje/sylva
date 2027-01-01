@@ -34,7 +34,7 @@ Nothing else has to be fetched: recipes and scanned surfaces are inside the prog
 
 ## 2. First picture
 
-    sylva list-species                       # 533 plants on 25 December 2026; --family shrub shows one group, --json is for programs
+    sylva list-species                       # 533 plants and 15 stones, corals and the like; --family shrub shows one group, --json is for programs
     sylva render english_oak
 
 The picture is `renders/out/english_oak_sheet.png`: the plant from the front and from higher up, its foot, and a close view. One command draws one kind of sheet;
@@ -209,7 +209,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
   `fit` (lines made as wide and high as asked), `wear`, `voronoi`; `copy`, `merge`, `part` (its name in the export), `paint`. Names and meaning are close to Houdini's.
 - **Solid things**, such as rocks and walls (`solver = "prop"`): `solid` is a shape given by a formula that is above 0 inside. `blend` melts those in `of` together over `soft` metres, takes away `cut`, or keeps only what is `within`.
   `fracture` breaks one into pieces of about `size` with a `gap` between. `settle` lets the copies in `what` fall on the ground or `on` something, until they rest. `coat` lays a layer `deep` where the formula `where` says, such as snow on what faces up. `cell` is how fine the result is.
-  They take skins as well as solids, and what they make can go into the next one. No stone is built in, so `sylva find` has none: start from the whole file at the end of [blocks](blocks.md). [docs/plans/nodes](plans/nodes) has a boulder, a cliff, a drystone wall and a pile of stones.
+  They take skins as well as solids, and what they make can go into the next one. Fifteen are built in: `sylva list-species --family rock`, `--family coral`, and driftwood. Their shared group `stone_skin` gives any solid the surface of weathered stone, with moss, lichen, stains and beds to taste. [Blocks](blocks.md) ends with a whole stone to start from.
 - **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`, `image` (a scan: `of` is its name, `give` is `"colour"`, `"slope"` or `"height"`). Any formula uses them by name, without `@`.
 - **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it copies that are handed different values by `with` differ, and all others are one piece. `with = { stage = "rand(0, 1)" }`
   hands values in. `apart = [reach, share]` leaves out copies that come too close to one of the same kind, anywhere on the plant: `reach` is how large one is, and at a `share` of 1 they just touch.

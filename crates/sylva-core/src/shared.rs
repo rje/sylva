@@ -51,6 +51,7 @@ shared![
     "spiral_cone",
     "stalked_leaf",
     "stem_joint",
+    "stone_skin",
     "stone_wall",
     "stringy_bark",
     "thin_scale",

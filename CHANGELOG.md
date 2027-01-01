@@ -4,8 +4,9 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
-## Unreleased
+## 1.5.0 (31 December 2026)
 
+- **15 natural things besides the plants:** mossy boulder, limestone cliff, sandstone arch, hoodoo, sea stack, basalt columns, slate outcrop, river stones, scree, stalagmites, drystone wall, termite mound, brain coral, staghorn coral and driftwood. Recipes like any other, in the new families `rock` and `coral`. Sizes are typical ones, not measured on real examples. The shared group `stone_skin` gives your own solids the same surface.
 - **`sylva scene FILE`** draws a whole place: plants, stones and a ground from one short file, placed by hand or strewn by a formula, under one sun, with shadows on each other, haze and clouds. `sylva guide scene` explains it, and `scenes/meadow` is a full example.
 - **Looks, tried on a whole landscape:** crowns that narrow, such as a spruce, are made of tiers and no longer of a few fat clumps. Ferns keep their fronds. Flat faces are larger on stones. Ink lines no longer fill ground that runs away from the eye. `low_poly`, `inked_cartoon` and `watercolour` have clearer colours and a bluer sky, and watercolour gathers leaves into soft clumps. `haze` in `[light]` is new; only scenes use it.
 

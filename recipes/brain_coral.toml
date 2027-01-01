@@ -1,0 +1,47 @@
+# A dome of winding ridges with deep grooves between them, on a foot of dead reef.
+# Lengths in metres, colours linear RGB [0..1]. Typical sizes, not measured ones.
+recipe_version = 6
+id = "brain_coral"
+display_name = "Brain Coral (Diploria labyrinthiformis)"
+family = "coral"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 0.62
+crown_radius = 0.62
+trunk_radius = 0.62
+
+[bark]
+base_color = [0.24, 0.155, 0.055]
+crevice_color = [0.035, 0.045, 0.018]
+upper_color = [0.24, 0.155, 0.055]
+roughness = 0.8
+
+[nodes]
+wx = "x + 0.045 * (noise(9 * x, 9 * y, 9 * z) - 0.5)"
+wz = "z + 0.045 * (noise(9 * x + 20, 9 * y, 9 * z) - 0.5)"
+maze = "sin(6.283 * 8 * noise(2.6 * wx, 2.6 * y, 2.6 * wz, 3))"
+ridge = "smooth(0.15, 0.75, abs(maze))"
+out_ = "1 - length(x / 0.62, y / 0.58, z / 0.60) + 0.10 * (noise(2.5 * x, 2.5 * y, 2.5 * z) - 0.5)"
+
+[nodes.dome]
+op = "solid"
+low = [-0.72, -0.08, -0.72]
+high = [0.72, 0.72, 0.72]
+cell = 0.0085
+inside = "0.58 * out_ + 0.020 * (ridge - 0.5) * smooth(0.02, 0.10, y)"
+
+[nodes.rock]
+op = "wear"
+what = "@dome"
+steps = 1
+
+[nodes.out]
+op = "paint"
+what = "@rock"
+picture = true
+colour = "mix(crevice, base * (0.85 + 0.3 * noise(120 * x, 120 * y, 120 * z)), ridge) * mix(0.55, 1, smooth(0, 0.12, y))"
+relief = "0.0012 * noise(170 * x, 170 * y, 170 * z) * ridge"
+rough = 0.75

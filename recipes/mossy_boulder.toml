@@ -1,0 +1,51 @@
+# A block that ice has rounded, sunk a little into the ground, with moss on its back.
+# Lengths in metres, colours linear RGB [0..1]. Typical sizes, not measured ones.
+recipe_version = 6
+id = "mossy_boulder"
+display_name = "Mossy Boulder"
+family = "rock"
+solver = "prop"
+default_seed = 5
+static = true
+
+[growth]
+height = 1.3
+crown_radius = 1.25
+trunk_radius = 1.25
+
+[bark]
+base_color = [0.135, 0.13, 0.125]
+crevice_color = [0.08, 0.075, 0.07]
+upper_color = [0.135, 0.13, 0.125]
+roughness = 0.9
+
+[nodes]
+long = "draw(0.95, 1.25)"
+up = "y - 0.35 * height"
+broad = "noise(1.1 * x + 5, 1.1 * y, 1.1 * z) - 0.5"
+fine = "noise(3.2 * x, 3.2 * y, 3.2 * z) - 0.5"
+
+[nodes.block]
+op = "solid"
+low = [-1.9, -0.25, -1.6]
+high = [1.9, 1.7, 1.6]
+cell = 0.03
+inside = "1.25 * hull(x / (2.3 * long), up / 2.1, z / 2.1, 18) + 0.55 * (1 - length(x / (1.45 * long), up / 0.98, z / 1.3)) + 0.3 * broad + 0.09 * fine"
+
+[nodes.rock]
+op = "wear"
+what = "@block"
+steps = 7
+
+[nodes.skin]
+shared = "stone_skin"
+coarse = 1.5
+mossy = 0.75
+lichens = 0.5
+hollow = { to = "@rock" }
+moss_edge = "smooth(0.35, 0.5, moss)"
+out = { what = "@rock", colour = "mix(grown * (1 - 0.4 * pits) * (1 - 0.45 * hollow), rgb(0.040, 0.062, 0.010) * (0.6 + 0.8 * tufts), moss_edge)" }
+
+[nodes.out]
+op = "merge"
+of = "@skin"
