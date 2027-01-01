@@ -2,6 +2,11 @@
 
 What is wrong, shipped anyway, and why that is all right for now. One line each. A flaw leaves this list when it is fixed.
 
+## In the browser
+- Tried in Firefox on a Mac only, not in Chrome, Safari or on a phone. 141 of the 563 recipes were grown in WebAssembly, all without a fault; five were looked at.
+- `umbrella_thorn` needs 1.2 GB of memory there, more than a phone gives a page. Very large trees have up to 29 million triangles, which is too many for a phone to turn smoothly.
+- Close up, leaves of large trees are visibly simplified, and needles are wider and fewer than in an export. Nothing moves in the wind.
+
 ## Main plants
 - **English oak, Norway spruce, wind:** when the detail level changes, some leaves move by up to 1.5 pixels (oak) and 1.1 (spruce) in the most extreme pose (limit 1). Skipped test: `wind_faults_planted_in_real_plants_are_caught`.
 - **Common reed, wind:** blades stretch by 5.3% in the most extreme pose (limit 5%).

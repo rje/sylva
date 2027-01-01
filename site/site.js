@@ -86,7 +86,7 @@ const card = $('#card'), open = p => {
   const [id, name, latin, family, h, w, main] = p, cmd = `sylva build ${id} --gltf`;
   $('#c-img').src = `img/plants/${id}.webp`; $('#c-img').alt = name; $('#c-name').textContent = name; $('#c-latin').textContent = latin;
   $('#c-size').textContent = `${metres(h)} tall, ${metres(w)} wide`; $('#c-fam').textContent = family; $('#c-state').textContent = ['First version', 'One of the main plants', 'Invented'][main];
-  $('#c-cmd').textContent = cmd; $('#c-copy').textContent = 'Copy command'; $('#c-copy').onclick = () => navigator.clipboard.writeText(cmd).then(() => $('#c-copy').textContent = 'Copied');
+  $('#c-grow').href = `grow.html#plant=${id}`; $('#c-cmd').textContent = cmd; $('#c-copy').textContent = 'Copy command'; $('#c-copy').onclick = () => navigator.clipboard.writeText(cmd).then(() => $('#c-copy').textContent = 'Copied');
   card.showModal();
 };
 const tile = p => { const b = el('button', { type: 'button', onclick: () => open(p) }, el('span', { className: 'pic' }, el('img', { src: `img/plants/${p[0]}.webp`, alt: '', loading: 'lazy' })), p[1], el('small', {}, metres(p[4]))); return el('li', {}, b) };

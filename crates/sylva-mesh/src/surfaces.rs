@@ -10,9 +10,18 @@ use std::f32::consts::PI;
 use std::sync::{Arc, Mutex, OnceLock};
 use sylva_core::{LineageRng, MeshData};
 
+#[cfg(not(feature = "small-surfaces"))]
 macro_rules! file {
     ($name:literal) => {
         include_bytes!(concat!("../surfaces/", $name))
+    };
+}
+
+/// A web page has to fetch them first: 1 MB in place of 22, and no more pixels than it shows.
+#[cfg(feature = "small-surfaces")]
+macro_rules! file {
+    ($name:literal) => {
+        include_bytes!(concat!("../surfaces/small/", $name))
     };
 }
 

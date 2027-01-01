@@ -27,7 +27,7 @@ pre{margin:0;overflow-x:auto;line-height:1.7;tab-size:2}
 .dark .btn:not(.line){background:var(--chalk);color:var(--ground)}
 
 nav.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:6px 26px;padding:18px max(5vw,18px);font-weight:600;font-size:16px}
-nav.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+nav.top a{text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 nav.top a:hover{text-decoration:underline}
 nav.top .name{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-right:auto}
 
@@ -111,7 +111,7 @@ dialog::backdrop{background:#07110dcc}
 .card h3{font-size:30px}.card em{color:var(--soft)}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0}.card dt{color:var(--soft)}.card dd{margin:0}
 .card pre{background:var(--tile);border-radius:10px;padding:14px 16px}
-.x{margin-top:auto;display:flex;gap:8px}.x button{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--tile);color:inherit}
+.x{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.x>*{white-space:nowrap}.x .btn{min-height:44px;padding:0 18px}.x button{font:600 16px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--tile);color:inherit}
 .find{display:grid;gap:16px;margin-top:34px}
 .find input{font:inherit;font-size:18px;height:54px;width:100%;max-width:520px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--tile);color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;padding:0 15px}
@@ -165,8 +165,25 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}th,t
 @media(max-width:900px){.text{position:static;order:2}.say,.recipe,.both,.engines,.ways{grid-template-columns:minmax(0,1fr)}.say{gap:14px}.grove{height:auto;max-height:none}.stage{flex:none;height:46svh}
 .zoom{grid-template-columns:1fr}.zoom input{order:-1}.zoom output{order:-2;text-align:center}.zoom .stops{justify-content:center}
 .paper{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side .toc{display:none}.side nav{display:flex;flex-wrap:wrap;gap:0 18px}}
-@media(max-width:640px){body{font-size:16px}nav.top{gap:0 16px;font-size:15px}.say{padding-top:78px}.card,.flaws{display:block;columns:1}.card .pic{height:46svh}.list li{grid-template-columns:1fr}
+@media(max-width:640px){body{font-size:16px}nav.top{gap:0 13px;font-size:14.5px}.say{padding-top:78px}.card,.flaws{display:block;columns:1}.card .pic{height:46svh}.list li{grid-template-columns:1fr}
 .wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall.big{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}.wall.big .pic{height:128px}.wall.big button{font-size:14px}.under span{font-size:13px}.zoom .stops{gap:6px}.zoom button{padding:0 11px;font-size:14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
 .place{margin:22px 0 8px}.place img{display:block;width:100%;height:auto;border-radius:10px}.place figcaption{color:var(--soft);font-size:16px;margin-top:10px}.parts.things{margin:30px 0 34px}.parts.things img{height:190px}
+
+/* Grow one here */
+.try{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:calc(100svh - 80px)}
+.look{position:sticky;top:0;height:calc(100svh - 80px);min-height:420px;background:linear-gradient(var(--sky),var(--haze) 78%)}
+.look canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;transition:opacity .2s}.look canvas:active{cursor:grabbing}.look.busy canvas{opacity:.55}
+.look p{position:absolute;left:max(5vw,18px);margin:0;font-size:15px;max-width:calc(100% - 2*max(5vw,18px))}.look #hint{top:14px;color:var(--soft)}
+.look #state{bottom:16px;background:var(--bg);padding:7px 16px;border-radius:18px;font-variant-numeric:tabular-nums;max-height:40%;overflow:auto;overflow-wrap:anywhere}.look #state:empty{display:none}.look .wrong{color:var(--red)}
+.set{padding:30px 28px 40px;display:flex;flex-direction:column;gap:20px;align-content:start}
+.set h1{font-size:34px;font-weight:800;letter-spacing:-.03em}.set em{color:var(--soft)}
+.set label{display:block;font-weight:600}.set label span{font-weight:400;color:var(--soft)}
+.set input:not([type=range]),.set textarea{font:inherit;font-weight:400;width:100%;height:48px;margin-top:6px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--tile);color:inherit}
+.set input[type=range]{margin-top:-20px}.set .pick{gap:6px}.set .pick button{font-size:15px;padding:0 14px}
+.seed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.seed .btn{border:0;font:600 16px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.set details{border-block:1.5px solid var(--line);padding:12px 0}.set summary{font-weight:600;cursor:pointer;min-height:32px}.set details p{color:var(--soft);font-size:16px}
+.set textarea{height:340px;padding:12px 14px;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre;overflow:auto;resize:vertical}.set .x{margin-top:12px}
+.same>div{display:flex;gap:8px;align-items:center;background:var(--tile);border-radius:12px;padding:8px 8px 8px 16px;margin:10px 0}.same code{flex:1;overflow-wrap:anywhere}.same button{font:600 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);cursor:pointer}
+@media(max-width:900px){.try{grid-template-columns:minmax(0,1fr)}.look{position:relative;height:62svh}}

@@ -4,6 +4,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+# Scans at 512 pixels, for the web page. `tools/surfaces/small.py` makes them.
+small-surfaces = []
+
 [dependencies]
 sylva-core.workspace = true
 sylva-growth.workspace = true

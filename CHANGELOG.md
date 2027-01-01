@@ -4,7 +4,12 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
-## Unreleased
+## 1.6.0 (31 December 2026)
+
+**Grow a plant in the browser:** [rje.github.io/sylva/grow.html](https://rje.github.io/sylva/grow.html). Pick any of the 563 plants and stones, turn it
+around, try other seeds, ages and seasons, or change the text of its recipe and grow that. Nothing to install: it is Sylva itself, compiled to
+WebAssembly, and nothing leaves your computer. The page fetches 5 MB once. Half of the plants take less than half a second there, large trees 2 to 8.
+Large trees are drawn with fewer and simpler leaves than an export has. The page also shows the command that makes the same plant for an engine.
 
 - **Stone is made two to four times faster.** The limestone cliff was made in 5.1 seconds and now takes 1.5, the slate outcrop went from 10.1
   to 4.2, sea stack, arch, hoodoo and stalagmites take less than half as long. The rock was made twice, once for its shape and once more for its

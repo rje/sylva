@@ -32,6 +32,8 @@ downloaded until you run `xattr -d com.apple.quarantine sylva`, and Windows asks
 
 Nothing else has to be fetched: recipes and scanned surfaces are inside the program.
 
+Before you install anything you can [grow plants in the browser](https://rje.github.io/sylva/grow.html), and change the text of their recipes there.
+
 ## 2. First picture
 
     sylva list-species                       # 548 plants and 15 stones, corals and the like; --family shrub shows one group, --json is for programs

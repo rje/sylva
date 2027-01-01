@@ -2,7 +2,7 @@
 
 <pictures> holds what `cargo run --profile quick -p sylva-verify --example cutouts` draws: raw/ (every species), parts/ (shared groups and props, for the part about nodes), agent/catalpa.png (a photo and a plant from `sylva compare`), scene/ (STYLE.png from `sylva scene scenes/meadow/meadow.toml --look STYLE`, real.png with the look `none`), looks/ (STYLE-PLANT.png from `sylva views PLANT --only plant --look STYLE`), big/ (trees for the opening
 scene), var/ (seeds, ages, seasons) and engine/ (the birch in Sylva and in Unreal). Needs the Python packages markdown and pillow."""
-import hashlib, html, json, pathlib, re, shutil, sys
+import gzip, hashlib, html, json, pathlib, re, shutil, sys
 from concurrent.futures import ThreadPoolExecutor
 import markdown
 from PIL import Image
@@ -111,7 +111,7 @@ else:
 
 
 def nav(up=""):
-    return (f'<nav class="top" aria-label="Main"><a class="name" href="{up}index.html">Sylva</a><a href="{up}plants.html">Plants</a><a href="{up}docs/guide.html">Guide</a>'
+    return (f'<nav class="top" aria-label="Main"><a class="name" href="{up}index.html">Sylva</a><a href="{up}grow.html">Try it</a><a href="{up}plants.html">Plants</a><a href="{up}docs/guide.html">Guide</a>'
             f'<a href="{up}docs/agents.html">Agents</a><a href="{REPO}">GitHub</a></nav>')
 
 
@@ -122,7 +122,7 @@ def foot(up=""):
 
 DIALOG = ('<dialog id="card" aria-labelledby="c-name"><div class="card"><div class="pic"><img id="c-img" alt=""></div><div class="t"><div><h3 id="c-name"></h3><em id="c-latin"></em></div>'
           '<dl><dt>Size</dt><dd id="c-size"></dd><dt>Group</dt><dd id="c-fam"></dd><dt>State</dt><dd id="c-state"></dd></dl><pre id="c-cmd"></pre>'
-          '<div class="x"><button type="button" id="c-copy">Copy command</button><button type="button" id="c-close">Close</button></div></div></div></dialog>')
+          '<div class="x"><a class="btn" id="c-grow">Grow it here</a><button type="button" id="c-copy">Copy command</button><button type="button" id="c-close">Close</button></div></div></div></dialog>')
 
 
 def data(x):
@@ -138,10 +138,12 @@ wide = re.search(r'^wide = .+$', OAK[0].read_text(), re.M)[0]
 sizes = graph.lit(re.sub(r"  +#.*", "", f"# how big it gets, in metres\n{grown}\n# what the nodes make of it\n[nodes]\n{wide}"))
 words = {"sizes": sizes, "tree": tree, "twig": twig, "lines": data(lines), "first": lines["branches"], "treenodes": str(treenodes), "twignodes": str(twignodes), "nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(sum(1 for p in plants if not thing(p))), "things": str(sum(1 for p in plants if thing(p))), "rest": str(sum(1 for p in plants if not p[6] and not thing(p))), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
          "grove": data(grove), "rows": data(rows), "plants": data(plants), "plants60": data([p for p in plants if p[6] == 1])}
-for page in ("index.html", "plants.html"):
+for page in ("index.html", "plants.html", "grow.html"):
     (OUT / page).write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], (SITE / page).read_text()))
-for file in ("style.css", "site.js"):
+for file in ("style.css", "site.js", "grow.js", "grow-worker.js"):
     shutil.copy(SITE / file, OUT / file)
+# Sylva itself for the page where plants grow, from tools/web.sh. Compressed here, as not every server does it.
+(OUT / "sylva.wasm.gz").write_bytes(gzip.compress((ROOT / "target/web/wasm32-unknown-unknown/release/sylva_web.wasm").read_bytes(), 9, mtime=0))
 fonts = "".join(f'@font-face{{font-family:"{n}";src:url(fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n'
                 for n, f, w in (("Schibsted Grotesk", "schibsted-grotesk", "400 800"), ("JetBrains Mono", "jetbrains-mono", "400 500")))
 (OUT / "style.css").write_text(fonts + (OUT / "style.css").read_text())
@@ -182,8 +184,8 @@ for name, path, title in DOCS:
 total = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
 print(f"{len(plants)} plants, {len(grove)} of {len(BEHIND | GROVE)} in the opening scene, {total / 1e6:.1f} MB in {OUT}")
 
-# Browsers keep these two for a while. A new address after each change keeps an old one from meeting a new page.
-for file in ("style.css", "site.js"):
+# Browsers keep these for a while. A new address after each change keeps an old one from meeting a new page.
+for file in ("style.css", "site.js", "grow.js", "grow-worker.js", "sylva.wasm.gz"):
     mark = hashlib.sha256((OUT / file).read_bytes()).hexdigest()[:8]
     for page in OUT.rglob("*.html"):
-        page.write_text(re.sub(rf'((?:href|src)="(?:\.\./)?{re.escape(file)})(?:\?\w+)?"', rf'\1?{mark}"', page.read_text()))
+        page.write_text(re.sub(rf'((?:href|src|data-worker|data-sylva)="(?:\.\./)?{re.escape(file)})(?:\?\w+)?"', rf'\1?{mark}"', page.read_text()))

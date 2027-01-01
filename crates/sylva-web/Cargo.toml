@@ -1,0 +1,28 @@
+# Sylva in a web page: grows a plant and hands it over ready to draw. `site/grow.js` is the other half.
+# Its own workspace, because it is built for the web only:
+#   cargo build --release --manifest-path crates/sylva-web/Cargo.toml --target wasm32-unknown-unknown
+
+[package]
+name = "sylva-web"
+version = "1.6.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+glam = "0.34"
+serde_json = "1"
+sylva-core = { path = "../sylva-core" }
+sylva-mesh = { path = "../sylva-mesh", features = ["small-surfaces"] }
+sylva-species = { path = "../sylva-species" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]

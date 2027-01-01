@@ -108,9 +108,26 @@ const ENOUGH: usize = 10_000_000;
 /// The parts as they look from where the whole plant fills a picture. A leaf is smaller than a pixel there and needs a few triangles, not sixty.
 /// They serve to measure the plant, never to be exported.
 pub(crate) fn coarse_parts(asset: &GeneratedAsset) -> std::borrow::Cow<'_, [PrototypeMesh]> {
-    let org = &asset.graph.organs;
-    let placed: usize = org.proto_id.iter().filter_map(|k| asset.prototypes.get(k.0 as usize)).map(PrototypeMesh::triangle_count).sum();
-    if placed < ENOUGH {
+    coarse_to(asset, ENOUGH)
+}
+
+/// Triangles of all parts where they stand.
+fn placed_triangles(asset: &GeneratedAsset, parts: &[PrototypeMesh]) -> usize {
+    asset.graph.organs.proto_id.iter().filter_map(|k| parts.get(k.0 as usize)).map(PrototypeMesh::triangle_count).sum()
+}
+
+/// The parts with so few triangles that about `most` are drawn in all: for a quick look at the whole plant on a screen that cannot draw
+/// every one. Leaves keep their place and their area; of needles thinner than `pixel` (in metres) only some are left, and those are wider.
+pub fn light_parts(asset: &GeneratedAsset, most: usize, pixel: f32) -> Vec<PrototypeMesh> {
+    let parts = coarse_to(asset, most);
+    let placed = placed_triangles(asset, &parts);
+    let thinned = |p: &PrototypeMesh| PrototypeMesh { foliage: thin(&p.foliage, placed.div_ceil(most.max(1)), pixel), ..p.clone() };
+    if placed <= most { parts.into_owned() } else { parts.par_iter().map(thinned).collect() }
+}
+
+fn coarse_to(asset: &GeneratedAsset, most: usize) -> std::borrow::Cow<'_, [PrototypeMesh]> {
+    let placed = placed_triangles(asset, &asset.prototypes);
+    if placed < most {
         return std::borrow::Cow::Borrowed(&asset.prototypes);
     }
     // A needle has two sides, often of different colours, so at least two triangles.
@@ -118,7 +135,7 @@ pub(crate) fn coarse_parts(asset: &GeneratedAsset) -> std::borrow::Cow<'_, [Prot
         if m.triangle_count() < 200 {
             return m.clone();
         }
-        let mut few = crate::simplify::simplify_chain(m, &[(m.triangle_count() * ENOUGH / placed).max(2 * crate::cards::leaf_components(m).len())]).remove(0);
+        let mut few = crate::simplify::simplify_chain(m, &[(m.triangle_count() * most / placed).max(2 * crate::cards::leaf_components(m).len())]).remove(0);
         // With their round edges leaves lose area. Each grows about its middle until all together have as much as before.
         let pieces = crate::cards::leaf_components(&few);
         let (before, after) = (area(m), pieces.iter().map(|p| p.2).sum::<f32>());
@@ -142,7 +159,7 @@ fn area(m: &MeshData) -> f32 {
 
 /// The same for pictures that show the whole plant and nothing closer. A conifer has a hundred million needles, each a fraction of a pixel.
 fn far_parts<'a>(asset: &GeneratedAsset, parts: &'a [PrototypeMesh]) -> std::borrow::Cow<'a, [PrototypeMesh]> {
-    let placed: usize = asset.graph.organs.proto_id.iter().filter_map(|k| parts.get(k.0 as usize)).map(PrototypeMesh::triangle_count).sum();
+    let placed = placed_triangles(asset, parts);
     if placed <= 2 * ENOUGH {
         return std::borrow::Cow::Borrowed(parts);
     }
