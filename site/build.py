@@ -15,7 +15,8 @@ BLOB = REPO + "/blob/main/"
 URL = "https://rje.github.io/sylva/"
 FAMILIES = {"broadleaf": "Broadleaf trees", "conifer": "Conifers", "palm": "Palms", "fern": "Ferns", "shrub": "Shrubs", "vine": "Vines", "grass": "Grasses",
             "herbaceous": "Flowers and herbs", "succulent": "Succulents", "fungi": "Fungi, moss and lichen", "deadwood": "Deadwood", "rock": "Stones and cliffs", "coral": "Corals"}
-THINGS = {FAMILIES["rock"], FAMILIES["coral"]}
+# Not plants, though they stand among them.
+thing = lambda p: p[3] in (FAMILIES["rock"], FAMILIES["coral"]) or p[0] == "driftwood"
 # Where each plant stands in the opening scene, in metres from the middle: small ones in the centre, larger ones further out.
 GROVE = {"amanita_mushroom": 0, "chanterelle_cluster": .33, "forest_moss_cushion": -.29, "echeveria_rosette": .52, "reindeer_lichen": -.6, "tank_bromeliad": .92, "bilberry": -1.25,
          "lavender": 1.6, "sword_fern": -2.7, "meadow_grass": 2.35, "sunflower": 3.1, "agave": 4.4, "common_reed": -4.6, "monstera": -6.3, "rhododendron": 7.1, "tree_fern": -9.7,
@@ -135,7 +136,7 @@ lines |= more
 grown = re.search(r"^\[growth\]\n(?:.+\n)+", OAK[0].read_text(), re.M)[0]
 wide = re.search(r'^wide = .+$', OAK[0].read_text(), re.M)[0]
 sizes = graph.lit(re.sub(r"  +#.*", "", f"# how big it gets, in metres\n{grown}\n# what the nodes make of it\n[nodes]\n{wide}"))
-words = {"sizes": sizes, "tree": tree, "twig": twig, "lines": data(lines), "first": lines["branches"], "treenodes": str(treenodes), "twignodes": str(twignodes), "nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(sum(1 for p in plants if p[3] not in THINGS)), "things": str(sum(1 for p in plants if p[3] in THINGS)), "rest": str(sum(1 for p in plants if not p[6] and p[3] not in THINGS)), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
+words = {"sizes": sizes, "tree": tree, "twig": twig, "lines": data(lines), "first": lines["branches"], "treenodes": str(treenodes), "twignodes": str(twignodes), "nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(sum(1 for p in plants if not thing(p))), "things": str(sum(1 for p in plants if thing(p))), "rest": str(sum(1 for p in plants if not p[6] and not thing(p))), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
          "grove": data(grove), "rows": data(rows), "plants": data(plants), "plants60": data([p for p in plants if p[6] == 1])}
 for page in ("index.html", "plants.html"):
     (OUT / page).write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], (SITE / page).read_text()))
