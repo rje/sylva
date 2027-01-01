@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exported files | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css?974a128a"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="photo.html">Match a photo</a><a href="leaf.html">Make a leaf</a><a href="bark.html">Make a bark</a><a href="looks.html">Art styles</a><a href="blocks.html">Every block</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html" aria-current=page>Exported files</a><div class="toc"><a href="#1-quick-start">1. Quick start</a><a href="#2-folder-and-flags">2. Folder and flags</a><a href="#3-conventions">3. Conventions</a><a href="#4-which-form-to-load">4. Which form to load</a><a href="#5-manifest-fields">5. Manifest fields</a><a href="#6-usd">6. USD</a><a href="#7-gltf">7. glTF</a><a href="#8-materials">8. Materials</a><a href="#9-stored-light">9. Stored light</a><a href="#10-impostor">10. Impostor</a><a href="#11-ktx2-textures">11. KTX2 textures</a><a href="#12-collision-wind-seasons">12. Collision, wind, seasons</a><a href="#13-what-has-been-tested">13. What has been tested</a><a href="#14-what-the-version-number-promises">14. What the version number promises</a><a href="#15-packs">15. Packs</a></div><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="delivery-contract">Delivery contract</h1>
 <p>What <code>sylva build</code> writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
-Describes <code>schema_version</code> <strong>2.5</strong>.</p>
+Describes <code>schema_version</code> <strong>2.6</strong>.</p>
 <ul>
 <li><strong>Not engine-tested</strong> marks what no engine has confirmed. Section 13 lists all of it.</li>
 <li>"Share" means a number from 0 to 1.</li>
@@ -281,6 +281,11 @@ Describes <code>schema_version</code> <strong>2.5</strong>.</p>
 <td>Leaves out detail levels, impostor and stored shade. Takes 1 to 2 seconds; enough for Unreal with Nanite. Not with <code>--target lod</code></td>
 </tr>
 <tr>
+<td><code>--levels-only</code></td>
+<td></td>
+<td>Keeps only <code>&lt;id&gt;.gltf</code>, its <code>.bin</code>, the pictures that it and the far stand-in use, and the manifest, whose <code>root_usda</code> is null and whose <code>gltf</code> has no <code>full</code></td>
+</tr>
+<tr>
 <td><code>--check</code></td>
 <td></td>
 <td>Runs <code>usdchecker</code> on the result</td>
@@ -449,7 +454,7 @@ one mesh.</p>
 <li>LOD levels in Unreal: <strong>not engine-tested</strong>.</li>
 </ul>
 <h2 id="5-manifest-fields">5. Manifest fields</h2>
-<p><code>manifest.json</code> is one JSON object. Fields marked <strong>2.1</strong>, <strong>2.2</strong>, <strong>2.3</strong>, <strong>2.4</strong> or <strong>2.5</strong> are new in that version. All others exist since 2.0 or earlier.
+<p><code>manifest.json</code> is one JSON object. Fields marked <strong>2.1</strong>, <strong>2.2</strong>, <strong>2.3</strong>, <strong>2.4</strong>, <strong>2.5</strong> or <strong>2.6</strong> are new in that version. All others exist since 2.0 or earlier.
 Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.</p>
 <h3 id="identity">Identity</h3>
 <div class="scroll"><table>
@@ -464,7 +469,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 <tr>
 <td><code>schema_version</code></td>
 <td>string</td>
-<td><code>"2.5"</code></td>
+<td><code>"2.6"</code></td>
 </tr>
 <tr>
 <td><code>species_id</code></td>
@@ -1034,6 +1039,11 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 <td>Capsules: <code>a</code> number[3], <code>b</code> number[3], <code>radius</code> number. Metres, plant space</td>
 </tr>
 <tr>
+<td><code>collision_mesh</code></td>
+<td>string or null</td>
+<td><strong>2.6</strong>. For rocks, logs and ground: the detail level whose own surface is solid, <code>"LOD2"</code>. <code>collision</code> is empty then</td>
+</tr>
+<tr>
 <td><code>deciduous</code></td>
 <td>boolean</td>
 <td>Loses its leaves in winter</td>
@@ -1415,7 +1425,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 </tr>
 </tbody>
 </table></div>
-<p><code>scenes[0].extras.sylva</code> holds <code>manifest</code> (file name), <code>collision</code> and, if there is one, <code>impostor</code>. Both are copies of the
+<p><code>scenes[0].extras.sylva</code> holds <code>manifest</code> (file name), <code>collision</code> and, if there are such, <code>collision_mesh</code> and <code>impostor</code>. Both are copies of the
 manifest fields.</p>
 <h2 id="8-materials">8. Materials</h2>
 <h3 id="textures">Textures</h3>
@@ -1966,8 +1976,10 @@ There is no KTX2 file for <code>bark_height</code>, <code>impostor_normal</code>
 <h2 id="12-collision-wind-seasons">12. Collision, wind, seasons</h2>
 <h3 id="collision">Collision</h3>
 <p><code>collision</code> lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
-whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant.
-In Unreal and Unity the importers turn them into the plant's collision.</p>
+whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant,
+unless <code>collision_mesh</code> is set: rocks, logs and ground (solvers <code>prop</code> and <code>deadwood</code>) have no limbs to follow, so the surface of the detail
+level it names is solid. Use that mesh as a static, not convex, collider. Litter lower than 25 cm has neither.
+In Unreal and Unity the importers turn both into collision. That of <code>collision_mesh</code> has <strong>not been tested in an engine</strong>.</p>
 <h3 id="wind">Wind</h3>
 <p><strong>Tested in Unreal 5.7.4 and Unity 6000.7.1.</strong> Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
 grows on, then the trunk. <code>crates/sylva-render/src/wind.wgsl</code> is the formula; <code>sylva-core/src/wind.rs</code> is the same in Rust.</p>
@@ -2149,9 +2161,9 @@ change of speed does not make them race through plants far from the world's orig
 <ul>
 <li>accept every <code>2.x</code> and refuse other first numbers;</li>
 <li>ignore fields, files and attributes they do not know;</li>
-<li>treat every field marked 2.1 to 2.5 as optional, since older folders lack it.</li>
+<li>treat every field marked 2.1 to 2.6 as optional, since older folders lack it.</li>
 </ul>
-<p>A reader written for 2.0 works with 2.1 to 2.5. Versions below 2.0 have other texture and tint rules: build those plants again.</p>
+<p>A reader written for 2.0 works with 2.1 to 2.6. Versions below 2.0 have other texture and tint rules: build those plants again.</p>
 <p>The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.</p>
 <h2 id="15-packs">15. Packs</h2>
 <p><code>sylva pack &lt;pack.toml or built-in name&gt; --out &lt;dir&gt;</code> writes one folder per plant, each as sections 1 to 14 say, and <code>&lt;dir&gt;/pack.json</code>. <a href="guide.html#packs-many-plants-from-one-file">The guide</a> describes the pack file.
@@ -2275,4 +2287,4 @@ change of speed does not make them race through plants far from the world's orig
 </tr>
 </tbody>
 </table></div>
-<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 1.4.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 1.4.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

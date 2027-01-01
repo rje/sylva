@@ -1950,11 +1950,30 @@ half_ = &quot;0.011 * sin(3.1416 * t ^ 1.4) ^ 0.7 + 0.001&quot;
 blade = { op = &quot;sheet&quot;, line = &quot;@mid&quot;, left = &quot;half_&quot;, right = &quot;half_&quot;, columns = 2, fold = 10 }
 out = { op = &quot;paint&quot;, what = &quot;@blade&quot;, to = &quot;flesh&quot;, colour = &quot;mix(rgb(0.75, 0.6, 0.2), accent, smooth(0.05, 0.4, t))&quot; }
 </code></pre>
-<p><strong>Rock from a solid</strong> (<code>prop</code>). A stone with 14 flat faces, a little lumpy, worn, with moss on what faces up.</p>
-<pre><code class="language-toml">[nodes]
+<p><strong>Rock from a solid</strong> (<code>prop</code>). A stone with 14 flat faces, a little lumpy, worn, with moss on what faces up. This is a whole file: what
+<code>[growth]</code> and <code>[bark]</code> say about a trunk has to be there, but does not show on a stone.</p>
+<pre><code class="language-toml">recipe_version = 6
+id = &quot;mossy_stone&quot;
+display_name = &quot;Mossy Stone&quot;
+family = &quot;prop&quot;
+solver = &quot;prop&quot;
+default_seed = 1
+static = true
+[growth]
+height = 1.0
+crown_radius = 1.0
+trunk_radius = 0.3
+[bark]
+base_color = [0.20, 0.19, 0.17]
+crevice_color = [0.05, 0.045, 0.04]
+upper_color = [0.20, 0.19, 0.17]
+roughness = 0.9
+[nodes]
 block = { op = &quot;solid&quot;, low = [-0.6, -0.1, -0.5], high = [0.6, 0.8, 0.5], cell = 0.02, inside = &quot;hull(x, y - 0.3, z / 0.8, 14) + 0.05 * (noise(4 * x, 4 * y, 4 * z) - 0.5)&quot; }
 stone = { op = &quot;wear&quot;, what = &quot;@block&quot;, steps = 6 }
 moss = &quot;smooth(0.5, 0.8, ny + 0.6 * (noise(5 * x, 5 * y, 5 * z) - 0.5))&quot;
 grain = &quot;noise(60 * x, 60 * y, 60 * z)&quot;
 out = { op = &quot;paint&quot;, what = &quot;@stone&quot;, picture = true, colour = &quot;mix(rgb(0.2, 0.19, 0.17) * (0.7 + 0.6 * grain), rgb(0.04, 0.07, 0.015), moss)&quot;, relief = &quot;0.004 * (grain - 0.5) + 0.01 * moss&quot;, rough = 0.9 }
-</code></pre></article></div><footer><div class="in"><span>Sylva 1.4.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+</code></pre>
+<p>One <code>picture</code> covers the whole stone and is <code>--tex-res</code> wide, so a boulder of 2 m looks soft from half a metre. Linear colours to start from, which are
+darker than they look on a screen: granite <code>0.18, 0.17, 0.16</code>, wet soil <code>0.05, 0.035, 0.022</code>, dry leaf litter <code>0.16, 0.10, 0.055</code>, moss <code>0.04, 0.07, 0.015</code>.</p></article></div><footer><div class="in"><span>Sylva 1.4.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
