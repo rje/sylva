@@ -23,7 +23,8 @@ async function ask(what, words, ...rest) {
 }
 onmessage = async ({ data: m }) => {
   try {
-    if (m.load) return await load(m.load), postMessage({ ready: 1 });
+    if (m.load) return await load(m.load), postMessage({ ready: 1, module });
+    if (m.module) return void (module = m.module);
     if (m.recipe) return postMessage({ recipe: back.decode(await ask('recipe', m.recipe)), id: m.recipe });
     const t = performance.now(), { buffer } = await ask('grow', m.grow, m.seed, m.age, m.season, m.pixels);
     postMessage({ plant: buffer, ms: performance.now() - t, run: m.run }, [buffer]);
