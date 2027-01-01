@@ -170,3 +170,5 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}th,t
 @media(max-width:640px){body{font-size:16px}nav.top{gap:0 16px;font-size:15px}.say{padding-top:78px}.card,.flaws{display:block;columns:1}.card .pic{height:46svh}.list li{grid-template-columns:1fr}
 .wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall.big{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}.wall.big .pic{height:128px}.wall.big button{font-size:14px}.under span{font-size:13px}.zoom .stops{gap:6px}.zoom button{padding:0 11px;font-size:14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+.place{margin:22px 0 8px}.place img{display:block;width:100%;height:auto;border-radius:10px}.place figcaption{color:var(--soft);font-size:16px;margin-top:10px}.parts.things{margin:30px 0 34px}.parts.things img{height:190px}
