@@ -14,8 +14,8 @@ pub fn build_specialized_asset(
     draft: bool,
     texture_res: u32,
 ) -> GeneratedAsset {
-    let t0 = std::time::Instant::now();
-    let (mut graph, mut skeleton_mesh, mut prototypes) = crate::nodes::build(recipe, seed, recipe.age, season, draft);
+    let t0 = sylva_core::clock::Instant::now();
+    let ((mut graph, mut skeleton_mesh, mut prototypes), made) = crate::nodes::build(recipe, seed, recipe.age, season, draft);
     // Preserve specialized articulated rigs (e.g., 48–52 bone palm skeletons!) when already built.
     if graph.skeleton.is_empty() {
         let mut rig = sylva_core::SkeletonRig::default();
@@ -55,7 +55,7 @@ pub fn build_specialized_asset(
     crate::carry::body(&mut skeleton_mesh, &wind, &mut graph);
     let build_ms = t0.elapsed().as_secs_f32() * 1000.0;
 
-    let t_tex = std::time::Instant::now();
+    let t_tex = sylva_core::clock::Instant::now();
     // Respect explicit high-res `--tex-res` exports; keep interactive/bench cached & fast!
     let tex_res = if draft {
         128
@@ -67,7 +67,7 @@ pub fn build_specialized_asset(
         256
     };
     let mut textures = crate::textures::bake_textures(recipe, season, seed, tex_res);
-    crate::nodes::textures(recipe, seed, season, tex_res, &mut textures, &mut skeleton_mesh);
+    crate::nodes::textures(recipe, seed, season, tex_res, &mut textures, &mut skeleton_mesh, made);
     let tex_ms = t_tex.elapsed().as_secs_f32() * 1000.0;
 
     let proxy_mesh = crate::bark_mesh::build_proxy_mesh(&graph, recipe);

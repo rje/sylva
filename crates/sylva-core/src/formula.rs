@@ -497,6 +497,9 @@ impl Field {
     pub fn row<const N: usize>(&self, places: &[Place]) -> Vec<[Vec3; N]> {
         let n = places.len();
         assert!(n <= ROW);
+        if n == 0 {
+            return Vec::new();
+        }
         if let Some(v) = self.only {
             return vec![[v; N]; n];
         }

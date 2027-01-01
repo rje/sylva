@@ -29,7 +29,7 @@ mod restyle;
 mod set;
 mod wrap;
 
-use std::time::Instant;
+use sylva_core::clock::Instant;
 use sylva_core::{
     BuildTimingsMs, GeneratedAsset, PlantGraph, Season, SpeciesRecipe,
 };
@@ -209,7 +209,7 @@ pub fn plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, opts: 
         restyle::paint(&mut asset, recipe);
     }
     if opts.lods && !opts.draft {
-        let t = std::time::Instant::now();
+        let t = sylva_core::clock::Instant::now();
         let sky = sky::measure(&mut asset);
         let impostor = opts.impostor.unwrap_or_else(|| sylva_core::impostor_recommended(recipe, asset.drawn_height()));
         asset.lods = Some(lod::build_lod_set(&asset, Some(recipe), &sky, impostor));
@@ -235,7 +235,7 @@ pub fn skeleton(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -> 
     if recipe.patch.is_some() {
         PlantGraph { species_id: recipe.id.clone(), species_seed: seed, ..Default::default() }
     } else if families::is_specialized(recipe.solver) {
-        nodes::build(recipe, seed, age, season, true).0
+        nodes::build(recipe, seed, age, season, true).0.0
     } else {
         nodes::tree(recipe, seed, age, season, false).0
     }

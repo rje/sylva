@@ -4,6 +4,13 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## Unreleased
+
+- **Stone is made two to four times faster.** The limestone cliff was made in 5.1 seconds and now takes 1.5, the slate outcrop went from 10.1
+  to 4.2, sea stack, arch, hoodoo and stalagmites take less than half as long. The rock was made twice, once for its shape and once more for its
+  picture, and its depth was worked out in every cell, also far inside and far outside. Shapes stay the same to within a few millimetres on a
+  cliff of 75 metres.
+
 ## 1.5.1 (31 December 2026)
 
 **15 more plants**, their sizes from published sources and freely licensed photos (`quality/species/`). First versions:

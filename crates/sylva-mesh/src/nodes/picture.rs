@@ -83,21 +83,21 @@ fn painter<'a>(group: &'a NodeGraph, sort: Sort, path: &mut Vec<&'a str>) -> Opt
 }
 
 /// The wood's picture of its own, laid out over the mesh.
-pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData) -> Res<()> {
-    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, Sort::Wood, seed, season, res, Some(m))? {
+pub(super) fn bake(recipe: &SpeciesRecipe, group: &NodeGraph, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData, made: Made) -> Res<()> {
+    if let Some([albedo, normal, orm, height, _]) = picture(recipe, group, Sort::Wood, seed, season, res, Some(m), made)? {
         (set.bark_albedo, set.bark_normal, set.bark_orm, set.bark_height) = (albedo, normal, orm, height);
     }
     Ok(())
 }
 
 /// Colour, slopes, occlusion with roughness, height, and how much light passes. With a mesh only a picture of its own, without one only a tile.
-pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, sort: Sort, seed: u64, season: Season, res: u32, m: Option<&mut MeshData>) -> Res<Option<[ImageBuf; 5]>> {
+pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, sort: Sort, seed: u64, season: Season, res: u32, m: Option<&mut MeshData>, made: Made) -> Res<Option<[ImageBuf; 5]>> {
     let mut path = Vec::new();
     let Some(inputs) = painter(group, sort, &mut path) else { return Ok(None) };
     let world = World { recipe, draft: false, needs: Mutex::default(), users: Mutex::default() };
     let mut given = root(recipe, recipe.age, season);
     // Inside a group, values that callers hand in do not exist here; the picture is the same for all of them.
-    let scope = Scope { world: &world, group, given: std::mem::take(&mut given), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
+    let scope = Scope { world: &world, group, given: std::mem::take(&mut given), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::new(made.0), pieces: Mutex::default(), known: Mutex::default() };
     let name = path.pop().unwrap_or("paint");
     let own = path.iter().try_fold(group, |g, n| match g.get(*n) { Some(NodeInput::Table(t)) => Ok(t), _ => Err("lost") })?;
     let inner = Scope { world: &world, group: own, given: HashMap::new(), outline: None, seed: scope.seed, deep: 0, stand: Stand::HOME, above: Some(&scope), made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
@@ -126,20 +126,24 @@ pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, sort: Sort, see
         // The mesh has the coarse part of the relief already: what its corners would show of it.
         let (coarse, relief) = (mean_edge(&mesh), b.formula("relief", 0.0)?);
         let there: Vec<f32> = (0..mesh.positions.len()).into_par_iter().map(|i| relief.num(&Place { cell: coarse, ..Default::default() }.at(mesh.positions[i]).facing(mesh.normals[i]))).collect();
-        let found: Vec<Vec<(usize, bool, Spot)>> = tris
-            .par_iter()
-            .map(|(t, border)| {
+        // Many spots at a time, which takes a fraction of the time of one after the other. Most faces have only a few.
+        let some = |tris: &[([u32; 3], bool)]| {
+            let (mut out, mut wait, mut places) = (Vec::new(), Vec::with_capacity(ROW), Vec::with_capacity(ROW));
+            let mut work = |wait: &mut Vec<(usize, bool, f32, f32)>, places: &mut Vec<Place>| {
+                out.extend(wait.drain(..).zip(all.row::<6>(places)).map(|((i, within, cell, less), v)| (i, within, spot(v, cell, less))));
+                places.clear();
+            };
+            for (t, border) in tris {
                 let ids = t.map(|i| i as usize);
                 let px = ids.map(|i| Vec2::new(mesh.uvs[i].x, 1.0 - mesh.uvs[i].y) * n as f32 - 0.5);
                 let area = (px[1] - px[0]).perp_dot(px[2] - px[0]);
                 if area.abs() < 1e-9 {
-                    return vec![];
+                    continue;
                 }
                 let cell = ((mesh.positions[ids[1]] - mesh.positions[ids[0]]).cross(mesh.positions[ids[2]] - mesh.positions[ids[0]]).length() / area.abs()).sqrt();
                 let (lo, hi) = (px[0].min(px[1]).min(px[2]) - 1.0, px[0].max(px[1]).max(px[2]) + 1.0);
                 // A little past the edges, so that no gap shows between patches.
                 let edge: [f32; 3] = std::array::from_fn(|k| px[(k + 1) % 3].distance(px[(k + 2) % 3]) / area.abs());
-                let mut out = Vec::new();
                 for y in lo.y.max(0.0) as usize..=(hi.y as usize).min(n - 1) {
                     for x in lo.x.max(0.0) as usize..=(hi.x as usize).min(n - 1) {
                         let q = Vec2::new(x as f32, y as f32);
@@ -147,14 +151,19 @@ pub(super) fn picture(recipe: &SpeciesRecipe, group: &NodeGraph, sort: Sort, see
                         let within = w.iter().all(|w| *w >= 0.0);
                         if within || (*border && w.iter().zip(edge).all(|(w, e)| *w > -1.5 * e)) {
                             let mix = |v: &[Vec3]| (0..3).map(|k| v[ids[k]] * w[k]).sum::<Vec3>();
-                            let p = Place { cell, ..Default::default() }.at(mix(&mesh.positions)).facing(mix(&mesh.normals).normalize_or(Vec3::Y));
-                            out.push((y * n + x, within, spot(all.all(&p), cell, (0..3).map(|k| there[ids[k]] * w[k]).sum())));
+                            places.push(Place { cell, ..Default::default() }.at(mix(&mesh.positions)).facing(mix(&mesh.normals).normalize_or(Vec3::Y)));
+                            wait.push((y * n + x, within, cell, (0..3).map(|k| there[ids[k]] * w[k]).sum()));
+                            if places.len() == ROW {
+                                work(&mut wait, &mut places);
+                            }
                         }
                     }
                 }
-                out
-            })
-            .collect();
+            }
+            work(&mut wait, &mut places);
+            out
+        };
+        let found: Vec<Vec<(usize, bool, Spot)>> = tris.par_chunks(256).map(some).collect();
         let mut spots = vec![Spot::default(); n * n];
         found.iter().flatten().filter(|s| !s.1).for_each(|s| spots[s.0] = s.2);
         found.iter().flatten().filter(|s| s.1).for_each(|s| spots[s.0] = s.2);

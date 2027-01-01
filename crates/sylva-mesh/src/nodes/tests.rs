@@ -1,5 +1,9 @@
 use super::*;
 
+fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Built {
+    super::build(recipe, seed, age, season, draft).0
+}
+
 fn thing(text: &str) -> Res<Thing> {
     let group: NodeGraph = toml::from_str(text).unwrap();
     let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
@@ -479,7 +483,7 @@ fn climbers_grow_on_a_wall_that_can_go() {
         let text = std::fs::read_to_string(format!("{}/../../recipes/{id}.toml", env!("CARGO_MANIFEST_DIR"))).unwrap();
         let build = |support: &str| {
             let recipe = SpeciesRecipe::from_toml(&text.replace("support = 1", support)).unwrap();
-            super::build(&recipe, 3, 1.0, Season::Spring, false)
+            super::build(&recipe, 3, 1.0, Season::Spring, false).0
         };
         let (with, without) = (build("support = 1"), build("support = 0"));
         let low = |body: &MeshData| body.positions.iter().map(|p| p.z).fold(0.0, f32::min);

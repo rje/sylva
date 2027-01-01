@@ -19,7 +19,7 @@ pub(super) fn solid(b: &Block) -> Res<Thing> {
     let inside = b.formula("inside", 0.0)?;
     let (low, high) = (b.vector("low", Vec3::splat(-1.0))?, b.vector("high", Vec3::ONE)?);
     let cell = b.number("cell", 0.05)?.max(1e-4) * if b.scope.world.draft { 2.5 } else { 1.0 };
-    let s = Solid::fill(low, high, cell, |at| {
+    let s = Solid::fill_near_skin(low, high, cell, |at| {
         let places: Vec<Place> = at.iter().map(|p| Place { cell, ..Default::default() }.at(*p)).collect();
         inside.row::<1>(&places).into_iter().map(|[v]| v.x).collect()
     })?;
@@ -140,15 +140,22 @@ fn of_thing(t: &Thing, cell: f32, band: f32) -> Res<Solid> {
     let m = &skin.m;
     let Some((low, high)) = reach(t) else { return Err("a thing without a surface has no inside".into()) };
     let round = super::probe::Inside::new(t);
-    let mut s = Solid::fill(low - band, high + band, cell, each(|p| if round.count(p) > 0 { band } else { -band }))?;
+    let mut s = Solid::empty(low - band, high + band, cell)?;
     // Near the skin the distance is exact.
     let [nx, ny, nz] = s.size;
-    let mut near = vec![band; s.deep.len()];
-    let tris: Vec<[Vec3; 3]> = m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| m.positions[i as usize])).collect();
+    let mut near = vec![band; nx * ny * nz];
+    let tris: Vec<([Vec3; 3], Vec3)> = m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| m.positions[i as usize])).map(|t| (t, (t[1] - t[0]).cross(t[2] - t[0]).normalize_or_zero())).collect();
     let from = s.low;
-    near.par_chunks_mut(nx * ny).enumerate().for_each(|(z, layer)| {
+    let mut layers = vec![Vec::new(); nz];
+    for (k, ([a, b, c], _)) in tris.iter().enumerate() {
+        let [z0, z1] = [a.z.min(b.z).min(c.z) - band, a.z.max(b.z).max(c.z) + band].map(|z| (z - from.z) / cell);
+        for layer in &mut layers[(z0.floor().max(0.0) as usize).min(nz - 1)..=(z1.ceil().max(0.0) as usize).min(nz - 1)] {
+            layer.push(k as u32);
+        }
+    }
+    near.par_chunks_mut(nx * ny).zip(layers).enumerate().for_each(|(z, (layer, tried))| {
         let pz = from.z + z as f32 * cell;
-        for [a, b, c] in &tris {
+        for ([a, b, c], n) in tried.iter().map(|k| &tris[*k as usize]) {
             let (lo, hi) = (a.min(*b).min(*c) - band, a.max(*b).max(*c) + band);
             if pz < lo.z || pz > hi.z {
                 continue;
@@ -159,13 +166,26 @@ fn of_thing(t: &Thing, cell: f32, band: f32) -> Res<Solid> {
                 for x in x0..=x1.min(nx - 1) {
                     let p = from + Vec3::new(x as f32, y as f32, z as f32) * cell;
                     let d = &mut layer[y * nx + x];
-                    *d = d.min(off(p, *a, *b, *c));
+                    // Never nearer than the plane it lies in.
+                    if (p - *a).dot(*n).abs() < *d {
+                        *d = d.min(off(p, *a, *b, *c));
+                    }
                 }
             }
         }
     });
-    debug_assert_eq!(near.len(), nx * ny * nz);
-    s.deep.iter_mut().zip(near).for_each(|(d, n)| *d = n.copysign(*d));
+    // Between two spots next to each other that are both far from the skin there is no skin, so they are on the same side.
+    s.deep = vec![0.0; near.len()];
+    s.deep.par_chunks_mut(nx).zip(near.par_chunks(nx)).enumerate().for_each(|(k, (row, near))| {
+        let mut side = None;
+        for (x, (d, n)) in row.iter_mut().zip(near).enumerate() {
+            let far = *n >= band;
+            let inside = side.filter(|_| far).unwrap_or_else(|| round.count(from + Vec3::new(x as f32, (k % ny) as f32, (k / ny) as f32) * cell) > 0);
+            side = far.then_some(inside);
+            *d = if inside { *n } else { -*n };
+        }
+    });
+    s.close();
     Ok(s)
 }
 
@@ -219,26 +239,119 @@ fn each(deep: impl Fn(Vec3) -> f32 + Sync) -> impl Fn(&[Vec3]) -> Vec<f32> + Syn
 }
 
 impl Solid {
-    /// A box of cells. Outside of it there is nothing, so that the solid closes.
-    fn fill(low: Vec3, high: Vec3, cell: f32, deep: impl Fn(&[Vec3]) -> Vec<f32> + Sync) -> Res<Self> {
+    /// A box of cells that are still to be filled.
+    fn empty(low: Vec3, high: Vec3, cell: f32) -> Res<Self> {
         let size = ((high - low) / cell).ceil().max(Vec3::ONE).to_array().map(|n| n as usize + 3);
         if size.iter().product::<usize>() > MOST {
             return Err(format!("{} by {} by {} cells are too many; make `cell` larger or the thing smaller", size[0], size[1], size[2]));
         }
-        let mut s = Self { low: low - cell, cell, size, deep: vec![] };
-        s.deep = vec![0.0; size.iter().product()];
-        let empty = Self { low: s.low, cell, size, deep: vec![] };
+        Ok(Self { low: low - cell, cell, size, deep: vec![] })
+    }
+
+    /// A box of cells. Outside of it there is nothing, so that the solid closes.
+    fn fill(low: Vec3, high: Vec3, cell: f32, deep: impl Fn(&[Vec3]) -> Vec<f32> + Sync) -> Res<Self> {
+        let empty = Self::empty(low, high, cell)?;
+        let mut s = Self { deep: vec![0.0; empty.size.iter().product()], ..empty };
+        let empty = Self { deep: vec![], ..s };
         s.deep.par_chunks_mut(ROW).enumerate().for_each(|(k, out)| {
             let at: Vec<Vec3> = (0..out.len()).map(|j| empty.at(k * ROW + j)).collect();
             out.copy_from_slice(&deep(&at));
-            for (j, v) in out.iter_mut().enumerate() {
-                let i = k * ROW + j;
-                let p = [i % size[0], i / size[0] % size[1], i / size[0] / size[1]];
-                if (0..3).any(|k| p[k] == 0 || p[k] + 1 == size[k]) {
-                    *v = v.min(-0.5 * cell);
+        });
+        s.close();
+        Ok(s)
+    }
+
+    /// Nothing at the sides of the box, so that the solid closes.
+    fn close(&mut self) {
+        let ([nx, ny, nz], least) = (self.size, -0.5 * self.cell);
+        self.deep.par_chunks_mut(nx).enumerate().for_each(|(k, row)| {
+            let (y, z) = (k % ny, k / ny);
+            if y == 0 || y + 1 == ny || z == 0 || z + 1 == nz {
+                row.iter_mut().for_each(|v| *v = v.min(least));
+            }
+            row[0] = row[0].min(least);
+            row[nx - 1] = row[nx - 1].min(least);
+        });
+    }
+
+    /// As `fill`, for a formula that can be slow: every fourth spot first, then all spots of the blocks that the skin can run through.
+    /// The other blocks, which are deep inside or far outside, get what lies between their corners.
+    fn fill_near_skin(low: Vec3, high: Vec3, cell: f32, deep: impl Fn(&[Vec3]) -> Vec<f32> + Sync) -> Res<Self> {
+        const STEP: usize = 4;
+        let mut s = Self::empty(low, high, cell)?;
+        let size = s.size;
+        if size.iter().any(|n| *n < 4 * STEP) {
+            return Self::fill(low, high, cell, deep);
+        }
+        // A few rows beyond the box where its size is no multiple of a block.
+        let n = size.map(|n| (n - 1).div_ceil(STEP));
+        let m = n.map(|n| n + 1);
+        let mut rough = Self { low: s.low, cell: cell * STEP as f32, size: m, deep: vec![] };
+        rough.deep = (0..m.iter().product::<usize>().div_ceil(ROW))
+            .into_par_iter()
+            .flat_map_iter(|k| {
+                let at: Vec<Vec3> = (k * ROW..((k + 1) * ROW).min(m.iter().product())).map(|i| rough.at(i)).collect();
+                deep(&at)
+            })
+            .collect();
+        let v = |x: usize, y: usize, z: usize| rough.deep[(z * m[1] + y) * m[0] + x];
+        // Whether the skin can run through a block: near enough, for how fast the depth changes round about. Where it hardly changes it is no
+        // distance, and tells nothing.
+        let may = |b: [usize; 3]| {
+            let (from, to) = (b.map(|k| k.saturating_sub(1)), [0, 1, 2].map(|k| (b[k] + 2).min(n[k])));
+            let (mut fast, mut least, mut most) = (0f32, f32::INFINITY, f32::NEG_INFINITY);
+            for z in from[2]..=to[2] {
+                for y in from[1]..=to[1] {
+                    for x in from[0]..=to[0] {
+                        let d = v(x, y, z);
+                        for (x2, y2, z2) in [(x + 1, y, z), (x, y + 1, z), (x, y, z + 1)] {
+                            if x2 <= to[0] && y2 <= to[1] && z2 <= to[2] {
+                                fast = fast.max((v(x2, y2, z2) - d).abs());
+                            }
+                        }
+                        if (b[0]..b[0] + 2).contains(&x) && (b[1]..b[1] + 2).contains(&y) && (b[2]..b[2] + 2).contains(&z) {
+                            (least, most) = (least.min(d), most.max(d));
+                        }
+                    }
                 }
             }
+            let clear = (1.5 * fast).max(1.5 * rough.cell);
+            fast < 0.1 * rough.cell || !(least > clear || most < -clear)
+        };
+        let blocks: Vec<bool> = (0..n.iter().product::<usize>()).into_par_iter().map(|i| may([i % n[0], i / n[0] % n[1], i / n[0] / n[1]])).collect();
+        let (nx, ny) = (size[0], size[1]);
+        s.deep = vec![0.0; size.iter().product()];
+        let empty = Self { low: s.low, cell, size, deep: vec![] };
+        s.deep.par_chunks_mut(nx * ny).enumerate().for_each(|(z, layer)| {
+            let (mut spots, mut at) = (Vec::with_capacity(ROW), Vec::with_capacity(ROW));
+            let work = |spots: &mut Vec<usize>, at: &mut Vec<Vec3>, layer: &mut [f32]| {
+                if !at.is_empty() {
+                    spots.iter().zip(deep(at)).for_each(|(i, d)| layer[*i] = d);
+                    spots.clear();
+                    at.clear();
+                }
+            };
+            for y in 0..ny {
+                for x in 0..nx {
+                    // A spot on the border of two blocks is worked out if either of them needs it.
+                    let near = |p: usize, k: usize| (p.saturating_sub(1) / STEP).min(n[k] - 1)..=(p / STEP).min(n[k] - 1);
+                    let wanted = near(z, 2).any(|c| near(y, 1).any(|b| near(x, 0).any(|a| blocks[(c * n[1] + b) * n[0] + a])));
+                    let i = y * nx + x;
+                    let p = empty.at(z * nx * ny + i);
+                    if wanted {
+                        spots.push(i);
+                        at.push(p);
+                        if at.len() == ROW {
+                            work(&mut spots, &mut at, layer);
+                        }
+                    } else {
+                        layer[i] = rough.deep_at(p);
+                    }
+                }
+            }
+            work(&mut spots, &mut at, layer);
         });
+        s.close();
         Ok(s)
     }
 
@@ -260,13 +373,13 @@ impl Solid {
     }
 
     /// Spots to fill where two parts touch along an edge only, or the skin would have four faces at one edge there.
-    fn touching(&self, level: f32) -> std::collections::HashSet<usize> {
+    fn touching(&self, level: f32) -> Vec<bool> {
         let [nx, ny, nz] = self.size;
         let step = [1, nx, nx * ny];
-        let mut filled = std::collections::HashSet::new();
+        let mut filled = Vec::new();
         // A filled spot may touch the next one.
         for _ in 0..6 {
-            let inside = |i: usize| self.deep[i] > level || filled.contains(&i);
+            let inside = |i: usize| self.deep[i] > level || filled.get(i) == Some(&true);
             let more: Vec<usize> = (0..nz - 1)
                 .into_par_iter()
                 .flat_map_iter(|z| {
@@ -290,7 +403,8 @@ impl Solid {
             if more.is_empty() {
                 break;
             }
-            filled.extend(more);
+            filled.resize(self.deep.len(), false);
+            more.into_iter().for_each(|i| filled[i] = true);
         }
         filled
     }
@@ -303,7 +417,7 @@ impl Solid {
             let i = (p.z as usize * ny + p.y as usize) * nx + p.x as usize;
             // Right on a corner of the grid the surface would have faces without an area there, which are left out.
             let (v, least) = (self.deep[i] - level, 0.01 * self.cell);
-            if !filled.is_empty() && filled.contains(&i) { least } else if v > 0.0 { v.max(least) } else { v.min(-least) }
+            if filled.get(i) == Some(&true) { least } else if v > 0.0 { v.max(least) } else { v.min(-least) }
         };
         let corner = |k: i32| IVec3::new(k & 1, k >> 1 & 1, k >> 2 & 1);
         let found: Vec<Vec<(usize, Vec3)>> = (0..nz - 1)
@@ -369,5 +483,34 @@ impl Solid {
         }
         skin.smooth();
         skin
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Leaving out what is far from the skin must not show in it, also for a formula that is steep here and flat there.
+    #[test]
+    fn a_solid_filled_near_its_skin_has_the_same_skin() {
+        let lumps = |p: Vec3| 1.0 - p.length() + 0.25 * (9.0 * p.x).sin() * (7.0 * p.y).cos() + 0.1 * (23.0 * p.z).sin();
+        let plates = |p: Vec3| (0.06 - ((p.y * 2.5).fract().abs() - 0.5).abs() * 0.4).min(1.2 - p.x.abs()).min(1.1 - p.z.abs()) * if p.x > 0.0 { 4.0 } else { 1.0 };
+        let shapes: [&(dyn Fn(Vec3) -> f32 + Sync); 2] = [&lumps, &plates];
+        for (k, f) in shapes.into_iter().enumerate() {
+            let asked = std::sync::atomic::AtomicUsize::new(0);
+            let count = |p: Vec3| {
+                asked.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                f(p)
+            };
+            let (low, high) = (Vec3::splat(-1.5), Vec3::new(1.5, 1.6, 1.47));
+            let (all, some) = (Solid::fill(low, high, 0.03, each(f)).unwrap(), Solid::fill_near_skin(low, high, 0.03, each(count)).unwrap());
+            assert_eq!(all.size, some.size);
+            assert!(all.deep.iter().zip(&some.deep).all(|(a, b)| (*a > 0.0) == (*b > 0.0)), "shape {k}: a spot is on the other side");
+            let (a, b) = (all.skin(0.0).m, some.skin(0.0).m);
+            assert_eq!(a.indices.len(), b.indices.len());
+            assert!(a.positions.iter().zip(&b.positions).all(|(a, b)| a.distance(*b) < 1e-4), "shape {k}: the skin moved");
+            let share = asked.into_inner() as f32 / all.deep.len() as f32;
+            assert!(k > 0 || share < 0.8, "{share} of all spots were worked out");
+        }
     }
 }

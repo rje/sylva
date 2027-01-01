@@ -537,7 +537,11 @@ impl Block<'_> {
 
 pub(crate) type Built = (PlantGraph, MeshData, Vec<PrototypeMesh>);
 
-pub(crate) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Built {
+/// What a graph made on the way, by name. Its pictures can ask about it, and making it again would take as long as all the rest.
+#[derive(Default)]
+pub(crate) struct Made(HashMap<String, Arc<Thing>>);
+
+pub(crate) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (Built, Made) {
     make(recipe, seed, age, season, draft).unwrap_or_else(|e| panic!("{}: {e}", recipe.id))
 }
 
@@ -548,9 +552,9 @@ pub fn graph_problem(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season
 }
 
 /// Pictures that the graph painted itself, in place of the recipe's bark.
-pub(crate) fn textures(recipe: &SpeciesRecipe, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData) {
+pub(crate) fn textures(recipe: &SpeciesRecipe, seed: u64, season: Season, res: u32, set: &mut TextureSet, m: &mut MeshData, made: Made) {
     if let Some(group) = &recipe.nodes
-        && let Err(e) = picture::bake(recipe, group, seed, season, res, set, m)
+        && let Err(e) = picture::bake(recipe, group, seed, season, res, set, m, made)
     {
         panic!("{}: {e}", recipe.id);
     }
@@ -559,7 +563,7 @@ pub(crate) fn textures(recipe: &SpeciesRecipe, seed: u64, season: Season, res: u
 /// The tile that the graph paints for the wood, the leaves or the flesh, or a plain one: colour, slopes, occlusion with roughness, height, and how much light passes.
 pub(crate) fn tile(recipe: &SpeciesRecipe, sort: Sort, seed: u64, season: Season, res: u32) -> [sylva_core::ImageBuf; 5] {
     static PLAIN: std::sync::LazyLock<NodeGraph> = std::sync::LazyLock::new(|| toml::from_str(include_str!("plain.toml")).expect("the built-in pictures are a graph"));
-    let paint = |group| picture::picture(recipe, group, sort, seed, season, res, None).unwrap_or_else(|e| panic!("{}: {e}", recipe.id));
+    let paint = |group| picture::picture(recipe, group, sort, seed, season, res, None, Made::default()).unwrap_or_else(|e| panic!("{}: {e}", recipe.id));
     recipe.nodes.as_ref().and_then(paint).or_else(|| paint(&PLAIN)).expect("the built-in graph has all pictures")
 }
 
@@ -577,30 +581,34 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
 }
 
 /// Runs the whole graph.
-fn run(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Arc<Thing>> {
+fn run(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<(Arc<Thing>, Made)> {
     let group = recipe.nodes.as_ref().ok_or("there is no graph")?;
     let world = World { recipe, draft, needs: Mutex::default(), users: Mutex::default() };
     let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), deep: 0, stand: Stand::HOME, above: None, made: Mutex::default(), pieces: Mutex::default(), known: Mutex::default() };
-    scope.thing("out")
+    let out = scope.thing("out")?;
+    let mut made = scope.made.into_inner().unwrap();
+    // No picture asks about the finished plant, and it is the largest of them.
+    made.remove("out");
+    Ok((out, Made(made)))
 }
 
 /// The skeleton of a tree, with its twigs and what else sits on it. Its bark is made later.
 pub(crate) fn tree(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, Vec<PrototypeMesh>) {
-    let out = run(recipe, seed, age, season, draft).unwrap_or_else(|e| panic!("{}: {e}", recipe.id));
+    let (out, _) = run(recipe, seed, age, season, draft).unwrap_or_else(|e| panic!("{}: {e}", recipe.id));
     let (graph, parts) = tree::build(recipe, seed, age, &out);
     (sylva_growth::finish(graph, recipe), parts)
 }
 
-fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Built> {
-    let out = run(recipe, seed, age, season, draft)?;
+fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<(Built, Made)> {
+    let (out, made) = run(recipe, seed, age, season, draft)?;
     let mut plant = Plant::new(recipe, seed, age);
     if !out.limbs.is_empty() {
         limbs::stems(&mut plant, &out);
-        return Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()));
+        return Ok((plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()), made));
     }
     if limbs::has(&out) {
         limbs::put(&mut plant, &out, age);
-        return Ok(plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()));
+        return Ok((plant.finish_on(recipe.growth.trunk_radius, out.sways.as_ref()), made));
     }
     plant.body = out.skin.m.clone();
     if let Some(s) = &out.solid && plant.body.is_empty() {
@@ -631,7 +639,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
         // The body stands like a wall, or lies there like a cushion. What grows on it sways from where it stands.
         plant.graph.limbs = Some(sylva_core::Limbs { body: vec![None; plant.body.positions.len()], organs: vec![(None, 0.0, sylva_core::Hold::Twig); all.len()], ..Default::default() });
     }
-    Ok(plant.finish_on(recipe.growth.trunk_radius, own))
+    Ok((plant.finish_on(recipe.growth.trunk_radius, own), made))
 }
 
 impl Copied {
