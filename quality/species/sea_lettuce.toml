@@ -1,0 +1,118 @@
+species = "Ulva lactuca"
+genus = "Ulva"
+name = "Sea lettuce"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rocks, pools and quiet shores of most seas. A green alga."
+spacing_m = [0.1, 0.5]
+
+[look]
+habit = "A loose tuft of ruffled, see-through green sheets that floats open in water and lies flat on rock at low tide."
+branching = "No stalk: the sheets spread from one small foot."
+bark = "none"
+leaves = "Broad, thin as paper, torn and wavy at the edge, light to dark green."
+flowers_fruit = "No flowers; edges turn pale when they release spores."
+seasons = "All year, most in summer."
+recognise = ["see-through bright green sheets", "ruffled edge", "no stalk or ribs"]
+confused_with = "Gutweed is made of narrow tubes; laver is purple-brown."
+
+[build]
+closest = "none"
+parts = ["thallus"]
+hard = "Thin sheets with an edge longer than the middle fold in a way that is hard to draw."
+
+[[trait]]
+name = "length"
+unit = "m"
+min = 0.05
+max = 0.18
+source = "https://en.wikipedia.org/wiki/Ulva_lactuca"
+quote = "It may reach 18 centimetres (7 in) or more in length, though generally much less, and up to 30 cm (12 in) across. (the lower figure is ours)"
+
+[[trait]]
+name = "width"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Ulva_lactuca"
+quote = "and up to 30 cm (12 in) across. (the lower figure is ours)"
+
+[[trait]]
+name = "thickness"
+unit = "m"
+min = 4e-05
+max = 8.5e-05
+source = "https://florabase.dbca.wa.gov.au/browse/profile/27352"
+quote = "Thallus 40–60 µm thick in upper parts [...] 60–85 µm thick in mid and lower parts"
+
+[[trait]]
+name = "length_florabase"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://florabase.dbca.wa.gov.au/browse/profile/27352"
+quote = "entire or irregularly lobed or divided, to 15 cm long and 1–10 cm across (the lower figure is ours)"
+
+[[trait]]
+name = "width_florabase"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://florabase.dbca.wa.gov.au/browse/profile/27352"
+quote = "entire or irregularly lobed or divided, to 15 cm long and 1–10 cm across"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/7437241"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9668557/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "emilyd47"
+sha256 = "9cd7a40a100ef2206f2bc8c73bfc69a1fe4c59ca74cc9b6e896ee94b05fb7848"
+width = 1024
+height = 768
+note = "A ruffled, glossy tuft on sand in shallow water."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/63153754"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101309979/large.jpg"
+license = "CC0"
+author = "Jean-Paul Boerekamps"
+sha256 = "456bf295820c0f9259b71373c7224633fed70e61dc2e158e73ee522a3d8d7521"
+width = 891
+height = 1024
+note = "Broad lobed sheets spread out in a pool, dark where they overlap."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/121706003"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/205982910/large.jpeg"
+license = "CC BY 4.0"
+author = "Javier Sánchez Álvarez"
+sha256 = "c71464e2796cfad2275a9490ef53bde536d2b4282f6e0d4efa48a5049ec41709"
+width = 768
+height = 1024
+note = "A limp tuft on sand."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/61366195"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/98179233/large.jpg"
+license = "CC BY 4.0"
+author = "Benoit Renaud"
+sha256 = "ea32692b861eafdb58fb4dda983534fe75e66775193d67113a4adff7973a9b9f"
+width = 768
+height = 1024
+note = "Tufts on rock at low tide, bright green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/138308237"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236365705/large.jpeg"
+license = "CC BY 4.0"
+author = "geosesarma"
+sha256 = "bea5dd18831e9f0660ac66c6e3893e5aaa3f2806ebeea85bb79e6c4284a80d1f"
+width = 1024
+height = 768
+note = "A pale see-through sheet under water."

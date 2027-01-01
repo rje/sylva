@@ -1,0 +1,118 @@
+species = "Sedum acre"
+genus = "Sedum"
+name = "Biting stonecrop"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Walls, rocks, gravel and dunes in Europe; roof gardens everywhere."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "A low cushion of crowded short shoots, yellow all over in early summer."
+branching = "Creeping stems root and send up short shoots close together."
+bark = "none"
+leaves = "Fat, blunt little eggs packed round the stem like beads, bright green."
+flowers_fruit = "Five-pointed yellow stars, two to five at each shoot tip."
+seasons = "Evergreen; flowers from late spring to midsummer, then brown star-shaped fruit."
+recognise = ["fat egg-shaped leaves packed round the stem", "bright yellow stars", "low mats on walls and gravel"]
+confused_with = "White stonecrop has longer, sausage-shaped leaves and white flowers."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower"]
+hard = "Tens of thousands of tiny thick leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Sedum_acre"
+quote = "a tufted evergreen perennial that forms mat-like stands some 5 to 12 cm (2 to 5 in) tall."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.002
+max = 0.008
+source = "https://gobotany.nativeplanttrust.org/species/sedum/acre/"
+quote = "Leaf blade length 2–8 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.001
+max = 0.004
+source = "https://gobotany.nativeplanttrust.org/species/sedum/acre/"
+quote = "Leaf blade width 1–4 mm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.005
+max = 0.009
+source = "https://gobotany.nativeplanttrust.org/species/sedum/acre/"
+quote = "Petal length 5–9 mm"
+
+[[trait]]
+name = "flowers"
+unit = "count"
+min = 3
+max = 6
+source = "https://en.wikipedia.org/wiki/Sedum_acre"
+quote = "The starry flowers form a three to six-flowered cyme ."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/103945534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/174102876/large.jpg"
+license = "CC BY 4.0"
+author = "Dmitriy Bochkov"
+sha256 = "334b9f544c1ebe6f0946cf79b8420ae5c59bee3052545c66bca998aaec6fe02e"
+width = 768
+height = 1024
+note = "Yellow-green cushions on gravel."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/180908135"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/315211384/large.jpg"
+license = "CC BY 4.0"
+author = "Dan MacNeal"
+sha256 = "a131b47e3328ef6b6e13c14ace74850bdb768983ef9f9ed494f697db57b5501c"
+width = 1024
+height = 768
+note = "Shoots without flowers, packed with blunt leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/236196382"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/420114581/large.jpeg"
+license = "CC BY 4.0"
+author = "William Harmon"
+sha256 = "73c0bd6080bab16dea9a9797c014194630a4bea90ffe11c65c5f42cf4e7b1ddf"
+width = 1024
+height = 683
+note = "A carpet of yellow flowers beside red stonecrop."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/3903947"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4588478/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Andreas Rockstein"
+sha256 = "6673ded73e9dad632055ce973c5f49985b5cd32eaf887711b5c187953349bda2"
+width = 768
+height = 1024
+note = "Dry star-shaped fruit over green shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/267210008"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/480156150/large.jpg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas"
+sha256 = "09b779bf208e9fa629a86d0f333f9648d94147639c19d70a39bc7bae5264a86d"
+width = 1024
+height = 769
+note = "Single shoots from close by."

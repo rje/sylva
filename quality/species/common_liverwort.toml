@@ -1,0 +1,118 @@
+species = "Marchantia polymorpha"
+genus = "Marchantia"
+name = "Common liverwort"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Wet soil, stream banks, plant pots and paving all over the world."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A flat mat of overlapping green ribbons that forks and creeps over wet ground."
+branching = "Each ribbon forks in two again and again."
+bark = "none"
+leaves = "Ribbons with a dark line along the middle, wavy edges and a fine net of pale dots."
+flowers_fruit = "No flowers. Small cups with green buds; parasols with fingers on thin stalks."
+seasons = "Green all year; parasols from spring to summer."
+recognise = ["flat forked ribbons with a dark middle line", "round cups with toothed rims", "tiny parasols with fingers"]
+confused_with = "Crescent-cup liverwort has half-moon cups; great scented liverwort is larger with clear hexagons."
+
+[build]
+closest = "none"
+parts = ["thallus", "stem"]
+hard = "Two very different parts: a flat mat and upright parasols."
+
+[[trait]]
+name = "thallus_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Marchantia_polymorpha"
+quote = "The thalli grow up to 10cm long with a width of up to 2cm. (the lower figure is ours)"
+
+[[trait]]
+name = "thallus_width"
+unit = "m"
+min = 0.005
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Marchantia_polymorpha"
+quote = "The thalli grow up to 10cm long with a width of up to 2cm. (the lower figure is ours)"
+
+[[trait]]
+name = "thallus_width_nybg"
+unit = "m"
+min = 0.0027
+max = 0.02
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=19481"
+quote = "Thallus 2.7-20 mm wide, often tinged with purple. (the whole genus)"
+
+[[trait]]
+name = "female_lobes"
+unit = "count"
+min = 2
+max = 13
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=19481"
+quote = "receptacle 2- to 13-lobed, with compound pores on dorsal side. (the whole genus)"
+
+[[trait]]
+name = "parasol_height"
+unit = "m"
+min = 0.008
+max = 0.03
+source = "https://milnepublishing.geneseo.edu/botany/chapter/marchantia/"
+quote = "antheridiophores and archegoniophores, both roughly 1 cm in height. (the upper figure is ours, from the photos)"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/391887054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/718106989/large.jpg"
+license = "CC BY 4.0"
+author = "Andrejus Gaidamavičius"
+sha256 = "ddbe223e9858e8097efb188816c8973df94d3afd84c8424fb8d8e086db10fbe7"
+width = 1024
+height = 816
+note = "A mat with dark middle lines, by water."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/64432452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/103588984/large.jpg"
+license = "CC BY 4.0"
+author = "Radek Walkowiak"
+sha256 = "4f75b450a54985365bbb909a1b0086fcd9e33dc0b804651e133db33b39f1c084"
+width = 1024
+height = 813
+note = "Upright lobes with curled edges, pale green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/34275883"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/53920757/large.jpg"
+license = "CC BY 4.0"
+author = "Alex Abair"
+sha256 = "a28f7a1c6bc89f4dd6ba01ac629f8dab57b53f4e06303498b66e2019c10b83d7"
+width = 1024
+height = 768
+note = "Two cups on a dotted surface."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/64662480"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/103989793/large.jpg"
+license = "CC BY 4.0"
+author = "Павлик Лисицын"
+sha256 = "d0f4a3211c39986791eff08bcdaf309f7631a533d9c6dfbedbc224f837bb0201"
+width = 1024
+height = 768
+note = "A field of parasols."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/60685291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/97055487/large.jpeg"
+license = "CC BY 4.0"
+author = "Dr. Nasser Halaweh"
+sha256 = "3b97f8a3f4bdae10be35f920f1e12bfef45cb42fb0c2efe5c94a572b257094a6"
+width = 1024
+height = 768
+note = "A mat with many cups."

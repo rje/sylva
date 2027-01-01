@@ -1,0 +1,118 @@
+species = "Lemna minor"
+genus = "Lemna"
+name = "Common duckweed"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Ponds, ditches and slow water nearly everywhere in the northern hemisphere."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A light green skin of tiny floating leaves on still water."
+branching = "Each plant is two to four leaves joined at one end; new ones split off."
+bark = "none"
+leaves = "Flat ovals a few millimetres long with no veins to be seen; one thread of a root hangs from each."
+flowers_fruit = "Flowers a millimetre wide, hardly ever seen."
+seasons = "Covers ponds from late spring to autumn; sinks as buds for the winter."
+recognise = ["tiny oval leaves that float", "two to four joined together", "one root on each"]
+confused_with = "Great duckweed is larger with several roots; water fern has overlapping scales."
+
+[build]
+closest = "none"
+parts = ["thallus", "root"]
+hard = "Thousands of very small parts for a small patch of water."
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.001
+max = 0.008
+source = "https://en.wikipedia.org/wiki/Lemna_minor"
+quote = "Leaves are oval, 1–8 mm long and 0.6–5 mm broad, light green"
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.0006
+max = 0.005
+source = "https://en.wikipedia.org/wiki/Lemna_minor"
+quote = "Leaves are oval, 1–8 mm long and 0.6–5 mm broad, light green"
+
+[[trait]]
+name = "root_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Lemna_minor"
+quote = "The root is 1–2 cm long."
+
+[[trait]]
+name = "root_length_longest"
+unit = "m"
+min = 0.02
+max = 0.15
+source = "https://gobotany.nativeplanttrust.org/species/lemna/minor/"
+quote = "Root length Up to 150 mm (the lower figure is ours)"
+
+[[trait]]
+name = "veins"
+unit = "count"
+min = 3
+max = 5
+source = "https://en.wikipedia.org/wiki/Lemna_minor"
+quote = "with three (rarely five) veins"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/88392158"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145834264/large.jpeg"
+license = "CC0"
+author = "Philipp"
+sha256 = "a2c34ccd55cb9b5748a3cd5e8d9d54c409fcfb1f2712d251173568c6b2b9dde1"
+width = 1024
+height = 576
+note = "A pond cover with small gaps."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/57044274"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/90957367/large.jpeg"
+license = "CC0"
+author = "Philipp"
+sha256 = "fcc3d643c075955523434d19830f5db9b5f350216e06bf9ee788d6507409a1ed"
+width = 1024
+height = 576
+note = "Single plants of two to four leaves on dark water."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/31863789"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/49914550/large.jpg"
+license = "CC BY 4.0"
+author = "Attila Oláh"
+sha256 = "f41e7ab00825a0522a3f565ef3ffd43f3e3dfa26c6b2f208204f132c3324a455"
+width = 1024
+height = 1024
+note = "Plants against the light, with their root threads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/372656019"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/680980681/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "08fd91ff8f5cc9d1a15835fe7a6e47169fbb047e9b58d5c560c796cd77bebe61"
+width = 1024
+height = 768
+note = "A closed cover with a frog in it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/250465244"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/447954933/large.jpeg"
+license = "CC BY 4.0"
+author = "Kenneth Burdick"
+sha256 = "7efd04e4f49c247a21564289e0a87b35984f167d0c7f4a4b9e1387db7b287c9a"
+width = 748
+height = 1024
+note = "Loose groups between fallen leaves."

@@ -1,0 +1,205 @@
+# Sylva Species Recipe — Cardboard Palm (Zamia furfuracea)
+# Sizes come from the sources in quality/species/cardboard_palm.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "cardboard_palm"
+display_name = "Cardboard Palm (Zamia furfuracea)"
+family = "palm"
+solver = "palm"
+default_seed = 41208
+
+[growth]
+height = 1.0
+crown_radius = 1.0
+trunk_radius = 0.07
+
+[wind]
+sway = 0.03
+rate = 0.7
+gust = 0.25
+
+[bark]
+base_color = [0.2, 0.15, 0.09]
+crevice_color = [0.11, 0.0825, 0.0495]
+upper_color = [0.2, 0.15, 0.09]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.15
+leaf_width = 0.042
+summer_color = [0.075, 0.15, 0.04]
+spring_color = [0.11, 0.2, 0.05]
+autumn_color = [0.075, 0.15, 0.04]
+sss_color = [0.2, 0.34, 0.07]
+roughness = 0.65
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+stem_high = [0.1, 0.24]
+leaves = [17, 28]
+frond_long = [0.75, 1.15]
+leaflet_pairs = [9, 13]
+leaf_length = [0.14, 0.2]
+leaf_width = [0.042, 0.056]
+
+# A cycad: a low stem with a spreading ring of stiff leaves, each with a few pairs of broad, leathery, felted leaflets.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.at]
+op = "points"
+count = "max(3, round(leaves * (0.3 + 0.7 * clamp(age))))"
+at = { k = "i * 2.39996", x = "0.55 * trunk_radius * grown * sqrt(i / n) * sin(k)", y = "stem_high * grown * (1 - 0.35 * i / n)", z = "0.55 * trunk_radius * grown * sqrt(i / n) * cos(k)" }
+
+[nodes.crown]
+op = "copy"
+what = "@frond"
+at = "@at"
+turn = "137.508 * i + rand(-14, 14)"
+roll = "rand(-9, 9)"
+size = "grown * mix(0.78, 1, smooth(3 * i / n)) * rand(0.86, 1.08)"
+with = { old = "(floor(5 * i / n) + 0.5) / 5" }
+variants = 2
+tint = "rand(-0.5, 0.5)"
+
+[nodes.out]
+op = "merge"
+of = ["@stem_", "@feet", "@crown"]
+
+# --- The short, stout stem, covered with the feet of old leaves ------------------------------------------------------------------
+[nodes.stem]
+op = "line"
+start = [0, -0.08, 0]
+length = "stem_high * grown + 0.08"
+steps = 10
+rise = 90
+thick = "trunk_radius * grown * (1.05 - 0.2 * t) * sqrt(max(0.05, 1 - clamp((t - 0.8) / 0.21) ^ 2))"
+
+[nodes.stem_skin]
+op = "sweep"
+line = "@stem"
+sides = 20
+rings = 14
+
+[nodes.stem_]
+op = "paint"
+what = "@stem_skin"
+colour = "base * (0.5 + 0.3 * noise(30 * x, 30 * y, 30 * z))"
+uv = ["2 * a", "3 * v"]
+
+[nodes.feet_at]
+op = "points"
+on = "@stem"
+count = "round(110 * grown * (0.4 + stem_high / 0.2))"
+at = { t = "0.3 + 0.68 * (i + 0.5) / n", a = "0.381966 * i" }
+
+[nodes.feet]
+op = "copy"
+what = "@foot"
+at = "@feet_at"
+frame = "0.9 * sky + 0.8 * rgb(nx, 0, nz)"
+sink = "0.06 * r"
+size = "grown * rand(0.75, 1.2)"
+tint = "rand(-0.8, 0.8)"
+variants = 4
+fuse = true
+
+[nodes.foot.mid]
+op = "line"
+length = 0.045
+steps = 2
+rise = 90
+thick = "0.012 * (1 - 0.35 * t)"
+
+[nodes.foot.body]
+op = "sweep"
+line = "@mid"
+sides = 6
+
+[nodes.foot.out]
+op = "paint"
+what = "@body"
+colour = "base * mix(0.75, 1.7, t > 0.99) * draw(0.75, 1.2)"
+
+# --- A leaf ---------------------------------------------------------------------------------------------------------------------
+[nodes.frond]
+pairs = "round(leaflet_pairs * draw(0.85, 1.12))"
+bare = "draw(0.2, 0.27)"
+flank = "1 - 2 * (i - 2 * floor(i / 2))"
+
+[nodes.frond.axis]
+op = "line"
+length = "frond_long * draw(0.9, 1.1)"
+steps = 20
+rise = "mix(80, 30, old) + draw(-5, 5) - mix(22, 46, old) * t ^ 1.5"
+veer = "draw(-9, 9) * t"
+low = "0.02 + 0.03 * t"
+thick = "0.0072 * (1 - 0.72 * t) * (1 + 0.9 * exp(-22 * t))"
+
+[nodes.frond.stalk]
+op = "sweep"
+line = "@axis"
+sides = 7
+
+[nodes.frond.stalk_]
+op = "paint"
+what = "@stalk"
+colour = "mix(rgb(0.19, 0.14, 0.07), rgb(0.17, 0.2, 0.07), smooth(4 * t))"
+
+[nodes.frond.leaflets_at]
+op = "points"
+on = "@axis"
+count = "2 * pairs"
+at = { t = "bare + (0.985 - bare) * (floor(i / 2) + 0.5 + 0.22 * (flank > 0) + rand(-0.06, 0.06)) / pairs", a = "flank * 0.21" }
+
+[nodes.frond.leaflets]
+op = "copy"
+what = "@leaflet"
+at = "@leaflets_at"
+lean = "mix(14, 54, t ^ 1.5) + rand(-5, 5)"
+spin = "-90 * flank + rand(-14, 14)"
+size = "(0.72 + 0.28 * sin(3.1416 * clamp((t - bare) / (1 - bare)) ^ 0.8)) * rand(0.9, 1.08)"
+variants = 5
+tint = "rand(-0.3, 0.3)"
+
+[nodes.frond.out]
+op = "merge"
+of = ["@stalk_", "@leaflets"]
+
+# A leaflet: thick and stiff, broadest beyond its middle, with a few blunt teeth near the tip.
+[nodes.leaflet]
+half = "leaf_width / 2 * draw(0.92, 1.08)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.14], [0.12, 0.38], [0.35, 0.84], [0.62, 1], [0.84, 0.82], [0.95, 0.5], [1, 0.12]] }
+off = "abs(2 * q - 1)"
+
+[nodes.leaflet.mid]
+op = "line"
+length = "leaf_length * draw(0.94, 1.06)"
+steps = 10
+rise = "90 - draw(4, 24) * t"
+
+[nodes.leaflet.sheet_]
+op = "sheet"
+line = "@mid"
+left = "half * shape * (1 - 0.05 * (t > 0.6) * fract(14 * t))"
+right = "half * shape * (1 - 0.05 * (t > 0.6) * fract(14 * t))"
+columns = 2
+rings = 18
+fold = "draw(4, 15)"
+lift = "0.0035 * off * sin(7 * t + draw(0, 6))"
+back = 0.0009
+
+[nodes.leaflet.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "mix(leaf, rgb(0.2, 0.19, 0.08), side * 0.35) * mix(1.25, 1, smooth(5 * t)) * mix(1, 1.18, smooth((off - 0.8) / 0.2))"
+
+[nodes.bark_picture]
+shared = "fibrous_bark"
+
+# Fine veins side by side, under a dull felt.
+[nodes.leaf_picture]
+shared = "ribbed_leaf"
+matt = 0.5

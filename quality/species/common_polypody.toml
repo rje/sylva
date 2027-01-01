@@ -1,0 +1,118 @@
+species = "Polypodium vulgare"
+genus = "Polypodium"
+name = "Common polypody"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rocks, walls, banks and mossy trunks in Europe and western Asia, in shade."
+spacing_m = [0.2, 0.6]
+
+[look]
+habit = "Single leaves in a loose row or patch, that stand or hang from a creeping stem."
+branching = "A scaly stem creeps along the surface; leaves come from it one by one."
+bark = "none"
+leaves = "A leathery blade cut almost to its middle into ten to eighteen pairs of blunt fingers, all about equally long but near the tip."
+flowers_fruit = "No flowers; round orange spots of spores in two rows under each finger."
+seasons = "Evergreen; new leaves in early summer."
+recognise = ["blade cut into blunt fingers that stay joined at the middle", "round orange spots below", "creeping scaly stem"]
+confused_with = "Hard fern has narrower blades in a rosette; other polypodies differ in details."
+
+[build]
+closest = "hard_fern"
+parts = ["stem", "frond"]
+hard = "The fingers run together along the middle, they are not separate leaflets."
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.1
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Polypodium_vulgare"
+quote = "The fronds, with triangular leaflets, measure 10 to 50 centimetres (3.9 to 19.7 in)"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 10
+max = 18
+source = "https://en.wikipedia.org/wiki/Polypodium_vulgare"
+quote = "divided all the way back to the central stem in 10 to 18 pairs of segments or leaflets"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://www.nzflora.info/factsheet/Taxon/Polypodium-vulgare.html"
+quote = "Laminae 1-pinnatisect, ovate to narrowly elliptic, 55–300 mm long, or rarely 17 mm long, 40–120 mm wide"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.003
+max = 0.011
+source = "https://www.nzflora.info/factsheet/Taxon/Polypodium-vulgare.html"
+quote = "Pinnae in 2–25 pairs, 10–70 mm long, 3–11 mm wide"
+
+[[trait]]
+name = "rhizome_diameter"
+unit = "m"
+min = 0.004
+max = 0.007
+source = "https://www.nzflora.info/factsheet/Taxon/Polypodium-vulgare.html"
+quote = "Rhizomes long-creeping, 4–7 mm diameter, scaly."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/191387076"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/335737528/large.jpeg"
+license = "CC BY 4.0"
+author = "Vasileia Sef"
+sha256 = "008b5d9bfd8f17e32bbf93938e8ab4776a53f5c8f95d070d63e234c17a6b864b"
+width = 768
+height = 1024
+note = "Glossy fronds that spread from a crack in a rock."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/339808646"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/618236892/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade"
+sha256 = "c2bda89b837124293af64156d4cfce04e6fad2bd34f581e6e71940cac275971c"
+width = 1024
+height = 768
+note = "A frond from below with two rows of yellow spots on each finger."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/333587253"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605657170/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "740177c2ac6a22a3bbf24d7dbdf700c65e7f239174563a135272d39819aef328"
+width = 1024
+height = 768
+note = "A patch on a mossy bank."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/408556154"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/751029777/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "6c91b2f2e0f9e3d1d2e3c04cd60d4c20290bf6aea1a0452381a7cd053bc8af9a"
+width = 1024
+height = 768
+note = "Fronds on a dry bank beside rock."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/250858533"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/448738864/large.jpg"
+license = "CC BY 4.0"
+author = "Borja Fierro-Leva"
+sha256 = "de8928d0d06f74d705b35dffb48de02e69ea7e15cb51c8bac1fad0b377755200"
+width = 1024
+height = 768
+note = "Six round yellow heaps of spores on a finger."

@@ -1,0 +1,246 @@
+# Sylva Species Recipe — Eastern Cape Blue Cycad (Encephalartos horridus)
+# Sizes come from the sources in quality/species/eastern_cape_blue_cycad.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "eastern_cape_blue_cycad"
+display_name = "Eastern Cape Blue Cycad (Encephalartos horridus)"
+family = "palm"
+solver = "palm"
+default_seed = 41209
+
+[growth]
+height = 0.9
+crown_radius = 0.95
+trunk_radius = 0.13
+
+[wind]
+sway = 0.02
+rate = 0.7
+gust = 0.2
+
+[bark]
+base_color = [0.19, 0.14, 0.09]
+crevice_color = [0.1045, 0.077, 0.0495]
+upper_color = [0.19, 0.14, 0.09]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.026
+summer_color = [0.27, 0.365, 0.39]
+spring_color = [0.27, 0.365, 0.39]
+autumn_color = [0.24, 0.33, 0.345]
+sss_color = [0.3, 0.42, 0.4]
+roughness = 0.6
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+stem_high = [0.1, 0.26]
+leaves = [30, 48]
+frond_long = [0.65, 0.95]
+leaflet_pairs = [16, 21]
+leaf_length = [0.095, 0.125]
+leaf_width = [0.019, 0.025]
+
+# A cycad: a stem that hardly leaves the ground, and stiff silver-blue leaves that curl back, armed with lobed, twisted leaflets.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.at]
+op = "points"
+count = "max(4, round(leaves * (0.3 + 0.7 * clamp(age))))"
+at = { k = "i * 2.39996", x = "0.6 * trunk_radius * grown * sqrt(i / n) * sin(k)", y = "stem_high * grown * (1 - 0.3 * i / n)", z = "0.6 * trunk_radius * grown * sqrt(i / n) * cos(k)" }
+
+[nodes.crown]
+op = "copy"
+what = "@frond"
+at = "@at"
+turn = "137.508 * i + rand(-12, 12)"
+roll = "rand(-7, 7)"
+size = "grown * mix(0.75, 1, smooth(3 * i / n)) * rand(0.88, 1.06)"
+with = { old = "(floor(6 * i / n) + 0.5) / 6" }
+variants = 2
+tint = "rand(-0.5, 0.5)"
+
+[nodes.out]
+op = "merge"
+of = ["@stem_", "@feet", "@crown"]
+
+# --- The short, stout stem, covered with the feet of old leaves ------------------------------------------------------------------
+[nodes.stem]
+op = "line"
+start = [0, -0.08, 0]
+length = "stem_high * grown + 0.08"
+steps = 10
+rise = 90
+thick = "trunk_radius * grown * (1.05 - 0.2 * t) * sqrt(max(0.05, 1 - clamp((t - 0.8) / 0.21) ^ 2))"
+
+[nodes.stem_skin]
+op = "sweep"
+line = "@stem"
+sides = 20
+rings = 14
+
+[nodes.stem_]
+op = "paint"
+what = "@stem_skin"
+colour = "base * (0.5 + 0.3 * noise(30 * x, 30 * y, 30 * z))"
+uv = ["2 * a", "3 * v"]
+
+[nodes.feet_at]
+op = "points"
+on = "@stem"
+count = "round(110 * grown * (0.4 + stem_high / 0.2))"
+at = { t = "0.3 + 0.68 * (i + 0.5) / n", a = "0.381966 * i" }
+
+[nodes.feet]
+op = "copy"
+what = "@foot"
+at = "@feet_at"
+frame = "0.9 * sky + 0.8 * rgb(nx, 0, nz)"
+sink = "0.06 * r"
+size = "grown * rand(0.75, 1.2)"
+tint = "rand(-0.8, 0.8)"
+variants = 4
+fuse = true
+
+[nodes.foot.mid]
+op = "line"
+length = 0.045
+steps = 2
+rise = 90
+thick = "0.012 * (1 - 0.35 * t)"
+
+[nodes.foot.body]
+op = "sweep"
+line = "@mid"
+sides = 6
+
+[nodes.foot.out]
+op = "paint"
+what = "@body"
+colour = "base * mix(0.75, 1.7, t > 0.99) * draw(0.75, 1.2)"
+
+# --- A leaf ---------------------------------------------------------------------------------------------------------------------
+[nodes.frond]
+pairs = "round(leaflet_pairs * draw(0.9, 1.1))"
+bare = "draw(0.14, 0.2)"
+flank = "1 - 2 * (i - 2 * floor(i / 2))"
+
+[nodes.frond.axis]
+op = "line"
+length = "frond_long * draw(0.9, 1.1)"
+steps = 24
+rise = "mix(85, 33, old ^ 0.9) + draw(-5, 5) - mix(50, 78, old) * t ^ 2.4"
+veer = "draw(-7, 7) * t"
+low = "0.02 + 0.05 * t"
+thick = "0.0095 * (1 - 0.75 * t) * (1 + 0.8 * exp(-20 * t))"
+
+[nodes.frond.stalk]
+op = "sweep"
+line = "@axis"
+sides = 7
+
+[nodes.frond.stalk_]
+op = "paint"
+what = "@stalk"
+colour = "mix(rgb(0.2, 0.1, 0.05), rgb(0.25, 0.29, 0.19), smooth(5 * t))"
+
+[nodes.frond.leaflets_at]
+op = "points"
+on = "@axis"
+count = "2 * pairs"
+at = { t = "bare + (0.99 - bare) * (floor(i / 2) + 0.5 + rand(-0.1, 0.1)) / pairs", a = "flank * 0.19" }
+
+[nodes.frond.leaflets]
+op = "copy"
+what = "@leaflet"
+at = "@leaflets_at"
+lean = "mix(14, 46, t ^ 1.3) + rand(-16, 16)"
+spin = "flank * (-90 + rand(-10, 78))"
+size = "(0.4 + 0.6 * smooth(4 * (t - bare))) * (1 - 0.5 * smooth((t - 0.7) / 0.3)) * rand(0.88, 1.1)"
+with = { lobed = "floor(rand(1.3, 3.8)) * (t > 0.2) * (t < 0.92)", flank_ = "flank", aged = "old > 0.7" }
+variants = 2
+tint = "rand(-0.3, 0.3)"
+
+[nodes.frond.out]
+op = "merge"
+of = ["@stalk_", "@leaflets"]
+
+# A leaflet: a stiff lance that ends in a thorn, with up to three lobes on its lower edge, each with a thorn of its own.
+[nodes.leaflet]
+long = "leaf_length * draw(0.92, 1.08)"
+half = "leaf_width / 2"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.3], [0.1, 0.62], [0.35, 1], [0.6, 0.78], [0.82, 0.36], [0.94, 0.1], [1, 0.01]] }
+
+[nodes.leaflet.mid]
+op = "line"
+length = "long"
+steps = 10
+rise = "90 - draw(6, 30) * t"
+twist = "flank_ * draw(0, 55) * t"
+
+[nodes.leaflet.sheet_]
+op = "sheet"
+line = "@mid"
+left = "half * shape"
+right = "half * shape"
+fold = 9
+columns = 1
+rings = 12
+back = 0.0012
+
+[nodes.leaflet.sheet__]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "mix(leaf * mix(1, rgb(0.75, 0.82, 0.68), aged), rgb(0.25, 0.14, 0.03), smooth((t - 0.9) / 0.1)) * mix(1, 0.85, side)"
+
+[nodes.leaflet.lobes_at]
+op = "points"
+on = "@mid"
+count = "lobed"
+at = { t = "0.3 + 0.19 * i + rand(-0.03, 0.03)", a = "0 - flank_ * 0.25" }
+
+[nodes.leaflet.lobes]
+op = "copy"
+what = "@lobe"
+at = "@lobes_at"
+lean = "rand(24, 42)"
+spin = "flank_ * (90 + rand(-22, 22))"
+size = "rand(0.85, 1.15) * (1 - 0.2 * i)"
+fuse = true
+
+[nodes.leaflet.out]
+op = "merge"
+of = ["@sheet__", "@lobes"]
+
+[nodes.leaflet.lobe.mid]
+op = "line"
+length = "2.3 * half"
+start = [0, "0 - 0.1 * half", 0]
+steps = 5
+rise = "90 - 25 * t"
+
+[nodes.leaflet.lobe.sheet_]
+op = "sheet"
+line = "@mid"
+left = "0.75 * half * (1 - t) ^ 1.25 + 0.0001"
+right = "0.75 * half * (1 - t) ^ 1.25 + 0.0001"
+fold = 7
+back = 0.001
+
+[nodes.leaflet.lobe.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "mix(leaf * mix(1, rgb(0.75, 0.82, 0.68), aged), rgb(0.25, 0.14, 0.03), smooth((t - 0.6) / 0.4))"
+
+[nodes.bark_picture]
+shared = "fibrous_bark"
+
+# A waxy bloom over fine veins side by side.
+[nodes.leaf_picture]
+shared = "ribbed_leaf"
+matt = 0.5

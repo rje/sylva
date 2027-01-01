@@ -1,0 +1,118 @@
+species = "Parthenocissus quinquefolia"
+genus = "Parthenocissus"
+name = "Virginia creeper"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Woods, fences and walls in eastern and central North America; planted on walls elsewhere."
+spacing_m = [1.0, 4.0]
+
+[look]
+habit = "A flat curtain over trunks and walls, one layer of leaves deep, that also creeps over the ground."
+branching = "Slender stems fan out upward and hold on by forked tendrils that end in round sticky pads."
+bark = "Young stems reddish to brown; old ones grey-brown and rough."
+leaves = "Five leaflets from one point, like fingers, each an oval with a long tip and coarse teeth toward it. Dull green, red stalks."
+flowers_fruit = "Small greenish flowers out of sight; blue-black berries on red stalks in autumn."
+seasons = "Bronze-green in spring, green in summer, bright crimson in autumn, bare in winter."
+recognise = ["five toothed leaflets from one point", "crimson in autumn", "sticky pads at the ends of forked tendrils"]
+confused_with = "Poison ivy has three leaflets and no tendrils; Boston ivy has simple three-pointed leaves."
+
+[build]
+closest = "english_ivy"
+parts = ["stem", "leaf", "leaflet", "tendril"]
+hard = "Leaves must hang away from the wall on long stalks and overlap like tiles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20
+max = 30
+source = "https://en.wikipedia.org/wiki/Parthenocissus_quinquefolia"
+quote = "Parthenocissus quinquefolia is a prolific deciduous climber, reaching heights of 20–30 m (70–100 ft) in the wild."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Parthenocissus_quinquefolia"
+quote = "range from 3 to 20 cm (1 to 8 in) (rarely to 30 cm or 12 in ) across"
+
+[[trait]]
+name = "leaflets"
+unit = "count"
+min = 3
+max = 7
+source = "https://en.wikipedia.org/wiki/Parthenocissus_quinquefolia"
+quote = "composed of five leaflets (rarely three leaflets, particularly on younger vines, and sometimes seven)"
+
+[[trait]]
+name = "leaflet_stalk_length"
+unit = "m"
+min = 0
+max = 0.01
+source = "https://gobotany.nativeplanttrust.org/species/parthenocissus/quinquefolia/"
+quote = "fully expanded leaves near base of plant with leaflets on stalks 0-10 mm long"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.005
+max = 0.007
+source = "https://en.wikipedia.org/wiki/Parthenocissus_quinquefolia"
+quote = "small hard purplish-black berries 5 to 7 mm ( 3 ⁄ 16 to 1 ⁄ 4 in) diameter"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/76586313"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125267820/large.jpg"
+license = "CC0"
+author = "Ken Kneidel"
+sha256 = "d6a449de388b6084ed2ac246733bc3f087fea3faed475f8c10237ececc62a1ba"
+width = 768
+height = 1024
+note = "A tree trunk with a ladder of leaves up one side."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/66320256"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/106887786/large.jpeg"
+license = "CC BY 4.0"
+author = "nasua"
+sha256 = "3efc24f0e5b3569188110f4b30a409b16d30f3ca4085194e2833b9a8bfb639ef"
+width = 1024
+height = 683
+note = "Leaves of five toothed leaflets from above, green with pink stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/230608148"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/409483709/large.jpg"
+license = "CC BY 4.0"
+author = "M. Whitson"
+sha256 = "93b5b46f34e14e7a8b2c1d01bdbc9cf3db19670a32fd5f4fdb25f9eef763f86d"
+width = 1024
+height = 1024
+note = "A tendril with seven arms, each ending in a red pad on a wall."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/360799011"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/658400545/large.jpg"
+license = "CC BY 4.0"
+author = "Caroline Kane"
+sha256 = "eee0f54fff67543eb7df00f987c3e2da39f92fe84a271cd06009a6277caaaae3"
+width = 1024
+height = 1024
+note = "Flower buds between dark glossy young leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/201365636"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/355450159/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo"
+sha256 = "8d4b02cbd4dccefcfd6698c641d5cffcca46eef754065c265c73fd06d44e13bd"
+width = 768
+height = 1024
+note = "A dead stem with its rootlets on bark."

@@ -1,0 +1,118 @@
+species = "Encephalartos horridus"
+genus = "Encephalartos"
+name = "Eastern Cape blue cycad"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Dry scrub on stony ground around Gqeberha, South Africa. Endangered in the wild."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "A silver-blue, spiny ring of leaves at the ground that curl back at their tips."
+branching = "No branches; most of the stem is under the ground, and it forms clumps."
+bark = "Brown, covered with the feet of old leaves."
+leaves = "Stiff, blue-grey; leaflets thick and twisted, with two or three lobes that end in thorns."
+flowers_fruit = "Single cones, brown-green; female ones egg-shaped."
+seasons = "Evergreen; new leaves are the bluest and turn greener with age."
+recognise = ["silver-blue leaves", "twisted leaflets with thorn-tipped lobes", "leaves curl back at the tip"]
+confused_with = "Encephalartos trispinosus is greener and less sharply lobed; Encephalartos lehmannii has leaflets without lobes."
+
+[build]
+closest = "sago_palm"
+parts = ["stem", "leaf", "leaflet", "spine"]
+hard = "Leaflets turn out of the plane of the leaf in all directions."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Encephalartos_horridus"
+quote = "a small, low-growing cycad up to 0.9 m (3.0 ft) high and 0.9 m (3.0 ft) wide. (the lower figure is ours)"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.5
+max = 1
+source = "https://en.wikipedia.org/wiki/Encephalartos_horridus"
+quote = "Mature plants have big stems of between 0.5–1 m (20–39 in) in length"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Encephalartos_horridus"
+quote = "and 20–30 cm (8–12 in) in diameter with the majority of the stem growing below ground."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.6
+max = 1
+source = "https://en.wikipedia.org/wiki/Encephalartos_horridus"
+quote = "Leaves are up to 1 m (39 in) long and often sharply recurved towards the tip (the lower figure is ours)"
+
+[[trait]]
+name = "male_cone_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Encephalartos_horridus"
+quote = "up to 40 cm (16 in) long and 12 cm (4.5 in) in diameter (the lower figure is ours)"
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/87179353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/143689050/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dave U"
+sha256 = "f39f81eceeb7d968eec63318e89fcb11383477dadc7c8e1ba4df742c749ef154"
+width = 768
+height = 1024
+note = "Silver-blue leaves beside a rock, tips curled back."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/343597199"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625932301/large.jpg"
+license = "CC BY 4.0"
+author = "Henry de Lange"
+sha256 = "ad00cdf5a318a737c9dbf5291cb3a0708ca253f905dc1e9b15cab1bf4aa37a87"
+width = 1024
+height = 743
+note = "A plant on bare ground, leaves all round."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/335822588"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610148191/large.jpg"
+license = "CC BY 4.0"
+author = "Luc Strydom"
+sha256 = "995cd0785e4c1717806aa4cf87974fc671cccdbd292d7df15d55d55d2eeecac7"
+width = 1024
+height = 683
+note = "A large blue clump among rocks."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Encephalartos_horridus_2021-06-09_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Encephalartos_horridus_2021-06-09_01.jpg/1280px-Encephalartos_horridus_2021-06-09_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "2a8a6d3456f327fd084e9aa8b9868ffd96b1b022b6a1cb64bee7bfdeadc430ce"
+width = 1280
+height = 1707
+note = "Silver leaves that curl back, leaflets with side thorns."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Encephalartos_horridus_kz03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Encephalartos_horridus_kz03.jpg/1280px-Encephalartos_horridus_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "88148d400c85bf510450b1415c26021e718e80ec058f0bd38762f8f1f47c7bef"
+width = 1280
+height = 1707
+note = "A leaf end-on: twisted pale blue leaflets, each with two or three yellow-tipped thorns."

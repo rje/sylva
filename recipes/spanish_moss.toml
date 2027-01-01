@@ -1,0 +1,134 @@
+# Sylva Species Recipe — Spanish Moss (Tillandsia usneoides)
+# Sizes come from the sources in quality/species/spanish_moss.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "spanish_moss"
+display_name = "Spanish Moss (Tillandsia usneoides)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 41211
+
+[growth]
+height = 1.1
+crown_radius = 0.22
+trunk_radius = 0.004
+
+[wind]
+sway = 0.16
+rate = 0.5
+gust = 0.45
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.15, 0.13, 0.1]
+crevice_color = [0.0825, 0.0715, 0.055]
+upper_color = [0.15, 0.13, 0.1]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.04
+leaf_width = 0.001
+summer_color = [0.34, 0.365, 0.285]
+spring_color = [0.34, 0.365, 0.285]
+autumn_color = [0.34, 0.365, 0.285]
+sss_color = [0.5, 0.54, 0.38]
+roughness = 0.85
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.8, 1.5]
+crown_radius = [0.16, 0.28]
+strands = [230, 300]
+leaf_length = [0.036, 0.054]
+
+# A beard to hang on a tree: grey, curling threads with hair-thin leaves, strung one below the other. It has no roots.
+# The point it hangs from is at a height of `height`, so it ends at the ground; move it up to the limb that bears it.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+tassels = "round(draw(6, 10))"
+
+# The strands hang in tassels, each with a length of its own.
+[nodes.at]
+op = "points"
+count = "round(strands * (0.4 + 0.6 * grown))"
+at = { k = "floor(tassels * hash(i, 3))", x = "crown_radius * (1.7 * hash(k, 1) - 0.85) + 0.028 * (rand(-1, 1) + rand(-1, 1))", y = "height - 0.07 * rand(0, 1)", z = "0.45 * crown_radius * (2 * hash(k, 2) - 1) + 0.028 * (rand(-1, 1) + rand(-1, 1))" }
+
+[nodes.out]
+op = "copy"
+what = "@strand"
+at = "@at"
+turn = "rand(0, 360)"
+size = "grown * mix(0.45, 1, hash(k, 5)) * mix(0.5, 1, rand(0, 1) ^ 0.7)"
+variants = 12
+tint = "rand(-0.9, 0.9)"
+
+# --- A strand that hangs: short stems, each from the foot of the last, and two or three curled leaves at each -----------------------
+[nodes.strand]
+long = "height * 0.96"
+wander = "draw(0, 50)"
+
+[nodes.strand.thread]
+op = "line"
+length = "long"
+steps = 90
+shift = "rgb(0.05 * (noise(4 * t, wander) - 0.5) + 0.02 * (noise(22 * t, wander) - 0.5), 0, 0.05 * (noise(4 * t, wander + 9) - 0.5) + 0.02 * (noise(22 * t, wander + 9) - 0.5))"
+rise = -90
+thick = "0.0009 * (1 - 0.4 * t)"
+
+[nodes.strand.thread_skin]
+op = "sweep"
+line = "@thread"
+sides = 3
+
+[nodes.strand.thread_]
+op = "paint"
+what = "@thread_skin"
+to = "leaf"
+colour = "leaf * mix(0.62, 1, t)"
+
+[nodes.strand.curls_at]
+op = "points"
+on = "@thread"
+count = "round(long * 260)"
+at = { t = "(i + rand(0, 1)) / n", a = "0.37 * i + rand(-0.1, 0.1)" }
+
+[nodes.strand.curls]
+op = "copy"
+what = "@curl"
+at = "@curls_at"
+lean = "rand(-30, 48)"
+size = "rand(0.55, 1.15) * mix(1, 0.7, t)"
+spin = "rand(-180, 180)"
+variants = 9
+fuse = true
+
+[nodes.strand.out]
+op = "merge"
+of = ["@thread_", "@curls"]
+
+[nodes.curl.mid]
+op = "line"
+length = "leaf_length * draw(0.85, 1.15)"
+steps = 5
+rise = "80 - draw(60, 190) * t ^ 1.2"
+veer = "draw(-120, 120) * t"
+thick = "0.00085 * (1 - 0.7 * t)"
+
+[nodes.curl.skin]
+op = "sweep"
+line = "@mid"
+sides = 3
+open = true
+
+[nodes.curl.out]
+op = "paint"
+what = "@skin"
+to = "leaf"
+colour = "leaf * mix(0.9, 1.2, t) * draw(0.8, 1.15)"
+
+[nodes.leaf_picture]
+shared = "plain_leaf"
+matt = 0.7

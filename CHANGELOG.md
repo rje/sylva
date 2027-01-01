@@ -4,6 +4,18 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.5.1 (31 December 2026)
+
+**15 more plants**, their sizes from published sources and freely licensed photos (`quality/species/`). First versions:
+
+- **In and by water:** eelgrass, bull kelp, sea lettuce, water lettuce, common duckweed.
+- **Climbers:** Virginia creeper (crimson in autumn), trumpet vine, traveller's joy (silver seed heads through winter).
+- **Ferns and small ground plants:** male fern, common polypody, common liverwort, biting stonecrop.
+- **Cycads:** cardboard palm, Eastern Cape blue cycad.
+- **Spanish moss.** It hangs from a point at its own `height`; move it up to the limb that bears it.
+
+Nothing else has changed above the ground. Under it, a few triangles on the feet of `bladder_wrack` and `royal_fern` faced inward; all 563 are now checked for that.
+
 ## 1.5.0 (31 December 2026)
 
 - **15 natural things besides the plants:** mossy boulder, limestone cliff, sandstone arch, hoodoo, sea stack, basalt columns, slate outcrop, river stones, scree, stalagmites, drystone wall, termite mound, brain coral, staghorn coral and driftwood. Recipes like any other, in the new families `rock` and `coral`. Sizes are typical ones, not measured on real examples. The shared group `stone_skin` gives your own solids the same surface.

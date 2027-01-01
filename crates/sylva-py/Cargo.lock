@@ -736,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-core"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "glam",
  "image",
@@ -748,7 +748,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-growth"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "glam",
  "sylva-core",
@@ -756,7 +756,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-mesh"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "glam",
  "image",
@@ -768,7 +768,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-py"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "anyhow",
  "pyo3",
@@ -781,7 +781,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-species"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "anyhow",
  "rayon",
@@ -791,7 +791,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-usd"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "anyhow",
  "glam",
@@ -1019,7 +1019,7 @@ dependencies = [
 
 [[package]]
 name = "zeroize_derive"
-version = "1.5.0"
+version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
 dependencies = [

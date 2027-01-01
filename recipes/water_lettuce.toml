@@ -1,0 +1,197 @@
+# Sylva Species Recipe — Water Lettuce (Pistia stratiotes)
+# Sizes come from the sources in quality/species/water_lettuce.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "water_lettuce"
+display_name = "Water Lettuce (Pistia stratiotes)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 41204
+
+[growth]
+height = 0.11
+crown_radius = 0.16
+trunk_radius = 0.012
+
+[wind]
+sway = 0.006
+rate = 0.5
+gust = 0.2
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.3, 0.27, 0.17]
+crevice_color = [0.165, 0.1485, 0.0935]
+upper_color = [0.3, 0.27, 0.17]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.07
+summer_color = [0.17, 0.315, 0.1]
+spring_color = [0.17, 0.315, 0.1]
+autumn_color = [0.17, 0.315, 0.1]
+sss_color = [0.4, 0.62, 0.16]
+roughness = 0.75
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+plant_width = [0.16, 0.26]
+root_long = [0.14, 0.26]
+
+# A rosette that floats: velvety, furrowed wedges above the water, a beard of feathery roots below, and young plants on runners.
+# The water lies at a height of 0.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.at]
+op = "points"
+count = "1 + round(draw(1, 3.4) * clamp(2 * age - 0.8))"
+at = { k = "draw(0, 360) + 360 * i / 3.3 + rand(-20, 20)", x = "(i > 0.5) * plant_width * rand(0.72, 0.88) * grown * sin(k / 57.3)", z = "(i > 0.5) * plant_width * rand(0.72, 0.88) * grown * cos(k / 57.3)" }
+
+[nodes.plants]
+op = "copy"
+what = "@rosette_"
+at = "@at"
+turn = "rand(0, 360)"
+size = "grown * mix(1, rand(0.38, 0.62), i > 0.5)"
+
+[nodes.runners]
+op = "line"
+from = "@at"
+way = "rgb(0 - x, 0.02 * sin(3.14 * t), 0 - z)"
+length = "length(x, z)"
+steps = 6
+thick = 0.0014
+
+[nodes.runners_skin]
+op = "sweep"
+line = "@runners"
+sides = 5
+
+[nodes.runners_]
+op = "paint"
+what = "@runners_skin"
+colour = "rgb(0.34, 0.37, 0.16)"
+when = "age > 0.5"
+
+[nodes.out]
+op = "merge"
+of = ["@plants", "@runners_"]
+
+# --- One plant ------------------------------------------------------------------------------------------------------------------
+[nodes.rosette_]
+many = "round(draw(13, 19))"
+
+[nodes.rosette_.seats]
+op = "points"
+count = "many"
+at = { k = "i * 2.39996", x = "0.006 * sin(k)", y = "0.002 + 0.006 * (1 - i / n)", z = "0.006 * cos(k)" }
+
+[nodes.rosette_.wedges]
+op = "copy"
+what = "@wedge"
+at = "@seats"
+turn = "137.508 * i + rand(-9, 9)"
+with = { old = "i / (n - 1)" }
+
+[nodes.rosette_.root_at]
+op = "points"
+count = 34
+at = { k = "i * 2.39996", x = "0.007 * sqrt(i / n) * sin(k)", y = 0, z = "0.007 * sqrt(i / n) * cos(k)" }
+
+[nodes.rosette_.roots]
+op = "copy"
+what = "@root"
+at = "@root_at"
+turn = "137.508 * i"
+size = "rand(0.55, 1.1)"
+variants = 5
+
+[nodes.rosette_.out]
+op = "merge"
+of = ["@wedges", "@roots"]
+
+# A leaf: a wedge with a blunt, notched end, seven ribs below and furrows between them above. Young ones stand, old ones lie.
+[nodes.wedge]
+long = "plant_width * 0.56 * mix(0.3, 1, smooth(2.2 * old)) * draw(0.9, 1.1)"
+half = "long * mix(0.28, 0.37, old) * draw(0.92, 1.08)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.26], [0.2, 0.42], [0.5, 0.74], [0.8, 1], [0.93, 0.97], [1, 0.78]] }
+off = "abs(2 * q - 1)"
+sides_ = "2 * q - 1"
+
+[nodes.wedge.mid]
+op = "line"
+length = "long"
+steps = 10
+rise = "mix(84, 16, old ^ 0.8) + draw(-5, 5) - mix(-16, 22, old) * t"
+
+[nodes.wedge.sheet_]
+op = "sheet"
+line = "@mid"
+left = "half * shape"
+right = "half * shape"
+columns = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.97, 1]
+rings = 18
+pace = "sin(1.5708 * t)"
+fold = "mix(26, 7, old)"
+ahead = "0 - long * (0.13 * off ^ 3 + 0.035 * exp(-40 * off * off)) * smooth((t - 0.6) / 0.4)"
+lift = "half * (0.05 * cos(6.2832 * 2.5 * sides_) * smooth(3 * t) * (1 - 0.5 * t) + 0.07 * t * off * sin(4 * t + 3 * sides_ + draw(0, 6)))"
+
+[nodes.wedge.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "mix(leaf * mix(rgb(0.78, 0.86, 0.72), rgb(1.05, 1.04, 1.05), old) * (1 + 0.13 * cos(6.2832 * 2.5 * sides_)) * mix(1.35, 1, smooth(4 * t)) * draw(0.92, 1.08), rgb(0.36, 0.31, 0.06), (old > 0.85) * max(0, draw(-0.5, 0.7)) * smooth(1.4 * t))"
+
+# A root: a thread with fine side roots all round.
+[nodes.root]
+long = "root_long * draw(0.8, 1.1)"
+
+[nodes.root.thread]
+op = "line"
+length = "long"
+steps = 8
+rise = "-90 + 14 * sin(6.2832 * (1.3 * t + draw(0, 1)))"
+thick = "0.0006 * (1 - 0.7 * t)"
+
+[nodes.root.thread_skin]
+op = "sweep"
+line = "@thread"
+sides = 3
+
+[nodes.root.hairs_at]
+op = "points"
+on = "@thread"
+count = 70
+at = { t = "0.06 + 0.92 * i / n", a = "0.382 * i" }
+
+[nodes.root.hairs]
+op = "line"
+from = "@hairs_at"
+length = "0.011 * rand(0.6, 1.2) * (1 - 0.4 * p)"
+steps = 2
+way = "rgb(nx, -0.5 - 0.4 * t, nz)"
+thick = 0.00022
+
+[nodes.root.hairs_skin]
+op = "sweep"
+line = "@hairs"
+sides = 3
+
+[nodes.root.all]
+op = "merge"
+of = ["@thread_skin", "@hairs_skin"]
+
+[nodes.root.out]
+op = "paint"
+what = "@all"
+colour = "rgb(0.3, 0.25, 0.14) * draw(0.6, 1.1)"
+
+# The picture of a leaf: dull, for its fine felt of hairs.
+[nodes.leaf_picture]
+shared = "plain_leaf"
+matt = 0.6

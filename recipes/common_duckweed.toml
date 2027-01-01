@@ -1,0 +1,133 @@
+# Sylva Species Recipe — Common Duckweed (Lemna minor)
+# Sizes come from the sources in quality/species/common_duckweed.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "common_duckweed"
+display_name = "Common Duckweed (Lemna minor)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 41205
+
+[growth]
+height = 0.006
+crown_radius = 0.15
+trunk_radius = 0.002
+
+[wind]
+sway = 0.003
+rate = 0.4
+gust = 0.2
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.3, 0.34, 0.16]
+crevice_color = [0.165, 0.187, 0.088]
+upper_color = [0.3, 0.34, 0.16]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.004
+leaf_width = 0.0027
+summer_color = [0.165, 0.36, 0.03]
+spring_color = [0.165, 0.36, 0.03]
+autumn_color = [0.165, 0.36, 0.03]
+sss_color = [0.4, 0.7, 0.06]
+roughness = 0.35
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+crown_radius = [0.12, 0.17]
+plants = [4200, 5200]
+frond_long = [3, 4.6]
+
+# A mat of tiny floating leaves, two to four to a plant. Each hangs one thread of a root into the water, which lies at a height of 0.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+far = "crown_radius * grown * sqrt(rand(0, 1))"
+round_ = "rand(0, 6.2832)"
+
+[nodes.at]
+op = "points"
+count = "round(plants * grown ^ 2)"
+apart = 0.0017
+at = { x = "far * sin(round_)", z = "far * cos(round_)" }
+# The mat is torn at its rim and has a few gaps.
+where = "noise(13 * x + 40 * draw(0, 1), 13 * z) - 0.34 - 0.3 * smooth((length(x, z) / crown_radius - 0.6) / 0.4)"
+
+[nodes.out]
+op = "copy"
+what = "@plant"
+at = "@at"
+turn = "rand(0, 360)"
+size = "rand(0.75, 1.15)"
+tint = "rand(-0.8, 0.8)"
+variants = 8
+
+[nodes.plant]
+many = "round(draw(1.6, 4.3))"
+first = "frond_long * 0.001"
+
+[nodes.plant.seats]
+op = "points"
+count = "many"
+
+[nodes.plant.fronds]
+op = "copy"
+what = "@frond"
+at = "@seats"
+turn = "i * 125 + rand(-14, 14)"
+with = { big = "mix(1, 0.5, i / 3.5) * rand(0.9, 1.1)", up_ = "0.0004 * i" }
+fuse = true
+
+[nodes.plant.root]
+op = "line"
+length = "draw(0.008, 0.02)"
+steps = 2
+rise = "-90 + 24 * sin(5 * t + draw(0, 6))"
+thick = 0.00012
+
+[nodes.plant.root_skin]
+op = "sweep"
+line = "@root"
+sides = 3
+
+[nodes.plant.root_]
+op = "paint"
+what = "@root_skin"
+to = "leaf"
+colour = "rgb(0.5, 0.55, 0.35)"
+
+[nodes.plant.out]
+op = "merge"
+of = ["@fronds", "@root_"]
+
+# One leaf: an oval lens, a little domed, paler toward its rim.
+[nodes.plant.frond.mid]
+op = "line"
+start = [0, "0.0006 + up_", "-0.0004"]
+length = "first * big"
+steps = 6
+rise = 3
+
+[nodes.plant.frond.sheet_]
+op = "sheet"
+line = "@mid"
+columns = 1
+rings = 8
+pace = "0.5 - 0.5 * cos(3.1416 * t)"
+left = "first * big * 0.35 * sqrt(max(0, 1 - (2 * t - 1) ^ 2)) + 0.00001"
+right = "first * big * 0.35 * sqrt(max(0, 1 - (2 * t - 1) ^ 2)) + 0.00001"
+lift = "0.06 * first * big * (1 - (2 * q - 1) ^ 2) * sin(3.1416 * t)"
+
+[nodes.plant.frond.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "leaf * mix(0.85, 1.15, clamp(length(2 * t - 1, 2 * q - 1))) * draw(0.9, 1.1)"
+
+[nodes.leaf_picture]
+shared = "plain_leaf"
+matt = 0.25

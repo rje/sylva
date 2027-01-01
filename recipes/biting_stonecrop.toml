@@ -1,0 +1,250 @@
+# Sylva Species Recipe — Biting Stonecrop (Sedum acre)
+# Sizes come from the sources in quality/species/biting_stonecrop.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "biting_stonecrop"
+display_name = "Biting Stonecrop (Sedum acre)"
+family = "succulent"
+solver = "succulent"
+default_seed = 41207
+
+[growth]
+height = 0.07
+crown_radius = 0.14
+trunk_radius = 0.003
+
+[wind]
+sway = 0.002
+rate = 0.8
+gust = 0.2
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.16, 0.14, 0.07]
+crevice_color = [0.088, 0.077, 0.0385]
+upper_color = [0.16, 0.14, 0.07]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.0045
+leaf_width = 0.0032
+summer_color = [0.125, 0.25, 0.035]
+spring_color = [0.125, 0.25, 0.035]
+autumn_color = [0.125, 0.25, 0.035]
+sss_color = [0.35, 0.55, 0.07]
+roughness = 0.4
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.045, 0.085]
+crown_radius = [0.11, 0.18]
+shoots = [400, 540]
+blooming = [0.35, 0.75]
+leaf_length = [0.0038, 0.0052]
+leaf_width = [0.0028, 0.0036]
+
+# A cushion of short shoots, each packed with fat little leaves like a string of beads. Yellow stars cover it in early summer.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+far = "crown_radius * grown * sqrt((i + 0.5) / n)"
+round_ = "2.39996 * i + rand(-0.25, 0.25)"
+out_ = "length(x, z) / (crown_radius * grown)"
+
+[nodes.at]
+op = "points"
+count = "round(shoots * grown ^ 1.6)"
+at = { x = "far * sin(round_)", y = "-0.002", z = "far * cos(round_)" }
+
+[nodes.stand]
+op = "copy"
+what = "@shoot"
+at = "@at"
+turn = "57.3 * atan2(x, z) + rand(-50, 50)"
+lean = "52 * out_ ^ 1.6 + rand(-12, 12)"
+size = "grown ^ 0.5 * mix(1.08, 0.62, out_ ^ 2) * rand(0.78, 1.15)"
+with = { flowering = "(rand(0, 1) < blooming) * summer * (age > 0.6)" }
+tint = "rand(-0.6, 0.6)"
+variants = 7
+
+# What lies under the shoots: dead stems and old leaves.
+[nodes.pad_line]
+op = "curve"
+through = [[0, "0.012 * grown", 0], [0, "0.011 * grown", "0.5 * crown_radius * grown"], [0, "0.004 * grown", "0.86 * crown_radius * grown"], [0, "-0.012", "0.9 * crown_radius * grown"]]
+steps = 8
+
+[nodes.pad]
+op = "revolve"
+line = "@pad_line"
+sides = 28
+radius = "1 + 0.1 * sin(6.2832 * 3 * a) + 0.06 * sin(6.2832 * 7 * a + 1)"
+
+[nodes.pad_]
+op = "paint"
+what = "@pad"
+colour = "rgb(0.07, 0.07, 0.025) * (0.6 + 0.8 * noise(90 * x, 90 * z))"
+
+[nodes.out]
+op = "merge"
+of = ["@pad_", "@stand"]
+
+# --- A shoot -------------------------------------------------------------------------------------------------------------------
+[nodes.shoot]
+tall = "height * draw(0.72, 1.05) * mix(1, 1.25, flowering)"
+beads = "round(tall / 0.0013)"
+
+[nodes.shoot.stem]
+op = "line"
+length = "tall"
+steps = 7
+rise = "84 + 12 * t + 8 * sin(5 * t + draw(0, 6))"
+thick = 0.0011
+
+[nodes.shoot.stem_skin]
+op = "sweep"
+line = "@stem"
+sides = 4
+
+[nodes.shoot.stem_]
+op = "paint"
+what = "@stem_skin"
+colour = "mix(rgb(0.14, 0.11, 0.05), rgb(0.16, 0.24, 0.05), t)"
+
+[nodes.shoot.beads_at]
+op = "points"
+on = "@stem"
+count = "beads"
+at = { t = "0.22 + 0.78 * (i + 0.5) / n", a = "0.382 * i" }
+
+[nodes.shoot.beads_]
+op = "copy"
+what = "@bead"
+at = "@beads_at"
+turn = 180
+lean = "mix(58, 22, smooth((t - 0.6) / 0.4)) + rand(-7, 7) - 90"
+size = "rand(0.85, 1.12) * mix(1, 0.62, smooth((t - 0.72) / 0.28)) * mix(0.8, 1, smooth(3 * t - 0.6))"
+variants = 3
+with = { aged = "floor(3 * (1 - t)) / 3" }
+fuse = true
+
+[nodes.shoot.stars_at]
+op = "points"
+on = "@stem"
+count = "round(draw(2.6, 5.4))"
+at = { t = "1 - 0.04 * i", a = "0.382 * i" }
+when = "flowering"
+
+[nodes.shoot.stars]
+op = "copy"
+what = "@star"
+at = "@stars_at"
+frame = "0.9 * sky + 0.55 * rgb(nx, 0, nz)"
+sink = "-0.0035"
+spin = "rand(0, 72)"
+size = "rand(0.85, 1.1)"
+variants = 2
+fuse = true
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@stem_", "@beads_", "@stars"]
+
+# A leaf: a blunt egg, flat on its upper side.
+[nodes.bead.mid]
+op = "line"
+length = "leaf_length"
+steps = 5
+rise = "90 - 12 * t"
+
+[nodes.bead.body]
+op = "sweep"
+line = "@mid"
+sides = 5
+rings = 5
+section = ["leaf_width / 2 * cos(6.2832 * a) * sqrt(max(0.02, 1 - (1.75 * t - 0.72) ^ 2))", "leaf_width * 0.38 * sin(6.2832 * a) * sqrt(max(0.02, 1 - (1.75 * t - 0.72) ^ 2)) * mix(1, 0.7, sin(6.2832 * a) > 0)"]
+
+[nodes.bead.out]
+op = "paint"
+what = "@body"
+to = "leaf"
+colour = "mix(leaf * mix(0.85, 1.25, t) * draw(0.9, 1.1), rgb(0.26, 0.19, 0.07), 0.6 * max(0, aged - 0.4))"
+
+# A star of five pointed petals, with ten threads.
+[nodes.star.ring_]
+op = "points"
+count = 5
+
+[nodes.star.petals]
+op = "copy"
+what = "@petal"
+at = "@ring_"
+turn = "72 * i + rand(-4, 4)"
+lean = "70 + rand(-6, 6)"
+fuse = true
+
+[nodes.star.threads]
+op = "line"
+count = 10
+length = 0.0042
+steps = 2
+veer = "36 * i + 18"
+rise = "58 + rand(-8, 8)"
+thick = "0.00018 + 0.0003 * (t > 0.9)"
+
+[nodes.star.threads_skin]
+op = "sweep"
+line = "@threads"
+sides = 3
+
+[nodes.star.threads_]
+op = "paint"
+what = "@threads_skin"
+to = "flesh"
+colour = "rgb(0.75, 0.5, 0.02)"
+
+[nodes.star.heart_line]
+op = "curve"
+through = [[0, 0.0026, 0], [0, 0.0016, 0.0009], [0, 0, 0.001]]
+
+[nodes.star.heart]
+op = "revolve"
+line = "@heart_line"
+sides = 5
+
+[nodes.star.heart_]
+op = "paint"
+what = "@heart"
+to = "flesh"
+colour = "rgb(0.5, 0.52, 0.06)"
+
+[nodes.star.out]
+op = "merge"
+of = ["@petals", "@threads_", "@heart_"]
+
+[nodes.petal]
+long = "0.0066 * draw(0.92, 1.08)"
+
+[nodes.petal.mid]
+op = "line"
+length = "long"
+steps = 5
+rise = "95 - 22 * t"
+
+[nodes.petal.sheet_]
+op = "sheet"
+line = "@mid"
+left = "0.0012 * (0.7 + 1.2 * t) * (1 - t ^ 2.2)"
+right = "0.0012 * (0.7 + 1.2 * t) * (1 - t ^ 2.2)"
+fold = 16
+
+[nodes.petal.out]
+op = "paint"
+what = "@sheet_"
+to = "flesh"
+colour = "mix(rgb(0.6, 0.52, 0.03), rgb(0.86, 0.66, 0.012), smooth(2 * t))"
+
+[nodes.leaf_picture]
+shared = "plain_leaf"
+matt = 0.25

@@ -1,0 +1,118 @@
+species = "Nereocystis luetkeana"
+genus = "Nereocystis"
+name = "Bull kelp"
+biome = "temperate"
+layer = "canopy"
+tree = false
+habitat = "Rocky sea floor along the Pacific coast of North America, in cold moving water. A brown alga."
+spacing_m = [0.5, 3.0]
+
+[look]
+habit = "One long bare stalk from the sea floor to a single float at the surface, and from that a mop of ribbons that stream with the water."
+branching = "The stalk never forks; four short forks on the float carry the ribbons."
+bark = "none"
+leaves = "Thirty to sixty-four smooth brown ribbons, thin and wavy at the edge."
+flowers_fruit = "No flowers; dark patches of spores on the ribbons that drop out."
+seasons = "Mostly grows and dies within one year; largest in late summer."
+recognise = ["single round float with all ribbons on it", "long bare stalk, thicker toward the top", "clawed holdfast"]
+confused_with = "Giant kelp has many stalks with a small float at each blade."
+
+[build]
+closest = "giant_kelp"
+parts = ["stem", "leaf", "thallus", "root"]
+hard = "The shape depends on the current. Real stalks are far longer than most scenes need."
+
+[[trait]]
+name = "stipe_length"
+unit = "m"
+min = 10
+max = 36
+source = "https://en.wikipedia.org/wiki/Nereocystis"
+quote = "a cylindrical stipe 10–36 m (33–118 ft) long"
+
+[[trait]]
+name = "blades"
+unit = "count"
+min = 30
+max = 64
+source = "https://en.wikipedia.org/wiki/Nereocystis"
+quote = "from which sprout the numerous (about 30-64) blades."
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 1.5
+max = 4
+source = "https://en.wikipedia.org/wiki/Nereocystis"
+quote = "The blades may be up to 4 m (13 ft) long, and up to 15 cm (5.9 in) wide. (the lower figure is ours)"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Nereocystis"
+quote = "up to 4 m (13 ft) long, and up to 15 cm (5.9 in) wide. (the lower figure is ours)"
+
+[[trait]]
+name = "holdfast_width"
+unit = "m"
+min = 0.15
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Nereocystis"
+quote = "Nereocystis has a holdfast up to about 40 cm (16 in) (the lower figure is ours)"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/397103669"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/728289613/large.jpg"
+license = "CC BY 4.0"
+author = "tunicatedreamz"
+sha256 = "29508a725d9c47d4122cff739969187ae29706f63987b6b94caa15c90522abe0"
+width = 1024
+height = 684
+note = "Stalks under water with ribbons that stream from their tops."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/150549900"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/259621131/large.jpeg"
+license = "CC BY 4.0"
+author = "giantcicada"
+sha256 = "51eb05b2c14ed34e7674133870ba246453f9b8c8fcd7840a889f6c71ef005ca7"
+width = 1024
+height = 683
+note = "Two yellow floats with wide translucent ribbons."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/18319704"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/27993151/large.jpeg"
+license = "CC0"
+author = "Todd Folsom"
+sha256 = "e5f3a7b5fc7848c241be73972791e91ab20bde8d6e141ec62c544c51dc2c68e8"
+width = 1024
+height = 576
+note = "Washed-up stalks that thicken toward the float."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/53807414"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/85593458/large.jpg"
+license = "CC BY 4.0"
+author = "Corvi Zeman"
+sha256 = "1288120c85001b7029a799d33a5bdff9872384a753ed06f45f982436d266cc1b"
+width = 768
+height = 1024
+note = "A plant on the shore, wavy brown ribbons."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/206319892"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/364901866/large.jpg"
+license = "CC0"
+author = "Emma Hu"
+sha256 = "9fed4bcc0bc1131ea1ae4fc479446a555a2f3f0da142babe90e4629ed6a586d7"
+width = 768
+height = 1024
+note = "A young plant held up: holdfast, stalk, small float and one split blade."

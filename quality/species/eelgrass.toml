@@ -1,0 +1,118 @@
+species = "Zostera marina"
+genus = "Zostera"
+name = "Eelgrass"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Meadows on sand and mud in shallow, sheltered sea of the northern hemisphere."
+spacing_m = [0.03, 0.15]
+
+[look]
+habit = "Ribbons that stand and sway together in the water and lie flat when the tide is out."
+branching = "A stem creeps in the sand and sends up a shoot at each joint."
+bark = "none"
+leaves = "Three to seven long flat ribbons with round tips to a shoot, in a pale sheath at the foot."
+flowers_fruit = "Tiny green flowers in a slit of the leaf sheath."
+seasons = "Most leaves in summer; many are shed in autumn."
+recognise = ["long green ribbons with round tips", "dense meadows on sand under water", "pale sheaths at the foot"]
+confused_with = "Dwarf eelgrass has leaves only 1 to 2 mm wide; seaweeds have no roots or sheaths."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf"]
+hard = "It is shaped by the water: all ribbons bend the same way."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "https://www.marlin.ac.uk/species/detail/1282"
+quote = "Leaves usually 20-50 cm but up to 2 m in length, 4-10 mm wide, with 5-11 veins and rounded leaf tips"
+
+[[trait]]
+name = "leaf_length_go_botany"
+unit = "m"
+min = 0.3
+max = 1.1
+source = "https://gobotany.nativeplanttrust.org/species/zostera/marina/"
+quote = "Leaf blade length 300–1100 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.012
+source = "https://gobotany.nativeplanttrust.org/species/zostera/marina/"
+quote = "Leaf blade width 2–12 mm"
+
+[[trait]]
+name = "leaf_veins"
+unit = "count"
+min = 5
+max = 11
+source = "https://gobotany.nativeplanttrust.org/species/zostera/marina/"
+quote = "Underwater leaf blade veins 5–11"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://gobotany.nativeplanttrust.org/species/zostera/marina/"
+quote = "Inflorescence length 20–80 mm"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/411724267"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/757469750/large.jpg"
+license = "CC BY 4.0"
+author = "Libby Keatley"
+sha256 = "038f102aec234440926a28a2b984836cee6770bedb8cf6e56e155e3797d2d484"
+width = 1024
+height = 768
+note = "Tufts on sand under water, overgrown with red algae."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/36894534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58397247/large.jpeg"
+license = "CC0"
+author = "Alex Heyman"
+sha256 = "bab6ea9ef0ea513ff13578f7261d8cc3d9c53edc5190bbaec79b26351a7353e0"
+width = 768
+height = 1024
+note = "Ribbons over a hand, flat with fine lines."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/130042867"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/221089458/large.jpg"
+license = "CC BY 4.0"
+author = "Георгий Виноградов (Georgy Vinogradov)"
+sha256 = "51b170d541ff76375dbcfa3428b6471f06d4f23ee2e08fcc0ffefb7f1f643995"
+width = 930
+height = 616
+note = "Plants laid flat on wet sand at low tide, all one way."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/93516445"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/155005043/large.jpeg"
+license = "CC0"
+author = "Tomas Pocius"
+sha256 = "e015686f138ffebde38de0a6b585cb1712a74efb29a16ff34acf456410ab1b9c"
+width = 768
+height = 1024
+note = "A washed-up plant with its creeping stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/88844373"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/146639507/large.jpeg"
+license = "CC BY 4.0"
+author = "Duarte Frade"
+sha256 = "15475909a9e3b242d5c23a29c761eb2cf71502d92153c8f32a2d666b853f34a7"
+width = 1024
+height = 768
+note = "Two single leaves on a hand."

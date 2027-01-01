@@ -1,0 +1,138 @@
+# Sylva Species Recipe — Eelgrass (Zostera marina)
+# Sizes come from the sources in quality/species/eelgrass.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "eelgrass"
+display_name = "Eelgrass (Zostera marina)"
+family = "grass"
+solver = "grass"
+default_seed = 41201
+
+[growth]
+height = 0.75
+crown_radius = 0.38
+trunk_radius = 0.004
+
+[wind]
+sway = 0.12
+rate = 0.16
+gust = 0.35
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.3, 0.27, 0.13]
+crevice_color = [0.165, 0.1485, 0.0715]
+upper_color = [0.3, 0.27, 0.13]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.7
+leaf_width = 0.0075
+summer_color = [0.05, 0.115, 0.022]
+spring_color = [0.05, 0.115, 0.022]
+autumn_color = [0.05, 0.115, 0.022]
+sss_color = [0.3, 0.5, 0.06]
+roughness = 0.3
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.5, 0.95]
+shoots = [48, 80]
+blade_width = [0.0055, 0.0095]
+
+# A patch of shoots on a sandy bottom. Each is a bundle of ribbons that the water carries all the same way.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+current = "draw(0, 360)"
+far = "crown_radius * 0.75 * sqrt(rand(0, 1))"
+round_ = "rand(0, 6.2832)"
+
+[nodes.at]
+op = "points"
+count = "round(shoots * grown)"
+apart = 0.018
+at = { x = "far * sin(round_)", z = "far * cos(round_)" }
+
+[nodes.out]
+op = "copy"
+what = "@shoot"
+at = "@at"
+turn = "current + rand(-38, 38)"
+size = "grown * rand(0.62, 1.08)"
+tint = "rand(-0.6, 0.6)"
+variants = 7
+
+# --- A shoot: a pale sheath and three to seven ribbons ------------------------------------------------------------------------
+[nodes.shoot]
+blades = "round(draw(2.6, 6.4))"
+long = "height * 1.25"
+
+[nodes.shoot.stem]
+op = "line"
+start = [0, -0.02, 0]
+length = "0.13 * long + 0.02"
+steps = 4
+rise = "90 - 9 * t"
+thick = "0.0032 * (1 - 0.3 * t)"
+
+[nodes.shoot.stem_skin]
+op = "sweep"
+line = "@stem"
+sides = 6
+
+[nodes.shoot.stem_]
+op = "paint"
+what = "@stem_skin"
+colour = "mix(rgb(0.42, 0.4, 0.24), rgb(0.12, 0.19, 0.045), smooth(1.3 * t))"
+
+[nodes.shoot.top]
+op = "points"
+on = "@stem"
+count = "blades"
+at = { t = "0.97 - 0.1 * i" }
+
+[nodes.shoot.ribbons]
+op = "copy"
+what = "@ribbon"
+at = "@top"
+frame = "sky"
+with = { young = "1 - i / max(1, n - 1)", way_ = "1 - 2 * (i - 2 * floor(i / 2))" }
+fuse = true
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@stem_", "@ribbons"]
+
+[nodes.shoot.ribbon]
+reach = "long * 0.87 * mix(1, 0.6, abs(young - 0.35)) * draw(0.8, 1.12)"
+half = "0.5 * blade_width * mix(1, 0.8, young)"
+old_ = "(1 - young) * draw(0.2, 1)"
+
+[nodes.shoot.ribbon.mid]
+op = "line"
+length = "reach"
+steps = 18
+rise = "88 - draw(28, 62) * t ^ 1.3 - 9 * sin(6.2832 * (1.2 * t + draw(0, 1)))"
+veer = "draw(-14, 14) + 16 * sin(6.2832 * (0.8 * t + draw(0, 1)))"
+twist = "draw(-25, 25) + draw(-95, 95) * t"
+
+[nodes.shoot.ribbon.sheet_]
+op = "sheet"
+line = "@mid"
+left = "half * min(1, 0.55 + 3 * t) * sqrt(1 - clamp((t - 0.985) / 0.0151) ^ 2)"
+right = "half * min(1, 0.55 + 3 * t) * sqrt(1 - clamp((t - 0.985) / 0.0151) ^ 2)"
+fold = 6
+
+[nodes.shoot.ribbon.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "mix(mix(rgb(0.24, 0.27, 0.11), leaf, smooth(5 * t)) * mix(1, 1.3, young), rgb(0.1, 0.075, 0.03), old_ * smooth((t - 0.55) / 0.4))"
+
+# The picture of a leaf: veins side by side from foot to tip.
+[nodes.leaf_picture]
+shared = "ribbed_leaf"
+matt = 0.2

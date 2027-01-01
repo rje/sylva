@@ -1,0 +1,118 @@
+species = "Tillandsia usneoides"
+genus = "Tillandsia"
+name = "Spanish moss"
+biome = "tropical"
+layer = "canopy"
+tree = false
+habitat = "Hangs on oaks, cypresses and cliffs from the south-eastern United States to Argentina. A bromeliad, not a moss."
+spacing_m = [0.3, 1.5]
+
+[look]
+habit = "Long grey beards that hang from limbs, thick above and ragged below."
+branching = "A chain of hair-thin stems, each from the foot of the last, with curled leaves at every joint."
+bark = "none"
+leaves = "Thread-like, curled, covered with grey scales; green when wet."
+flowers_fruit = "Tiny yellow-green flowers with three petals, hardly seen."
+seasons = "The same all year; greener after rain."
+recognise = ["silver-grey beards that hang from trees", "curled threads strung like a chain", "no roots"]
+confused_with = "Beard lichens have side threads at right angles and no scales or flowers."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf"]
+hard = "Thousands of curled threads must read as a soft beard from afar. It needs something to hang on."
+
+[[trait]]
+name = "length"
+unit = "m"
+min = 0.25
+max = 8
+source = "https://en.wikipedia.org/wiki/Spanish_moss"
+quote = "The gray-green garlands have occasionally been found hanging down as much as 8 m (26 ft) . (the lower figure: NC State, height 10 in.)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Spanish_moss"
+quote = "heavily scaled leaves 2–6 cm (0.8–2.4 inches) long and 1 mm (0.04 inches) broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0008
+max = 0.0012
+source = "https://en.wikipedia.org/wiki/Spanish_moss"
+quote = "2–6 cm (0.8–2.4 inches) long and 1 mm (0.04 inches) broad (range is ours)"
+
+[[trait]]
+name = "internode_length"
+unit = "m"
+min = 0.02
+max = 0.0635
+source = "https://plants.ces.ncsu.edu/plants/tillandsia-usneoides/"
+quote = "The stem is wiry, flexuous, with widely spaced internodes to 2.5 inches. (the lower figure is ours)"
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 2
+max = 3
+source = "https://plants.ces.ncsu.edu/plants/tillandsia-usneoides/"
+quote = "Flower Petals: 2-3 rays/petals"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/109660606"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/184861733/large.jpeg"
+license = "CC0"
+author = "Juno Deffendall"
+sha256 = "8cabf3b58f0d2aa2a8f4fb3bfe89ead6fc1510edb77916b8d0159cc3d4d4a30f"
+width = 1024
+height = 768
+note = "Thick grey beards on dead limbs against the sky."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/94847536"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/157386112/large.jpg"
+license = "CC BY 4.0"
+author = "Line Juul Nielsen"
+sha256 = "bb15c19ce9b7188a49b2fbd69936afa7264d48ca7ffda555cdbc1958431f15c4"
+width = 768
+height = 1024
+note = "A tangle of grey curled threads with one yellow-green flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34689956"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54626479/large.jpeg"
+license = "CC0"
+author = "Simon Tonge"
+sha256 = "18f262bb964af763dc343745fea7666904a857a5244d7c6a35e75c6ef947a49c"
+width = 1024
+height = 768
+note = "An oak with curtains of moss under its crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/143912570"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246896849/large.jpeg"
+license = "CC0"
+author = "sunny tyson"
+sha256 = "63280610aebd38d9cac284d163eb225af0ea3566a92c5330697377a2eed115f4"
+width = 1024
+height = 768
+note = "Beards on twisting oak limbs against the light."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/74346137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/121498977/large.jpg"
+license = "CC BY 4.0"
+author = "Alex Abair"
+sha256 = "2491970810f4adcf8078b86ade98659b8817e0033960434173f5aa0d25decb7b"
+width = 768
+height = 1024
+note = "A node with four thread leaves and three green flowers."

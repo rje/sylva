@@ -1,0 +1,126 @@
+species = "Campsis radicans"
+genus = "Campsis"
+name = "Trumpet vine"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Woods, fences and roadsides of the south-eastern United States; a garden climber elsewhere."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A heavy, leafy mass on a trunk, post or fence, with arching shoots that stand out far and end in flowers."
+branching = "Stems climb by rows of short roots; side shoots come in opposite pairs and arch outward."
+bark = "Pale brown, peeling in strips."
+leaves = "Opposite, a stalk with seven to thirteen toothed, pointed leaflets in pairs and one at the end."
+flowers_fruit = "Bunches of waxy orange to red trumpets with five round lobes; then long pods."
+seasons = "Bare until late spring, flowers all summer, yellow in autumn."
+recognise = ["bunches of orange-red trumpets at the shoot tips", "leaves of seven to thirteen toothed leaflets", "thick woody stems"]
+confused_with = "Wisteria has smooth-edged leaflets and hanging flower chains."
+
+[build]
+closest = "honeysuckle"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "The flowers decide how it looks from afar, so their number and the way they face matter."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5
+max = 10
+source = "https://en.wikipedia.org/wiki/Campsis_radicans"
+quote = "Growing to 10 metres (33 feet) , it is a vigorous, deciduous woody vine (the lower figure is ours)"
+
+[[trait]]
+name = "leaflets"
+unit = "count"
+min = 7
+max = 13
+source = "https://en.wikipedia.org/wiki/Campsis_radicans"
+quote = "Leaves are up to 18 centimetres (7 inches) long with 7 to 13 leaflets"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.18
+source = "https://en.wikipedia.org/wiki/Campsis_radicans"
+quote = "Leaves are up to 18 centimetres (7 inches) long (the lower figure is ours)"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Campsis_radicans"
+quote = "leaflets that are each about 8 centimetres (3 inches) long and 4 centimetres (1.5 inches) wide (the lower figure is ours)"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.06
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Campsis_radicans"
+quote = "Each flower is up to 9 centimetres (3.5 inches) long and trumpet shaped. (the lower figure is ours)"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.12
+max = 0.16
+source = "https://en.wikipedia.org/wiki/Campsis_radicans"
+quote = "a long seed capsule about 15 centimetres (6 inches) long appears (range is ours)"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/130718019"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/222343512/large.jpg"
+license = "CC0"
+author = "Mike D."
+sha256 = "e0298bc341013c51e595d05a4f50d33dca87a78e0e0f28949d8a19e143c782cf"
+width = 768
+height = 1024
+note = "A free-standing mass of leaves with red trumpets on shoots that stand out."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/54174342"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/86186288/large.jpg"
+license = "CC BY 4.0"
+author = "Tyler Bishop"
+sha256 = "a81140f99cbbda017bd41a58480b667f62bee8f2d7693d4220808bda729d0c4b"
+width = 1024
+height = 768
+note = "Compound leaves with toothed leaflets, round red buds."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/58854013"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93990135/large.jpg"
+license = "CC BY 4.0"
+author = "Brand R"
+sha256 = "2f3a7cbe6a1e04ac68a765f76c9b2864d77f9cc185950613a7e1fc0a11331b47"
+width = 768
+height = 1024
+note = "Wet glossy leaves with a bunch of orange trumpets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/225617727"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/400033129/large.jpeg"
+license = "CC BY 4.0"
+author = "Benjamin Burgunder"
+sha256 = "806ab8a1349154deaa65958689eadb46e3fdba0cb0deeaa89ae96b225c0b6699"
+width = 771
+height = 1024
+note = "Eight red trumpets from the front, five round lobes each."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/13350771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/19567445/large.jpg"
+license = "CC BY 4.0"
+author = "David Hebert"
+sha256 = "d22d0df6689175a1f8f5586f2e809a095898e702d5df891613f271f60a7a44d1"
+width = 1024
+height = 576
+note = "Orange trumpets from the side, in a cluster."

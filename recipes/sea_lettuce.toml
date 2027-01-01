@@ -1,0 +1,100 @@
+# Sylva Species Recipe — Sea Lettuce (Ulva lactuca)
+# Sizes come from the sources in quality/species/sea_lettuce.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "sea_lettuce"
+display_name = "Sea Lettuce (Ulva lactuca)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 41203
+
+[growth]
+height = 0.16
+crown_radius = 0.17
+trunk_radius = 0.01
+
+[wind]
+sway = 0.03
+rate = 0.25
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.09, 0.12, 0.03]
+crevice_color = [0.0495, 0.066, 0.0165]
+upper_color = [0.09, 0.12, 0.03]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.15
+leaf_width = 0.14
+summer_color = [0.085, 0.2, 0.026]
+spring_color = [0.085, 0.2, 0.026]
+autumn_color = [0.085, 0.2, 0.026]
+sss_color = [0.36, 0.62, 0.08]
+roughness = 0.22
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+sheets = [9, 15]
+sheet_long = [0.11, 0.19]
+
+# A tuft of thin, ruffled sheets on one small foot.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+
+[nodes.at]
+op = "points"
+count = "round(sheets * (0.5 + 0.5 * grown))"
+at = { x = "rand(-0.012, 0.012)", y = "-0.002", z = "rand(-0.012, 0.012)" }
+
+[nodes.out]
+op = "copy"
+what = "@lappet"
+at = "@at"
+turn = "137.508 * i + rand(-25, 25)"
+size = "grown * mix(1.05, 0.6, i / n) * rand(0.85, 1.12)"
+with = { open_ = "mix(62, 12, i / n) + rand(-8, 8)" }
+tint = "rand(-0.5, 0.5)"
+
+# One sheet: narrow at the foot, soon as wide as it is long, with an edge that is too long for it and so folds into ruffles.
+[nodes.lappet]
+long = "sheet_long * draw(0.8, 1.15)"
+half = "long * draw(0.38, 0.58)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.07], [0.1, 0.35], [0.3, 0.85], [0.55, 1], [0.8, 0.86], [0.94, 0.5], [1, 0.1]] }
+off = "abs(2 * q - 1)"
+rim = "max(off ^ 2, smooth((t - 0.45) / 0.55) ^ 2) * min(1, 3 * t)"
+# How far round the edge a place is, from the foot over the tip to the foot.
+round_ = "atan2(2 * q - 1, 1.15 - t)"
+ruffle = "sin(5 * round_ + 2.4 * off + draw(0, 6))"
+fine = "sin(13 * round_ + 2.5 * sin(3 * round_ + draw(0, 6)))"
+
+[nodes.lappet.mid]
+op = "line"
+length = "long"
+steps = 12
+rise = "90 - open_ - draw(5, 45) * t + 18 * sin(6.2832 * (t + draw(0, 1)))"
+
+[nodes.lappet.sheet_]
+op = "sheet"
+line = "@mid"
+left = "half * shape * (0.88 + 0.5 * (noise(3.5 * t, draw(0, 50)) - 0.4))"
+right = "half * shape * (0.88 + 0.5 * (noise(3.5 * t, draw(0, 50)) - 0.4))"
+columns = 12
+rings = 36
+fold = "draw(4, 26)"
+lift = "long * (0.13 * rim * ruffle + 0.055 * rim * rim * fine)"
+ahead = "long * 0.12 * rim * (noise(3 * q, draw(0, 50)) - 0.5)"
+
+[nodes.lappet.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "leaf * mix(0.7, 1.15, smooth(1.6 * t)) * (0.84 + 0.32 * noise(5 * t, 4 * q)) * mix(rgb(1, 1, 1), rgb(1.35, 1.12, 1), rim * off)"
+
+[nodes.leaf_picture]
+shared = "plain_leaf"
+matt = 0.12

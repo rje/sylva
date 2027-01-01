@@ -1,0 +1,126 @@
+species = "Zamia furfuracea"
+genus = "Zamia"
+name = "Cardboard palm"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Coastal scrub of Veracruz, Mexico; planted in warm gardens worldwide. A cycad, not a palm."
+spacing_m = [1.5, 2.5]
+
+[look]
+habit = "A wide, low ring of stiff arching leaves from a short stem at the ground."
+branching = "No branches; leaves rise from the top of the stem."
+bark = "Brown, covered with the feet of old leaves."
+leaves = "Six to twelve pairs of broad, thick, blunt leaflets that overlap, stiff as cardboard and felted brown below."
+flowers_fruit = "Separate male and female cones, brown and velvety."
+seasons = "Evergreen; new leaves come together, pale green."
+recognise = ["broad blunt leaflets, stiff as cardboard", "low wide rosette", "short stout stem"]
+confused_with = "Sago palm has narrow needle-like leaflets."
+
+[build]
+closest = "sago_palm"
+parts = ["stem", "leaf", "leaflet"]
+hard = "The leaflets must look thick and stiff."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.8
+max = 1.3
+source = "https://en.wikipedia.org/wiki/Zamia_furfuracea"
+quote = "Including the leaves, the whole plant typically grows to 1.3 m tall with a width of about 2 m. (the lower figure is ours)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Zamia_furfuracea"
+quote = "each leaf is 50–150 cm long with a petiole 15–30 cm long"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Zamia_furfuracea"
+quote = "with a petiole 15–30 cm long"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 6
+max = 12
+source = "https://en.wikipedia.org/wiki/Zamia_furfuracea"
+quote = "6-12 pairs of extremely stiff, pubescent (fuzzy) green leaflets."
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Zamia_furfuracea"
+quote = "These leaflets grow 8–20 cm long and 3–5 cm wide."
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Zamia_furfuracea"
+quote = "These leaflets grow 8–20 cm long and 3–5 cm wide."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/45937441"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/72857774/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Obed Palagot Echavarria"
+sha256 = "76f28356c5880e31887693f4aa05fcc582e7cb37f45201d6456348d4b8585e2b"
+width = 1024
+height = 768
+note = "A wild plant in evening sun, low and wide."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/256034853"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458954588/large.jpg"
+license = "CC0"
+author = "naturedom12"
+sha256 = "389dce6f8c429da2a6b6591ca5e55385ad39d83c00eab624a2a7cace704f1eff"
+width = 768
+height = 1024
+note = "A leaf held up: broad overlapping leaflets."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/333051514"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/604570393/large.jpg"
+license = "CC0"
+author = "Karen McCabe"
+sha256 = "ab2dcfd37a7c8df43ab7b9d4a703c97e1a271de6fd0e4d6dbb07e141162774c9"
+width = 768
+height = 1024
+note = "Leaves of a planted one, grey-green, evenly set leaflets."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/349666838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/637895045/large.jpg"
+license = "CC BY 4.0"
+author = "NV Residencies"
+sha256 = "0205c4c98de1c3810785a274579aaa8c00b88b2f03332bd2745b15fbdcad9275"
+width = 768
+height = 1024
+note = "Dark glossy leaves from above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/333069179"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/604603351/large.jpg"
+license = "CC BY 4.0"
+author = "Josiah Londerée"
+sha256 = "5dc1960366a0a347fbe154ff15b55f3ab5e6fa97305f9be285df9f12cd1b8779"
+width = 1024
+height = 678
+note = "A plant in scrub."

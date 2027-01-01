@@ -1,0 +1,198 @@
+# Sylva Species Recipe — Common Polypody (Polypodium vulgare)
+# Sizes come from the sources in quality/species/common_polypody.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "common_polypody"
+display_name = "Common Polypody (Polypodium vulgare)"
+family = "fern"
+solver = "fern"
+default_seed = 41210
+
+[growth]
+height = 0.3
+crown_radius = 0.32
+trunk_radius = 0.006
+
+[wind]
+sway = 0.05
+rate = 0.9
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.2, 0.12, 0.06]
+crevice_color = [0.11, 0.066, 0.033]
+upper_color = [0.2, 0.12, 0.06]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.05
+leaf_width = 0.011
+summer_color = [0.07, 0.165, 0.03]
+spring_color = [0.1, 0.22, 0.04]
+autumn_color = [0.07, 0.165, 0.03]
+sss_color = [0.35, 0.6, 0.1]
+roughness = 0.45
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.24, 0.36]
+fronds = [38, 64]
+frond_width = [0.08, 0.13]
+
+# Single leaves that rise in a loose row from a creeping, scaly stem. Each is cut almost to its middle into blunt fingers.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+long = "height * 1.3 * grown"
+
+# The stem creeps, half buried, and forks.
+[nodes.creepers]
+op = "line"
+count = 5
+length = "crown_radius * 0.95 * grown * rand(0.75, 1.1)"
+steps = 22
+veer = "72 * i + rand(-18, 18) + 62 * (noise(3 * t, 7 * i, draw(0, 50)) - 0.5) * 2"
+rise = "5 * sin(9 * t + i)"
+start = [0, -0.0005, 0]
+thick = "0.003 * (1 - 0.25 * t)"
+
+[nodes.creepers_skin]
+op = "sweep"
+line = "@creepers"
+sides = 7
+
+[nodes.creepers_]
+op = "paint"
+what = "@creepers_skin"
+colour = "base * (0.6 + 0.9 * noise(300 * v, 9 * a, i))"
+
+[nodes.at]
+op = "points"
+on = "@creepers"
+count = "round(fronds / 5 * (0.35 + 0.65 * grown))"
+at = { t = "(i + rand(0.1, 0.9)) / n" }
+
+[nodes.fronds_]
+op = "copy"
+what = "@frond"
+at = "@at"
+frame = "sky"
+turn = "57.3 * atan2(x, z) + rand(-75, 75)"
+roll = "rand(-12, 12)"
+size = "rand(0.55, 1.1)"
+with = { old = "floor(rand(0, 3))" }
+variants = 4
+tint = "rand(-0.6, 0.6)"
+
+[nodes.out]
+op = "merge"
+of = ["@creepers_", "@fronds_"]
+
+# --- A leaf ---------------------------------------------------------------------------------------------------------------------
+[nodes.frond]
+bare = "draw(0.28, 0.36)"
+pairs = "round(draw(13, 18))"
+flank = "1 - 2 * (i - 2 * floor(i / 2))"
+half_wide = "frond_width / 2 * long / (1.3 * height) * draw(0.9, 1.1)"
+
+[nodes.frond.axis]
+op = "line"
+length = "long"
+steps = 18
+rise = "draw(70, 86) - 12 * old - draw(38, 72) * t ^ 1.6"
+veer = "draw(-16, 16) * t"
+low = "0.012 * smooth(4 * t)"
+thick = "0.0011 * (1 - 0.7 * t)"
+
+[nodes.frond.stalk]
+op = "sweep"
+line = "@axis"
+sides = 5
+
+[nodes.frond.stalk_]
+op = "paint"
+what = "@stalk"
+to = "leaf"
+colour = "mix(rgb(0.2, 0.19, 0.07), leaf * 1.35, smooth(2 * t))"
+
+[nodes.frond.fingers_at]
+op = "points"
+on = "@axis"
+count = "2 * pairs"
+at = { t = "bare + (0.975 - bare) * (floor(i / 2) + 0.35 + 0.5 * (flank > 0)) / pairs", a = "flank * 0.25" }
+
+[nodes.frond.fingers]
+op = "copy"
+what = "@finger"
+at = "@fingers_at"
+lean = "mix(8, 46, clamp((t - bare) / (1 - bare)) ^ 1.6) + rand(-3, 3)"
+spin = "-90 * flank + rand(-7, 7)"
+with = { f = "clamp((t - bare) / (1 - bare))", lift_ = "rand(-12, 18)" }
+fuse = true
+
+# The leaf runs along the middle from finger to finger.
+[nodes.frond.wing]
+op = "sheet"
+line = "@axis"
+left = "0.0042 * (t > bare) * (1 - 0.7 * t)"
+right = "0.0042 * (t > bare) * (1 - 0.7 * t)"
+
+[nodes.frond.wing_]
+op = "paint"
+what = "@wing"
+to = "leaf"
+colour = "leaf * 1.1"
+uv = ["0.5 + 0.1 * (q - 0.5)", "0.1 + 0.1 * t"]
+
+[nodes.frond.tip_at]
+op = "points"
+on = "@axis"
+at = { t = 0.972 }
+
+[nodes.frond.tip_]
+op = "copy"
+what = "@finger"
+at = "@tip_at"
+frame = "way"
+with = { f = 0.72, lift_ = 0 }
+fuse = true
+
+[nodes.frond.out]
+op = "merge"
+of = ["@stalk_", "@wing_", "@fingers", "@tip_"]
+
+[nodes.frond.finger]
+reach = "half_wide * mix(0.82, 1, smooth(4 * f)) * max(0.12, 1 - f ^ 2.4)"
+half = "0.0066 * frond_width / 0.1 * mix(1, 0.55, f ^ 2)"
+
+[nodes.frond.finger.mid]
+op = "line"
+length = "reach"
+steps = 9
+rise = "90 - lift_ * t - 9 * old * t"
+
+[nodes.frond.finger.sheet_]
+op = "sheet"
+line = "@mid"
+columns = 1
+rings = 11
+pace = "sin(1.5708 * t)"
+left = "half * (1.25 - 0.28 * smooth(4 * t) - 0.2 * t) * sqrt(max(0.004, 1 - clamp((t - 0.8) / 0.2) ^ 2)) * (1 + 0.05 * sin(40 * t))"
+right = "half * (1.25 - 0.28 * smooth(4 * t) - 0.2 * t) * sqrt(max(0.004, 1 - clamp((t - 0.8) / 0.2) ^ 2)) * (1 + 0.05 * sin(40 * t))"
+fold = 7
+
+[nodes.frond.finger.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "leaf * mix(1.12, 0.94, t) * mix(1, 0.86, old / 2)"
+
+[nodes.leaf_picture]
+shared = "netted_leaf"
+veins = 9
+swept = 0.7
+strong = 0.45
+matt = 0.34

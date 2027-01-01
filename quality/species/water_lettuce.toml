@@ -1,0 +1,118 @@
+species = "Pistia stratiotes"
+genus = "Pistia"
+name = "Water lettuce"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Floats on still, warm fresh water throughout the tropics."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "A floating rosette like an open lettuce, often in closed mats, with a beard of roots in the water."
+branching = "Runners just under the surface end in young plants."
+bark = "none"
+leaves = "Wedge-shaped, blunt or notched at the end, pale green, velvety, with deep parallel furrows."
+flowers_fruit = "Tiny white flowers hidden between the leaves."
+seasons = "Evergreen where it is warm; dies in frost."
+recognise = ["floating rosette of furrowed, velvety leaves", "blunt wedge-shaped leaves", "feathery roots below"]
+confused_with = "Water hyacinth has glossy round leaves on swollen stalks."
+
+[build]
+closest = "water_hyacinth"
+parts = ["leaf", "root", "stem"]
+hard = "Young leaves stand, old ones lie on the water; the furrows must show."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Pistia"
+quote = "The leaves can measure 2–15 cm (0.8–5.9 in) long and are light green, with parallel venations and wavy margins."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.0762
+max = 0.1524
+source = "https://plants.ces.ncsu.edu/plants/pistia-stratiotes/"
+quote = "Height: 0 ft. 3 in. - 0 ft. 6 in."
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.1524
+max = 0.4572
+source = "https://plants.ces.ncsu.edu/plants/pistia-stratiotes/"
+quote = "Width: 0 ft. 6 in. - 1 ft. 6 in."
+
+[[trait]]
+name = "leaf_length_nc_state"
+unit = "m"
+min = 0.0762
+max = 0.1524
+source = "https://plants.ces.ncsu.edu/plants/pistia-stratiotes/"
+quote = "Leaf Length: 3-6 inches"
+
+[[trait]]
+name = "stolon_length"
+unit = "m"
+min = 0.05
+max = 7.62
+source = "https://plants.ces.ncsu.edu/plants/pistia-stratiotes/"
+quote = "Floating stolons up to 25 feet long (the lower figure is ours)"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/246940529"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/440939653/large.jpeg"
+license = "CC BY 4.0"
+author = "Ксения Кузьмичева"
+sha256 = "2b31a5865a8be3819fe79541c80ceb2ae90fc668c57f2ececc6554863f65833b"
+width = 1024
+height = 768
+note = "Plants in a mat, one large in front, folded furrowed leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/55949989"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/89123834/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick"
+sha256 = "5cc2756858d5a2f09cc1a389e289bebdf1bf3a509ee30c75e8019783c76e6aab"
+width = 768
+height = 1024
+note = "A rosette from above with a hand beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/259433665"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/465706249/large.jpg"
+license = "CC BY 4.0"
+author = "Lucas Illanes-Spoerer Díaz"
+sha256 = "0bd28f79823772ac41bba15c05903f10aadd73323328423855cff96d8f4c068c"
+width = 577
+height = 1024
+note = "Two plants on brown water, bluish green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/181372065"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/316050172/large.jpeg"
+license = "CC BY 4.0"
+author = "E Santos Ortega"
+sha256 = "9f7c5acc955e94513cc42ca6e3307d815c095fe7519e96904bd935f311db89cc"
+width = 1024
+height = 681
+note = "Grey felted leaves among round floating ones."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/259242074"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/465321594/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker"
+sha256 = "9f847ce8baf42078ad5ec28eddf166fbd3fcdf74e0928125bc043f23aafaee74"
+width = 1024
+height = 683
+note = "A plant with yellowing outer leaves."

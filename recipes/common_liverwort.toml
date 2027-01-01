@@ -1,0 +1,243 @@
+# Sylva Species Recipe — Common Liverwort (Marchantia polymorpha)
+# Sizes come from the sources in quality/species/common_liverwort.toml.
+# Units: metres, degrees, linear RGB [0..1].
+recipe_version = 6
+id = "common_liverwort"
+display_name = "Common Liverwort (Marchantia polymorpha)"
+family = "fungi"
+solver = "fungi"
+default_seed = 41206
+
+[growth]
+height = 0.045
+crown_radius = 0.13
+trunk_radius = 0.004
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[lod]
+impostor = "never"
+
+[bark]
+base_color = [0.12, 0.13, 0.05]
+crevice_color = [0.066, 0.0715, 0.0275]
+upper_color = [0.12, 0.13, 0.05]
+roughness = 0.85
+
+[foliage]
+deciduous = false
+leaf_length = 0.036
+leaf_width = 0.012
+summer_color = [0.06, 0.15, 0.028]
+spring_color = [0.06, 0.15, 0.028]
+autumn_color = [0.06, 0.15, 0.028]
+sss_color = [0.25, 0.45, 0.07]
+roughness = 0.4
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+crown_radius = [0.10, 0.16]
+lobes = [210, 300]
+lobe_width = [0.009, 0.014]
+parasols = [10, 46]
+
+# A mat of flat green ribbons that fork and overlap. In summer small parasols with nine rays stand on it; cups hold its buds.
+[nodes]
+grown = "0.25 + 0.75 * min(age, 1) + 0.12 * max(age - 1, 0)"
+far = "crown_radius * grown * 0.9 * sqrt((i + 0.5) / n)"
+round_ = "2.39996 * i + rand(-0.3, 0.3)"
+
+[nodes.at]
+op = "points"
+count = "round(lobes * grown ^ 1.5)"
+at = { x = "far * sin(round_)", y = "0.0012 + 0.011 * noise(22 * x, 22 * z) * (1 - length(x, z) / (1.2 * crown_radius)) + 0.0025 * (1 - i / n)", z = "far * cos(round_)" }
+
+# They creep outward, each over the next.
+[nodes.ribbons]
+op = "copy"
+what = "@ribbon"
+at = "@at"
+turn = "57.3 * round_ + rand(-65, 65)"
+lean = "rand(-9, 3)"
+size = "rand(0.7, 1.15)"
+tint = "rand(-0.7, 0.7)"
+variants = 12
+
+[nodes.parasol_at]
+op = "points"
+count = "round(parasols * grown)"
+apart = 0.0055
+at = { k = "rand(0, 6.2832)", x = "crown_radius * 0.72 * grown * sqrt(rand(0, 1)) * sin(k)", y = 0.004, z = "crown_radius * 0.72 * grown * sqrt(rand(0, 1)) * cos(k)" }
+when = "(summer + spring) * (age > 0.5)"
+
+[nodes.parasols_]
+op = "copy"
+what = "@parasol"
+at = "@parasol_at"
+turn = "rand(0, 360)"
+size = "rand(0.6, 1.1)"
+variants = 6
+
+[nodes.out]
+op = "merge"
+of = ["@ribbons", "@parasols_"]
+
+# --- A ribbon that forks once, with a dark line along the middle of each arm -----------------------------------------------------
+[nodes.ribbon]
+long = "0.036 * draw(0.85, 1.15)"
+wide_ = "lobe_width * draw(0.85, 1.1)"
+cups = "draw(0, 1) < 0.45"
+
+[nodes.ribbon.arms_at]
+op = "points"
+count = 2
+
+[nodes.ribbon.arms]
+op = "copy"
+what = "@arm"
+at = "@arms_at"
+with = { left_ = "1 - 2 * i", seed_ = "rand(0, 50)" }
+
+[nodes.ribbon.cup_at]
+op = "points"
+count = "1 + (draw(0, 1) > 0.5)"
+at = { x = "rand(-0.1, 0.1) * wide_", y = 0.0016, z = "long * (0.25 + 0.3 * i)" }
+when = "cups"
+
+[nodes.ribbon.cups_]
+op = "copy"
+what = "@cup"
+at = "@cup_at"
+size = "rand(0.8, 1.2)"
+fuse = true
+
+[nodes.ribbon.out]
+op = "merge"
+of = ["@arms", "@cups_"]
+
+[nodes.ribbon.arm]
+off = "abs(2 * q - 1)"
+shape = { op = "ramp", join = "curve", keys = [[0, 0.55], [0.3, 0.85], [0.6, 0.9], [0.85, 1], [0.96, 0.82], [1, 0.5]] }
+
+[nodes.ribbon.arm.mid]
+op = "line"
+length = "long"
+steps = 10
+rise = "draw(4, 14) - 10 * t + 26 * smooth((t - 0.6) / 0.4)"
+veer = "left_ * (4 + 62 * smooth((t - 0.25) / 0.45) - 40 * smooth((t - 0.7) / 0.3))"
+
+[nodes.ribbon.arm.sheet_]
+op = "sheet"
+line = "@mid"
+left = "wide_ / 2 * shape"
+right = "wide_ / 2 * shape"
+columns = 5
+rings = 16
+back = 0.0006
+# The end is notched, and the edge is wavy.
+ahead = "0 - 0.0035 * exp(-30 * off * off) * smooth((t - 0.75) / 0.25)"
+lift = "wide_ * (0.17 * off ^ 2 * sin(6.2832 * (2.4 * t + 0.5 * (q > 0.5)) + seed_) + 0.1 * off ^ 2)"
+
+[nodes.ribbon.arm.out]
+op = "paint"
+what = "@sheet_"
+to = "leaf"
+colour = "mix(mix(leaf * (0.9 + 0.3 * off), rgb(0.02, 0.035, 0.014), exp(-60 * off * off) * (1 - 0.6 * t) * 0.85), rgb(0.1, 0.05, 0.035), side) * mix(1, rgb(1.35, 1.1, 1), smooth((off - 0.8) / 0.2))"
+
+# A cup with a toothed, pale rim.
+[nodes.cup.outline]
+op = "curve"
+through = [[0, 0, 0.0005], [0, 0.0006, 0.0013], [0, 0.002, 0.0021], [0, 0.0029, 0.003]]
+steps = 5
+
+[nodes.cup.bowl]
+op = "revolve"
+line = "@outline"
+sides = 18
+thick = -0.0003
+radius = "1 + 0.06 * t * sin(6.2832 * 9 * a)"
+
+[nodes.cup.out]
+op = "paint"
+what = "@bowl"
+to = "leaf"
+colour = "leaf * mix(0.7, 1.9, smooth((t - 0.55) / 0.4))"
+
+# --- A parasol: a stalk with a star of round fingers that hang at their ends -----------------------------------------------------
+[nodes.parasol]
+tall = "0.036 * draw(0.7, 1.1)"
+
+[nodes.parasol.stalk]
+op = "line"
+length = "tall"
+steps = 5
+rise = "90 - draw(-14, 14) * t"
+thick = 0.00065
+
+[nodes.parasol.stalk_skin]
+op = "sweep"
+line = "@stalk"
+sides = 5
+
+[nodes.parasol.stalk_]
+op = "paint"
+what = "@stalk_skin"
+to = "leaf"
+colour = "mix(rgb(0.1, 0.05, 0.03), rgb(0.19, 0.2, 0.06), t)"
+
+[nodes.parasol.top]
+op = "points"
+on = "@stalk"
+at = { t = 1 }
+
+[nodes.parasol.star_]
+op = "copy"
+what = "@star"
+at = "@top"
+frame = "way"
+fuse = true
+
+[nodes.parasol.out]
+op = "merge"
+of = ["@stalk_", "@star_"]
+
+[nodes.parasol.star.fingers]
+op = "line"
+count = 9
+length = "0.0062 * rand(0.9, 1.1)"
+steps = 5
+veer = "40 * i"
+rise = "24 - 75 * t"
+start = [0, -0.0004, 0]
+thick = "0.00085 * (0.75 + 0.5 * t)"
+
+[nodes.parasol.star.fingers_skin]
+op = "sweep"
+line = "@fingers"
+sides = 5
+dome = 0.0007
+
+[nodes.parasol.star.out]
+op = "paint"
+what = "@fingers_skin"
+to = "leaf"
+colour = "mix(rgb(0.12, 0.2, 0.05), rgb(0.27, 0.27, 0.1), t) * draw(0.85, 1.15)"
+
+# The picture of a leaf: a fine net of pale dots, one for each air pore.
+[nodes.leaf_picture]
+dots = "cells(16 * u, 40 * v)"
+dot = "1 - smooth(0.1, 0.24, dots.x)"
+seam = "1 - smooth(0.02, 0.12, dots.y)"
+
+[nodes.leaf_picture.out]
+op = "paint"
+to = "leaf"
+tile = 1
+colour = "leaf * (1 + 0.75 * dot - 0.22 * seam)"
+relief = "0.003 * (1 - seam) + 0.002 * dot"
+rough = 0.4
+through = 0.5
+open = 1

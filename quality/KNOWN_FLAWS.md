@@ -46,6 +46,8 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Unreal, wind:** plants with needles stand still beyond about their own height, because they are voxels there and Unreal 5.7 moves those only with bones. Without Nanite Foliage in the project they keep swaying but look thin. The same goes for the willow, olive and Japanese maple, which are leafy trees and would better sway.
 - **World tree in Unreal** brings 6792 collision capsules, one or more for each hanging root.
 - **Pale undersides from afar:** leaves have a sheet for each side, and engines cannot tell from far away which lies in front. Where the underside is much paler (`olive_tree`, `weeping_willow`) the crown looks a little paler than in Sylva.
+- **The 15 plants of 1.5.1** are first versions: looked at with two seeds, young, and in all but spring; exported to glTF, but not opened in an engine, and their wind was not measured.
+  `virginia_creeper` has no berries. `bull_kelp` is 8 to 9 m, real ones reach 36. `sea_lettuce` is stiff and hardly lets light through. `male_fern` has nearly the same triangles in all its levels, like the lady fern. Water plants stand without water.
 
 ## Looks (1.4)
 - **Clumped looks** (`painted_anime`, `low_poly`, `inked_cartoon`) take away what is special about hanging crowns (willow), climbers on a wall (ivy: gaps between the clumps) and tree yuccas (Joshua tree).

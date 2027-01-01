@@ -1,0 +1,118 @@
+species = "Dryopteris filix-mas"
+genus = "Dryopteris"
+name = "Male fern"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Woods, hedges and shady banks of Europe, Asia and North America."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "A regular shuttlecock of upright, arching fronds from one stout crown."
+branching = "Fronds stand in rings round the crown; side branches come close and even on each."
+bark = "none"
+leaves = "Firm, twice cut: twenty to thirty-five side branches on each side, with blunt, finely toothed lobes; stalk short, shaggy with pale brown scales."
+flowers_fruit = "No flowers; rows of round spots under each lobe near its middle."
+seasons = "Uncoils in spring; gold late in autumn, flat in winter."
+recognise = ["neat shuttlecock of fronds", "short stalk with pale brown scales", "twice-cut blade with blunt lobes"]
+confused_with = "Lady fern is finer and softer with few scales; other buckler ferns are cut three times."
+
+[build]
+closest = "lady_fern"
+parts = ["stem", "frond"]
+hard = "Thousands of small lobes on each frond."
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Dryopteris_filix-mas"
+quote = "reach a maximum length of 150 cm (59 in) (the lower figure: NC State, fronds 3 to 4 feet long)"
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://plants.ces.ncsu.edu/plants/dryopteris-filix-mas/"
+quote = "The erect fronds are 3 feet tall and occasionally 4 feet. Height: 2 ft. 0 in. - 3 ft."
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 20
+max = 35
+source = "https://en.wikipedia.org/wiki/Dryopteris_filix-mas"
+quote = "The bipinnate leaves consist of 20–35 pinnae on each side of the rachis ."
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://plants.ces.ncsu.edu/plants/dryopteris-filix-mas/"
+quote = "The fronds are 3 to 4 feet long, 8 inches wide and taper at each end. (range is ours)"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/dryopteris-filix-mas/"
+quote = "Width: 2 ft. 0 in. - 3 ft."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/123528958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/209273320/large.jpg"
+license = "CC BY 4.0"
+author = "Lyrae"
+sha256 = "732bcda8c75f4ad4704bcda0a3753415fa2f5e28c74a76f839d3734e83ee3f74"
+width = 1024
+height = 1005
+note = "A shuttlecock from above, light green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/325087923"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/588528679/large.jpg"
+license = "CC0"
+author = "Jan Philip Göpfert"
+sha256 = "1c45f6e3a74911f3beab0fe81fdd2bdcb309a21867835d39ed0c734ae8709df4"
+width = 769
+height = 1024
+note = "The upper half of a frond, twice cut, glossy."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/105903976"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177802137/large.jpeg"
+license = "CC BY 4.0"
+author = "gill_ryenats"
+sha256 = "e9b71fc53779e5ed58e88fb858aba0e3f991aecb2178af401814ee50d278483a"
+width = 1024
+height = 576
+note = "A plant under trees, fronds arching out."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/174278201"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/302746695/large.jpeg"
+license = "CC BY 4.0"
+author = "Zeke Marshall"
+sha256 = "149ca98a8589066dddae31cb83341aec8a046b11206463202de42b0a9faa1dcc"
+width = 768
+height = 1024
+note = "Lobes from below with rows of grey and brown spots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/247213502"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/441476948/large.jpeg"
+license = "CC0"
+author = "Daniel"
+sha256 = "c5e33fc6fed81daf751ef3005d45f5c8ed30d98ef9fc7b18d987b03d874c70df"
+width = 768
+height = 1024
+note = "A frond beside a stone."

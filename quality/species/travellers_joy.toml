@@ -1,0 +1,118 @@
+species = "Clematis vitalba"
+genus = "Clematis"
+name = "Traveller's joy, old man's beard"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Hedges, wood edges and scrub on lime-rich soils of Europe; a pest in New Zealand."
+spacing_m = [1.5, 5.0]
+
+[look]
+habit = "Drapes hedges and trees in a loose tangle; in winter a cloud of grey fluff."
+branching = "Leaf stalks twist round whatever they touch; side shoots come in opposite pairs; old stems are ropes."
+bark = "Grey-brown, peeling in long fibrous strips."
+leaves = "Opposite, three to five leaflets set far apart, egg-shaped, pointed, with few coarse teeth or none."
+flowers_fruit = "Loose sprays of small cream flowers, four felted sepals behind a brush of threads; then heads of seeds with long feathery tails."
+seasons = "Flowers in high summer, silky seed heads from autumn through winter, yellow leaves in autumn."
+recognise = ["grey feathery seed heads in winter", "cream flowers that are mostly threads", "leaves of five far-apart leaflets", "rope-like stems"]
+confused_with = "Other wild clematis have larger or coloured sepals."
+
+[build]
+closest = "honeysuckle"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "Seed heads are hundreds of hair-thin feathers."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6
+max = 12
+source = "https://gobotany.nativeplanttrust.org/species/clematis/vitalba/"
+quote = "Plant height Up to 1200 cm (the lower figure is ours)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.16
+source = "https://gobotany.nativeplanttrust.org/species/clematis/vitalba/"
+quote = "Leaf blade length Up to 160 mm (the lower figure is ours)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://www.nzpcn.org.nz/flora/species/clematis-vitalba/"
+quote = "Flowers 2-3 cm diam, creamy white, fragrant"
+
+[[trait]]
+name = "seed_length"
+unit = "m"
+min = 0.002
+max = 0.003
+source = "https://www.nzpcn.org.nz/flora/species/clematis-vitalba/"
+quote = "Seeds grey, hairy, 2-3 mm long;"
+
+[[trait]]
+name = "plume_length"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://www.nzpcn.org.nz/flora/species/clematis-vitalba/"
+quote = "with distinctive white-plumes, 3-4 cm long, in dense, fluffy clusters persisting over winter."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/292421658"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/526225798/large.jpg"
+license = "CC BY 4.0"
+author = "Elliot Greiner"
+sha256 = "217183187e2ab1b0c34e402ab47772c3341f5c315f341641e1427a7084044f1f"
+width = 768
+height = 1024
+note = "A bank covered with pointed, lightly toothed leaflets and a few flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/128677796"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/218591388/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas"
+sha256 = "bee325546ee159abc853f9de5b166b64e94bdb40cd5c8de91059f8af01ad86cf"
+width = 768
+height = 1024
+note = "Sprays of cream flowers over broad dark leaflets."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/64747066"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/104120755/large.jpeg"
+license = "CC0"
+author = "Stephen James McWilliam"
+sha256 = "d6ebb1c1893a3790ad6ef005994f22b1d8d9d386efeaf218dabffe82e472d201"
+width = 1024
+height = 683
+note = "Seed heads among yellow autumn leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/68335670"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110623199/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas"
+sha256 = "55edae8c06f0b2ad0b44937c9f279101c63ae655d5d6c1e06131c2eaf09ba0b5"
+width = 1024
+height = 768
+note = "Winter seed heads against the light, balls of grey fluff."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/92453995"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/153086437/large.jpg"
+license = "CC BY 4.0"
+author = "Daniele_00"
+sha256 = "33960ed89e56888f02e485b3fb0f0aff25f132072979e3ebcb9b6a151a389e33"
+width = 768
+height = 1024
+note = "Two young seed heads with curved pale tails."

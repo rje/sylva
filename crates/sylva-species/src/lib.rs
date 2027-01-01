@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 548 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 563 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -204,6 +204,22 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("honeysuckle", include_str!("../../../recipes/honeysuckle.toml")),
     ("monkey_ladder_liana", include_str!("../../../recipes/monkey_ladder_liana.toml")),
     ("monstera", include_str!("../../../recipes/monstera.toml")),
+    // Added with 1.5.1
+    ("biting_stonecrop", include_str!("../../../recipes/biting_stonecrop.toml")),
+    ("bull_kelp", include_str!("../../../recipes/bull_kelp.toml")),
+    ("cardboard_palm", include_str!("../../../recipes/cardboard_palm.toml")),
+    ("common_duckweed", include_str!("../../../recipes/common_duckweed.toml")),
+    ("common_liverwort", include_str!("../../../recipes/common_liverwort.toml")),
+    ("common_polypody", include_str!("../../../recipes/common_polypody.toml")),
+    ("eastern_cape_blue_cycad", include_str!("../../../recipes/eastern_cape_blue_cycad.toml")),
+    ("eelgrass", include_str!("../../../recipes/eelgrass.toml")),
+    ("male_fern", include_str!("../../../recipes/male_fern.toml")),
+    ("sea_lettuce", include_str!("../../../recipes/sea_lettuce.toml")),
+    ("spanish_moss", include_str!("../../../recipes/spanish_moss.toml")),
+    ("travellers_joy", include_str!("../../../recipes/travellers_joy.toml")),
+    ("trumpet_vine", include_str!("../../../recipes/trumpet_vine.toml")),
+    ("virginia_creeper", include_str!("../../../recipes/virginia_creeper.toml")),
+    ("water_lettuce", include_str!("../../../recipes/water_lettuce.toml")),
     // Measured from published sources
     ("alder_buckthorn", include_str!("../../../recipes/alder_buckthorn.toml")),
     ("bird_nest_fern", include_str!("../../../recipes/bird_nest_fern.toml")),
@@ -657,7 +673,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_13_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 548, "Expected 548 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 563, "Expected 563 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());

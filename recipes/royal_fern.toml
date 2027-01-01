@@ -88,7 +88,8 @@ sides = 40
 [nodes.plant.rough]
 op = "displace"
 what = "@turned"
-by = "0.24 * lump * min(half, 2 * r)"
+# Smooth below the ground, where the rim of the underside would fold over.
+by = "0.24 * lump * min(half, 2 * r) * smooth(1 + y / (0.1 * long))"
 
 [nodes.plant.painted]
 op = "paint"
