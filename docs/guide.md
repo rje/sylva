@@ -209,7 +209,7 @@ out = { op = "paint", what = "@blade", colour = "leaf", to = "leaf" }
   `fit` (lines made as wide and high as asked), `wear`, `voronoi`; `copy`, `merge`, `part` (its name in the export), `paint`. Names and meaning are close to Houdini's.
 - **Solid things**, such as rocks and walls (`solver = "prop"`): `solid` is a shape given by a formula that is above 0 inside. `blend` melts those in `of` together over `soft` metres, takes away `cut`, or keeps only what is `within`.
   `fracture` breaks one into pieces of about `size` with a `gap` between. `settle` lets the copies in `what` fall on the ground or `on` something, until they rest. `coat` lays a layer `deep` where the formula `where` says, such as snow on what faces up. `cell` is how fine the result is.
-  They take skins as well as solids, and what they make can go into the next one. [docs/plans/nodes](plans/nodes) has a boulder, a cliff, a drystone wall and a pile of stones.
+  They take skins as well as solids, and what they make can go into the next one. No stone is built in, so `sylva find` has none: start from the whole file at the end of [blocks](blocks.md). [docs/plans/nodes](plans/nodes) has a boulder, a cliff, a drystone wall and a pile of stones.
 - **Blocks that make a value.** `pattern`, `measure`, `ramp`, `random`, `mix`, `image` (a scan: `of` is its name, `give` is `"colour"`, `"slope"` or `"height"`). Any formula uses them by name, without `@`.
 - **A table without `op` is a group**, a part of the graph that `copy` runs. `variants` is how many different ones are made and shared; without it copies that are handed different values by `with` differ, and all others are one piece. `with = { stage = "rand(0, 1)" }`
   hands values in. `apart = [reach, share]` leaves out copies that come too close to one of the same kind, anywhere on the plant: `reach` is how large one is, and at a `share` of 1 they just touch.
@@ -331,6 +331,7 @@ writes `out/downy_oak/`:
 | `--ktx2` | Also block-compressed textures with mip levels, in `textures/ktx2`. The glTF and USD files keep using the PNGs; your importer has to choose these, through the manifest |
 | `--usdz` | Also one file with everything for USD |
 | `--plant-only` | Exports in seconds: only the plant at full detail, for Unreal with Nanite. No detail levels, far stand-in or stored shade, which other engines need |
+| `--levels-only` | Only glTF with the detail levels and the pictures it uses: no full plant, no OpenUSD. A bracken fern takes 5 MB instead of 170 |
 | `--target ue5.7` | Adds the attributes of Unreal's Nanite assemblies. Not tested in an engine |
 | `--reference` | Also Sylva's own pictures, for the import checks below |
 | `--check` | Runs `usdchecker`, if it is installed |
@@ -521,7 +522,19 @@ the command then ends with an error that names it. A stopped run goes on where i
 
 The first run of the pack `boreal`, 25 plants with 2048 pixel textures and glTF, took 2 minutes and 3.8 GB on a laptop with ten cores; the second run took 4 seconds. The other built-in packs have not been built from end to end.
 
-`--tex-res` (2048 if absent), `--gltf`, `--ktx2`, `--usdz`, `--reference` and `--target` mean the same as for `build`.
+`--tex-res` (2048 if absent), `--gltf`, `--levels-only`, `--ktx2`, `--usdz`, `--reference` and `--target` mean the same as for `build`.
+
+### A place from many exports
+
+Sylva makes the single things; placing them, and putting them into one file, is up to your engine or a script. What an AI agent learned when it built 20 m of oak wood:
+
+- **Export with `sylva pack my_wood.toml --levels-only --tex-res 1024`.** One folder per plant, and nothing that a scene does not need. In one glTF file, let the nodes of a plant share its meshes.
+- **Small plants:** `LOD0` of a flower, a moss cushion or a mushroom can have 30,000 triangles, half as many as an oak. Put those down in hundreds from `LOD2` on, and read `lods` in the manifest first.
+- **Ground:** a `sheet` with `columns` and `rings`, raised with `displace` and `lift`, is a good ground (`solver = "prop"`). It has at most 64 columns to a side. Sylva does not tell how high it is at a place: read that from the mesh.
+- **Slopes:** nothing follows the ground by itself. Keep it flat under a long log, and use no wide squares of ground cover there.
+- **Old trees in a wood:** each grows as if it stood alone. Turn neighbours until their crowns share the least room.
+- **Saplings:** the youngest age, 0.25, is a young tree and not a sapling: an oak is 10 m tall then. Scaled down it looks like a small old tree.
+- **Look at the whole** in your engine or viewer, from eye level too. `sylva render` draws one thing at a time.
 
 ### Art styles
 

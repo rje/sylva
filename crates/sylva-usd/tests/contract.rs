@@ -193,7 +193,7 @@ fn export(id: &str, young: bool) -> Folder {
     let opts = ExportOptions { target: recipe.target, write_usdz: false, include_impostor: true, ue_external_refs: false };
     export_asset_with_options(&asset, &recipe, &dir, opts).unwrap();
     let impostor = sylva_core::impostor(&asset, &recipe);
-    sylva_gltf::export(&asset, &sylva_core::collision::capsules(&asset.graph), impostor.as_ref(), &dir).unwrap();
+    sylva_gltf::export(&asset, &sylva_core::collision::Shapes::of(&recipe, &asset.graph, asset.drawn_height()), impostor.as_ref(), &dir).unwrap();
     let mut files = Folder::new();
     read(&dir, "", &mut files);
     std::fs::remove_dir_all(&dir).unwrap();

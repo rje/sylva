@@ -1059,6 +1059,27 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
     combined
 }
 
+/// The points to draw a limb through: those of `at`, and more where a straight piece would leave the limb by most of its radius.
+/// Side limbs start from where the limb really is, and would begin in mid-air.
+fn bends(pts: &[Vec3], radii: &[f32], at: Vec<usize>) -> Vec<usize> {
+    const STRAY: f32 = 0.8;
+    let mut out = vec![at[0]];
+    let mut ahead: Vec<usize> = at[1..].iter().rev().copied().collect();
+    while let Some(&to) = ahead.last() {
+        let from = out[out.len() - 1];
+        let (a, axis) = (pts[from], pts[to] - pts[from]);
+        let off = |i: usize| {
+            let t = ((pts[i] - a).dot(axis) / axis.length_squared().max(1e-12)).clamp(0.0, 1.0);
+            pts[i].distance(a + axis * t) / radii[i].max(0.004)
+        };
+        match (from + 1..to).map(|i| (off(i), i)).max_by(|x, y| x.0.total_cmp(&y.0)) {
+            Some((far, i)) if far > STRAY => ahead.push(i),
+            _ => out.extend(ahead.pop()),
+        }
+    }
+    out
+}
+
 /// Clean manifold per-branch LOD bark builder (zero grid-welding stalagmites or inter-branch webbing!).
 pub fn build_lod_bark_mesh(
     graph: &PlantGraph,
@@ -1118,7 +1139,7 @@ pub fn build_lod_bark_mesh(
         };
         let last = pts.len() - 1;
         let (mut at, mut s_pts, mut s_rads) = (Vec::new(), Vec::new(), Vec::new());
-        for idx in (0..last).step_by(step).chain([last]) {
+        for idx in bends(pts, rads, (0..last).step_by(step).chain([last]).collect()) {
             let t = idx as f32 / last as f32;
             if let Some(&from) = at.last().filter(|_| !wind.is_still()) {
                 let more = if is_trunk {

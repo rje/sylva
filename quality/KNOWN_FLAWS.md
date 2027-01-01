@@ -52,3 +52,8 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Detail levels with a look:** on leafy clumps LOD2 and LOD3 show their round cores. The far stand-in is softer than the near levels, and pink blossom comes out greyer in it.
 - **Small plants:** the horizon behind them is a hard line in Sylva's own pictures. Exports are not concerned.
 - **Speed and wind with a look** were not measured. The look's light was tried in Sylva's own renderer only, not in an engine.
+
+## Places (found with 1.4.0)
+- **Small plants are heavy near by:** `LOD0` of a wood anemone, a porcini or a moss cushion has about 32,000 triangles, and the levels of a lady fern hardly differ.
+- **No saplings:** the youngest oak is 10 m tall. **Seasons disagree:** in `summer` the rowan has ripe fruit while foxglove and bramble flower.
+- **Debris and logs do not follow a slope.** The loose bark and leaves of `fallen_log` lie on a flat disc.

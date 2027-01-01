@@ -13,7 +13,7 @@ use anyhow::{Context, Result};
 use glam::{Vec2, Vec3};
 use serde_json::{Map, Value, json};
 use std::path::{Path, PathBuf};
-use sylva_core::{ALPHA_CUTOFF, GeneratedAsset, ImageBuf, Impostor, MeshData, collision::Capsule, srgb_eotf, srgb_oetf};
+use sylva_core::{ALPHA_CUTOFF, GeneratedAsset, ImageBuf, Impostor, MeshData, collision::Shapes, srgb_eotf, srgb_oetf};
 
 const FLOAT: u32 = 5126;
 const UINT: u32 = 5125;
@@ -22,7 +22,7 @@ const VERTICES: u32 = 34962;
 const INDICES: u32 = 34963;
 
 /// Writes both files into `dir` and returns their paths. The PNGs named in them must already be in `dir/textures`.
-pub fn export(asset: &GeneratedAsset, collision: &[Capsule], impostor: Option<&Impostor>, dir: &Path) -> Result<Vec<PathBuf>> {
+pub fn export(asset: &GeneratedAsset, collision: &Shapes, impostor: Option<&Impostor>, dir: &Path) -> Result<Vec<PathBuf>> {
     let tex = dir.join("textures");
     let sss = |name: &str, img: &ImageBuf, color: &ImageBuf| transmission(img, color, sylva_core::LEAF_THROUGH).write_png(&tex.join(name)).map_err(|e| anyhow::anyhow!("{name}: {e}"));
     let mut out = Vec::new();
@@ -156,7 +156,7 @@ fn transmission(mask: &ImageBuf, color: &ImageBuf, through: Vec3) -> ImageBuf {
     out
 }
 
-fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Option<&'a Impostor>, gains: Gains) -> Doc<'a> {
+fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a Shapes, impostor: Option<&'a Impostor>, gains: Gains) -> Doc<'a> {
     let lods = asset.lods.as_ref().expect("levels");
     let mut doc = Doc::new(asset, collision, impostor, gains);
     let cards = has_cards(asset);
@@ -180,7 +180,7 @@ fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Opt
     doc
 }
 
-fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Option<&'a Impostor>, gains: Gains) -> Doc<'a> {
+fn full<'a>(asset: &'a GeneratedAsset, collision: &'a Shapes, impostor: Option<&'a Impostor>, gains: Gains) -> Doc<'a> {
     let mut doc = Doc::new(asset, collision, impostor, gains);
     let mut roots = Vec::new();
     let parts: Vec<_> = (0..3u8).map(|m| (m, asset.skeleton_mesh.split_by_material(m))).filter(|(_, m)| !m.is_empty()).collect();
@@ -223,7 +223,7 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Optio
 
 struct Doc<'a> {
     asset: &'a GeneratedAsset,
-    collision: &'a [Capsule],
+    collision: &'a Shapes,
     impostor: Option<&'a Impostor>,
     gains: Gains,
     bin: Vec<u8>,
@@ -235,7 +235,7 @@ struct Doc<'a> {
 }
 
 impl<'a> Doc<'a> {
-    fn new(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Option<&'a Impostor>, gains: Gains) -> Self {
+    fn new(asset: &'a GeneratedAsset, collision: &'a Shapes, impostor: Option<&'a Impostor>, gains: Gains) -> Self {
         let lists = ["accessors", "bufferViews", "images", "materials", "meshes", "nodes", "textures"];
         Self {
             asset,
@@ -407,7 +407,10 @@ impl<'a> Doc<'a> {
     }
 
     fn scene(&mut self, asset: &GeneratedAsset, nodes: Vec<usize>) {
-        let mut sylva = json!({ "manifest": "manifest.json", "collision": self.collision });
+        let mut sylva = json!({ "manifest": "manifest.json", "collision": self.collision.capsules });
+        if let Some(level) = self.collision.mesh {
+            sylva["collision_mesh"] = json!(level);
+        }
         if let Some(i) = self.impostor {
             sylva["impostor"] = json!(i);
         }

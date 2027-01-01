@@ -32,6 +32,9 @@ pub struct Options {
     /// Also write glTF.
     #[arg(long)]
     pub gltf: bool,
+    /// Only glTF with the detail levels and its pictures: no full plant, no OpenUSD. Much smaller.
+    #[arg(long, conflicts_with_all = ["usdz", "reference"])]
+    pub levels_only: bool,
     /// Also write block-compressed textures.
     #[arg(long)]
     pub ktx2: bool,
@@ -340,7 +343,7 @@ fn build(job: &Job, options: &Options, out: &Path, ours: bool) -> Result<Variant
     watch::caught(|| -> Result<()> {
         let r = &job.recipe;
         let asset = crate::generate_export(r, job.seed, options.tex_res, None);
-        let order = Order { target: r.target, usdz: options.usdz, gltf: options.gltf, ktx2: options.ktx2, impostor: None, ue_external_refs: false };
+        let order = Order { target: r.target, usdz: options.usdz, gltf: options.gltf || options.levels_only, ktx2: options.ktx2, levels_only: options.levels_only, impostor: None, ue_external_refs: false };
         write(&asset, r, &order, &part)?;
         if options.reference {
             crate::reference::write(&asset, &part)?;
@@ -446,7 +449,7 @@ pub fn run(pack: &str, out: &Path, options: &Options, program: &str) -> Result<O
 mod tests {
     use super::*;
 
-    const SMALL: Options = Options { tex_res: 128, gltf: false, ktx2: false, usdz: false, reference: false, target: None };
+    const SMALL: Options = Options { tex_res: 128, gltf: false, levels_only: false, ktx2: false, usdz: false, reference: false, target: None };
 
     const POST: &str = r#"
         id = "ID"

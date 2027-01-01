@@ -259,3 +259,7 @@ Limits unchanged in all three.
 - **Gate 4: a pod may hang on the twig that a branch carries (31 December 2026).** In trees every placed part had to touch the wood itself, so pods and catkins that hang plumb from a leafy twig, a part of their own, counted as loose. A part may now also be held by a held part
   of another kind, if most parts of its own kind are off the bark. A twig that came off its branch is still found, whatever it touches: gate 1 plants such cases. The limit is unchanged. A new catalpa, 36 plants, before → after: 5807 of 6888 parts "off the bark" → 0.
 - **Close-up views, overcast (31 December 2026).** "Overcast" was a weak sun in a blue sky and drew a sharp shadow. It is now a bright grey sky without shadows. No gate uses it.
+
+## Test `each_of_a_few_parts_has_its_own_light`: the plant it uses (31 December 2026)
+The test first makes sure that the banana's leaves get different light, or it would show nothing. Since wide leaves face up (1.4.1), the brightest gets 1.42 times the light
+of the darkest, before over 1.5 times; the condition went from 1.5 to 1.3. What the test is about, each leaf within 5% of its detail level, is unchanged and passes.

@@ -636,7 +636,7 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
             for j in 0..all - 1 {
                 let (a, d) = (first + (i * all + j) as u32, first + ((i + 1) * all + j) as u32);
                 for t in [[a, a + 1, d + 1], [a, d + 1, d]] {
-                    skin.face(if under > 0.0 { [t[0], t[2], t[1]] } else { t });
+                    skin.face(if under > 0.0 { t } else { [t[0], t[2], t[1]] });
                 }
             }
         }
@@ -661,7 +661,7 @@ fn broad(b: &Block, source: &Thing) -> Res<Thing> {
                     a += 1;
                     [l(two[0][a - 1]), r(two[1][d]), l(two[0][a])]
                 };
-                skin.face(if under > 0.0 { [t[0], t[2], t[1]] } else { t });
+                skin.face(if under > 0.0 { t } else { [t[0], t[2], t[1]] });
             }
         }
     }
@@ -746,7 +746,7 @@ fn split(b: &Block, source: &Thing, side: usize) -> Res<Thing> {
                 for k in 0..columns {
                     for j in 0..side {
                         let [a, b, c, d] = [k * row + j, k * row + j + 1, (k + 1) * row + j + 1, (k + 1) * row + j].map(|i| first + i as u32);
-                        for t in if sign > 0.0 { [[a, b, c], [a, c, d]] } else { [[a, c, b], [a, d, c]] } {
+                        for t in if sign > 0.0 { [[a, c, b], [a, d, c]] } else { [[a, b, c], [a, c, d]] } {
                             skin.face(t);
                         }
                     }

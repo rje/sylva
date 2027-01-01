@@ -51,7 +51,7 @@ pub fn one(recipe: &SpeciesRecipe, tex_res: u32) -> Result<()> {
     let asset = sylva_verify::generate(recipe, MeshOptions::hero_with_tex(tex_res));
     let levels_mb = peak_mb();
     let dir = std::env::temp_dir().join(format!("sylva_speed_{}_{}", recipe.id, std::process::id()));
-    let order = Order { target: TargetProfile::Nanite, usdz: false, gltf: true, ktx2: true, impostor: None, ue_external_refs: false };
+    let order = Order { target: TargetProfile::Nanite, usdz: false, gltf: true, ktx2: true, levels_only: false, impostor: None, ue_external_refs: false };
     let written = write(&asset, recipe, &order, &dir);
     let _ = std::fs::remove_dir_all(&dir);
     let spent = written?.1;

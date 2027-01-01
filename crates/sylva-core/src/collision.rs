@@ -1,6 +1,6 @@
-//! Collision shapes: capsules along the trunk and the limbs thick enough to stop a person.
+//! Collision shapes: capsules along the trunk and the limbs thick enough to stop a person, or the thing's own surface.
 
-use crate::{BranchRole, BranchTable, PlantGraph};
+use crate::{BranchRole, BranchTable, GrowthSolver, PlantGraph, SpeciesRecipe};
 use glam::Vec3;
 use serde::Serialize;
 
@@ -13,6 +13,28 @@ pub struct Capsule {
     pub a: [f32; 3],
     pub b: [f32; 3],
     pub radius: f32,
+}
+
+/// What stops a player.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Shapes {
+    pub capsules: Vec<Capsule>,
+    /// The detail level whose surface is solid, for what has no limbs to follow: a rock, a log, the ground.
+    pub mesh: Option<&'static str>,
+}
+
+/// Lower deadwood is stepped over, such as leaf litter.
+const STEP: f32 = 0.25;
+
+impl Shapes {
+    /// `height` is that of the finished thing in metres.
+    pub fn of(recipe: &SpeciesRecipe, graph: &PlantGraph, height: f32) -> Self {
+        match recipe.solver {
+            GrowthSolver::Prop => Self { capsules: Vec::new(), mesh: Some("LOD2") },
+            GrowthSolver::Deadwood => Self { capsules: Vec::new(), mesh: (height > STEP).then_some("LOD2") },
+            _ => Self { capsules: capsules(graph), mesh: None },
+        }
+    }
 }
 
 /// Follows every solid limb with as few capsules as keep their surface within a quarter of its radius.

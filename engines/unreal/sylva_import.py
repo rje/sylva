@@ -864,6 +864,9 @@ def load(folder, thin_parts=None):
         raise RuntimeError(f"The trunk did not arrive, only {sorted(found)}")
     if manifest["collision"] and trunk:
         _collide(trunk, manifest["collision"])
+    solid = bool(manifest["collision"] or manifest.get("collision_mesh"))
+    if manifest.get("collision_mesh") and trunk:  # A rock, a log or the ground: its own surface is solid.
+        trunk.get_editor_property("body_setup").set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
     switch = switch_distance(manifest) if "Impostor" in made else 0.0
 
     bp, add = _blueprint(f"BP_{plant}", dest)
@@ -889,7 +892,7 @@ def load(folder, thin_parts=None):
     for prim, mesh in sorted(found.items()):
         owner = next((t for t in placed if prim == t or prim.startswith(t + "/")), None)
         if mesh is trunk:
-            comp = show(TRUNK, mesh, [unreal.Transform()], ALONE, "BlockAll" if manifest["collision"] else "NoCollision")
+            comp = show(TRUNK, mesh, [unreal.Transform()], ALONE, "BlockAll" if solid else "NoCollision")
         elif prim.endswith("/TrunkAccent"):  # Snow, or the face of a sawn trunk.
             comp = show("TrunkAccent", mesh, [unreal.Transform()], ALONE)
         elif owner and placed[owner][0]:

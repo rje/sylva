@@ -24,7 +24,7 @@
       "default": 0.7200000286102295
     },
     "age": {
-      "description": "1 is grown up, 0.3 a young plant, above 1 an old one.",
+      "description": "1 is grown up, 0.3 a young plant but no sapling (an oak is 10 m tall), above 1 an old one.",
       "type": "number",
       "format": "float",
       "default": 1.0

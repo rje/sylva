@@ -11,6 +11,8 @@ pub struct Order {
     pub usdz: bool,
     pub gltf: bool,
     pub ktx2: bool,
+    /// Keep only the glTF file with the detail levels and the pictures it uses.
+    pub levels_only: bool,
     /// `None` leaves it to the recipe.
     pub impostor: Option<bool>,
     pub ue_external_refs: bool,
@@ -34,7 +36,7 @@ pub fn write(asset: &GeneratedAsset, recipe: &SpeciesRecipe, order: &Order, dir:
     if order.gltf {
         let start = Instant::now();
         let impostor = sylva_core::impostor(asset, recipe).filter(|_| include_impostor);
-        report.files.extend(sylva_gltf::export(asset, &sylva_core::collision::capsules(&asset.graph), impostor.as_ref(), dir)?);
+        report.files.extend(sylva_gltf::export(asset, &sylva_core::collision::Shapes::of(recipe, &asset.graph, asset.drawn_height()), impostor.as_ref(), dir)?);
         let files = serde_json::json!({ "levels": format!("{}.gltf", recipe.id), "full": format!("{}_full.gltf", recipe.id) });
         sylva_usd::add_to_manifest(dir, "gltf", files)?;
         spent.gltf = start.elapsed().as_secs_f32() * 1000.0;
@@ -46,5 +48,30 @@ pub fn write(asset: &GeneratedAsset, recipe: &SpeciesRecipe, order: &Order, dir:
         sylva_usd::add_to_manifest(dir, "textures", serde_json::json!(made))?;
         spent.ktx2 = start.elapsed().as_secs_f32() * 1000.0;
     }
+    if order.levels_only {
+        only_levels(dir, &recipe.id)?;
+        report.files.retain(|f| f.exists());
+        report.root_usda = dir.join(format!("{}.gltf", recipe.id));
+        report.bytes_total = report.files.iter().filter_map(|f| Some(f.metadata().ok()?.len())).sum();
+    }
     Ok((report, spent))
+}
+
+/// Takes away the full plant, OpenUSD and the pictures that only those use. The far stand-in's are named in the manifest alone.
+fn only_levels(dir: &Path, id: &str) -> Result<()> {
+    let levels: serde_json::Value = serde_json::from_slice(&std::fs::read(dir.join(format!("{id}.gltf")))?)?;
+    let used: Vec<&str> = levels["images"].as_array().into_iter().flatten().filter_map(|i| i["uri"].as_str()?.strip_prefix("textures/")).collect();
+    for file in std::fs::read_dir(dir.join("textures"))? {
+        let path = file?.path();
+        let name = path.file_name().unwrap_or_default().to_string_lossy();
+        if name.ends_with(".png") && !name.starts_with("impostor") && !used.contains(&&*name) {
+            std::fs::remove_file(path)?;
+        }
+    }
+    std::fs::remove_dir_all(dir.join("layers"))?;
+    for name in [format!("{id}.usda"), format!("{id}_full.gltf"), format!("{id}_full.bin")] {
+        std::fs::remove_file(dir.join(name))?;
+    }
+    sylva_usd::add_to_manifest(dir, "root_usda", serde_json::Value::Null)?;
+    sylva_usd::add_to_manifest(dir, "gltf", serde_json::json!({ "levels": format!("{id}.gltf") }))
 }

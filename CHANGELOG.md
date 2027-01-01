@@ -4,6 +4,18 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## 1.4.1 (31 December 2026)
+
+An AI agent built 20 m of oak wood with 1.4.0 alone. These are the faults it found.
+
+- **Limbs no longer start in mid-air.** The detail levels drew a crooked limb as a few straight pieces, while its side limbs started where it really was, up to 30 cm beside them on an old oak. Each piece now stays within the limb's thickness. The wood of all four levels of branched plants is a little different. Of seven trees and shrubs, most have about as many triangles as before; the most growth is in `LOD1` of that oak, 10,300 instead of 7,200.
+- **Rocks, logs and ground are solid.** Every thing with `solver = "prop"` or `"deadwood"` had two upright capsules in its middle. Now the manifest names the detail level whose surface is solid, `collision_mesh` (schema 2.6), and the importers for Unreal and Unity use it. Not tested in an engine.
+- **A `sheet` with `columns` or `cuts` faces the same way as one without.** It was inside out. On leaves that did not show, since they are drawn from both sides; as ground it was black.
+- **`--levels-only`** for `build` and `pack` writes glTF with the detail levels and nothing else.
+- The guide has a chapter on building a place from many exports, and a whole file to start a stone from.
+
+Shapes at full detail are the same as in 1.4.0. Big leaves come out up to 1% brighter in Sylva's pictures, since the sky's light is now taken on their upper side.
+
 ## 1.4.0 (31 December 2026)
 
 An agent, or you, can match a photo or an art style with nothing but the installed program.

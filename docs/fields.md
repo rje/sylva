@@ -17,7 +17,7 @@
 | `family` | text |  | Group in `sylva list-species`, such as `broadleaf`, `fern` or `herbaceous`. It builds nothing. |
 | `solver` | [GrowthSolver](#growthsolver) |  | `decurrent` or `excurrent` for trees, whose graph has a `sweep` with `join = true`; `prop` for things that do not grow; any other for the rest. |
 | `default_seed` | whole number | `42` | The individual that is drawn when no `--seed` is given. |
-| `age` | number | `1.0` | 1 is grown up, 0.3 a young plant, above 1 an old one. |
+| `age` | number | `1.0` | 1 is grown up, 0.3 a young plant but no sapling (an oak is 10 m tall), above 1 an old one. |
 | `season` | [Season](#season) |  | `spring`, `summer`, `autumn` or `winter`: the season it is drawn in when no `--season` is given. |
 | `state` | [PlantState](#plantstate) |  | `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk. |
 | `patch` | [PatchParams](#patchparams) |  | Ground cover: a square full of these plants that fits beside itself. |

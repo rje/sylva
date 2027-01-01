@@ -144,7 +144,7 @@ pub struct SpeciesRecipe {
     /// The individual that is drawn when no `--seed` is given.
     #[serde(default = "default_seed")]
     pub default_seed: u64,
-    /// 1 is grown up, 0.3 a young plant, above 1 an old one.
+    /// 1 is grown up, 0.3 a young plant but no sapling (an oak is 10 m tall), above 1 an old one.
     #[serde(default = "default_age")]
     pub age: f32,
     /// `spring`, `summer`, `autumn` or `winter`: the season it is drawn in when no `--season` is given.

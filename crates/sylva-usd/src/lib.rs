@@ -564,6 +564,7 @@ fn build_manifest_json(
     let height_m = bmax.y - bmin.y;
     let crown_radius_m = ((bmax.x - bmin.x).max(bmax.z - bmin.z) * 0.5).max(0.0);
     let impostor_recommended = sylva_core::impostor_recommended(recipe, height_m);
+    let solid = sylva_core::collision::Shapes::of(recipe, &asset.graph, height_m);
     let tgt_str = target.as_str();
     let (imp_proj, imp_grid, imp_rad, imp_cy) = if maps.atlas {
         asset
@@ -600,7 +601,7 @@ fn build_manifest_json(
     let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };
     let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
     let mut manifest = serde_json::json!({
-        "schema_version": "2.5",
+        "schema_version": "2.6",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
@@ -647,7 +648,9 @@ fn build_manifest_json(
             "accent": tint_reference(glam::Vec3::splat(sylva_core::ACCENT_REF)).to_array(),
         },
         // Solid wood as capsules in metres: two ends and a radius. Empty for plants one walks through.
-        "collision": sylva_core::collision::capsules(&asset.graph),
+        "collision": solid.capsules,
+        // The detail level whose surface stops a player, for rocks, logs and ground. Null for everything else.
+        "collision_mesh": solid.mesh,
         "has_impostor": maps.atlas,
         "impostor_recommended": impostor_recommended,
         "impostor_projection": imp_proj,

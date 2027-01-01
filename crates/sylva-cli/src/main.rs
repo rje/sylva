@@ -62,6 +62,9 @@ enum Cmd {
         /// Also write glTF: `<id>.gltf` with levels of detail and `<id>_full.gltf` with every twig placed.
         #[arg(long)]
         gltf: bool,
+        /// Only glTF with the detail levels and its pictures: no full plant, no OpenUSD. Much smaller.
+        #[arg(long, conflicts_with_all = ["usdz", "reference", "plant_only", "check"])]
+        levels_only: bool,
         /// Also write the textures block-compressed, with all mip levels (BC7 and BC5 in KTX2), for game engines.
         #[arg(long)]
         ktx2: bool,
@@ -141,7 +144,7 @@ enum Cmd {
         /// Older than looks, and hardly shows. Use `--look`.
         #[arg(long, hide = true)]
         style: Option<String>,
-        /// Bark texture resolution for rendered assets (default 2048; leaf caps at min(tex_res, 2048)).
+        /// Bark texture resolution for rendered assets (default 2048). Leaves take it too, up to 2048; the leaf cards of the detail levels are up to twice as large.
         #[arg(long, default_value_t = 2048)]
         tex_res: u32,
         /// Render 4-up season strip (spring/summer/autumn/winter) for `<SPECIES_OR_RECIPE>`.
@@ -793,7 +796,7 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, plant_only, ue_external_refs, density, look, style, check, out } => {
+        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, levels_only, ktx2, reference, no_impostor, force_impostor, plant_only, ue_external_refs, density, look, style, check, out } => {
             check_tex_res(tex_res)?;
             if no_impostor && force_impostor {
                 anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
@@ -852,7 +855,7 @@ fn main() -> Result<()> {
                 generate_export(&recipe, s, tex_res, impostor)
             };
             let out_dir = out.unwrap_or_else(|| PathBuf::from("out").join(folder_of(&recipe)));
-            let (rep, spent) = export::write(&asset, &recipe, &export::Order { target: tgt, usdz, gltf, ktx2, impostor, ue_external_refs }, &out_dir)?;
+            let (rep, spent) = export::write(&asset, &recipe, &export::Order { target: tgt, usdz, gltf: gltf || levels_only, ktx2, levels_only, impostor, ue_external_refs }, &out_dir)?;
             for p in rep.files.iter().filter(|p| p.extension().is_some_and(|e| e == "gltf")) {
                 println!("wrote {}", p.display());
             }

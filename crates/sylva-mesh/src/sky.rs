@@ -183,7 +183,8 @@ mod tests {
             assert!((near / far - 1.0).abs() < 0.05, "part {i}: {near} on the plant, {far} in the level");
             spread = (spread.0.min(org.sky[i].w), spread.1.max(org.sky[i].w));
         }
-        assert!(spread.1 > 1.5 * spread.0, "{spread:?}");
+        // Or the plant would not show whether each part keeps its own.
+        assert!(spread.1 > 1.3 * spread.0, "{spread:?}");
     }
 
     #[test]

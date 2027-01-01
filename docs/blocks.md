@@ -740,9 +740,26 @@ blade = { op = "sheet", line = "@mid", left = "half_", right = "half_", columns 
 out = { op = "paint", what = "@blade", to = "flesh", colour = "mix(rgb(0.75, 0.6, 0.2), accent, smooth(0.05, 0.4, t))" }
 ```
 
-**Rock from a solid** (`prop`). A stone with 14 flat faces, a little lumpy, worn, with moss on what faces up.
+**Rock from a solid** (`prop`). A stone with 14 flat faces, a little lumpy, worn, with moss on what faces up. This is a whole file: what
+`[growth]` and `[bark]` say about a trunk has to be there, but does not show on a stone.
 
 ```toml
+recipe_version = 6
+id = "mossy_stone"
+display_name = "Mossy Stone"
+family = "prop"
+solver = "prop"
+default_seed = 1
+static = true
+[growth]
+height = 1.0
+crown_radius = 1.0
+trunk_radius = 0.3
+[bark]
+base_color = [0.20, 0.19, 0.17]
+crevice_color = [0.05, 0.045, 0.04]
+upper_color = [0.20, 0.19, 0.17]
+roughness = 0.9
 [nodes]
 block = { op = "solid", low = [-0.6, -0.1, -0.5], high = [0.6, 0.8, 0.5], cell = 0.02, inside = "hull(x, y - 0.3, z / 0.8, 14) + 0.05 * (noise(4 * x, 4 * y, 4 * z) - 0.5)" }
 stone = { op = "wear", what = "@block", steps = 6 }
@@ -750,3 +767,6 @@ moss = "smooth(0.5, 0.8, ny + 0.6 * (noise(5 * x, 5 * y, 5 * z) - 0.5))"
 grain = "noise(60 * x, 60 * y, 60 * z)"
 out = { op = "paint", what = "@stone", picture = true, colour = "mix(rgb(0.2, 0.19, 0.17) * (0.7 + 0.6 * grain), rgb(0.04, 0.07, 0.015), moss)", relief = "0.004 * (grain - 0.5) + 0.01 * moss", rough = 0.9 }
 ```
+
+One `picture` covers the whole stone and is `--tex-res` wide, so a boulder of 2 m looks soft from half a metre. Linear colours to start from, which are
+darker than they look on a screen: granite `0.18, 0.17, 0.16`, wet soil `0.05, 0.035, 0.022`, dry leaf litter `0.16, 0.10, 0.055`, moss `0.04, 0.07, 0.015`.

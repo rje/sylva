@@ -1,7 +1,7 @@
 # Delivery contract
 
 What `sylva build` writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
-Describes `schema_version` **2.5**.
+Describes `schema_version` **2.6**.
 
 - **Not engine-tested** marks what no engine has confirmed. Section 13 lists all of it.
 - "Share" means a number from 0 to 1.
@@ -84,6 +84,7 @@ The manifest names the glTF files in `gltf` since 2.1. For older folders, build 
 | `--gltf`, `--ktx2`, `--usdz`, `--reference` | | Add the files above |
 | `--force-impostor`, `--no-impostor` | | Override the automatic choice |
 | `--plant-only` | | Leaves out detail levels, impostor and stored shade. Takes 1 to 2 seconds; enough for Unreal with Nanite. Not with `--target lod` |
+| `--levels-only` | | Keeps only `<id>.gltf`, its `.bin`, the pictures that it and the far stand-in use, and the manifest, whose `root_usda` is null and whose `gltf` has no `full` |
 | `--check` | | Runs `usdchecker` on the result |
 
 Without an override, the recipe decides with `[lod] impostor`: `"always"`, `"never"`, or `"auto"`, the default, which writes one for
@@ -145,14 +146,14 @@ Size = drawn height of the plant ÷ height of the picture.
 
 ## 5. Manifest fields
 
-`manifest.json` is one JSON object. Fields marked **2.1**, **2.2**, **2.3**, **2.4** or **2.5** are new in that version. All others exist since 2.0 or earlier.
+`manifest.json` is one JSON object. Fields marked **2.1**, **2.2**, **2.3**, **2.4**, **2.5** or **2.6** are new in that version. All others exist since 2.0 or earlier.
 Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.
 
 ### Identity
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | `"2.5"` |
+| `schema_version` | string | `"2.6"` |
 | `species_id` | string | Also the base of file names |
 | `display_name` | string | For people |
 | `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood`, `prop` |
@@ -287,6 +288,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | Field | Type | Meaning |
 |---|---|---|
 | `collision` | object[] | Capsules: `a` number[3], `b` number[3], `radius` number. Metres, plant space |
+| `collision_mesh` | string or null | **2.6**. For rocks, logs and ground: the detail level whose own surface is solid, `"LOD2"`. `collision` is empty then |
 | `deciduous` | boolean | Loses its leaves in winter |
 | `seasons` | string[] | Names of the USD variants. All four for a `living` plant, else only the one it was built in |
 | `wind` | object | **2.2**. Missing if the plant stands still. Section 12 |
@@ -399,7 +401,7 @@ glTF 2.0 with a `.bin` file and PNG textures. There are no bones, seasons or imp
 | `Accent` | opaque | two | `KHR_materials_diffuse_transmission` on plants with petals |
 | `FoliageCards` | `MASK`, cutoff 0.5 | two | `KHR_materials_diffuse_transmission` |
 
-`scenes[0].extras.sylva` holds `manifest` (file name), `collision` and, if there is one, `impostor`. Both are copies of the
+`scenes[0].extras.sylva` holds `manifest` (file name), `collision` and, if there are such, `collision_mesh` and `impostor`. Both are copies of the
 manifest fields.
 
 ## 8. Materials
@@ -721,8 +723,10 @@ There is no KTX2 file for `bark_height`, `impostor_normal` and `*_transmission`.
 ### Collision
 
 `collision` lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
-whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant.
-In Unreal and Unity the importers turn them into the plant's collision.
+whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant,
+unless `collision_mesh` is set: rocks, logs and ground (solvers `prop` and `deadwood`) have no limbs to follow, so the surface of the detail
+level it names is solid. Use that mesh as a static, not convex, collider. Litter lower than 25 cm has neither.
+In Unreal and Unity the importers turn both into collision. That of `collision_mesh` has **not been tested in an engine**.
 
 ### Wind
 
@@ -808,9 +812,9 @@ Readers must:
 
 - accept every `2.x` and refuse other first numbers;
 - ignore fields, files and attributes they do not know;
-- treat every field marked 2.1 to 2.5 as optional, since older folders lack it.
+- treat every field marked 2.1 to 2.6 as optional, since older folders lack it.
 
-A reader written for 2.0 works with 2.1 to 2.5. Versions below 2.0 have other texture and tint rules: build those plants again.
+A reader written for 2.0 works with 2.1 to 2.6. Versions below 2.0 have other texture and tint rules: build those plants again.
 
 The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.
 

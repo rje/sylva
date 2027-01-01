@@ -161,8 +161,17 @@ namespace Sylva
             return renderer;
         }
 
-        static void Collision(SylvaGltf file, GameObject root)
+        void Collision(SylvaGltf file, GameObject root)
         {
+            if ((string)manifest["collision_mesh"] is { } level)
+            {
+                // A rock, a log or the ground: its own surface is solid. The full file has no levels, and its first mesh is the whole.
+                var surfaces = root.GetComponentsInChildren<MeshFilter>();
+                var surface = surfaces.FirstOrDefault(f => f.name == level) ?? surfaces.FirstOrDefault();
+                if (surface != null)
+                    root.AddComponent<MeshCollider>().sharedMesh = surface.sharedMesh;
+                return;
+            }
             var capsules = file.Extras["collision"];
             if (capsules == null || !capsules.HasValues)
                 return;
